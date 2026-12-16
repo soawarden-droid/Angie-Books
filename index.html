@@ -45,8 +45,8 @@ if(it.terms&&it.terms.length){rterms.hidden=false;rtermslist.innerHTML=it.terms.
 if(it.note){rnote.hidden=false;rnote.textContent=it.note;}else rnote.hidden=true;
 reader.showModal();reader.scrollTop=0;}
 async function loadArchive(){try{const r=await fetch('/data/archive.json?t='+Date.now());const d=await r.json();window._arch=d.items||[];
-document.getElementById('archive').innerHTML=window._arch.map((it,i)=>`<article class="card" onclick="openArch(${i})"><img src="/assets/section-novel.jpg" alt=""><div class="cat">Novel · ${it.date}</div><h2>${it.title}</h2><p>${it.subtitle||''}</p><div class="read">Read the full book →</div></article>`).join('');}catch(e){}}
-function openArch(i){const it=window._arch[i];rcat.textContent='Novel · '+it.date;rtitle.textContent=it.title;rsub.textContent=it.subtitle||'';
+document.getElementById('archive').innerHTML=window._arch.map((it,i)=>`<article class="card" onclick="openArch(${i})"><img src="/assets/section-${it.category.toLowerCase()}.jpg" alt=""><div class="cat">${it.category} · ${it.date}</div><h2>${it.title}</h2><p>${it.subtitle||''}</p><div class="read">Read the full book →</div></article>`).join('');}catch(e){}}
+function openArch(i){const it=window._arch[i];rcat.textContent=it.category+' · '+it.date;rtitle.textContent=it.title;rsub.textContent=it.subtitle||'';
 rbody.innerHTML=(it.body||[]).map(p=>`<p>${p}</p>`).join('');
 if(it.terms&&it.terms.length){rterms.hidden=false;rtermslist.innerHTML=it.terms.map(t=>`<li><b>${t[0]}</b> — ${t[1]}</li>`).join('');}else rterms.hidden=true;
 rnote.hidden=true;reader.showModal();reader.scrollTop=0;}
