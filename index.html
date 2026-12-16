@@ -27,7 +27,7 @@ button{background:linear-gradient(135deg,#e88bb0,#c24d74);color:#fff;border:none
 .flower{text-align:center;color:#e8a9c0;font-size:20px;letter-spacing:14px;margin-top:18px}
 </style></head><body><div class="wrap">
 <header><img class="logo" src="/assets/icon-512.png" alt="Angi"><h1>Angi</h1><div class="sub">a book every day, in simple words</div><div class="flower">✿ ✿ ✿</div></header>
-<div class="date" id="date">Loading today…</div><main id="list"></main>
+<div class="date" id="date">Loading today…</div><main id="list"></main><div class="date" style="margin-top:44px">✿ The Library — books from before ✿</div><main id="archive"></main>
 <div class="install">On iPhone: open this page in Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.</div>
 </div>
 <dialog id="reader"><div class="cat" id="rcat"></div><h2 id="rtitle"></h2><p id="rsub" style="color:#9a6b7a"></p><div id="rbody"></div>
@@ -44,6 +44,12 @@ rbody.innerHTML=(it.body||[]).map(p=>`<p>${p}</p>`).join('');
 if(it.terms&&it.terms.length){rterms.hidden=false;rtermslist.innerHTML=it.terms.map(t=>`<li><b>${t[0]}</b> — ${t[1]}</li>`).join('');}else rterms.hidden=true;
 if(it.note){rnote.hidden=false;rnote.textContent=it.note;}else rnote.hidden=true;
 reader.showModal();reader.scrollTop=0;}
-load();setInterval(load,5*60*1000);
+async function loadArchive(){try{const r=await fetch('/data/archive.json?t='+Date.now());const d=await r.json();window._arch=d.items||[];
+document.getElementById('archive').innerHTML=window._arch.map((it,i)=>`<article class="card" onclick="openArch(${i})"><img src="/assets/section-novel.jpg" alt=""><div class="cat">Novel · ${it.date}</div><h2>${it.title}</h2><p>${it.subtitle||''}</p><div class="read">Read the full book →</div></article>`).join('');}catch(e){}}
+function openArch(i){const it=window._arch[i];rcat.textContent='Novel · '+it.date;rtitle.textContent=it.title;rsub.textContent=it.subtitle||'';
+rbody.innerHTML=(it.body||[]).map(p=>`<p>${p}</p>`).join('');
+if(it.terms&&it.terms.length){rterms.hidden=false;rtermslist.innerHTML=it.terms.map(t=>`<li><b>${t[0]}</b> — ${t[1]}</li>`).join('');}else rterms.hidden=true;
+rnote.hidden=true;reader.showModal();reader.scrollTop=0;}
+load();loadArchive();setInterval(load,5*60*1000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
 </script></body></html>
