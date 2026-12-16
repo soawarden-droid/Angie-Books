@@ -18,7 +18,21 @@
         "After the war, Max walked in alive. Liesel grew old far away, carrying all of them inside her. Death kept her lost book for her whole life. Words can build a fire, or hide a man. They cannot stop a bomb. But they can decide what a person is, before and after the bomb falls."
       ],
       "note": "Angi, Hans gave Liesel no grand gift. He only sat beside her in the cold until the words opened. Some love is that quiet.",
-      "minutes": 6
+      "minutes": 6,
+      "terms": [
+        [
+          "shelter",
+          "a safe place that protects you"
+        ],
+        [
+          "foster parents",
+          "people who care for a child who is not theirs"
+        ],
+        [
+          "basement",
+          "the room under a house"
+        ]
+      ]
     },
     {
       "id": "science-toba-sleeping-giant",
@@ -35,7 +49,21 @@
         "Use it simply: when a scary headline comes, ask one question. Is this a map, or a forecast? A map says what is there. A forecast says what will happen. This study is a beautiful map, made by listening to the quiet hum of the Earth."
       ],
       "note": "Angie, they found the fire by listening, not by digging. Some true things are like that. They only come when we become quiet enough.",
-      "minutes": 4
+      "minutes": 4,
+      "terms": [
+        [
+          "magma",
+          "hot melted rock under the ground"
+        ],
+        [
+          "reservoir",
+          "a big hidden store of something"
+        ],
+        [
+          "eruption",
+          "when a volcano explodes out"
+        ]
+      ]
     },
     {
       "id": "medical-editing-the-blood",
@@ -52,7 +80,21 @@
         "Use it simply: if sickle cell disease touches your family, the calm step is to talk with a blood specialist about treatments where you live, including older available ones. No one should wait in pain for a future treatment while help exists today."
       ],
       "note": "Angi, somewhere tonight a young person who grew up fearing the next wave of pain is sleeping through the whole night.",
-      "minutes": 5
+      "minutes": 5,
+      "terms": [
+        [
+          "gene",
+          "a tiny instruction inside your body"
+        ],
+        [
+          "blood cell",
+          "a tiny living piece of your blood"
+        ],
+        [
+          "edit",
+          "to change something carefully"
+        ]
+      ]
     },
     {
       "id": "improvement-mans-search-for-meaning",
@@ -69,7 +111,21 @@
         "NOT benefit: meaning is not magic, and suffering is not good by itself. If pain can be removed, remove it. Meaning does not replace medicine, safety, justice, or help from others. Many good people with strong meaning still died. This book is a lamp, not a law. Do not use it to judge anyone's darkness.",
         "Use it today: write your why in one true sentence. The person, work, or promise that makes hard days bearable. Keep it where you will see it on the worst morning. Then answer one small question life is asking you this week."
       ],
-      "minutes": 5
+      "minutes": 5,
+      "terms": [
+        [
+          "meaning",
+          "the reason something matters"
+        ],
+        [
+          "suffering",
+          "pain in body or heart"
+        ],
+        [
+          "purpose",
+          "the reason you keep going"
+        ]
+      ]
     }
   ]
 }

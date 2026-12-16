@@ -1,34 +1,47 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Angie — A Book Every Day</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b1020">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Angie"><link rel="apple-touch-icon" href="/assets/icon-512.png">
+<title>Angi — A Book Every Day</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#fff5f7">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Angi"><link rel="apple-touch-icon" href="/assets/icon-512.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 50% -10%,#26305e,#0b1020 55%);color:#f2eee4;min-height:100vh}
-.wrap{max-width:760px;margin:auto;padding:28px 20px 70px}header{text-align:center;padding:26px 0 8px}
-.logo{width:74px;height:74px;border-radius:50%;margin:auto;display:grid;place-items:center;font-size:38px;background:linear-gradient(145deg,#1e2a52,#0e1430);border:1px solid #46538a;color:#fff}
-h1{font-size:44px;font-weight:400;margin:14px 0 4px}.sub{color:#b9c2dc;font-style:italic}
-.date{text-align:center;color:#e8a15c;margin:22px 0 6px;font-size:15px;letter-spacing:.4px}
-.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:22px;margin:16px 0;cursor:pointer}
-.cat{color:#7dd3c8;font-size:13px;letter-spacing:2px;text-transform:uppercase}.card h2{font-size:28px;font-weight:400;margin:8px 0 4px}
-.card p{color:#c6cde2;line-height:1.7;margin:6px 0}.read{color:#e8a15c;font-size:15px}
-dialog{border:none;border-radius:22px;background:#10162e;color:#f2eee4;max-width:720px;width:94vw;max-height:90vh;padding:28px}
-dialog::backdrop{background:rgba(0,0,0,.7)}dialog h2{font-size:32px;font-weight:400}dialog p{line-height:1.95;font-size:18px;color:#e6e2d6}
-.note{border-left:3px solid #e8a15c;padding:6px 14px;color:#f5e6b8;font-style:italic}
-button{background:#e8a15c;border:none;border-radius:999px;padding:10px 22px;font-size:16px;cursor:pointer}
-.install{text-align:center;color:#93a0c4;font-size:14px;line-height:1.8;margin-top:34px}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;color:#5b3a44;min-height:100vh;
+background:radial-gradient(circle at 15% 0%,#ffe3ec,transparent 45%),radial-gradient(circle at 90% 10%,#e7defc,transparent 40%),linear-gradient(180deg,#fff8f9,#fff1f4 55%,#fdf3e7)}
+.wrap{max-width:780px;margin:auto;padding:30px 20px 80px}header{text-align:center;padding:22px 0 4px}
+.logo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 12px 34px rgba(219,112,147,.35)}
+h1{font-family:'Great Vibes',cursive;font-size:72px;font-weight:400;margin:6px 0 0;color:#c24d74;line-height:1.1}
+.sub{font-family:'Playfair Display',serif;font-style:italic;color:#9a6b7a;font-size:18px}
+.date{text-align:center;color:#c24d74;margin:26px 0 8px;font-weight:700;letter-spacing:.4px}
+.card{background:rgba(255,255,255,.82);border:1px solid #f6d7e0;border-radius:28px;padding:18px 18px 22px;margin:20px 0;cursor:pointer;box-shadow:0 16px 40px rgba(219,112,147,.14);backdrop-filter:blur(6px)}
+.card img{width:100%;height:230px;object-fit:cover;border-radius:20px;margin-bottom:16px}
+.cat{color:#b07cc6;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
+.card h2{font-family:'Playfair Display',serif;font-size:30px;margin:8px 0 4px;color:#6d3550}
+.card p{color:#7d5a66;line-height:1.75;margin:6px 0}.read{color:#c24d74;font-weight:700}
+dialog{border:none;border-radius:28px;background:#fffafb;color:#5b3a44;max-width:720px;width:94vw;max-height:90vh;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(91,58,68,.45)}dialog h2{font-family:'Playfair Display',serif;font-size:34px;color:#6d3550;margin:8px 0}
+dialog p{line-height:1.95;font-size:18px}
+.note{border-left:3px solid #e88bb0;background:#fff0f5;border-radius:0 14px 14px 0;padding:10px 16px;font-style:italic;color:#8a4a63}
+.terms{background:#fdf3e7;border:1px solid #f3ddba;border-radius:20px;padding:18px 22px;margin:22px 0}
+.terms h3{font-family:'Playfair Display',serif;color:#9a6a2f;margin:0 0 10px;font-size:21px}
+.terms li{line-height:1.9;font-size:17px}.terms b{color:#6d3550}
+button{background:linear-gradient(135deg,#e88bb0,#c24d74);color:#fff;border:none;border-radius:999px;padding:12px 28px;font-size:16px;font-weight:700;cursor:pointer}
+.install{text-align:center;color:#9a6b7a;font-size:14px;line-height:1.9;margin-top:38px}
+.flower{text-align:center;color:#e8a9c0;font-size:20px;letter-spacing:14px;margin-top:18px}
 </style></head><body><div class="wrap">
-<header><div class="logo">A</div><h1>Angie</h1><div class="sub">a book every day, in simple words</div></header>
+<header><img class="logo" src="/assets/icon-512.png" alt="Angi"><h1>Angi</h1><div class="sub">a book every day, in simple words</div><div class="flower">✿ ✿ ✿</div></header>
 <div class="date" id="date">Loading today…</div><main id="list"></main>
-<div class="install">On iPhone: open this page in Safari → Share → <b>Add to Home Screen</b>.<br>Then Angie lives on your phone like an app, and a new book arrives every day.</div>
+<div class="install">On iPhone: open this page in Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.</div>
 </div>
-<dialog id="reader"><div class="cat" id="rcat"></div><h2 id="rtitle"></h2><p id="rsub" style="color:#b9c2dc"></p><div id="rbody"></div><p class="note" id="rnote" hidden></p><button onclick="reader.close()">Close</button></dialog>
+<dialog id="reader"><div class="cat" id="rcat"></div><h2 id="rtitle"></h2><p id="rsub" style="color:#9a6b7a"></p><div id="rbody"></div>
+<div class="terms" id="rterms" hidden><h3>Words in simple meaning</h3><ul id="rtermslist"></ul></div>
+<p class="note" id="rnote" hidden></p><button onclick="reader.close()">Close</button></dialog>
 <script>
 let items=[];
 async function load(){try{const r=await fetch('/data/daily.json?t='+Date.now());const d=await r.json();items=d.items||[];
 document.getElementById('date').textContent=d.label||d.date||'';
-document.getElementById('list').innerHTML=items.map((it,i)=>`<article class="card" onclick="openItem(${i})"><div class="cat">${it.category}</div><h2>${it.title}</h2><p>${it.subtitle||''}</p><p>${it.summary||''}</p><div class="read">Read →</div></article>`).join('');
+document.getElementById('list').innerHTML=items.map((it,i)=>`<article class="card" onclick="openItem(${i})"><img src="/assets/section-${it.category.toLowerCase()}.jpg" alt=""><div class="cat">${it.category}</div><h2>${it.title}</h2><p>${it.subtitle||''}</p><p>${it.summary||''}</p><div class="read">Read →</div></article>`).join('');
 }catch(e){document.getElementById('date').textContent='Could not load today. Please refresh.';}}
 function openItem(i){const it=items[i];rcat.textContent=it.category;rtitle.textContent=it.title;rsub.textContent=it.subtitle||'';
 rbody.innerHTML=(it.body||[]).map(p=>`<p>${p}</p>`).join('');
+if(it.terms&&it.terms.length){rterms.hidden=false;rtermslist.innerHTML=it.terms.map(t=>`<li><b>${t[0]}</b> — ${t[1]}</li>`).join('');}else rterms.hidden=true;
 if(it.note){rnote.hidden=false;rnote.textContent=it.note;}else rnote.hidden=true;
 reader.showModal();reader.scrollTop=0;}
 load();setInterval(load,5*60*1000);
