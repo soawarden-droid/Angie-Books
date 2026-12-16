@@ -193,7 +193,7 @@ function render(){
  <button class="bookmark ${sv?'saved':''}" onclick="event.stopPropagation();toggleSave('${idOf(it).replace(/'/g,"\\'")}')">${sv?'♥':'♡'}</button>
  <span class="go">Read →</span></div>`}).join('');
 }
-function show(it){currentId=idOf(it);$('home').style.display='none';$('reader').style.display='block';window.scrollTo(0,0);
+function show(it){currentId=idOf(it);history.pushState({reader:currentId},'', '#book');$('home').style.display='none';$('reader').style.display='block';window.scrollTo(0,0);
  $('rcat').textContent=it.category+(it.date?' · '+it.date:'');$('rtitle').textContent=it.title;$('rsub').textContent=it.subtitle||'';
  $('rbody').innerHTML=(it.body||[]).map(p=>`<p>${esc(p)}</p>`).join('');
  if(it.terms&&it.terms.length){$('rterms').hidden=false;$('rtermslist').innerHTML=it.terms.map(t=>`<li><b>${esc(t[0])}</b> — ${esc(t[1])}</li>`).join('');}else $('rterms').hidden=true;
@@ -201,7 +201,8 @@ function show(it){currentId=idOf(it);$('home').style.display='none';$('reader').
  syncSave();}
 function openBook(i){show(library[i]);}
 function openToday(i){const t=today[i];const full=library.find(x=>x.title===t.title);show(full?{...full,note:t.note||full.note,terms:t.terms||full.terms}:t);}
-function closeReader(){$('reader').style.display='none';$('home').style.display='';$('progress').style.width='0';}
+function closeReader(){if(history.state&&history.state.reader){history.back();return;}hideReader();}
+function hideReader(){$('reader').style.display='none';$('home').style.display='';$('progress').style.width='0';}
 function fontSize(d){fs=Math.min(24,Math.max(15,fs+d));document.documentElement.style.setProperty('--fs',fs+'px');}
 window.addEventListener('scroll',()=>{if($('reader').style.display==='block'){const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;$('progress').style.width=p+'%';}});
 
@@ -226,6 +227,7 @@ function renderContinue(){const r=JSON.parse(localStorage.getItem('angi-reading'
  $('contSec').hidden=!items.length;
  $('contRows').innerHTML=items.map(it=>`<div class="row" onclick="openBook(${library.indexOf(it)})"><div><h3>${esc(it.title)}</h3><p>${esc(it.category)} · continue</p></div><span class="go">Continue →</span></div>`).join('');}
 const _show=show;show=function(it){_show(it);markRead(it);const w=(it.body||[]).join(' ').split(/\s+/).length;$('rTime').textContent=Math.max(1,Math.round(w/180))+' min read';};
+window.addEventListener('popstate',()=>{if($('reader').style.display==='block')hideReader();});
 load();setTimeout(renderContinue,800);setInterval(load,5*60*1000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
 </script></body></html>
