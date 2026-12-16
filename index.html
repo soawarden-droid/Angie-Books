@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Angie — A Book Every Day</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Angie"><link rel="apple-touch-icon" href="/assets/icon-512.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 50% -10%,#26305e,#0b1020 55%);color:#f2eee4;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:28px 20px 70px}header{text-align:center;padding:26px 0 8px}
+.logo{width:74px;height:74px;border-radius:50%;margin:auto;display:grid;place-items:center;font-size:38px;background:linear-gradient(145deg,#1e2a52,#0e1430);border:1px solid #46538a;color:#fff}
+h1{font-size:44px;font-weight:400;margin:14px 0 4px}.sub{color:#b9c2dc;font-style:italic}
+.date{text-align:center;color:#e8a15c;margin:22px 0 6px;font-size:15px;letter-spacing:.4px}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:22px;margin:16px 0;cursor:pointer}
+.cat{color:#7dd3c8;font-size:13px;letter-spacing:2px;text-transform:uppercase}.card h2{font-size:28px;font-weight:400;margin:8px 0 4px}
+.card p{color:#c6cde2;line-height:1.7;margin:6px 0}.read{color:#e8a15c;font-size:15px}
+dialog{border:none;border-radius:22px;background:#10162e;color:#f2eee4;max-width:720px;width:94vw;max-height:90vh;padding:28px}
+dialog::backdrop{background:rgba(0,0,0,.7)}dialog h2{font-size:32px;font-weight:400}dialog p{line-height:1.95;font-size:18px;color:#e6e2d6}
+.note{border-left:3px solid #e8a15c;padding:6px 14px;color:#f5e6b8;font-style:italic}
+button{background:#e8a15c;border:none;border-radius:999px;padding:10px 22px;font-size:16px;cursor:pointer}
+.install{text-align:center;color:#93a0c4;font-size:14px;line-height:1.8;margin-top:34px}
+</style></head><body><div class="wrap">
+<header><div class="logo">A</div><h1>Angie</h1><div class="sub">a book every day, in simple words</div></header>
+<div class="date" id="date">Loading today…</div><main id="list"></main>
+<div class="install">On iPhone: open this page in Safari → Share → <b>Add to Home Screen</b>.<br>Then Angie lives on your phone like an app, and a new book arrives every day.</div>
+</div>
+<dialog id="reader"><div class="cat" id="rcat"></div><h2 id="rtitle"></h2><p id="rsub" style="color:#b9c2dc"></p><div id="rbody"></div><p class="note" id="rnote" hidden></p><button onclick="reader.close()">Close</button></dialog>
+<script>
+let items=[];
+async function load(){try{const r=await fetch('/data/daily.json?t='+Date.now());const d=await r.json();items=d.items||[];
+document.getElementById('date').textContent=d.label||d.date||'';
+document.getElementById('list').innerHTML=items.map((it,i)=>`<article class="card" onclick="openItem(${i})"><div class="cat">${it.category}</div><h2>${it.title}</h2><p>${it.subtitle||''}</p><p>${it.summary||''}</p><div class="read">Read →</div></article>`).join('');
+}catch(e){document.getElementById('date').textContent='Could not load today. Please refresh.';}}
+function openItem(i){const it=items[i];rcat.textContent=it.category;rtitle.textContent=it.title;rsub.textContent=it.subtitle||'';
+rbody.innerHTML=(it.body||[]).map(p=>`<p>${p}</p>`).join('');
+if(it.note){rnote.hidden=false;rnote.textContent=it.note;}else rnote.hidden=true;
+reader.showModal();reader.scrollTop=0;}
+load();setInterval(load,5*60*1000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+</script></body></html>
