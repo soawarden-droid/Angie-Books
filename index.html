@@ -87,6 +87,16 @@ body.dark .installbar{background:#2b1d28}
 .installbar .act{margin-left:auto;background:linear-gradient(135deg,var(--rose2),var(--rose));color:#fff;border:none;border-radius:999px;padding:11px 18px;font-weight:700;white-space:nowrap}
 .installbar .x{border:none;background:none;color:var(--muted);font-size:18px}
 .continue{margin-top:18px}
+#bottomNav{display:none}
+@media(max-width:760px){
+.top nav{display:none}
+#bottomNav{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:45;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 18px 44px rgba(74,44,58,.22);overflow-x:auto;scrollbar-width:none}
+#bottomNav::-webkit-scrollbar{display:none}
+#bottomNav button{flex:1;border:none;background:none;padding:9px 10px;border-radius:999px;font-weight:700;font-size:13px;color:var(--muted);white-space:nowrap}
+#bottomNav button.on{background:linear-gradient(135deg,var(--rose2),var(--rose));color:#fff}
+body.dark #bottomNav{background:rgba(43,29,40,.92)}
+.wrap{padding-bottom:110px}.installbar{bottom:78px}
+}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img src="/assets/icon-512.png" alt="Angi"><div class="brand">Angi</div>
@@ -119,6 +129,11 @@ If a book touches you, share it with someone you love. Good words travel far. �
 
 <footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿</footer>
 </main>
+<nav id="bottomNav">
+<button data-f="today" class="on">Today</button><button data-f="all">Library</button>
+<button data-f="Novel">Novel</button><button data-f="Science">Science</button>
+<button data-f="Medical">Medical</button><button data-f="Improvement">Life</button>
+<button data-f="saved">Saved ♡</button></nav>
 <div class="installbar" id="installBar"><img src="/assets/icon-512.png" alt=""><div><b>Install Angi</b><span id="installText">Add Angi to your home screen, like a real app.</span></div><button class="act" id="installBtn">Install</button><button class="x" onclick="dismissInstall()">✕</button></div>
 
 <article id="reader">
@@ -152,12 +167,12 @@ function renderRoads(){
  $('roads').innerHTML=roads.map(([c,sub])=>{const n=library.filter(i=>i.category===c).length;
  return `<div class="tile" onclick="setFilter('${c}')"><img src="/assets/section-${c.toLowerCase()}.jpg" alt=""><div class="shade"><h3>${c}</h3><span>${sub} · ${n} books</span></div></div>`}).join('');
 }
-function setFilter(f){filter=f;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+function setFilter(f){filter=f;document.querySelectorAll('#nav button,#bottomNav button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
  $('todaySec').style.display=(f==='today')?'':'none';
  $('libTitle').textContent=f==='today'?'The Library':f==='all'?'The Library':f==='saved'?'Saved books':f;
  $('libSub').textContent=f==='saved'?'Your saved books, kept on this phone.':'Every book, newest first.';
  render();document.getElementById('libSec').scrollIntoView({behavior:'smooth'});}
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
+document.querySelectorAll('#nav button,#bottomNav button').forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
 function doSearch(){const q=$('q').value.trim().toLowerCase();if(!q)return;filter='search:'+q;render();
  document.getElementById('libSec').scrollIntoView({behavior:'smooth'});}
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
