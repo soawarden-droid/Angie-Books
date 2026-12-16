@@ -104,7 +104,7 @@ body.dark #bottomNav{background:rgba(43,29,40,.92)}
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
 <button data-f="Novel">Novel</button><button data-f="Science">Science</button>
 <button data-f="Medical">Medical</button><button data-f="Improvement">Improvement</button>
-<button data-f="saved">Saved ♡</button></nav><button id="themeBtn" onclick="toggleTheme()" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;color:var(--rose)">☾</button></div></header>
+<button data-f="saved">Saved ♡</button></nav><button id="refreshBtn" onclick="refreshAll()" title="Refresh" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;color:var(--rose);margin-left:auto">↻ Refresh</button><button id="themeBtn" onclick="toggleTheme()" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;color:var(--rose)">☾</button></div></header>
 
 <main class="wrap" id="home">
 <section class="hero"><div class="kicker">A book every day</div>
@@ -228,6 +228,7 @@ function renderContinue(){const r=JSON.parse(localStorage.getItem('angi-reading'
  $('contRows').innerHTML=items.map(it=>`<div class="row" onclick="openBook(${library.indexOf(it)})"><div><h3>${esc(it.title)}</h3><p>${esc(it.category)} · continue</p></div><span class="go">Continue →</span></div>`).join('');}
 const _show=show;show=function(it){_show(it);markRead(it);const w=(it.body||[]).join(' ').split(/\s+/).length;$('rTime').textContent=Math.max(1,Math.round(w/180))+' min read';};
 window.addEventListener('popstate',()=>{if($('reader').style.display==='block')hideReader();});
+async function refreshAll(){const b=$('refreshBtn');b.textContent='↻ …';await load();renderContinue();b.textContent='↻ Refresh';}
 load();setTimeout(renderContinue,800);setInterval(load,5*60*1000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
 </script></body></html>
