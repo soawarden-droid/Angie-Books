@@ -62,7 +62,19 @@ footer{text-align:center;color:var(--muted);font-size:14px;line-height:1.9;margi
 .terms h3{font-family:'Playfair Display',serif;color:#9a6a2f;margin:0 0 12px;font-size:23px}
 .terms li{line-height:1.9}.terms b{color:var(--ink)}
 .note{border-left:3px solid var(--rose2);background:#fff0f5;border-radius:0 16px 16px 0;padding:14px 18px;font-style:italic;color:#8a4a63;line-height:1.8}
-@media(max-width:640px){.top nav{display:none}.row{padding:16px;gap:10px}.num{display:none}.row .tag{display:none}.row .go{display:none}.tools{flex-wrap:nowrap}.tools button{white-space:nowrap}}
+@media(max-width:640px){
+.topin{padding:10px 16px}.brand{font-size:32px}.top img{width:36px;height:36px}
+.wrap{padding:0 16px 80px}.hero{padding:34px 4px 18px}.hero h1{font-size:40px}.hero p{font-size:16px}
+.stats{gap:8px;flex-wrap:nowrap}.stat{min-width:0;flex:1;padding:12px 6px}.stat b{font-size:23px}.stat span{font-size:10px}
+.search{margin-top:20px}.sechead{margin:38px 0 14px}.sechead h2{font-size:28px}
+.tile{height:150px}.today{grid-template-columns:1fr}.tcard{padding:20px}
+.row{padding:15px 16px;gap:10px}.num{display:none}.row .tag{display:none}.row .go{display:none}
+.row h3{font-size:19px}
+#reader{padding:22px 18px 80px}
+.tools{flex-wrap:wrap;gap:7px}.tools button{white-space:nowrap;padding:7px 12px;font-size:14px}
+#rTime{width:100%}
+.installbar{left:12px;right:12px;bottom:12px;padding:14px}
+}
 body.dark{--ink:#f3e3ea;--muted:#c4a3b2;--line:#4a2f3d;--card:#241722;background:linear-gradient(180deg,#1c1219,#241722 45%,#1a1410)}
 body.dark .top{background:rgba(28,18,25,.88)}body.dark .stat,body.dark .search,body.dark .rows,body.dark .tcard,body.dark .back,body.dark .tools button{background:#2b1d28}
 body.dark .row{border-bottom-color:#3a2733}body.dark .row:hover{background:#33222f}
@@ -184,12 +196,13 @@ let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;showInstall();});
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-function showInstall(){if(standalone||localStorage.getItem('angi-install-dismissed'))return;$('installBar').style.display='flex';
+function showInstall(){if(standalone||localStorage.getItem('angi-install-dismissed')||localStorage.getItem('angi-installed'))return;$('installBar').style.display='flex';
  if(isIOS&&!deferredPrompt){$('installText').innerHTML='Tap <b>Share</b> below, then <b>Add to Home Screen</b>.';$('installBtn').textContent='How?';}}
 function dismissInstall(){$('installBar').style.display='none';localStorage.setItem('angi-install-dismissed','1');}
-$('installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;dismissInstall();}
+$('installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();const c=await deferredPrompt.userChoice;deferredPrompt=null;if(c&&c.outcome==='accepted')localStorage.setItem('angi-installed','1');dismissInstall();}
  else{alert('To install Angi on iPhone:\n\n1. Tap the Share button in Safari\n2. Tap "Add to Home Screen"\n3. Tap Add\n\nAngi will live on your home screen like an app.');}};
 if(isIOS)setTimeout(showInstall,2500);
+window.addEventListener('appinstalled',()=>{localStorage.setItem('angi-installed','1');$('installBar').style.display='none';});
 async function shareBook(){const it=library.find(x=>idOf(x)===currentId)||today.find(x=>idOf(x)===currentId);const title=it?it.title:'Angi';
  const data={title:'Angi — '+title,text:'"'+title+'" on Angi. Beautiful books, in simple words.',url:location.origin+'/'};
  if(navigator.share){try{await navigator.share(data);}catch(e){}}else{await navigator.clipboard.writeText(data.text+' '+data.url);alert('Link copied. Share it with someone you love.');}}
