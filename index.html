@@ -25,9 +25,11 @@ dialog p{line-height:1.95;font-size:18px}
 button{background:linear-gradient(135deg,#e88bb0,#c24d74);color:#fff;border:none;border-radius:999px;padding:12px 28px;font-size:16px;font-weight:700;cursor:pointer}
 .install{text-align:center;color:#9a6b7a;font-size:14px;line-height:1.9;margin-top:38px}
 .flower{text-align:center;color:#e8a9c0;font-size:20px;letter-spacing:14px;margin-top:18px}
+.pastwrap{text-align:center;margin:18px 0 4px}.pastbtn{display:inline-block;background:linear-gradient(135deg,#e88bb0,#c24d74);color:#fff;text-decoration:none;border-radius:999px;padding:14px 30px;font-size:17px;font-weight:700;box-shadow:0 12px 30px rgba(194,77,116,.35)}
+.libraryhead{text-align:center;font-family:'Playfair Display',serif;font-size:30px;color:#c24d74;margin:54px 0 6px;scroll-margin-top:16px}
 </style></head><body><div class="wrap">
 <header><img class="logo" src="/assets/icon-512.png" alt="Angi"><h1>Angi</h1><div class="sub">a book every day, in simple words</div><div class="flower">✿ ✿ ✿</div></header>
-<div class="date" id="date">Loading today…</div><main id="list"></main><div class="date" style="margin-top:44px">✿ The Library — books from before ✿</div><main id="archive"></main>
+<div class="date" id="date">Loading today…</div><div class="pastwrap"><a class="pastbtn" href="#library">✿ Past books — tap here ↓</a></div><main id="list"></main><div class="libraryhead" id="library">✿ The Library ✿<br><span style="font-size:19px" id="librarycount">books from before</span></div><main id="archive"></main>
 <div class="install">On iPhone: open this page in Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.</div>
 </div>
 <dialog id="reader"><div class="cat" id="rcat"></div><h2 id="rtitle"></h2><p id="rsub" style="color:#9a6b7a"></p><div id="rbody"></div>
@@ -45,7 +47,10 @@ if(it.terms&&it.terms.length){rterms.hidden=false;rtermslist.innerHTML=it.terms.
 if(it.note){rnote.hidden=false;rnote.textContent=it.note;}else rnote.hidden=true;
 reader.showModal();reader.scrollTop=0;}
 async function loadArchive(){try{const r=await fetch('/data/archive.json?t='+Date.now());const d=await r.json();window._arch=d.items||[];
-document.getElementById('archive').innerHTML=window._arch.map((it,i)=>`<article class="card" onclick="openArch(${i})"><img src="/assets/section-${it.category.toLowerCase()}.jpg" alt=""><div class="cat">${it.category} · ${it.date}</div><h2>${it.title}</h2><p>${it.subtitle||''}</p><div class="read">Read the full book →</div></article>`).join('');}catch(e){}}
+document.getElementById('librarycount').textContent=window._arch.length+' books from before — tap one to read';
+document.getElementById('archive').innerHTML=window._arch.map((it,i)=>`<article class="card" onclick="openArch(${i})"><img src="/assets/section-${it.category.toLowerCase()}.jpg" alt=""><div class="cat">${it.category} · ${it.date}</div><h2>${it.title}</h2><p>${it.subtitle||''}</p><div class="read">Read the full book →</div></article>`).join('');
+if(location.hash==='#library'||new URLSearchParams(location.search).has('library'))setTimeout(()=>document.getElementById('library').scrollIntoView({behavior:'smooth'}),350);
+}catch(e){}}
 function openArch(i){const it=window._arch[i];rcat.textContent=it.category+' · '+it.date;rtitle.textContent=it.title;rsub.textContent=it.subtitle||'';
 rbody.innerHTML=(it.body||[]).map(p=>`<p>${p}</p>`).join('');
 if(it.terms&&it.terms.length){rterms.hidden=false;rtermslist.innerHTML=it.terms.map(t=>`<li><b>${t[0]}</b> — ${t[1]}</li>`).join('');}else rterms.hidden=true;
