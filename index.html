@@ -12,6 +12,7 @@ a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
 .brand{font-family:'Great Vibes',cursive;font-size:38px;color:var(--rose);line-height:1}
 .top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .top nav button{border:1px solid transparent;background:none;padding:8px 14px;border-radius:999px;font-weight:600;color:var(--muted);font-size:14px}
+.hbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;color:var(--rose);white-space:nowrap}
 .top nav button.on{background:#fff;border-color:var(--line);color:var(--rose);box-shadow:0 4px 14px rgba(194,77,116,.12)}
 .wrap{max-width:1080px;margin:auto;padding:0 20px 90px}
 .hero{text-align:center;padding:54px 10px 30px}
@@ -104,7 +105,7 @@ body.dark #bottomNav{background:rgba(43,29,40,.92)}
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
 <button data-f="Novel">Novel</button><button data-f="Science">Science</button>
 <button data-f="Medical">Medical</button><button data-f="Improvement">Improvement</button>
-<button data-f="saved">Saved ♡</button></nav><button id="refreshBtn" onclick="refreshAll()" title="Refresh" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;color:var(--rose);margin-left:auto">↻ Refresh</button><button id="themeBtn" onclick="toggleTheme()" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;color:var(--rose)">☾</button></div></header>
+<button data-f="saved">Saved ♡</button></nav><button id="refreshBtn" onclick="refreshAll()" title="Refresh" class="hbtn" style="margin-left:auto">↻ Refresh</button><button id="themeBtn" onclick="toggleTheme()" class="hbtn">☾</button></div></header>
 
 <main class="wrap" id="home">
 <section class="hero"><div class="kicker">A book every day</div>
@@ -167,7 +168,7 @@ function renderRoads(){
  $('roads').innerHTML=roads.map(([c,sub])=>{const n=library.filter(i=>i.category===c).length;
  return `<div class="tile" onclick="setFilter('${c}')"><img src="/assets/section-${c.toLowerCase()}.jpg" alt=""><div class="shade"><h3>${c}</h3><span>${sub} · ${n} books</span></div></div>`}).join('');
 }
-function setFilter(f){filter=f;document.querySelectorAll('#nav button,#bottomNav button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+function setFilter(f){if($('reader').style.display==='block')closeReader();filter=f;document.querySelectorAll('#nav button,#bottomNav button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
  $('todaySec').style.display=(f==='today')?'':'none';
  $('libTitle').textContent=f==='today'?'The Library':f==='all'?'The Library':f==='saved'?'Saved books':f;
  $('libSub').textContent=f==='saved'?'Your saved books, kept on this phone.':'Every book, newest first.';
@@ -193,7 +194,7 @@ function render(){
  <button class="bookmark ${sv?'saved':''}" onclick="event.stopPropagation();toggleSave('${idOf(it).replace(/'/g,"\\'")}')">${sv?'♥':'♡'}</button>
  <span class="go">Read →</span></div>`}).join('');
 }
-function show(it){currentId=idOf(it);history.pushState({reader:currentId},'', '#book');$('home').style.display='none';$('reader').style.display='block';window.scrollTo(0,0);
+function show(it){currentId=idOf(it);history.pushState({reader:currentId},'', '#book');$('home').style.display='none';$('reader').style.display='block';$('bottomNav').style.visibility='hidden';$('installBar').style.visibility='hidden';window.scrollTo(0,0);
  $('rcat').textContent=it.category+(it.date?' · '+it.date:'');$('rtitle').textContent=it.title;$('rsub').textContent=it.subtitle||'';
  $('rbody').innerHTML=(it.body||[]).map(p=>`<p>${esc(p)}</p>`).join('');
  if(it.terms&&it.terms.length){$('rterms').hidden=false;$('rtermslist').innerHTML=it.terms.map(t=>`<li><b>${esc(t[0])}</b> — ${esc(t[1])}</li>`).join('');}else $('rterms').hidden=true;
@@ -202,7 +203,7 @@ function show(it){currentId=idOf(it);history.pushState({reader:currentId},'', '#
 function openBook(i){show(library[i]);}
 function openToday(i){const t=today[i];const full=library.find(x=>x.title===t.title);show(full?{...full,note:t.note||full.note,terms:t.terms||full.terms}:t);}
 function closeReader(){if(history.state&&history.state.reader){history.back();return;}hideReader();}
-function hideReader(){$('reader').style.display='none';$('home').style.display='';$('progress').style.width='0';}
+function hideReader(){$('reader').style.display='none';$('home').style.display='';$('bottomNav').style.visibility='';$('installBar').style.visibility='';$('progress').style.width='0';}
 function fontSize(d){fs=Math.min(24,Math.max(15,fs+d));document.documentElement.style.setProperty('--fs',fs+'px');}
 window.addEventListener('scroll',()=>{if($('reader').style.display==='block'){const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;$('progress').style.width=p+'%';}});
 
@@ -228,7 +229,7 @@ function renderContinue(){const r=JSON.parse(localStorage.getItem('angi-reading'
  $('contRows').innerHTML=items.map(it=>`<div class="row" onclick="openBook(${library.indexOf(it)})"><div><h3>${esc(it.title)}</h3><p>${esc(it.category)} · continue</p></div><span class="go">Continue →</span></div>`).join('');}
 const _show=show;show=function(it){_show(it);markRead(it);const w=(it.body||[]).join(' ').split(/\s+/).length;$('rTime').textContent=Math.max(1,Math.round(w/180))+' min read';};
 window.addEventListener('popstate',()=>{if($('reader').style.display==='block')hideReader();});
-async function refreshAll(){const b=$('refreshBtn');b.textContent='↻ …';await load();renderContinue();b.textContent='↻ Refresh';}
+async function refreshAll(){const b=$('refreshBtn');if(b.disabled)return;b.disabled=true;b.textContent='↻ …';try{await load();renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
 load();setTimeout(renderContinue,800);setInterval(load,5*60*1000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
 </script></body></html>
