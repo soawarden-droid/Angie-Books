@@ -1,60 +1,167 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Angi — A Book Every Day</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#fff5f7">
+<title>Angi — A Book Every Day</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#fff7f9">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Angi"><link rel="apple-touch-icon" href="/assets/icon-512.png">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;color:#5b3a44;min-height:100vh;
-background:radial-gradient(circle at 15% 0%,#ffe3ec,transparent 45%),radial-gradient(circle at 90% 10%,#e7defc,transparent 40%),linear-gradient(180deg,#fff8f9,#fff1f4 55%,#fdf3e7)}
-.wrap{max-width:780px;margin:auto;padding:30px 20px 80px}header{text-align:center;padding:22px 0 4px}
-.logo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 12px 34px rgba(219,112,147,.35)}
-h1{font-family:'Great Vibes',cursive;font-size:72px;font-weight:400;margin:6px 0 0;color:#c24d74;line-height:1.1}
-.sub{font-family:'Playfair Display',serif;font-style:italic;color:#9a6b7a;font-size:18px}
-.date{text-align:center;color:#c24d74;margin:26px 0 8px;font-weight:700;letter-spacing:.4px}
-.card{background:rgba(255,255,255,.82);border:1px solid #f6d7e0;border-radius:28px;padding:18px 18px 22px;margin:20px 0;cursor:pointer;box-shadow:0 16px 40px rgba(219,112,147,.14);backdrop-filter:blur(6px)}
-.card img{width:100%;height:230px;object-fit:cover;border-radius:20px;margin-bottom:16px}
-.cat{color:#b07cc6;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700}
-.card h2{font-family:'Playfair Display',serif;font-size:30px;margin:8px 0 4px;color:#6d3550}
-.card p{color:#7d5a66;line-height:1.75;margin:6px 0}.read{color:#c24d74;font-weight:700}
-dialog{border:none;border-radius:28px;background:#fffafb;color:#5b3a44;max-width:720px;width:94vw;max-height:90vh;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
-dialog::backdrop{background:rgba(91,58,68,.45)}dialog h2{font-family:'Playfair Display',serif;font-size:34px;color:#6d3550;margin:8px 0}
-dialog p{line-height:1.95;font-size:18px}
-.note{border-left:3px solid #e88bb0;background:#fff0f5;border-radius:0 14px 14px 0;padding:10px 16px;font-style:italic;color:#8a4a63}
-.terms{background:#fdf3e7;border:1px solid #f3ddba;border-radius:20px;padding:18px 22px;margin:22px 0}
-.terms h3{font-family:'Playfair Display',serif;color:#9a6a2f;margin:0 0 10px;font-size:21px}
-.terms li{line-height:1.9;font-size:17px}.terms b{color:#6d3550}
-button{background:linear-gradient(135deg,#e88bb0,#c24d74);color:#fff;border:none;border-radius:999px;padding:12px 28px;font-size:16px;font-weight:700;cursor:pointer}
-.install{text-align:center;color:#9a6b7a;font-size:14px;line-height:1.9;margin-top:38px}
-.flower{text-align:center;color:#e8a9c0;font-size:20px;letter-spacing:14px;margin-top:18px}
-.pastwrap{text-align:center;margin:18px 0 4px}.pastbtn{display:inline-block;background:linear-gradient(135deg,#e88bb0,#c24d74);color:#fff;text-decoration:none;border-radius:999px;padding:14px 30px;font-size:17px;font-weight:700;box-shadow:0 12px 30px rgba(194,77,116,.35)}
-.libraryhead{text-align:center;font-family:'Playfair Display',serif;font-size:30px;color:#c24d74;margin:54px 0 6px;scroll-margin-top:16px}
-</style></head><body><div class="wrap">
-<header><img class="logo" src="/assets/icon-512.png" alt="Angi"><h1>Angi</h1><div class="sub">a book every day, in simple words</div><div class="flower">✿ ✿ ✿</div></header>
-<div class="date" id="date">Loading today…</div><div class="pastwrap"><a class="pastbtn" href="#library">✿ Past books — tap here ↓</a></div><main id="list"></main><div class="libraryhead" id="library">✿ The Library ✿<br><span style="font-size:19px" id="librarycount">books from before</span></div><main id="archive"></main>
-<div class="install">On iPhone: open this page in Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.</div>
-</div>
-<dialog id="reader"><div class="cat" id="rcat"></div><h2 id="rtitle"></h2><p id="rsub" style="color:#9a6b7a"></p><div id="rbody"></div>
+:root{--ink:#4a2c3a;--muted:#96707f;--rose:#c24d74;--rose2:#e88bb0;--line:#f3dbe4;--card:#ffffff;--bg:#fff7f9}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff7f9,#fdf1f5 40%,#fbf4ea)}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,247,249,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1080px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 20px}
+.top img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 4px 14px rgba(194,77,116,.25)}
+.brand{font-family:'Great Vibes',cursive;font-size:38px;color:var(--rose);line-height:1}
+.top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.top nav button{border:1px solid transparent;background:none;padding:8px 14px;border-radius:999px;font-weight:600;color:var(--muted);font-size:14px}
+.top nav button.on{background:#fff;border-color:var(--line);color:var(--rose);box-shadow:0 4px 14px rgba(194,77,116,.12)}
+.wrap{max-width:1080px;margin:auto;padding:0 20px 90px}
+.hero{text-align:center;padding:54px 10px 30px}
+.hero .kicker{letter-spacing:4px;font-size:12px;font-weight:700;color:var(--rose2);text-transform:uppercase}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(38px,7vw,64px);line-height:1.12;margin:14px 0 10px;font-weight:600}
+.hero h1 em{color:var(--rose)}
+.hero p{color:var(--muted);font-size:18px;max-width:560px;margin:auto;line-height:1.7}
+.stats{display:flex;gap:12px;justify-content:center;margin:28px 0 6px;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 22px;min-width:128px;box-shadow:0 10px 28px rgba(194,77,116,.08)}
+.stat b{font-family:'Playfair Display',serif;font-size:28px;color:var(--rose);display:block}.stat span{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.search{max-width:560px;margin:26px auto 0;display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 12px 32px rgba(194,77,116,.10)}
+.search input{flex:1;border:none;outline:none;padding:10px 16px;font-size:16px;background:none;color:var(--ink)}
+.search button{background:linear-gradient(135deg,var(--rose2),var(--rose));color:#fff;border:none;border-radius:999px;padding:10px 22px;font-weight:700}
+.sechead{display:flex;align-items:end;justify-content:space-between;margin:52px 0 18px;gap:16px}
+.sechead h2{font-family:'Playfair Display',serif;font-size:34px;margin:0;font-weight:600}
+.sechead p{color:var(--muted);margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.tile{position:relative;border-radius:24px;overflow:hidden;height:190px;cursor:pointer;box-shadow:0 16px 38px rgba(74,44,58,.18)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.tile:hover img{transform:scale(1.06)}
+.tile .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(58,26,40,.78));display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff}
+.tile h3{font-family:'Playfair Display',serif;font-size:26px;margin:0}.tile span{font-size:13px;opacity:.9}
+.rows{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 18px 44px rgba(194,77,116,.08)}
+.row{display:flex;gap:16px;align-items:center;padding:18px 22px;border-bottom:1px solid #f9e7ee;cursor:pointer}
+.row:last-child{border-bottom:none}.row:hover{background:#fff7fa}
+.num{font-family:'Playfair Display',serif;font-size:22px;color:var(--rose2);min-width:36px;text-align:center}
+.row h3{margin:0;font-family:'Playfair Display',serif;font-size:21px;font-weight:600}
+.row p{margin:3px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+.tag{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--rose);background:#fdeef4;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.row .go{margin-left:auto;color:var(--rose);font-weight:700;white-space:nowrap}
+.bookmark{border:none;background:none;font-size:20px;color:#d8a7ba;padding:4px}.bookmark.saved{color:var(--rose)}
+.today{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px;cursor:pointer;box-shadow:0 16px 40px rgba(194,77,116,.09)}
+.tcard h3{font-family:'Playfair Display',serif;font-size:25px;margin:12px 0 6px;line-height:1.25}
+.tcard p{color:var(--muted);line-height:1.65;font-size:15px}.tcard .read{color:var(--rose);font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:44px 10px}
+footer{text-align:center;color:var(--muted);font-size:14px;line-height:1.9;margin-top:64px}
+#reader{display:none;max-width:760px;margin:auto;padding:34px 20px 90px}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--rose2),var(--rose));width:0;z-index:50}
+.back{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:600;color:var(--rose)}
+.tools{display:flex;gap:8px;align-items:center;margin:18px 0}
+.tools button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;color:var(--muted)}
+#reader h1{font-family:'Playfair Display',serif;font-size:clamp(34px,6vw,52px);line-height:1.15;margin:16px 0 8px}
+#rsub{color:var(--muted);font-style:italic;font-family:'Playfair Display',serif;font-size:19px}
+#rbody p{line-height:1.95;font-size:var(--fs,18.5px);margin:0 0 22px}
+#rbody p:first-child::first-letter{font-family:'Playfair Display',serif;font-size:56px;color:var(--rose);float:left;line-height:.85;padding-right:10px;padding-top:4px}
+.terms{background:#fdf6ea;border:1px solid #f0dcba;border-radius:22px;padding:22px 26px;margin:30px 0}
+.terms h3{font-family:'Playfair Display',serif;color:#9a6a2f;margin:0 0 12px;font-size:23px}
+.terms li{line-height:1.9}.terms b{color:var(--ink)}
+.note{border-left:3px solid var(--rose2);background:#fff0f5;border-radius:0 16px 16px 0;padding:14px 18px;font-style:italic;color:#8a4a63;line-height:1.8}
+@media(max-width:640px){.top nav{display:none}.row{padding:16px}.num{display:none}}
+</style></head><body>
+<div id="progress"></div>
+<header class="top"><div class="topin"><img src="/assets/icon-512.png" alt="Angi"><div class="brand">Angi</div>
+<nav id="nav">
+<button data-f="today" class="on">Today</button><button data-f="all">Library</button>
+<button data-f="Novel">Novel</button><button data-f="Science">Science</button>
+<button data-f="Medical">Medical</button><button data-f="Improvement">Improvement</button>
+<button data-f="saved">Saved ♡</button></nav></div></header>
+
+<main class="wrap" id="home">
+<section class="hero"><div class="kicker">A book every day</div>
+<h1>Beautiful books,<br>in <em>simple words</em>.</h1>
+<p>One novel, one science, one medical and one life book — every day. Hard words explained simply. Nothing else. Just reading.</p>
+<div class="stats"><div class="stat"><b id="stBooks">–</b><span>Books</span></div>
+<div class="stat"><b>4</b><span>Every day</span></div>
+<div class="stat"><b id="stDays">–</b><span>Days</span></div></div>
+<div class="search"><input id="q" placeholder="Search a book…"><button onclick="doSearch()">Search</button></div>
+</section>
+
+<section id="todaySec"><div class="sechead"><div><h2>Today</h2><p id="todayLabel">Loading…</p></div></div>
+<div class="today" id="todayGrid"></div></section>
+
+<section><div class="sechead"><div><h2>The four roads</h2><p>Choose a road. Each one grows every day.</p></div></div>
+<div class="grid" id="roads"></div></section>
+
+<section id="libSec"><div class="sechead"><div><h2 id="libTitle">The Library</h2><p id="libSub">Every book, newest first.</p></div></div>
+<div class="rows" id="libRows"></div><div class="empty" id="empty" hidden>Nothing here yet.</div></section>
+
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿</footer>
+</main>
+
+<article id="reader">
+<button class="back" onclick="closeReader()">← Back</button>
+<div class="tools"><span class="tag" id="rcat"></span>
+<button onclick="fontSize(-1)">A−</button><button onclick="fontSize(1)">A+</button>
+<button id="rSave" onclick="toggleSave(currentId)">♡ Save</button></div>
+<h1 id="rtitle"></h1><p id="rsub"></p><div id="rbody"></div>
 <div class="terms" id="rterms" hidden><h3>Words in simple meaning</h3><ul id="rtermslist"></ul></div>
-<p class="note" id="rnote" hidden></p><button onclick="reader.close()">Close</button></dialog>
+<p class="note" id="rnote" hidden></p>
+<button class="back" onclick="closeReader()">← Back to library</button>
+</article>
+
 <script>
-let items=[];
-async function load(){try{const r=await fetch('/data/daily.json?t='+Date.now());const d=await r.json();items=d.items||[];
-document.getElementById('date').textContent=d.label||d.date||'';
-document.getElementById('list').innerHTML=items.map((it,i)=>`<article class="card" onclick="openItem(${i})"><img src="/assets/section-${it.category.toLowerCase()}.jpg" alt=""><div class="cat">${it.category}</div><h2>${it.title}</h2><p>${it.subtitle||''}</p><p>${it.summary||''}</p><div class="read">Read →</div></article>`).join('');
-}catch(e){document.getElementById('date').textContent='Could not load today. Please refresh.';}}
-function openItem(i){const it=items[i];rcat.textContent=it.category;rtitle.textContent=it.title;rsub.textContent=it.subtitle||'';
-rbody.innerHTML=(it.body||[]).map(p=>`<p>${p}</p>`).join('');
-if(it.terms&&it.terms.length){rterms.hidden=false;rtermslist.innerHTML=it.terms.map(t=>`<li><b>${t[0]}</b> — ${t[1]}</li>`).join('');}else rterms.hidden=true;
-if(it.note){rnote.hidden=false;rnote.textContent=it.note;}else rnote.hidden=true;
-reader.showModal();reader.scrollTop=0;}
-async function loadArchive(){try{const r=await fetch('/data/archive.json?t='+Date.now());const d=await r.json();window._arch=d.items||[];
-document.getElementById('librarycount').textContent=window._arch.length+' books from before — tap one to read';
-document.getElementById('archive').innerHTML=window._arch.map((it,i)=>`<article class="card" onclick="openArch(${i})"><img src="/assets/section-${it.category.toLowerCase()}.jpg" alt=""><div class="cat">${it.category} · ${it.date}</div><h2>${it.title}</h2><p>${it.subtitle||''}</p><div class="read">Read the full book →</div></article>`).join('');
-if(location.hash==='#library'||new URLSearchParams(location.search).has('library'))setTimeout(()=>document.getElementById('library').scrollIntoView({behavior:'smooth'}),350);
-}catch(e){}}
-function openArch(i){const it=window._arch[i];rcat.textContent=it.category+' · '+it.date;rtitle.textContent=it.title;rsub.textContent=it.subtitle||'';
-rbody.innerHTML=(it.body||[]).map(p=>`<p>${p}</p>`).join('');
-if(it.terms&&it.terms.length){rterms.hidden=false;rtermslist.innerHTML=it.terms.map(t=>`<li><b>${t[0]}</b> — ${t[1]}</li>`).join('');}else rterms.hidden=true;
-rnote.hidden=true;reader.showModal();reader.scrollTop=0;}
-load();loadArchive();setInterval(load,5*60*1000);
+let today=[],library=[],filter='today',currentId=null,fs=18.5;
+const $=id=>document.getElementById(id);
+const saved=()=>JSON.parse(localStorage.getItem('angi-saved')||'[]');
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const idOf=it=>(it.date||'today')+'|'+it.title;
+function toggleSave(id){let s=saved();s=s.includes(id)?s.filter(x=>x!==id):[...s,id];localStorage.setItem('angi-saved',JSON.stringify(s));render();syncSave();}
+function syncSave(){$('rSave').textContent=saved().includes(currentId)?'♥ Saved':'♡ Save';}
+async function load(){
+ try{const d=await(await fetch('/data/daily.json?t='+Date.now())).json();today=d.items||[];$('todayLabel').textContent=d.label||d.date||'';}catch(e){}
+ try{const a=await(await fetch('/data/archive.json?t='+Date.now())).json();library=a.items||[];}catch(e){}
+ $('stBooks').textContent=library.length;
+ $('stDays').textContent=new Set(library.map(i=>i.date)).size;
+ renderRoads();render();
+}
+function renderRoads(){
+ const roads=[['Novel','Stories that stay in the heart'],['Science','The universe, simply'],['Medical','Your body, simply'],['Improvement','A better life, step by step']];
+ $('roads').innerHTML=roads.map(([c,sub])=>{const n=library.filter(i=>i.category===c).length;
+ return `<div class="tile" onclick="setFilter('${c}')"><img src="/assets/section-${c.toLowerCase()}.jpg" alt=""><div class="shade"><h3>${c}</h3><span>${sub} · ${n} books</span></div></div>`}).join('');
+}
+function setFilter(f){filter=f;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+ $('todaySec').style.display=(f==='today')?'':'none';
+ $('libTitle').textContent=f==='today'?'The Library':f==='all'?'The Library':f==='saved'?'Saved books':f;
+ $('libSub').textContent=f==='saved'?'Your saved books, kept on this phone.':'Every book, newest first.';
+ render();document.getElementById('libSec').scrollIntoView({behavior:'smooth'});}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
+function doSearch(){const q=$('q').value.trim().toLowerCase();if(!q)return;filter='search:'+q;render();
+ document.getElementById('libSec').scrollIntoView({behavior:'smooth'});}
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+function visible(){
+ if(filter==='today'||filter==='all')return library;
+ if(filter==='saved')return library.filter(i=>saved().includes(idOf(i)));
+ if(filter.startsWith('search:')){const q=filter.slice(7);return library.filter(i=>(i.title+' '+i.category+' '+(i.subtitle||'')).toLowerCase().includes(q));}
+ return library.filter(i=>i.category===filter);
+}
+function render(){
+ $('todayGrid').innerHTML=today.map((it,i)=>`<div class="tcard" onclick="openToday(${i})"><span class="tag">${esc(it.category)}</span><h3>${esc(it.title)}</h3><p>${esc(it.summary||it.subtitle||'')}</p><div class="read">Read the full book →</div></div>`).join('');
+ const list=visible();
+ $('empty').hidden=list.length>0;
+ $('libRows').innerHTML=list.map((it,i)=>{const idx=library.indexOf(it);const sv=saved().includes(idOf(it));
+ return `<div class="row" onclick="openBook(${idx})"><div class="num">${String(i+1).padStart(2,'0')}</div>
+ <div><h3>${esc(it.title)}</h3><p>${esc(it.subtitle||'')} ${it.date?'· '+it.date:''}</p></div>
+ <span class="tag">${esc(it.category)}</span>
+ <button class="bookmark ${sv?'saved':''}" onclick="event.stopPropagation();toggleSave('${idOf(it).replace(/'/g,"\\'")}')">${sv?'♥':'♡'}</button>
+ <span class="go">Read →</span></div>`}).join('');
+}
+function show(it){currentId=idOf(it);$('home').style.display='none';$('reader').style.display='block';window.scrollTo(0,0);
+ $('rcat').textContent=it.category+(it.date?' · '+it.date:'');$('rtitle').textContent=it.title;$('rsub').textContent=it.subtitle||'';
+ $('rbody').innerHTML=(it.body||[]).map(p=>`<p>${esc(p)}</p>`).join('');
+ if(it.terms&&it.terms.length){$('rterms').hidden=false;$('rtermslist').innerHTML=it.terms.map(t=>`<li><b>${esc(t[0])}</b> — ${esc(t[1])}</li>`).join('');}else $('rterms').hidden=true;
+ if(it.note){$('rnote').hidden=false;$('rnote').textContent=it.note;}else $('rnote').hidden=true;
+ syncSave();}
+function openBook(i){show(library[i]);}
+function openToday(i){const t=today[i];const full=library.find(x=>x.title===t.title);show(full?{...full,note:t.note||full.note,terms:t.terms||full.terms}:t);}
+function closeReader(){$('reader').style.display='none';$('home').style.display='';$('progress').style.width='0';}
+function fontSize(d){fs=Math.min(24,Math.max(15,fs+d));document.documentElement.style.setProperty('--fs',fs+'px');}
+window.addEventListener('scroll',()=>{if($('reader').style.display==='block'){const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;$('progress').style.width=p+'%';}});
+load();setInterval(load,5*60*1000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
 </script></body></html>
