@@ -511,5 +511,5 @@ function loadWeather(){weatherOne('w-kabul','Kabul',34.53,69.17);weatherOne('w-t
 loadWeather();
 
 load();setTimeout(renderContinue,800);setInterval(load,5*60*1000);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(r=>{r.update();setInterval(()=>r.update(),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update();});});
 </script></body></html>
