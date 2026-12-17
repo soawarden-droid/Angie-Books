@@ -161,6 +161,33 @@ html[data-theme="dark"] .chatpage{background:linear-gradient(180deg,#241318,#1a0
 .chatrow .iconbtn{flex:0 0 auto;padding:10px 11px!important}
 .chatpage{width:100dvw;max-width:100dvw;overflow-x:hidden}
 .msg{max-width:78%}
+
+/* --- Our chat: real full page (2026-12-17 fix) --- */
+#chatMain{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;width:100%;max-width:100%;height:100dvh;overflow:hidden;background:linear-gradient(180deg,#fff7fa,#fdf2f6);color:var(--ink)}
+body.dark #chatMain{background:linear-gradient(180deg,#241318,#1a0f13)}
+.chathead{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.55);flex:0 0 auto}
+body.dark .chathead{background:rgba(36,19,24,.7)}
+.chathead img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.chathead .who{min-width:0;flex:1}
+.chathead b{font-size:17px;display:block;line-height:1.2}
+.chathead small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chatback{border:1px solid var(--line);background:var(--card);color:var(--rose);border-radius:999px;width:38px;height:38px;font-size:18px;flex:0 0 auto}
+.chathead .feel{flex:0 0 auto}
+#chatMsgs{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:8px;padding:16px 14px;width:100%}
+#chatMsgs .msg{max-width:78%;overflow-wrap:anywhere;word-break:break-word}
+#chatMsgs .msg img{max-width:100%;height:auto}
+.chatfoot{flex:0 0 auto;border-top:1px solid var(--line);padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.6)}
+body.dark .chatfoot{background:rgba(36,19,24,.75)}
+#typingLine{min-height:16px;font-size:12.5px;color:var(--muted);font-style:italic;padding:0 4px}
+#seenLine{font-size:12px;color:var(--muted);text-align:right;padding:0 4px;min-height:14px}
+#emojiBar{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:6px 2px 8px}
+#emojiBar[hidden]{display:none!important}
+#emojiBar button{border:0;background:transparent;font-size:24px;padding:6px 0;border-radius:10px;cursor:pointer}
+.composerrow{display:flex;align-items:center;gap:6px;width:100%}
+.composerrow .iconbtn{flex:0 0 auto;width:40px;height:40px;padding:0!important;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center}
+#chatInput{flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 14px;font-size:16px;background:var(--card);color:var(--ink);outline:none}
+#sendBtn{flex:0 0 auto;border:0;border-radius:999px;padding:11px 16px;background:var(--rose);color:#fff;font-weight:700;cursor:pointer}
+[hidden]{display:none!important}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img src="/assets/icon-512.png" alt="Angi"><div class="brand">Angi</div>
@@ -203,10 +230,14 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="whoRow"><button class="feel" id="whoZain" onclick="setWho('Zain')">Zain</button><button class="feel" id="whoAngi" onclick="setWho('Angi')">Angi ✿</button></div>
 <div class="chatrow"><input id="chatCode" placeholder="Secret code…" autocomplete="off"><button onclick="enterChat()">Enter</button></div>
 <p id="chatErr" style="color:#c0392b;font-size:13px"></p><button class="feel" onclick="localStorage.removeItem('angi-chat-code');localStorage.removeItem('angi-chat-who');location.reload()">Start again (forget saved code)</button></div>
-<div id="chatMain" hidden><p style="margin:2px 0 8px;font-size:13px">You are <b id="chatWhoLabel"></b> <button class="feel" style="padding:4px 10px;font-size:12px" onclick="changeWho()">Change</button></p><div class="chatmsgs" id="chatMsgs"></div>
+<div id="chatMain" hidden>
+<div class="chathead"><button class="chatback" onclick="closeChatPage()" aria-label="Back">←</button><img src="/assets/icon-512.png" alt="Angi"><div class="who"><b>Our chat ✿</b><small>Only two people · You are <span id="chatWhoLabel"></span></small></div><button class="feel" style="padding:6px 12px;font-size:12px" onclick="changeWho()">Change</button></div>
+<div class="chatmsgs" id="chatMsgs"></div>
+<div class="chatfoot"><div id="typingLine"></div><div id="seenLine"></div>
 <div class="emojipanel" id="emojiBar" hidden></div>
-<div class="chatrow"><button class="iconbtn" onclick="toggleEmoji()">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice">🎤</button><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Write something beautiful…" maxlength="2000"><button onclick="sendChat()">Send</button></div></div></div></div>
-</div></section>
+<div class="composerrow"><button class="iconbtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Write something beautiful…" maxlength="2000" autocomplete="off"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
+</div></div>
+</section>
 <footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿</footer>
 </main>
 <nav id="bottomNav">
@@ -331,16 +362,16 @@ showVerse();
 
 let lastMyId=0,typingSent=0;
 function handleState(state){if(!state)return;const other=chatWho==='Zain'?'Angi':'Zain';const o=state.find(x=>x.sender===other);
- $('seenLine').textContent=(o&&lastMyId&&parseInt(o.last_seen)>=lastMyId)?'✓✓ Seen':'';
- $('typingLine').textContent=(o&&o.typing_until&&new Date(o.typing_until)>new Date())?(other+' is typing…'):'';}
+ if($('seenLine'))$('seenLine').textContent=(o&&lastMyId&&parseInt(o.last_seen)>=lastMyId)?'✓✓ Seen':'';
+ if($('typingLine'))$('typingLine').textContent=(o&&o.typing_until&&new Date(o.typing_until)>new Date())?(other+' is typing…'):'';}
 async function markSeen(){if(chatLast)try{await chatFetch('POST',{sender:chatWho,action:'seen',seen:chatLast});}catch(e){}}
 
 let chatTimer=null,chatLast=0,chatWho=localStorage.getItem('angi-chat-who')||'';
 function setWho(w){chatWho=w;if(w)localStorage.setItem('angi-chat-who',w);else localStorage.removeItem('angi-chat-who');$('whoZain').classList.toggle('on',w==='Zain');$('whoAngi').classList.toggle('on',w==='Angi');$('chatWhoLabel').textContent=w||'';$('chatErr').textContent='';document.querySelectorAll('#chatMsgs .msg').forEach(d=>d.className='msg '+(d.dataset.sender===w?'me':'her'));}
-function changeWho(){document.body.style.overflow='';clearInterval(chatTimer);$('chatMain').hidden=true;$('chatSetup').hidden=false;setWho('');}
+function changeWho(){document.body.style.overflow='';clearInterval(chatTimer);$('emojiBar').hidden=true;$('chatMain').hidden=true;$('chatBox').hidden=false;$('chatSetup').hidden=false;setWho('');}
 function toggleChat(){const b=$('chatBox');b.hidden=!b.hidden;$('chatArrow').textContent=b.hidden?'›':'‹';if(!b.hidden){setWho(chatWho);const c=localStorage.getItem('angi-chat-code');if(c)$('chatCode').value=c;if(c&&chatWho)enterChat();b.scrollIntoView({behavior:'smooth'});}else clearInterval(chatTimer);}
 async function chatFetch(method,body){const code=($('chatCode').value||localStorage.getItem('angi-chat-code')||'').trim().toLowerCase();const r=await fetch('/api/chat'+(method==='GET'?('?after='+chatLast):''),{method,headers:{'Content-Type':'application/json','x-angi-code':code},body:body?JSON.stringify(body):undefined});if(!r.ok)throw new Error(r.status);return r.json();}
-async function enterChat(){if(!chatWho){$('chatErr').textContent='Tap Zain or Angi first.';return;}try{const d=await chatFetch('GET');localStorage.setItem('angi-chat-code',$('chatCode').value.trim().toLowerCase());$('chatSetup').hidden=true;$('chatMain').hidden=false;document.body.style.overflow='hidden';$('chatErr').textContent='';d.messages.forEach(addMsg);handleState(d.state);applyDeleted(d.deleted);markSeen();clearInterval(chatTimer);chatTimer=setInterval(pollChat,4000);}catch(e){$('chatErr').textContent='Wrong code. Try again.';}}
+async function enterChat(){if(!chatWho){$('chatErr').textContent='Tap Zain or Angi first.';return;}try{const d=await chatFetch('GET');localStorage.setItem('angi-chat-code',$('chatCode').value.trim().toLowerCase());$('chatSetup').hidden=true;$('emojiBar').hidden=true;$('chatMain').hidden=false;document.body.style.overflow='hidden';$('chatErr').textContent='';d.messages.forEach(addMsg);handleState(d.state);applyDeleted(d.deleted);markSeen();clearInterval(chatTimer);chatTimer=setInterval(pollChat,4000);}catch(e){$('chatErr').textContent='Wrong code. Try again.';}}
 async function pollChat(){try{const d=await chatFetch('GET');const had=d.messages.length;d.messages.forEach(addMsg);handleState(d.state);applyDeleted(d.deleted);if(had)markSeen();}catch(e){}}
 function addMsg(m){if(m.id<=chatLast)return;chatLast=m.id;if(m.sender===chatWho)lastMyId=m.id;const div=document.createElement('div');div.dataset.sender=m.sender;div.dataset.id=m.id;if(m.sender===chatWho)div.onclick=()=>unsend(m.id,div);div.className='msg '+(m.sender===chatWho?'me':'her');let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=esc(p.d);else if(p.t==='photo'){div.classList.add('photo');inner='<img src="'+p.d+'">';}else if(p.t==='voice')inner='<audio controls src="'+p.d+'"></audio>';}catch(e){}
  div.innerHTML=inner+'<small>'+esc(m.sender)+' · '+new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small>';$('chatMsgs').appendChild(div);$('chatMsgs').scrollTop=1e9;}
@@ -348,7 +379,7 @@ async function sendChat(){if(!chatWho){changeWho();return;}const v=$('chatInput'
 
 
 function toggleEmoji(){const b=$('emojiBar');b.hidden=!b.hidden;}
-function closeChatPage(){const b=$('chatBox');b.hidden=true;$('chatArrow').textContent='›';clearInterval(chatTimer);document.body.style.overflow='';}
+function closeChatPage(){$('chatMain').hidden=true;$('emojiBar').hidden=true;const b=$('chatBox');b.hidden=true;$('chatArrow').textContent='›';clearInterval(chatTimer);document.body.style.overflow='';}
 async function unsend(id,el){if(!confirm('Unsend this message? It will disappear for both.'))return;try{await chatFetch('POST',{sender:chatWho,action:'delete',id});el.remove();}catch(e){alert('Could not unsend.');}}
 function applyDeleted(ids){if(!ids)return;ids.forEach(id=>{const el=document.querySelector('#chatMsgs .msg[data-id="'+id+'"]');if(el)el.remove();});}
 
