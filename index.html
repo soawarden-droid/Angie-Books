@@ -116,6 +116,11 @@ body.dark #bottomNav{background:rgba(43,29,40,.92)}
 .vrow .va{font-size:20px;line-height:1.9;text-align:center}.vrow .vt{font-family:'Playfair Display',serif;font-style:italic;text-align:center}.vrow .vs{text-align:center;color:var(--muted);font-size:12px}.vdate{font-size:12px;color:var(--muted);letter-spacing:.1em}
 .door{width:100%;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.6);border-radius:20px;padding:18px 20px;font-size:17px;font-weight:700;color:inherit;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
 .door small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:3px}
+.readbadge{display:inline-block;background:#e7f6ee;color:#1d7a4c;border:1px solid #bfe6cf;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:8px;vertical-align:middle}
+.unreaddot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rose);margin-left:8px;vertical-align:middle}
+#rRead.done{background:#e7f6ee;color:#1d7a4c;border-color:#bfe6cf}
+.bigdone{display:block;width:100%;margin:26px 0 8px;padding:16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,#fff,#fff0f6);font-size:17px;font-weight:700;color:var(--rose);cursor:pointer}
+.bigdone.done{background:#e7f6ee;color:#1d7a4c;border-color:#bfe6cf}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img src="/assets/icon-512.png" alt="Angi"><div class="brand">Angi</div>
@@ -164,17 +169,20 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <button class="back" onclick="closeReader()">← Back</button>
 <div class="tools"><span class="tag" id="rcat"></span>
 <button onclick="fontSize(-1)">A−</button><button onclick="fontSize(1)">A+</button>
-<button id="rSave" onclick="toggleSave(currentId)">♡ Save</button><button onclick="shareBook()">Share ↗</button><span id="rTime" style="color:var(--muted);font-size:14px"></span></div>
+<button id="rSave" onclick="toggleSave(currentId)">♡ Save</button><button id="rRead" onclick="toggleRead(currentId)">○ Mark read</button><button onclick="shareBook()">Share ↗</button><span id="rTime" style="color:var(--muted);font-size:14px"></span></div>
 <h1 id="rtitle"></h1><p id="rsub"></p><div id="rbody"></div>
 <div class="terms" id="rterms" hidden><h3>Words in simple meaning</h3><ul id="rtermslist"></ul></div>
 <p class="note" id="rnote" hidden></p>
-<button class="back" onclick="closeReader()">← Back to library</button>
+<button class="bigdone" id="bigDone" onclick="toggleRead(currentId)">✓ I read this — done</button><button class="back" onclick="closeReader()">← Back to library</button>
 </article>
 
 <script>
 let today=[],library=[],filter='today',currentId=null,fs=18.5;
 const $=id=>document.getElementById(id);
 const saved=()=>JSON.parse(localStorage.getItem('angi-saved')||'[]');
+const readSet=()=>JSON.parse(localStorage.getItem('angi-read')||'[]');
+function toggleRead(id){let r=readSet();r=r.includes(id)?r.filter(x=>x!==id):[...r,id];localStorage.setItem('angi-read',JSON.stringify(r));render();syncRead();}
+function syncRead(){const done=readSet().includes(currentId);$('rRead').textContent=done?'✓ Read':'○ Mark read';$('rRead').classList.toggle('done',done);$('bigDone').textContent=done?'✓ Read — done ✿':'✓ I read this — done';$('bigDone').classList.toggle('done',done);}
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const idOf=it=>(it.date||'today')+'|'+it.title;
 function toggleSave(id){let s=saved();s=s.includes(id)?s.filter(x=>x!==id):[...s,id];localStorage.setItem('angi-saved',JSON.stringify(s));render();syncSave();}
@@ -207,12 +215,12 @@ function visible(){
  return library.filter(i=>i.category===filter);
 }
 function render(){
- $('todayGrid').innerHTML=today.map((it,i)=>`<div class="tcard" onclick="openToday(${i})"><span class="tag">${esc(it.category)}</span><h3>${esc(it.title)}</h3><p>${esc(it.summary||it.subtitle||'')}</p><div class="read">Read the full book →</div></div>`).join('');
+ $('todayGrid').innerHTML=today.map((it,i)=>`<div class="tcard" onclick="openToday(${i})"><span class="tag">${esc(it.category)}</span><h3>${esc(it.title)}</h3><p>${esc(it.summary||it.subtitle||'')}</p><div class="read">${readSet().includes(idOf(it))?'✓ Read':'Read the full book →'}</div></div>`).join('');
  const list=visible();
  $('empty').hidden=list.length>0;
  $('libRows').innerHTML=list.map((it,i)=>{const idx=library.indexOf(it);const sv=saved().includes(idOf(it));
  return `<div class="row" onclick="openBook(${idx})"><div class="num">${String(i+1).padStart(2,'0')}</div>
- <div><h3>${esc(it.title)}</h3><p>${esc(it.subtitle||'')} ${it.date?'· '+it.date:''}</p></div>
+ <div><h3>${esc(it.title)}${readSet().includes(idOf(it))?'<span class="readbadge">✓ Read</span>':'<span class="unreaddot"></span>'}</h3><p>${esc(it.subtitle||'')} ${it.date?'· '+it.date:''}</p></div>
  <span class="tag">${esc(it.category)}</span>
  <button class="bookmark ${sv?'saved':''}" onclick="event.stopPropagation();toggleSave('${idOf(it).replace(/'/g,"\\'")}')">${sv?'♥':'♡'}</button>
  <span class="go">Read →</span></div>`}).join('');
@@ -249,7 +257,7 @@ async function shareBook(){const it=library.find(x=>idOf(x)===currentId)||today.
 function markRead(it){let r=JSON.parse(localStorage.getItem('angi-reading')||'[]');r=r.filter(x=>x!==idOf(it));r.unshift(idOf(it));localStorage.setItem('angi-reading',JSON.stringify(r.slice(0,3)));renderContinue();}
 function renderContinue(){const r=JSON.parse(localStorage.getItem('angi-reading')||'[]');const items=r.map(id=>library.find(i=>idOf(i)===id)).filter(Boolean);
  $('contSec').hidden=!items.length;
- $('contRows').innerHTML=items.map(it=>`<div class="row" onclick="openBook(${library.indexOf(it)})"><div><h3>${esc(it.title)}</h3><p>${esc(it.category)} · continue</p></div><span class="go">Continue →</span></div>`).join('');}
+ $('contRows').innerHTML=items.map(it=>`<div class="row" onclick="openBook(${library.indexOf(it)})"><div><h3>${esc(it.title)}${readSet().includes(idOf(it))?'<span class="readbadge">✓ Read</span>':'<span class="unreaddot"></span>'}</h3><p>${esc(it.category)} · continue</p></div><span class="go">Continue →</span></div>`).join('');}
 const _show=show;show=function(it){_show(it);markRead(it);const w=(it.body||[]).join(' ').split(/\s+/).length;$('rTime').textContent=Math.max(1,Math.round(w/180))+' min read';};
 
 function toggleDoor(which){const rows=$(which==='lib'?'libRows':'verseRows');const arrow=$(which==='lib'?'libArrow':'verseArrow');const open=rows.hidden;rows.hidden=!open;if(which==='lib')$('libHead').hidden=!open;arrow.textContent=open?'‹':'›';if(open){history.pushState({door:which},'','#'+which);rows.scrollIntoView({behavior:'smooth',block:'start'});}}
