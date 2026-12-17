@@ -125,6 +125,15 @@ body.dark #bottomNav{background:rgba(43,29,40,.92)}
 .feel{border:1px solid var(--line);background:rgba(255,255,255,.6);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:700;color:inherit;cursor:pointer}
 .feel.on{background:var(--rose);color:#fff;border-color:var(--rose)}
 .feelbadge{display:inline-block;background:#fdf0f6;color:var(--rose);border:1px solid #f3cfe0;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle}
+.chatbox{border:1px solid var(--line);border-radius:22px;padding:16px;background:rgba(255,255,255,.55);margin-top:12px}
+.chatmsgs{max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.msg{max-width:82%;padding:10px 14px;border-radius:18px;line-height:1.5;font-size:15px}
+.msg.me{align-self:flex-end;background:var(--rose);color:#fff;border-bottom-right-radius:6px}
+.msg.her{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg small{display:block;opacity:.65;font-size:11px;margin-top:3px}
+.chatrow{display:flex;gap:8px;margin-top:10px}.chatrow input{flex:1;border:1px solid var(--line);border-radius:999px;padding:12px 16px;font-size:15px;background:#fff;color:inherit}
+.chatrow button{border:0;border-radius:999px;padding:12px 18px;background:var(--rose);color:#fff;font-weight:700;cursor:pointer}
+.whoRow{display:flex;gap:8px;margin:10px 0}.whoRow button{flex:1}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img src="/assets/icon-512.png" alt="Angi"><div class="brand">Angi</div>
@@ -160,6 +169,16 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="rows" id="libRows" hidden></div><div class="empty" id="empty" hidden>Nothing here yet.</div></section>
 
 <section id="versesSec"><button class="door" onclick="toggleDoor('verse')"><span>✿ Daily verses<small>Every verse stays here. Nothing is lost. Tap to open.</small></span><span id="verseArrow">›</span></button><div id="verseRows" hidden></div></section>
+<section id="chatSec"><button class="door" onclick="toggleChat()"><span>💬 Our chat<small>Only two people. Secret code needed.</small></span><span id="chatArrow">›</span></button>
+<div class="chatbox" id="chatBox" hidden>
+<div id="chatSetup">
+<p style="margin:4px 0">Who are you?</p>
+<div class="whoRow"><button class="feel" id="whoZain" onclick="setWho('Zain')">Zain</button><button class="feel" id="whoAngi" onclick="setWho('Angi')">Angi ✿</button></div>
+<div class="chatrow"><input id="chatCode" placeholder="Secret code…" autocomplete="off"><button onclick="enterChat()">Enter</button></div>
+<p id="chatErr" style="color:#c0392b;font-size:13px"></p></div>
+<div id="chatMain" hidden><div class="chatmsgs" id="chatMsgs"></div>
+<div class="chatrow"><input id="chatInput" placeholder="Write something beautiful…" maxlength="2000"><button onclick="sendChat()">Send</button></div></div>
+</div></section>
 <footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿</footer>
 </main>
 <nav id="bottomNav">
@@ -280,7 +299,18 @@ async function showVerse(){const el=document.getElementById('dailyVerse');try{co
 function renderVerses(items){const box=document.getElementById('verseRows');if(!box)return;box.innerHTML=items.map(v=>`<div class="vrow"><div class="vdate">${v.date}</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean">${v.meaning}</div></div>`).join('');}
 showVerse();
 
-showVerse();loadWeather();await load();renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
+showVerse();
+let chatTimer=null,chatLast=0,chatWho=localStorage.getItem('angi-chat-who')||'';
+function setWho(w){chatWho=w;localStorage.setItem('angi-chat-who',w);$('whoZain').classList.toggle('on',w==='Zain');$('whoAngi').classList.toggle('on',w==='Angi');}
+function toggleChat(){const b=$('chatBox');b.hidden=!b.hidden;$('chatArrow').textContent=b.hidden?'›':'‹';if(!b.hidden){setWho(chatWho||'Angi');const c=localStorage.getItem('angi-chat-code');if(c){$('chatCode').value=c;enterChat();}b.scrollIntoView({behavior:'smooth'});}else clearInterval(chatTimer);}
+async function chatFetch(method,body){const code=($('chatCode').value||localStorage.getItem('angi-chat-code')||'').trim().toLowerCase();const r=await fetch('/api/chat'+(method==='GET'?('?after='+chatLast):''),{method,headers:{'Content-Type':'application/json','x-angi-code':code},body:body?JSON.stringify(body):undefined});if(!r.ok)throw new Error(r.status);return r.json();}
+async function enterChat(){try{const d=await chatFetch('GET');localStorage.setItem('angi-chat-code',$('chatCode').value.trim().toLowerCase());$('chatSetup').hidden=true;$('chatMain').hidden=false;$('chatErr').textContent='';d.messages.forEach(addMsg);clearInterval(chatTimer);chatTimer=setInterval(pollChat,4000);}catch(e){$('chatErr').textContent='Wrong code. Try again.';}}
+async function pollChat(){try{const d=await chatFetch('GET');d.messages.forEach(addMsg);}catch(e){}}
+function addMsg(m){if(m.id<=chatLast)return;chatLast=m.id;const div=document.createElement('div');div.className='msg '+(m.sender===chatWho?'me':'her');div.innerHTML=esc(m.body)+'<small>'+esc(m.sender)+' · '+new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small>';$('chatMsgs').appendChild(div);$('chatMsgs').scrollTop=1e9;}
+async function sendChat(){const v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';try{const d=await chatFetch('POST',{sender:chatWho,body:v});addMsg(d.message);}catch(e){$('chatInput').value=v;}}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='chatInput')sendChat();});
+
+loadWeather();await load();renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
 
 const SYM={clearsky:['☀️','Sunny'],fair:['🌤️','Mostly sunny'],partlycloudy:['⛅','Partly cloudy'],cloudy:['☁️','Cloudy'],fog:['🌫️','Foggy'],lightrain:['🌦️','Light rain'],rain:['🌧️','Rainy'],heavyrain:['🌧️','Heavy rain'],lightsnow:['🌨️','Light snow'],snow:['❄️','Snowy'],heavysnow:['❄️','Heavy snow'],sleet:['🌨️','Sleet'],rainshowers:['🌦️','Rain showers'],snowshowers:['🌨️','Snow showers'],thunder:['⛈️','Thunderstorm']};
 function symInfo(code){const k=(code||'').replace(/_(day|night|polartwilight)$/,'');for(const key in SYM)if(k.includes(key))return SYM[key];return['🌤️','—'];}
