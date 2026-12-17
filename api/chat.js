@@ -33,6 +33,15 @@ module.exports=async(req,res)=>{
     if(!d.rows.length)return res.status(403).json({error:'not yours'});
     return res.json({message:d.rows[0]});
    }
+   if(action==='react'){
+    const mid=parseInt(req.body.id,10);const emoji=String(req.body.emoji||'').slice(0,8);
+    const cur=await sql(url,'SELECT body FROM angi_chat WHERE id=$1',[mid]);
+    if(!cur.rows.length)return res.status(404).json({error:'gone'});
+    let payload;try{payload=JSON.parse(cur.rows[0].body);}catch(e){payload={t:'text',d:cur.rows[0].body};}
+    payload.react=payload.react||{};if(payload.react[sender]===emoji)delete payload.react[sender];else payload.react[sender]=emoji;
+    const d=await sql(url,'UPDATE angi_chat SET body=$1 WHERE id=$2 RETURNING id,sender,body,created_at',[JSON.stringify(payload),mid]);
+    return res.json({message:d.rows[0]});
+   }
    if(action==='presence'){
     const st=['online','offline','sleeping','busy','working'].includes(req.body.status)?req.body.status:'online';
     await sql(url,'INSERT INTO angi_chat_state(sender,status,last_active) VALUES($1,$2,now()) ON CONFLICT(sender) DO UPDATE SET status=$2,last_active=now()',[sender,st]);
