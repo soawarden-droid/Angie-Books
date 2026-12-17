@@ -22,7 +22,7 @@ module.exports=async(req,res)=>{
   if(req.method==='GET'){
    const after=parseInt((req.query&&req.query.after)||'0',10)||0;
    const d=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[after]);
-   const st=await sql(url,'SELECT sender,last_seen,typing_until FROM angi_chat_state',[]);
+   const st=await sql(url,'SELECT sender,last_seen,typing_until,avatar FROM angi_chat_state',[]);
    const del=await sql(url,'SELECT id FROM angi_chat_deleted',[]);return res.json({messages:d.rows,state:st.rows,deleted:del.rows.map(r=>String(r.id))});
   }
   if(req.method==='POST'){
@@ -32,6 +32,11 @@ module.exports=async(req,res)=>{
     const d=await sql(url,'UPDATE angi_chat SET body=$1 WHERE id=$2 AND sender=$3 RETURNING id,sender,body,created_at',[String(body).slice(0,900000),mid,sender]);
     if(!d.rows.length)return res.status(403).json({error:'not yours'});
     return res.json({message:d.rows[0]});
+   }
+   if(action==='avatar'){
+    const av=String(req.body.avatar||'');if(av.length>300000)return res.status(400).json({error:'too big'});
+    await sql(url,'INSERT INTO angi_chat_state(sender,avatar) VALUES($1,$2) ON CONFLICT(sender) DO UPDATE SET avatar=$2',[sender,av]);
+    return res.json({ok:true});
    }
    if(action==='deleteMany'){
     const ids=(req.body.ids||[]).map(x=>parseInt(x,10)).filter(Boolean).slice(0,500);
