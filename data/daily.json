@@ -1,154 +1,243 @@
 {
-  "date": "2026-12-16",
-  "label": "Latest daily reading edition · 16 Dec 2026",
+  "date": "2026-12-17",
+  "label": "Latest daily reading edition · 17 Dec 2026",
   "items": [
     {
-      "id": "novel-book-thief",
+      "id": "novel-the-idiot",
       "category": "Novel",
-      "title": "The Book Thief",
-      "subtitle": "Markus Zusak · a girl, stolen books, and Death watching",
-      "summary": "In Nazi Germany, a girl who cannot read steals books, learns words in a cold basement, and helps hide a Jewish man. Words become her shelter.",
+      "title": "The Idiot",
+      "subtitle": "Fyodor Dostoevsky · a wholly good man in a city of money and pride",
+      "summary": "A wholly good man walks into a city of money and pride. The city can only call him a fool.",
       "body": [
-        "A girl who stole books in a country that was burning them. A man hidden in a basement. And Death, watching, unable to look away.",
-        "Author: Markus Zusak, published 2005. Why this book: over 17 million copies sold, translated into 63 languages, more than ten years on bestseller lists. Reading time: about 13 minutes",
-        "This story is told by Death. Not a monster with a black hood. A tired worker. Death comes for every person, carries the soul away gently, and sees the colours of the sky at that moment. In the years of the Second World War, Death was very busy. There were too many souls, too much smoke, too much grief. And yet, in all that darkness, one small girl stayed in Death's memory. Her name was Liesel Meminger. Death saw her three times, and each time she was holding a book.",
-        "Germany in those years was ruled by Adolf Hitler and the Nazi Party. A Nazi was a follower of Hitler. Their ideas said some people were worth more than others, and Jewish people were treated as enemies. Words were used like weapons. Hitler's speeches filled the streets and the radio. Liesel's story is about the opposite power of words: words that heal, words that hide a man in a basement, words that keep a child alive.",
-        "In January 1939, Liesel was nine years old, travelling by train with her mother and her little brother Werner. Their mother could no longer keep them safe, so she was taking them to foster parents, a new family who would raise them. On that train, Werner coughed and coughed, and then he died in his sister's arms. Death came for the boy, and saw Liesel's face, and did not forget it.",
-        "They buried Werner in a small town beside the railway. The ground was hard with snow. As the gravediggers left, Liesel saw a black book lying in the snow. One of the men had dropped it. She picked it up and hid it inside her coat. She could not read. Not one word. But the book was the last thing from the day her brother died, and she would not let it go. It was called The Gravedigger's Handbook. It was the first book she ever stole.",
-        "Her mother left her with the new family and disappeared from her life. Liesel never saw her again. She arrived alone, with one small suitcase, nightmares every night, and a stolen book she could not read.",
-        "Her new home was 33 Himmel Street, in a poor town called Molching, near Munich. Himmel means heaven in German, but the street was no heaven. It was grey, cold, and hungry. Her foster father was Hans Hubermann, a house painter with silver eyes and a kind, quiet heart. He played the accordion, an instrument you squeeze to make music. Her foster mother was Rosa Hubermann, short and loud, with a face like cardboard and a tongue like a whip. She swore at everyone. But under the shouting, she fed people, she washed other families' clothes for money, and she loved in her own rough way.",
-        "Every night Liesel woke screaming from dreams of her dead brother. Every night Hans came and sat with her until she slept. One night he found the stolen book hidden under her mattress. He did not punish her. He asked if she wanted to learn to read it. From then on, in the cold hours after midnight, father and daughter sat together and sounded out the words, letter by letter. Hans painted words on the basement wall with leftover paint. The basement became her first school. Slowly, the black marks on the page began to speak.",
-        "Reading changed her. At school she had been placed with younger children because she could not read, and the boys teased her. She fought back with fists. But at home, words were becoming hers. The girl who arrived with nothing was collecting the one thing no one could easily take away.",
-        "Next door lived Rudy Steiner, a boy her age with lemon-yellow hair. Rudy became her best friend, her partner in crime, and the boy who loved her in the simple way boys do. He was always asking her for a kiss. She always refused. They ran races, played football in the street, stole apples and potatoes from farms because their families were hungry, and looked after each other in a world that was falling apart.",
-        "Rudy once covered himself in charcoal and ran like Jesse Owens, the Black American runner who had won gold at the Berlin Olympics. His father beat him for it and warned him: in Hitler's Germany, wanting to be like a Black man was dangerous. The boys and girls all had to join the Hitler Youth, where they were taught to obey, to march, and to hate the right people. Liesel hated it, but she went, because everyone had to.",
-        "The street itself was full of characters Liesel carried for life. There was Frau Diller, who owned the corner shop and saluted Hitler at every customer, watching who saluted back. There was Tommy Müller, Rudy's friend, whose ears were damaged and who twitched when he was nervous, and whom the older boys bullied until Rudy and Liesel stood between. And there was Frau Holtzapfel, the old neighbour who spat on the Hubermanns' door every time she passed, because of an old quarrel nobody fully remembered. Later, when her son came home from the war with his legs ruined, she stopped spitting, and Liesel began reading aloud to her in her kitchen, and the old woman gave her coffee and listened like a child. Himmel Street was poor and frightened, but it was also a whole world, and Liesel learned every face in it.",
-        "On Hitler's birthday, the town held a great bonfire of banned books, books the Nazis said were dangerous. Liesel stood in the crowd and watched the words burn. When the fire died down, she reached into the hot ashes and pulled out a book that was still smoking. The mayor's wife, Ilsa Hermann, saw her do it. Ilsa was a quiet, sad woman whose own son had died in the first war. Later, when Liesel delivered washing to the mayor's house, Ilsa showed her a room full of books, a whole library, and let her sit and read. When the mayor's family stopped paying for washing, Liesel began climbing in through the library window and stealing books, one at a time. Ilsa knew. She left the window open, and once she left a dictionary and a letter, asking Liesel to use the front door. The book thief had found the one house where stealing was understood.",
-        "In November 1940, a stranger arrived at the Hubermanns' door at night. His name was Max Vandenburg. He was Jewish, thin as a shadow, with hair like feathers. Years before, in the first war, Max's father had saved Hans Hubermann's life. Hans had promised the family: if you ever need help, come to me. Now Max's family was gone, taken away, and Max had nowhere left in the world. Hans and Rosa hid him in their basement. If the Nazis found him, all of them would be killed. Liesel was told the secret, and she kept it with her whole heart.",
-        "Max lived in the cold dark under the house. He could not go outside. He could not make noise. Liesel visited him every day. She told him about the weather, about the sky, about Rudy, about the street. She brought him newspapers and, one Christmas, a handful of snow from outside, so he could remember the world. They made a snowman in the basement together. Max fell ill after that, and for weeks he slept like a dead man while Liesel sat beside him, reading aloud, willing him to live.",
-        "When Max lay ill and still for weeks, Liesel did the only things she knew. She read to him every day, even when he could not hear. She left small gifts beside his bed: a feather, a stone, a piece of string, a button, each one a small proof that the world above still existed and still remembered him. Rosa, who shouted at everyone, quietly gave up her own food for the hidden man and washed his clothes in secret. Hans sat with him at night. Nobody in that house said the word love very often. They simply risked their lives, daily, in silence, and called it ordinary.",
-        "Max gave her gifts made from almost nothing. He painted over the pages of Hitler's own book, Mein Kampf, and wrote her a story called The Standover Man, about a girl who stood over him and kept him alive. Later he wrote The Word Shaker, a story about a girl who planted words like seeds and grew a tree that even Hitler could not cut down. In the basement of 33 Himmel Street, two hunted people, a Jewish man and a German girl, saved each other with stories.",
-        "The war grew worse. Bombs began to fall on German towns. When the sirens cried, everyone ran to the shelters, the cellars under the street. In the shelter, people were terrified, children cried, and the air smelled of fear. One night Liesel opened a book and read aloud. Her voice moved through the dark room, and people listened. The crying stopped. Words, again, were doing quiet work: holding frightened people together until the planes went away.",
-        "Then Hans made a mistake of the heart. Jewish prisoners were marched through the town on their way to a camp, starving and beaten. Hans stepped out of the crowd and gave one old man a piece of bread. A soldier whipped Hans and the prisoner both. That night Hans was sure the Gestapo, the secret police, would come for him, and would find Max. So Max had to leave. He walked out into the night with a small bag, and Liesel did not know if she would ever see him again. She searched for him later among the marching prisoners, calling his name, until a soldier knocked her down. Rudy pulled her away and held her while she cried.",
-        "Before he left, Hans had taught Liesel what his accordion meant. It had belonged to Erik Vandenburg, Max's father, who gave it to Hans in the first war, along with his life. Every note Hans played carried that debt of gratitude. When Hans played in the kitchen in the evenings, neighbours sometimes stood outside the window just to listen, and for a few minutes the hungry street forgot the war. Liesel understood, even as a child, that music and books were the same kind of thing: proof that a human being is more than the fear around him.",
-        "Soon after, Hans was taken into the army, even though he was old, and sent away. Rosa waited. Liesel waited. Letters came rarely. Hans survived a truck accident that killed others, broke his leg, and was sent home at last, limping, to Himmel Street. For a little while, the family was together again. Rudy, meanwhile, was being watched by the army for his speed and strength; men came to take him away to a special school, and his father refused, and was sent to the war in his place. Every family on the street was being torn, piece by piece.",
-        "Liesel began to write her own book in the basement, the story of her life, in a notebook Ilsa had given her. She wrote about the train, the snow, the stolen books, Hans and Rosa, Rudy, and Max. Writing was her way of holding everything before it vanished. On the night of 7 October 1943, she was down in the basement, writing late, when the bombs fell on Molching. The sirens had not sounded in time. Himmel Street was destroyed while everyone slept.",
-        "Death came to that street and worked through the rubble, carrying souls away. Hans. Rosa. Rudy. The neighbours, the children, almost everyone Liesel loved. Only the girl in the basement lived, because she was underground, writing. Rescue men pulled her out of the wreckage. She walked through the broken street calling for her family. She found Hans and Rosa dead, and held Hans's accordion. She found Rudy lying in the rubble, his yellow hair full of dust, and at last she bent down and kissed him, the kiss he had asked for all his life, too late. Her written book was lost in the ruins. Death picked it up from the rubbish and kept it.",
-        "Ilsa Hermann took Liesel into her house. The war ended. Liesel grew up carrying all of them inside her: the brother in the snow, the father with silver eyes, the mother who shouted and fed, the boy who wanted a kiss, the man in the basement. One day, after the war, Max Vandenburg walked into the mayor's house, alive, thin and free. He and Liesel held each other and cried. The promise Hans made in one war had saved a life in the next.",
-        "Liesel lived a long life. She married, had children and grandchildren, and grew old in Sydney, far from Himmel Street. When Death finally came for her, gently, at the end of her life, Death returned her lost book and told her she had been one of the few humans who made Death stop and wonder. Death's last thought about us is the heart of the whole story: humans haunt Death. We are capable of such ugliness, and such glory, that even Death cannot look away.",
-        "That is the point of The Book Thief. Words can build a bonfire or a library. The same language that filled the streets with hate also hid a man in a basement, calmed a shelter full of frightened people, and kept a girl alive in the ruins. A book cannot stop a bomb. But it can decide what a person is, before and after the bomb falls.",
-        "Words are never small. They can start a war, or hide a man from one.",
-        "A promise kept in secret can save a life years later.",
-        "Grief does not end love. It changes its address.",
-        "Read to someone who is afraid. Your voice can be a shelter.",
-        "Even Death is moved by a human who stays gentle in a cruel time."
+        "A wholly good man walks into a city of money and pride. The city can only call him a fool.",
+        "Author: Fyodor Dostoevsky, published 1868–1869. Why this book: one of the great novels of world literature for over 150 years; Dostoevsky's books have sold over 15 million copies and been translated into over 170 languages; readers still rate it about 4.2 out of 5. Reading time: about 13 minutes.",
+        "1. A prince with only a small bundle",
+        "On a cold, wet morning in late November, a train was coming into St Petersburg, the great capital city of Russia. In a third-class carriage sat two young men who did not know each other. One was dark, strong, and restless, with burning eyes. His name was Parfyon Rogozhin, the son of a rich merchant who had just died. The other was fair and thin, poorly dressed for the cold, holding only a small cloth bundle. His name was Prince Lev Nikolayevich Myshkin.",
+        "The prince was coming home after four years in Switzerland. He had a sickness called epilepsy, which can make a person fall, shake, and lose the world for a time. As a child it had made him so slow and strange that people called him an idiot. A kind doctor in a Swiss village had treated him, and slowly his mind had opened, like a room where the curtains are finally pulled back. He had almost no money, no family waiting, and no plan. He only knew that a distant relative, the wife of General Yepanchin, might receive him.",
+        "Rogozhin talked fast and hotly, the way a man talks when a fire is already burning inside him. He told the prince about a woman, Nastasya Filippovna, the most beautiful woman in Petersburg, and how he had given her mother's earrings, then money, then everything, just to see her. He spoke of her with love and with a kind of hate together. The prince listened without judging. That was his way. People told him their secrets the way tired travellers sit down beside a quiet well.",
+        "Before they parted, Rogozhin invited the prince to his house. The prince smiled and thanked him, and went instead to the Yepanchins. He did not know that these two men, the gentle prince and the burning merchant's son, had just been tied together by one woman, and that the knot would only be cut by a knife.",
+        "2. The house of the Yepanchins",
+        "General Yepanchin was a rich and important man, and his wife Lizaveta was proud, sharp, and secretly kind. They had three daughters. The youngest, Aglaya, was twenty, beautiful, clever, and proud in the way of a young person who has never yet been hurt by life. The prince arrived in his poor coat, with his bundle, and the servants did not know whether to laugh at him or let him in.",
+        "He did not act like other guests. He did not try to look important. He answered every question simply and honestly, even questions that polite people hide from. He told them about the Swiss village, about the children there who had loved him when the grown people laughed at him, and about a poor, sick girl named Marie whom the whole village had shamed and whom he had defended until the children began to bring her flowers. He told them about watching a man be executed in France, and how the last minute before death must feel like a whole lifetime. The Yepanchins listened, half amused, half moved. Nobody in their shining house talked like this.",
+        "Then the prince saw a photograph on the table. It was Nastasya Filippovna. He looked at her face for a long time. He said her face was beautiful, but there was suffering in it, a deep suffering, as if she had already lived through hell and was still standing in its smoke. The family exchanged looks. That very evening, Nastasya was to give her answer: would she marry Gavrila Ardalionovich, called Ganya, the general's secretary, a young man who wanted money and position more than he wanted her? A rich old man named Totsky, who had raised Nastasya and ruined her youth, wanted to be free of her, and was offering seventy-five thousand roubles to the man who would take her. In that world, even a woman's life had a price written beside it.",
+        "3. Nastasya Filippovna",
+        "To understand Nastasya, you must know her beginning. She was an orphan. As a small girl she was taken in by Totsky, a wealthy landowner, raised like a jewel in a quiet house in the country, taught music and languages, and when she grew into a young woman, he made her his mistress. When at last she understood what had been done to her, something in her broke and something in her caught fire. She came to Petersburg wild with shame and anger, hating Totsky, hating herself, and determined to make everyone see the truth of what she was and what they were.",
+        "That evening was her birthday, and the room was full of men who wanted something from her. Ganya, who would marry her for money and hated himself for it. Totsky, who smiled and waited to be free. The general, who had his own secret hopes. And then, uninvited, came the prince, and after him, crashing in with a crowd of drunk friends, came Rogozhin, carrying a packet of one hundred thousand roubles. He threw the money on the table. It was his offer: marry me, and all this is yours.",
+        "Nastasya laughed a terrible laugh. She took the packet and threw it into the fireplace, into the flames, and told Ganya to pull it out with his bare hands if he wanted it that much. The room froze. Ganya stood white, shaking, and at last fainted rather than reach into the fire. It was her revenge on all of them: she showed every man in the room the price of his soul.",
+        "But before that, the prince had spoken. He told Nastasya, in front of everyone, that she was not what she believed herself to be. He said he would marry her himself, not for money, for he had none, but because he honoured her and saw her suffering, and she was not to blame. The room laughed at the idiot prince. Nastasya looked at him the way a drowning person looks at a hand. For one moment, she almost believed him. Then she chose Rogozhin and the fire and the ruin she knew, because she could not believe she deserved the clean hand. She left with Rogozhin that night, laughing, and the prince ran after her into the dark street.",
+        "4. Two women, one heart",
+        "Six months passed. The prince received a large inheritance from a distant relative, and suddenly the poor idiot was a rich man. He followed Nastasya to Moscow, where she lived with Rogozhin in a storm of love and hatred, running away from him and returning, tormenting him and herself. Rogozhin's love was a locked room. The prince's love was an open hand. She could not rest in either.",
+        "Back in Petersburg, the prince became close to the Yepanchins again, and slowly, quietly, he and Aglaya began to love each other. Aglaya was everything Nastasya was not: untouched by scandal, proud, laughing, full of light. She teased the prince, tested him, and defended him fiercely when others mocked him. She saw that the man everyone called an idiot was the only truly honest person she knew. Her family, half frightened and half pleased, began to think of marriage.",
+        "But Nastasya wrote letters to Aglaya. Strange, burning letters, begging her to marry the prince, saying that only Aglaya could make him happy, that she herself was unworthy and would step aside. It was as if Nastasya was trying to give away the one good thing she had ever been offered, to prove she could still do something pure. Aglaya read the letters with a jealous and wounded heart. She did not want a gift from her rival. She wanted the prince to choose her himself, wholly, without a shadow.",
+        "Here is the prince's tragedy, and it is a quiet one. He loved Aglaya with the love of a man for a woman. He loved Nastasya with pity so deep it was almost the same as love. He could not abandon a suffering soul, and he could not lie to a proud one. In a world that demands a person choose and cut, the prince could only hold out both hands, and both women felt the other hand, and it destroyed them all.",
+        "5. The knife and the cross",
+        "Rogozhin and the prince had exchanged crosses, becoming brothers in the Russian way. Rogozhin gave the prince a gold cross; the prince gave him a simple tin one. But Rogozhin's jealousy grew like a sickness. One evening in a dark stairway, he raised a knife behind the prince's back. At that moment the prince's epilepsy seized him, and he fell down the stairs in a fit, and the knife missed its work. He woke in Rogozhin's house, and Rogozhin sat beside him all night, watching. Even the murderer could not stop loving the man he wanted to kill.",
+        "There were other storms. A young man named Ippolit, dying of consumption, read aloud his confession of rage against life and tried to shoot himself in front of the prince's guests; the pistol misfired. There were quarrels about money, false claims of inheritance, scandals at parties where the prince, trying to speak beautifully about faith and Russia, knocked over a precious Chinese vase and stood in the wreckage apologising like a child. Society watched him the way one watches a holy fool: fascinated, laughing, and a little afraid, because his honesty showed everyone their own small lies.",
+        "6. The choice that was not a choice",
+        "At last Aglaya demanded the truth. She took the prince to meet Nastasya face to face, in a room where the two women stood like fire and ice. Nastasya, wild and proud, demanded that the prince choose, now, in front of them both. The prince looked at Aglaya, and then he saw Nastasya's face crumble, and his pity moved faster than his love. He went to Nastasya and held her as she fainted. Aglaya walked out, and that door closed forever. She later married a Polish count who turned out to be a fraud, and her light dimmed in a foreign country. The prince had not chosen against her. He had only failed to abandon a person who was falling. But the result was the same, and it broke her heart.",
+        "So the wedding of the prince and Nastasya was prepared. She agreed, then doubted, then agreed again, tormenting herself with the thought that she would ruin this good man. On the wedding day, the church was full, the prince was waiting, and Nastasya arrived in her wedding dress. At the church door she saw Rogozhin in the crowd. Something in her snapped. She ran to him, crying out to be taken away, and they fled together. The guests whispered that the idiot had been made a fool of again. The prince only said, quietly, that she was ill, that she was not to blame, and went to find her.",
+        "7. The last night",
+        "The prince followed them to Rogozhin's dark house. Rogozhin met him at the door, pale and whispering. He led him to a room where Nastasya lay behind a curtain, still and white, in her dress. Rogozhin had killed her with a knife, the same knife, and had sat beside her body through the night. He was burning with fever, half mad, and he begged the prince not to leave him alone with her.",
+        "And so the prince stayed. All night, in that dark room, the murderer and the saint sat beside the dead woman they had both loved. Rogozhin cried out and shook with fever; the prince stroked his head and cheeks with trembling hands, comforting him like a child, whispering that it was all right, that he was there. When people came in the morning, they found Rogozhin raving and the prince sitting beside him, smiling a strange, empty smile, no longer knowing anyone. His mind had gone back into the darkness it came from.",
+        "Rogozhin was tried and sent to Siberia for fifteen years. The prince was taken back to the Swiss clinic, a quiet man who recognised no one, and the doctor said there was little hope. Aglaya's mother came to visit him once, looked at the empty, gentle face, and wept, and said that this was what came of trusting such people, meaning the whole shining world that had used him and laughed at him and broken him.",
+        "8. What the story means",
+        "Dostoevsky said he wanted to do the hardest thing a writer can try: to show a truly beautiful, wholly good man, and see what the world does to him. The prince is not a hero who wins. He does not save Nastasya. He does not marry Aglaya. He does not cure Rogozhin. His goodness does not fix the world. And yet everyone who met him was changed, because for one moment they saw what a human being looks like without lies, without price, without pride.",
+        "That is the point of The Idiot. The world calls such a man a fool, because the world has no other word for goodness that wants nothing. But the novel asks us, quietly, who the real idiots are: the man who loved without calculation, or the clever people who priced a woman's soul, laughed at mercy, and went home to their dinners. The prince's light did not save the house. It only showed, for a little while, how dark the house was.",
+        "The most beautiful lessons, in tiny form",
+        "Goodness that wants nothing looks like foolishness to a world that prices everything.",
+        "Pity can be as strong as love, and just as dangerous when it cannot choose.",
+        "A person who believes she is ruined will run from the hand that could save her.",
+        "Jealous love is a locked room. Real love is an open hand.",
+        "Even when goodness cannot save anyone, it still shows the truth."
       ],
-      "note": "Angi, Hans gave Liesel no grand gift. He only sat beside her in the cold until the words opened. Some love is that quiet.",
-      "minutes": 6,
+      "note": "Angi, the prince never once asked what a person was worth. He only asked where it hurt. In a rainy world, that may be the rarest kind of intelligence.",
+      "minutes": 13,
       "terms": [
         [
-          "shelter",
-          "a safe place that protects you"
+          "Epilepsy",
+          "a sickness of the brain that can make a person fall and shake for a time"
         ],
         [
-          "foster parents",
-          "people who care for a child who is not theirs"
+          "Idiot",
+          "an old, cruel word for a person whose mind works slowly; the novel turns it upside down"
         ],
         [
-          "basement",
-          "the room under a house"
+          "Inheritance",
+          "money or property left to a person when a relative dies"
+        ],
+        [
+          "Mistress",
+          "in this old story, a woman kept by a rich man outside marriage"
+        ],
+        [
+          "Rouble",
+          "the money of Russia"
+        ],
+        [
+          "Consumption",
+          "an old name for a lung sickness that slowly wastes the body"
         ]
       ]
     },
     {
-      "id": "science-toba-sleeping-giant",
+      "id": "science-the-oceans-glint",
       "category": "Science",
-      "title": "The sleeping giant under the lake",
-      "subtitle": "New research · Science, 3 Dec 2026",
-      "summary": "Under calm Lake Toba in Indonesia, scientists measured melted rock left from Earth's biggest eruption in 2.5 million years. It is a map, not a warning.",
+      "title": "The Ocean's Glint",
+      "subtitle": "New research · Nature, 16 Dec 2026",
+      "summary": "Scientists looked at Earth the way an alien would, from millions of kilometres away. Our oceans shone back. That shine may one day reveal seas on other worlds.",
       "body": [
-        "About 74,000 years ago, a volcano called Toba exploded in Indonesia. It was the largest eruption on Earth in 2.5 million years. It left a huge hollow in the ground. Water slowly filled it. Today it is Lake Toba, calm and beautiful, about 100 kilometres long. People live, fish, and farm beside it.",
-        "Scientists asked a quiet question: how much melted rock is still under the lake? Magma means melted rock under the ground. No one can drill that deep to look. So the team listened. The Earth always hums with tiny vibrations from oceans, wind, and the planet itself. Instruments recorded that hum, and computer models turned it into a picture of the deep ground. The study was published in Science on 3 December 2026.",
-        "Under the northern edge of the lake, 13 to 16 kilometres down, they found about 180 cubic kilometres of magma, spread in flat sheets between old rock. About two thirds is melted enough to move if a path opened. That sounds huge, but it is only about one thirtieth of what Toba threw out long ago. The giant is not what it was. But it is not empty, and it is not cold.",
-        "Benefit: the real gift is the method. Before, scientists could hear vibrations and guess. Now they can measure melted rock, heat, and chemistry, with honest uncertainty. The same method can help map other volcanoes where many people live, so decisions can be earlier and calmer.",
-        "NOT benefit: this is not a warning. The study does not say Toba will erupt, and it does not say when. Melted rock under a volcano is normal. Many volcanoes hold it for thousands of years and never erupt. The numbers are careful estimates, not direct measurements.",
-        "Use it simply: when a scary headline comes, ask one question. Is this a map, or a forecast? A map says what is there. A forecast says what will happen. This study is a beautiful map, made by listening to the quiet hum of the Earth."
+        "Scientists looked at Earth the way an alien would, from millions of kilometres away. Our oceans shone back. That shine may one day reveal seas on other worlds.",
+        "Road: Universe School — Space & universe. Source: Nature, 16 December 2026, Simon, Robinson, Mayorga and colleagues, using NASA's APEX spacecraft. Reading time: about 6 minutes.",
+        "1. What is going on",
+        "Astronomers have found thousands of exoplanets. An exoplanet is a planet that circles a star other than our Sun. But finding a planet is not the same as knowing whether anyone could live there. The most important question is simple: does it have liquid water on its surface, like our oceans? From so far away, a planet is only a tiny point of light. You cannot see its seas. You can only study its spectrum, which means the light spread out into its colours, the way rain spreads sunlight into a rainbow. Hidden in those colours are clues about air, clouds, and water.",
+        "So a team led by Amy Simon asked a clever question. What does Earth itself look like, seen as if it were a faraway exoplanet? We have only one known living world, our own. If we can learn its signal, we will know what to search for around other stars.",
+        "2. What they found",
+        "They used data from NASA's APEX spacecraft, the Apophis Explorer, which watched Earth from deep space at distances between about 3 million and 17 million kilometres. It observed our planet from different angles, and every two hours across a full 24-hour turn, so the team could see how Earth's light changes as continents and oceans rotate in and out of view.",
+        "The light behaved as their models of the atmosphere predicted, with one beautiful extra. Towards the longer infrared wavelengths, which are colours of light our eyes cannot see, Earth became more reflective. Reflective means it bounced more light back. The cause is ocean glint: sunlight striking the surface of the sea and shining off it, the way sun sparkles on water when you stand on a shore at evening. Seen from millions of kilometres away, all of Earth's oceans together still make that sparkle, and it leaves a clear mark in the spectrum.",
+        "3. The benefit",
+        "This gives planet hunters a new tool. When future telescopes study a distant rocky planet and find this same glint mark in its light, it will be strong evidence that the planet has liquid on its surface, most likely an ocean. Liquid water does not prove life. But everywhere we know, life needs it. A world with seas is a world worth looking at with everything we have.",
+        "It also turns Earth into a teacher. Instead of guessing what a living planet's light should look like, scientists now have a measured example, taken from far away, in the same hard conditions as a real exoplanet observation.",
+        "4. Not benefit — the honest limits",
+        "Hear the limits clearly. This study did not find an ocean on another planet. It studied Earth, the one ocean we already know. The glint signal can change with the seasons, with clouds, and with the angle of viewing, and the team says more observations are needed to pin the models down. On a truly distant planet, the signal will be far weaker, mixed with the glare of its star, and other things, like ice or smooth rock, might imitate part of the shine.",
+        "So this is a map of what to look for, not a discovery of a second Earth. That day may come, but it has not come yet, and honest science says so.",
+        "5. What we can do",
+        "Tonight, if the sky is clear, look up for one minute. Every star you see may hold worlds, and on some of them, perhaps, an ocean is catching its sun's light exactly as ours does. We now know what that shine looks like, because we measured our own.",
+        "There is a quiet lesson in it too. Earth, seen from far away, is not borders and noise. It is one pale point, shining with water. That is the whole of us, in a single sparkle.",
+        "One small action, one sleep question",
+        "One small action: look at the night sky for one full minute tonight, and pick one star to wonder about.",
+        "One sleep question: if someone far away could see only your shine, what would it tell them about you?"
       ],
-      "note": "Angie, they found the fire by listening, not by digging. Some true things are like that. They only come when we become quiet enough.",
+      "note": "Angie, I love that our planet can be recognised from far away only by the shine of its water. Perhaps a person is like that too. From a distance, what shines is not the noise. It is the deep, quiet part.",
       "minutes": 4,
       "terms": [
         [
-          "magma",
-          "hot melted rock under the ground"
+          "Exoplanet",
+          "a planet circling a star other than our Sun"
         ],
         [
-          "reservoir",
-          "a big hidden store of something"
+          "Spectrum",
+          "light spread into its colours, like a rainbow, used to read clues"
         ],
         [
-          "eruption",
-          "when a volcano explodes out"
+          "Infrared",
+          "light beyond red that our eyes cannot see but instruments can"
+        ],
+        [
+          "Reflective",
+          "bouncing light back, like a mirror or water"
+        ],
+        [
+          "Ocean glint",
+          "sunlight sparkling off the surface of a sea"
         ]
       ]
     },
     {
-      "id": "medical-editing-the-blood",
+      "id": "medical-first-true-map-of-a-brain",
       "category": "Medical",
-      "title": "Editing the blood, healing the pain",
-      "subtitle": "Final trial results · Nature Medicine, 15 Dec 2026",
-      "summary": "A gene-editing treatment helped people with severe sickle cell disease live years without terrible pain crises. Education only, not medical advice.",
+      "title": "The First True Map of a Brain",
+      "subtitle": "New research · Nature, 16 Dec 2026",
+      "summary": "For a hundred years we drew the brain as a few coloured regions. This week, scientists published its real wiring, neuron by neuron.",
       "body": [
-        "Sickle cell disease is a condition a person is born with. Healthy red blood cells are soft and round. They carry oxygen around the body. In this disease, many cells become hard and curved, like a crescent moon. They get stuck in small blood vessels. Blood cannot pass. The result is sudden, severe pain, and over years it can damage the lungs, kidneys, and brain.",
-        "On 15 December 2026, Nature Medicine published final results for a treatment called exa-cel. It uses CRISPR, a tool that can edit DNA, the instruction book inside our cells. Doctors take the patient's own blood-forming cells, edit one small switch so the cells make a healthy form of haemoglobin again, then give the cells back. Haemoglobin is the protein that carries oxygen. Because the cells are the patient's own, no donor is needed.",
-        "Forty-six people aged 12 to 35 were treated. Before, they had more than four severe pain crises a year on average. After treatment, every one of the 45 people who could be fully checked went at least 12 months with no severe crisis. The average crisis-free time was 3.9 years. Some were followed for up to 7 years, and the edited cells kept working.",
-        "Benefit: a year without sudden pain is not small. It can mean school finished, work kept, and sleep without fear. This is strong proof that editing a person's own cells can treat a serious inherited disease in real lives, not only in theory.",
-        "NOT benefit: the treatment is heavy. Strong chemotherapy is needed first. All 46 people had at least one severe side effect, like fever with low infection-fighting cells or mouth sores. There is a risk to fertility, the ability to have children later. The trial was small, with no comparison group. The treatment is complex and very expensive, so today it reaches only a few people. That gap is real.",
-        "Use it simply: if sickle cell disease touches your family, the calm step is to talk with a blood specialist about treatments where you live, including older available ones. No one should wait in pain for a future treatment while help exists today."
+        "For a hundred years we drew the brain as a few coloured regions. This week, scientists published its real wiring, neuron by neuron.",
+        "Road: Body School — Brain & nerves. Source: Nature, 16 December 2026, BRAIN Initiative Cell Census Network; Cold Spring Harbor Laboratory. Note: education only, not medical advice. Reading time: about 7 minutes.",
+        "1. The brain in simple words",
+        "Your brain is made of about 86 billion neurons. A neuron is a brain cell that carries signals, like a tiny wire with branches. Each neuron reaches out with long fibres called axons to touch other neurons, and receives messages through branching arms called dendrites. Thinking, memory, feeling, and movement all happen because these cells signal to each other in patterns, billions at a time.",
+        "For more than a century, scientists mapped the brain the simple way: this region for sight, that region for speech, another for movement. That picture helped, but it hides the truth. Inside every region there are many kinds of neurons, each with its own shape and its own connections. Knowing the name of a city is not the same as knowing its streets.",
+        "2. What is going on",
+        "On 16 December 2026, the journal Nature published a flagship study from the BRAIN Initiative Cell Census Network, a large United States project of dozens of laboratories, with a team led in part by Professor Partha Mitra of Cold Spring Harbor Laboratory. Working in adult mice, whose brains share the same basic plan as ours, they built the most complete blueprint of brain wiring ever made for a vertebrate, an animal with a backbone.",
+        "The detail is about ten times finer than anything before at the whole-brain level. The team traced connections between regions with new precision, used advanced microscopes and machine learning, which means computers trained to recognise patterns, and reconstructed more than 25,000 individual neurons, following their branches across whole brains. All the data is freely available, so any researcher in the world can now rebuild roughly 100,000 neurons on a computer without new experiments.",
+        "3. The benefit",
+        "A true wiring map changes what medicine can ask. Conditions like Alzheimer's disease, which slowly steals memory, and autism, which shapes how a brain develops and connects, are not problems of one region. They are problems of circuits, of connections between cells. Until now, scientists often had to guess those circuits. Now, in the mouse brain at least, they can look.",
+        "The map may also teach the builders of artificial intelligence. Today's AI networks were loosely inspired by brains. A real blueprint of how a real brain wires itself could lead to machines that learn more like living things, and perhaps use far less energy doing it.",
+        "4. Not benefit — the honest limits",
+        "Now the honest part. This is a mouse brain, not a human brain. A human brain is far larger and more complex, and no one has mapped it neuron by neuron. This study does not cure Alzheimer's, does not explain consciousness, and does not tell any one person anything about their own health. It is a foundation, like the first map of a coastline. The exploring still has to be done, and it will take years.",
+        "It is also a map of structure, not of thought. Knowing every road in a city does not tell you what the people are saying to each other. The living signals, changing every second, are another mountain still to climb.",
+        "5. What we can do",
+        "Three small uses for daily life. First, respect the wiring: sleep, movement, and learning are how the brain maintains and reshapes its connections, so guard them like medicine. Second, when a headline promises a brain cure, ask the calm question: in mice, or in people? Third, if memory or mood changes in someone you love, do not wait and guess. A doctor can check what a map cannot.",
+        "Warning signs that need a doctor soon: sudden weakness or speech trouble, which can mean a stroke; memory loss that disrupts daily life; a first seizure, which is a sudden storm of brain signals; or a headache unlike any before. Education helps us notice. Only a doctor can diagnose and treat.",
+        "One small action, one sleep question",
+        "One small action: learn one new small thing today, a word, a road, a song. New learning is new wiring.",
+        "One sleep question: which connection in your life would you most like your brain to keep strong?"
       ],
-      "note": "Angi, somewhere tonight a young person who grew up fearing the next wave of pain is sleeping through the whole night.",
-      "minutes": 5,
+      "note": "Angi, they spent years tracing one small brain's branches, and found a forest. I think a human heart is wired the same way. No single region explains it. You have to follow the connections, gently, one by one.",
+      "minutes": 4,
       "terms": [
         [
-          "gene",
-          "a tiny instruction inside your body"
+          "Neuron",
+          "a brain cell that carries signals"
         ],
         [
-          "blood cell",
-          "a tiny living piece of your blood"
+          "Axon",
+          "the long fibre a neuron uses to send messages far"
         ],
         [
-          "edit",
-          "to change something carefully"
+          "Dendrite",
+          "the branching arms a neuron uses to receive messages"
+        ],
+        [
+          "Circuit",
+          "a connected path of neurons working together"
+        ],
+        [
+          "Vertebrate",
+          "an animal with a backbone"
+        ],
+        [
+          "Machine learning",
+          "computers trained to recognise patterns in data"
         ]
       ]
     },
     {
-      "id": "improvement-mans-search-for-meaning",
+      "id": "improvement-how-to-win-friends",
       "category": "Improvement",
-      "title": "Man's Search for Meaning",
-      "subtitle": "Viktor E. Frankl · why a person keeps living",
-      "summary": "A doctor who survived the Nazi camps wrote that the deepest human drive is meaning: a why to live that is bigger than comfort.",
+      "title": "How to Win Friends and Influence People",
+      "subtitle": "Dale Carnegie · respect, listening, and the sweetest sound",
+      "summary": "The most loved book ever written about speaking with people. Its secret is not tricks. It is respect.",
       "body": [
-        "Viktor Frankl was a doctor of the mind in Vienna. Because he was Jewish, the Nazis took him to concentration camps, where millions were starved, worked to death, and murdered. He lost his wife, his parents, and almost everything he owned. For three years he lived on watery soup and a small piece of bread, never knowing if the next day would bring death.",
-        "He survived, and asked one question for the rest of his life: why did some prisoners keep inner strength, while others gave up quickly? His answer became this book, written in nine days after his release. The prisoners who lasted longest were not always the strongest. They still had a why: a child to see again, a piece of work only they could finish, a promise to keep.",
-        "Frankl taught that life is not mainly about pleasure or power. The deepest drive is meaning. Meaning is not a grand idea in the sky. Life asks each person a question in each situation, and we answer with our actions. A person who has a why to live can bear almost any how.",
-        "His most loved idea is the last freedom. Guards controlled food, work, sleep, and bodies. They could not fully control the inner life. Between what happens to us and how we respond, there is a small space. In that space live freedom and dignity. Meaning comes through work, through love, and, when suffering cannot be avoided, through the attitude we choose inside it.",
-        "Benefit: this helps in empty, comfortable lives too. A person can have money and safety and still feel a quiet emptiness. Frankl's cure is responsibility: find the task, person, or cause waiting for you, and answer it.",
-        "NOT benefit: meaning is not magic, and suffering is not good by itself. If pain can be removed, remove it. Meaning does not replace medicine, safety, justice, or help from others. Many good people with strong meaning still died. This book is a lamp, not a law. Do not use it to judge anyone's darkness.",
-        "Use it today: write your why in one true sentence. The person, work, or promise that makes hard days bearable. Keep it where you will see it on the worst morning. Then answer one small question life is asking you this week."
+        "The most loved book ever written about speaking with people. Its secret is not tricks. It is respect.",
+        "Author: Dale Carnegie, first published 1936. Why this book: over 30 million copies sold, translated into dozens of languages, still a bestseller after nearly ninety years. Reading time: about 7 minutes.",
+        "1. The man and the book",
+        "Dale Carnegie was a poor farm boy from Missouri who became a teacher of public speaking in New York. His students were not actors. They were shopkeepers, engineers, salesmen, and managers, and they all wanted the same thing: not grammar, not theory, but the ability to deal with people without fear. Carnegie studied history, biography, and psychology, and tested every idea in his classes for years before he wrote it down. The book that came out in 1936 has never really left the bestseller lists since.",
+        "2. The core idea",
+        "Carnegie's whole teaching rests on one truth about human nature. Every person you meet is hungry for one thing above money and praise: to feel important, to be seen and respected as someone who matters. Most of us walk through life thinking about ourselves. The person who learns to think about the other person's hunger, honestly and kindly, becomes rare, and people open doors for rare people.",
+        "From that truth he built simple rules. Do not criticise, condemn, or complain, because criticism makes people defend themselves, not change. Give honest and sincere appreciation, which is not flattery; flattery is false and people smell it, while appreciation is true and specific. And arouse in the other person an eager want: speak about what they need, not only about what you need.",
+        "3. The daily rules",
+        "Become genuinely interested in other people. Remember that a person's name is, to that person, the sweetest sound in any language, so learn names and use them. Be a good listener, and encourage others to talk about themselves. Talk in terms of the other person's interests. Make the other person feel important, and do it sincerely.",
+        "When you must persuade, Carnegie says, never begin by telling someone they are wrong. That only builds a wall. Begin in a friendly way. Get the other person saying yes to small true things. Let them talk, and let the idea feel partly theirs. If you are wrong, admit it quickly and honestly; it disarms anger faster than any argument. And when you must correct someone, praise first, correct gently, and let them save face, which means letting them keep their dignity in front of others.",
+        "4. The benefit",
+        "These rules work in a shop, in a family, in an office, and in a marriage, because they are not really about business. They are about dignity. A worker who feels seen works with his heart. A customer who feels respected returns. A child who is listened to tells you the truth. Carnegie showed that influence does not come from pressure. It comes from making people feel that their importance is safe with you.",
+        "5. Not benefit — the honest limits",
+        "Read it with clear eyes. The book was written in 1936, and some of its examples feel old, and its world is mostly the world of American businessmen. More importantly, its rules can be misused. A person can learn these techniques and use them as a mask, smiling while manipulating. Carnegie himself warned against that: the interest must be genuine, or people will feel the falseness in time.",
+        "Also, kindness is not weakness, and this book should not be read as saying yes to everyone. There are people who must be refused, and truths that must be spoken plainly. Carnegie's way is about how you speak, not about surrendering what is right. Respect and honesty must walk together, or neither one is real.",
+        "6. What we can do",
+        "Today, do three small things. Learn one person's name properly and use it. Listen to someone for five full minutes without interrupting or preparing your answer. And give one honest, specific appreciation: not a general nice word, but the true thing you noticed. That is the whole book, practised at the size of one day.",
+        "One small action, one sleep question",
+        "One small action: send one sincere message of appreciation to a person who rarely hears it.",
+        "One sleep question: who felt more important today because of how you spoke to them?"
       ],
-      "minutes": 5,
+      "minutes": 4,
       "terms": [
         [
-          "meaning",
-          "the reason something matters"
+          "Appreciation",
+          "honest, true praise for something real"
         ],
         [
-          "suffering",
-          "pain in body or heart"
+          "Flattery",
+          "false praise given to get something"
         ],
         [
-          "purpose",
-          "the reason you keep going"
+          "Persuade",
+          "to help someone change their mind by words"
+        ],
+        [
+          "Save face",
+          "to keep your dignity in front of others"
+        ],
+        [
+          "Sincere",
+          "true and honest, from the heart"
         ]
       ]
     }
