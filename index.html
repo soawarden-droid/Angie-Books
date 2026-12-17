@@ -225,13 +225,13 @@ body.dark .chatpage,body.dark #chatMain{background:linear-gradient(180deg,rgba(3
 #chatMain{background:transparent!important}
 .chatpage{background:transparent!important}
 .reactline{font-size:15px;margin-top:4px}
-#pinPad{position:fixed;inset:0;z-index:999;background:linear-gradient(180deg,#2b1622,#160a12);color:#ffeef5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#pinPad{position:fixed;inset:0;z-index:2000;background:linear-gradient(180deg,#2b1622,#160a12);color:#ffeef5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 #pinPad .dots{font-size:30px;letter-spacing:14px}
 #pinPad .keys{display:grid;grid-template-columns:repeat(3,74px);gap:12px}
 #pinPad .keys button{height:74px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:26px}
 #pinPad .keys button:active{background:rgba(255,160,190,.45)}
-#toast{position:fixed;z-index:1001;left:50%;bottom:110px;transform:translateX(-50%);background:#2b1622;color:#ffeef5;border:1px solid rgba(255,170,200,.4);padding:12px 20px;border-radius:999px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:88vw;text-align:center}
-#askBox{position:fixed;inset:0;z-index:1000;background:rgba(10,4,8,.72);display:flex;align-items:center;justify-content:center}
+#toast{position:fixed;z-index:2002;left:50%;bottom:110px;transform:translateX(-50%);background:#2b1622;color:#ffeef5;border:1px solid rgba(255,170,200,.4);padding:12px 20px;border-radius:999px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:88vw;text-align:center}
+#askBox{position:fixed;inset:0;z-index:2001;background:rgba(10,4,8,.72);display:flex;align-items:center;justify-content:center}
 #askBox .card{background:#24121d;color:#ffeef5;border-radius:24px;padding:26px;width:min(86vw,340px);text-align:center;border:1px solid rgba(255,170,200,.35)}
 </style></head><body>
 <div id="progress"></div>
@@ -309,7 +309,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Write something beautiful…" maxlength="2000" autocomplete="off"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><small style="opacity:.55">Angi v49</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v50</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -411,6 +411,9 @@ function dismissInstall(){$('installBar').style.display='none';localStorage.setI
 $('installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();const c=await deferredPrompt.userChoice;deferredPrompt=null;if(c&&c.outcome==='accepted')localStorage.setItem('angi-installed','1');dismissInstall();}
  else{toast('To install Angi on iPhone:\n\n1. Tap the Share button in Safari\n2. Tap "Add to Home Screen"\n3. Tap Add\n\nAngi will live on your home screen like an app.');}};
 if(isIOS)setTimeout(showInstall,2500);
+async function footInstallTap(){if(deferredPrompt){deferredPrompt.prompt();const c=await deferredPrompt.userChoice;deferredPrompt=null;if(c&&c.outcome==='accepted'){localStorage.setItem('angi-installed','1');toast('Angi installed ✿');}return;}
+ toast(isIOS?'To install Angi on iPhone: tap Share below, then Add to Home Screen, then Add.':'To install: tap Chrome menu ⋮ at the top, then Add to Home screen / Install app.');}
+if(standalone){const _fi=document.getElementById('footInstall');if(_fi)_fi.style.display='none';}
 window.addEventListener('appinstalled',()=>{localStorage.setItem('angi-installed','1');$('installBar').style.display='none';});
 async function shareBook(){const it=library.find(x=>idOf(x)===currentId)||today.find(x=>idOf(x)===currentId);const title=it?it.title:'Angi';
  const data={title:'Angi — '+title,text:'"'+title+'" on Angi. Beautiful books, in simple words.',url:location.origin+'/'};
@@ -544,16 +547,16 @@ function reactHtml(p){if(!p.react)return'';const vals=Object.values(p.react);ret
 
 // lock
 async function hashPin(pin){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('angi-pin-'+pin));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}
-async function setPin(){const cur=localStorage.getItem('angi-pin-hash');
+async function setPin(){try{$('chatMenu').hidden=true;const cur=localStorage.getItem('angi-pin-hash');
  if(cur){const old=await pinAsk('Enter current PIN');if(old===null)return;if(await hashPin(old)!==cur){toast('Wrong PIN.');return;}}
  const pin=await pinAsk('Choose new 4-digit PIN',cur?'Remove lock':null);
  if(pin===null)return;if(pin===''){localStorage.removeItem('angi-pin-hash');toast('Chat lock removed.');return;}
  const again=await pinAsk('Enter new PIN again');if(again===null)return;
  if(again!==pin){toast('PINs did not match. Nothing changed.');return;}
- localStorage.setItem('angi-pin-hash',await hashPin(pin));toast('🔐 Chat lock is on. It asks before Our chat opens.');}
-async function checkPin(){const h=localStorage.getItem('angi-pin-hash');if(!h)return true;
+ localStorage.setItem('angi-pin-hash',await hashPin(pin));toast('🔐 Chat lock is on. It asks before Our chat opens.');}catch(e){toast('PIN error: '+e.message);}}
+async function checkPin(){try{const h=localStorage.getItem('angi-pin-hash');if(!h)return true;
  for(let i=0;i<3;i++){const pin=await pinAsk(i?'Wrong PIN — try again':'🔐 Enter PIN for Our chat');if(pin===null)return false;if(await hashPin(pin)===h)return true;}
- toast('Wrong PIN. Chat stays locked.');return false;}
+ toast('Wrong PIN. Chat stays locked.');return false;}catch(e){toast('PIN error: '+e.message);return false;}}
 // gallery
 function openGallery(){const g=$('galleryGrid');const photos=Object.values(msgStore).filter(m=>{try{return JSON.parse(m.body).t==='photo';}catch(e){return false;}});
  g.innerHTML=photos.length?photos.map(m=>'<img src="'+JSON.parse(m.body).d+'" style="width:100%;height:110px;object-fit:cover;border-radius:12px">').join(''):'<p>No photos yet.</p>';
