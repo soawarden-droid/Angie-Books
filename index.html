@@ -230,7 +230,7 @@ function show(it){currentId=idOf(it);history.pushState({reader:currentId},'', '#
  $('rbody').innerHTML=(it.body||[]).map(p=>`<p>${esc(p)}</p>`).join('');
  if(it.terms&&it.terms.length){$('rterms').hidden=false;$('rtermslist').innerHTML=it.terms.map(t=>`<li><b>${esc(t[0])}</b> — ${esc(t[1])}</li>`).join('');}else $('rterms').hidden=true;
  if(it.note){$('rnote').hidden=false;$('rnote').textContent=it.note;}else $('rnote').hidden=true;
- syncSave();}
+ syncSave();syncRead();}
 function openBook(i){show(library[i]);}
 function openToday(i){const t=today[i];const full=library.find(x=>x.title===t.title);show(full?{...full,note:t.note||full.note,terms:t.terms||full.terms}:t);}
 function closeReader(){if(history.state&&history.state.reader){history.back();return;}hideReader();}
