@@ -267,8 +267,14 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="chatrow"><input id="chatCode" placeholder="Secret code…" autocomplete="off"><button onclick="enterChat()">Enter</button></div>
 <p id="chatErr" style="color:#c0392b;font-size:13px"></p><button class="feel" onclick="localStorage.removeItem('angi-chat-code');location.reload()">Forget saved code</button></div>
 <div id="chatMain" hidden><div id="wallLayer"></div>
-<div class="chathead"><button class="chatback" onclick="history.back()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="who"><b>Our chat ✿</b><small><span id="presenceLine">only two people ✿</span> · You are <span id="chatWhoLabel"></span></small></div><button class="feel" style="padding:6px 12px;font-size:12px" onclick="toggleStatus()">● Status</button><button class="feel" style="padding:6px 12px;font-size:12px" onclick="toggleWallPanel()">🖼 Wallpaper</button><button class="feel" style="padding:6px 12px;font-size:12px" onclick="toggleSelect()">Select</button><span style="font-size:12px;opacity:.7">🔒</span></div>
-<div class="selectbar" id="selectBar" hidden><span id="selCount" style="flex:1">0 selected</span><button onclick="selectAllMine()">All mine</button><button class="danger" onclick="deleteSelected()">🗑 Delete</button><button onclick="clearMine()">Clear all mine</button><button onclick="toggleSelect()">✕</button></div><div class="wallpanel" id="statusPanel" hidden>
+<div class="chathead"><button class="chatback" onclick="history.back()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="who"><b>Our chat ✿</b><small><span id="presenceLine">only two people ✿</span> · You are <span id="chatWhoLabel"></span></small></div><button class="chatback" onclick="toggleChatMenu()" aria-label="Menu">⋯</button></div>
+<div class="selectbar" id="selectBar" hidden><span id="selCount" style="flex:1">0 selected</span><button onclick="selectAllMine()">All mine</button><button class="danger" onclick="deleteSelected()">🗑 Delete</button><button onclick="clearMine()">Clear all mine</button><button onclick="toggleSelect()">✕</button></div><div class="wallpanel" id="chatMenu" hidden><div style="display:flex;gap:6px;flex-wrap:wrap">
+<button class="feel" onclick="toggleStatus()">● Status</button>
+<button class="feel" onclick="toggleWallPanel()">🖼 Wallpaper</button>
+<button class="feel" onclick="toggleSelect()">Select messages</button>
+<button class="feel" onclick="document.getElementById('avatarPick').click()">📷 My profile picture</button>
+</div></div>
+<div class="wallpanel" id="statusPanel" hidden>
 <div style="display:flex;gap:6px;flex-wrap:wrap">
 <button class="feel" onclick="setStatus('online')">🟢 Online</button>
 <button class="feel" onclick="setStatus('offline')">⚪ Offline</button>
@@ -495,6 +501,7 @@ function applyAvatars(state){const other=chatWho==='Zain'?'Angi':'Zain';const o=
 
 
 let myStatus=localStorage.getItem('angi-status')||'online';
+function toggleChatMenu(){$('chatMenu').hidden=!$('chatMenu').hidden;}
 function toggleStatus(){$('statusPanel').hidden=!$('statusPanel').hidden;}
 async function setStatus(st){myStatus=st;localStorage.setItem('angi-status',st);$('statusPanel').hidden=true;try{await chatFetch('POST',{sender:chatWho,action:'presence',status:st});}catch(e){}}
 async function heartbeat(){if(!chatWho||!localStorage.getItem('angi-chat-code'))return;try{await chatFetch('POST',{sender:chatWho,action:'presence',status:myStatus});}catch(e){}}
