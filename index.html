@@ -277,7 +277,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <p id="chatErr" style="color:#c0392b;font-size:13px"></p><button class="feel" onclick="localStorage.removeItem('angi-chat-code');location.reload()">Forget saved code</button></div>
 <div id="toast" hidden></div><div id="askBox" hidden><div class="card"><div style="font-size:34px">✿</div><p id="askText"></p><div style="display:flex;gap:8px;justify-content:center"><button class="feel" onclick="askDone(false)">Cancel</button><button class="feel" onclick="askDone(true)">Yes</button></div></div></div>
 <div id="pinPad" hidden><div style="font-size:40px">✿</div><b id="pinTitle">Enter PIN</b><div class="dots" id="pinDots">○○○○</div>
-<div class="keys" id="pinKeys"></div><button class="feel" onclick="pinCancel()">Cancel</button></div>
+<div class="keys" id="pinKeys"></div><button class="feel" id="pinAlt" hidden onclick="pinAltTap()"></button><button class="feel" onclick="pinCancel()">Cancel</button></div>
 <div id="chatMain" hidden><div id="wallLayer"></div>
 <div class="chathead"><button class="chatback" onclick="history.back()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="who"><b>Our chat ✿</b><small><span id="presenceLine">only two people ✿</span> · You: <span id="myStatusLine"></span></small></div><button class="chatback" onclick="toggleChatMenu()" aria-label="Menu">⋯</button></div>
 <div class="selectbar" id="selectBar" hidden><span id="selCount" style="flex:1">0 selected</span><button onclick="selectAllMine()">All mine</button><button class="danger" onclick="deleteSelected()">🗑 Delete</button><button onclick="clearMine()">Clear all mine</button><button onclick="toggleSelect()">✕</button></div><div class="replybar" id="pinnedBar" hidden>📌 <span id="pinnedText" style="flex:1"></span></div><div class="wallpanel" id="chatMenu" hidden><div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -538,13 +538,14 @@ function reactHtml(p){if(!p.react)return'';const vals=Object.values(p.react);ret
 // lock
 async function hashPin(pin){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('angi-pin-'+pin));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}
 async function setPin(){const cur=localStorage.getItem('angi-pin-hash');
- if(cur){const old=prompt('Enter current PIN to change/remove:');if(!old||await hashPin(old)!==cur){toast('Wrong PIN.');return;}}
- const pin=prompt('New 4-digit PIN for Our chat (empty = remove lock):');
+ if(cur){const old=await pinAsk('Enter current PIN');if(old===null)return;if(await hashPin(old)!==cur){toast('Wrong PIN.');return;}}
+ const pin=await pinAsk('Choose new 4-digit PIN',cur?'Remove lock':null);
  if(pin===null)return;if(pin===''){localStorage.removeItem('angi-pin-hash');toast('Chat lock removed.');return;}
- if(!/^\d{4}$/.test(pin)){toast('PIN must be exactly 4 digits.');return;}
+ const again=await pinAsk('Enter new PIN again');if(again===null)return;
+ if(again!==pin){toast('PINs did not match. Nothing changed.');return;}
  localStorage.setItem('angi-pin-hash',await hashPin(pin));toast('🔐 Chat lock is on. It asks before Our chat opens.');}
 async function checkPin(){const h=localStorage.getItem('angi-pin-hash');if(!h)return true;
- for(let i=0;i<3;i++){const pin=prompt('🔐 Enter PIN for Our chat:');if(pin&&await hashPin(pin)===h)return true;}
+ for(let i=0;i<3;i++){const pin=await pinAsk(i?'Wrong PIN — try again':'🔐 Enter PIN for Our chat');if(pin===null)return false;if(await hashPin(pin)===h)return true;}
  toast('Wrong PIN. Chat stays locked.');return false;}
 // gallery
 function openGallery(){const g=$('galleryGrid');const photos=Object.values(msgStore).filter(m=>{try{return JSON.parse(m.body).t==='photo';}catch(e){return false;}});
@@ -567,9 +568,11 @@ function applyPinned(id){const bar=$('pinnedBar');if(!id||!msgStore[id]){bar.hid
 
 
 let pinResolve=null,pinEntered='';
-function pinAsk(title){return new Promise(res=>{pinResolve=res;pinEntered='';$('pinTitle').textContent=title;updPinDots();
+function pinAsk(title,alt){return new Promise(res=>{pinResolve=res;pinEntered='';$('pinTitle').textContent=title;updPinDots();
  const k=$('pinKeys');k.innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(n=>'<button onclick="pinKey(\''+n+'\')">'+n+'</button>').join('');
+ const a=$('pinAlt');a.hidden=!alt;a.textContent=alt||'';
  $('pinPad').hidden=false;});}
+function pinAltTap(){$('pinPad').hidden=true;const r=pinResolve;pinResolve=null;if(r)r('');}
 function updPinDots(){$('pinDots').textContent='●'.repeat(pinEntered.length)+'○'.repeat(4-pinEntered.length);}
 function pinKey(n){if(n==='⌫')pinEntered=pinEntered.slice(0,-1);else if(n!==''&&pinEntered.length<4)pinEntered+=n;updPinDots();
  if(pinEntered.length===4){const v=pinEntered;$('pinPad').hidden=true;const r=pinResolve;pinResolve=null;r(v);}}
