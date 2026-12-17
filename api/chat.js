@@ -33,6 +33,22 @@ module.exports=async(req,res)=>{
     if(!d.rows.length)return res.status(403).json({error:'not yours'});
     return res.json({message:d.rows[0]});
    }
+   if(action==='deleteMany'){
+    const ids=(req.body.ids||[]).map(x=>parseInt(x,10)).filter(Boolean).slice(0,500);
+    if(!ids.length)return res.status(400).json({error:'none'});
+    const own=await sql(url,'SELECT id FROM angi_chat WHERE sender=$1 AND id=ANY($2)',[sender,ids]);
+    const ownIds=own.rows.map(r=>parseInt(r.id));
+    if(ownIds.length){await sql(url,'DELETE FROM angi_chat WHERE id=ANY($1)',[ownIds]);
+     for(const id of ownIds)await sql(url,'INSERT INTO angi_chat_deleted(id) VALUES($1) ON CONFLICT DO NOTHING',[id]);}
+    return res.json({ok:true,deleted:ownIds.length});
+   }
+   if(action==='clearMine'){
+    const own=await sql(url,'SELECT id FROM angi_chat WHERE sender=$1',[sender]);
+    const ownIds=own.rows.map(r=>parseInt(r.id));
+    if(ownIds.length){await sql(url,'DELETE FROM angi_chat WHERE sender=$1',[sender]);
+     for(const id of ownIds)await sql(url,'INSERT INTO angi_chat_deleted(id) VALUES($1) ON CONFLICT DO NOTHING',[id]);}
+    return res.json({ok:true,deleted:ownIds.length});
+   }
    if(action==='delete'){
     const mid=parseInt(req.body.id,10);
     const own=await sql(url,'SELECT id FROM angi_chat WHERE id=$1 AND sender=$2',[mid,sender]);
