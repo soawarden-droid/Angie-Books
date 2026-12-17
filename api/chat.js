@@ -26,7 +26,7 @@ module.exports=async(req,res)=>{
   }
   if(req.method==='POST'){
    const {sender,body}=req.body||{};
-   if(!['Zain','Angi'].includes(sender)||!body||String(body).length>2000)return res.status(400).json({error:'bad message'});
+   if(!['Zain','Angi'].includes(sender)||!body||String(body).length>900000)return res.status(400).json({error:'bad message'});
    const d=await sql(url,'INSERT INTO angi_chat(sender,body) VALUES($1,$2) RETURNING id,sender,body,created_at',[sender,String(body)]);
    return res.json({message:d.rows[0]});
   }
