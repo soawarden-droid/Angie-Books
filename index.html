@@ -247,39 +247,7 @@ function renderContinue(){const r=JSON.parse(localStorage.getItem('angi-reading'
 const _show=show;show=function(it){_show(it);markRead(it);const w=(it.body||[]).join(' ').split(/\s+/).length;$('rTime').textContent=Math.max(1,Math.round(w/180))+' min read';};
 window.addEventListener('popstate',()=>{if($('reader').style.display==='block')hideReader();});
 async function refreshAll(){const b=$('refreshBtn');if(b.disabled)return;b.disabled=true;b.textContent='↻ …';try{
-const VERSES=[
-["إِنَّ مَعَ الْعُسْرِ يُسْرًا","Indeed, with hardship comes ease.","Qur'an 94:6"],
-["أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","Verily, in the remembrance of Allah do hearts find rest.","Qur'an 13:28"],
-["وَقُل رَّبِّ زِدْنِي عِلْمًا","And say: My Lord, increase me in knowledge.","Qur'an 20:114"],
-["إِنَّ اللَّهَ مَعَ الصَّابِرِينَ","Indeed, Allah is with the patient.","Qur'an 2:153"],
-["فَإِنِّي قَرِيبٌ","I am near.","Qur'an 2:186"],
-["وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ","And He is with you wherever you are.","Qur'an 57:4"],
-["لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا","Allah does not burden a soul beyond what it can bear.","Qur'an 2:286"],
-["وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا","Whoever is mindful of Allah, He will make for him a way out.","Qur'an 65:2"],
-["إِنَّ رَحْمَتَ اللَّهِ قَرِيبٌ مِّنَ الْمُحْسِنِينَ","Indeed, the mercy of Allah is near to those who do good.","Qur'an 7:56"],
-["وَأَنَّ إِلَىٰ رَبِّكَ الْمُنتَهَىٰ","And to your Lord is the final end.","Qur'an 53:42"],
-["يُحِبُّهُمْ وَيُحِبُّونَهُ","He loves them, and they love Him.","Qur'an 5:54"],
-["وَقُل لِّعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ","Tell My servants to speak that which is best.","Qur'an 17:53"],
-["إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍ","The patient will be given their reward without measure.","Qur'an 39:10"],
-["وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ","And your Lord will give you, and you will be pleased.","Qur'an 93:5"],
-["مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ","Your Lord has not forsaken you, nor does He hate you.","Qur'an 93:3"],
-["فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي","So remember Me; I will remember you. And be grateful to Me.","Qur'an 2:152"],
-["إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ","Allah does not change a people until they change what is in themselves.","Qur'an 13:11"],
-["وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ","My success is only by Allah.","Qur'an 11:88"],
-["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً","Our Lord, give us good in this world and good in the Hereafter.","Qur'an 2:201"],
-["وَهُوَ الْغَفُورُ الْوَدُودُ","And He is the Forgiving, the Most Loving.","Qur'an 85:14"],
-["إِنَّهُ كَانَ بِكُمْ رَحِيمًا","Indeed, He is ever Merciful to you.","Qur'an 17:66"],
-["وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ","Whoever relies upon Allah — He is sufficient for him.","Qur'an 65:3"],
-["خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ","The best of you are those who learn the Qur'an and teach it.","Hadith · Bukhari"],
-["إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ","Actions are only by intentions.","Hadith · Bukhari & Muslim"],
-["الطُّهُورُ شَطْرُ الْإِيمَانِ","Purity is half of faith.","Hadith · Muslim"],
-["مَنْ غَدَا إِلَى الْمَسْجِدِ أَوْ رَاحَ","Whoever goes to the mosque morning or evening, Allah prepares for him a place in Paradise.","Hadith · Bukhari & Muslim"],
-["أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ","The most beloved deeds to Allah are the most consistent, even if small.","Hadith · Bukhari"],
-["لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ","None of you truly believes until he loves for his brother what he loves for himself.","Hadith · Bukhari & Muslim"],
-["إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ","Allah is Gentle and loves gentleness.","Hadith · Bukhari & Muslim"],
-["مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا","Whoever travels a path seeking knowledge, Allah makes easy for him a path to Paradise.","Hadith · Muslim"]
-];
-function showVerse(){const d=new Date();const day=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);const v=VERSES[day%VERSES.length];document.getElementById('dailyVerse').innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">${v[0]}</div><div class="vt">“${v[1]}”</div><div class="vs">${v[2]}</div>`;}
+async function showVerse(){const el=document.getElementById('dailyVerse');const days=Math.floor(Date.now()/864e5);const n=(days%6236)+1;try{const d=await(await fetch(`https://api.alquran.cloud/v1/ayah/${n}/editions/quran-uthmani,en.sahih`)).json();const ar=d.data[0],en=d.data[1];el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">${ar.text}</div><div class="vt">“${en.text}”</div><div class="vs">Qur'an ${ar.surah.number}:${ar.numberInSurah} · ${ar.surah.englishName}</div>`;}catch(_){el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div><div class="vt">“Indeed, with hardship comes ease.”</div><div class="vs">Qur'an 94:6</div>`;}}
 showVerse();
 
 showVerse();loadWeather();await load();renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
