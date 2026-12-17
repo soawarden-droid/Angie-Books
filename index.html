@@ -217,6 +217,11 @@ body.dark .chatpage,body.dark #chatMain{background:linear-gradient(180deg,rgba(3
 .selectbar{display:flex;gap:6px;align-items:center;padding:8px 12px;font-size:14px}
 .selectbar button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;color:inherit}
 .selectbar .danger{background:#c0392b;color:#fff;border-color:#c0392b}
+#wallLayer{position:absolute;inset:-24px;z-index:0;background-size:cover;background-position:center;pointer-events:none}
+#chatMain>*:not(#wallLayer){position:relative;z-index:1}
+.wallpanel{padding:12px 16px;font-size:14px}
+.wallpanel label{display:flex;align-items:center;gap:10px;margin:8px 0}
+.wallpanel input[type=range]{flex:1;accent-color:var(--rose)}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img id="chatAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="brand">Angi</div>
@@ -259,9 +264,14 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="whoRow"><button class="feel" id="whoZain" onclick="setWho('Zain')">Zain</button><button class="feel" id="whoAngi" onclick="setWho('Angi')">Angi ✿</button></div>
 <div class="chatrow"><input id="chatCode" placeholder="Secret code…" autocomplete="off"><button onclick="enterChat()">Enter</button></div>
 <p id="chatErr" style="color:#c0392b;font-size:13px"></p><button class="feel" onclick="localStorage.removeItem('angi-chat-code');location.reload()">Forget saved code</button></div>
-<div id="chatMain" hidden>
-<div class="chathead"><button class="chatback" onclick="history.back()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="who"><b>Our chat ✿</b><small>Only two people · You are <span id="chatWhoLabel"></span></small></div><button class="feel" style="padding:6px 12px;font-size:12px" onclick="document.getElementById('wallPick').click()">🖼 Wallpaper</button><button class="feel" style="padding:6px 12px;font-size:12px" onclick="toggleSelect()">Select</button><span style="font-size:12px;opacity:.7">🔒</span></div>
-<div class="selectbar" id="selectBar" hidden><span id="selCount" style="flex:1">0 selected</span><button onclick="selectAllMine()">All mine</button><button class="danger" onclick="deleteSelected()">🗑 Delete</button><button onclick="clearMine()">Clear all mine</button><button onclick="toggleSelect()">✕</button></div><div class="chatmsgs" id="chatMsgs"></div>
+<div id="chatMain" hidden><div id="wallLayer"></div>
+<div class="chathead"><button class="chatback" onclick="history.back()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="who"><b>Our chat ✿</b><small>Only two people · You are <span id="chatWhoLabel"></span></small></div><button class="feel" style="padding:6px 12px;font-size:12px" onclick="toggleWallPanel()">🖼 Wallpaper</button><button class="feel" style="padding:6px 12px;font-size:12px" onclick="toggleSelect()">Select</button><span style="font-size:12px;opacity:.7">🔒</span></div>
+<div class="selectbar" id="selectBar" hidden><span id="selCount" style="flex:1">0 selected</span><button onclick="selectAllMine()">All mine</button><button class="danger" onclick="deleteSelected()">🗑 Delete</button><button onclick="clearMine()">Clear all mine</button><button onclick="toggleSelect()">✕</button></div><div class="wallpanel" id="wallPanel" hidden>
+<label>☀️ Brightness <input type="range" id="wallBright" min="40" max="140" value="100" oninput="wallAdjust()"></label>
+<label>🌫️ Blur <input type="range" id="wallBlur" min="0" max="18" value="0" oninput="wallAdjust()"></label>
+<label>🌙 Darkness <input type="range" id="wallDark" min="0" max="85" value="45" oninput="wallAdjust()"></label>
+<div style="display:flex;gap:6px"><button class="feel" onclick="document.getElementById('wallPick').click()">🖼 Change picture</button><button class="feel" onclick="resetWall()">Reset</button><button class="feel" onclick="$('wallPanel').hidden=true">Done</button></div></div>
+<div class="chatmsgs" id="chatMsgs"></div>
 <div class="chatfoot"><div id="typingLine"></div><div id="seenLine"></div>
 <div class="emojipanel" id="emojiBar" hidden></div>
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Write something beautiful…" maxlength="2000" autocomplete="off"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
@@ -457,6 +467,12 @@ async function clearMine(){if(!confirm('Delete ALL your messages in this chat, f
 
 
 function shrink(file,max,q,cb){const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const sc=Math.min(1,max/Math.max(img.width,img.height));c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',q));};img.src=URL.createObjectURL(file);}
+
+function wallPrefs(){try{return JSON.parse(localStorage.getItem('angi-wallprefs-'+chatWho)||'{}');}catch(e){return{};}}
+function toggleWallPanel(){const p=$('wallPanel');p.hidden=!p.hidden;const pr=wallPrefs();$('wallBright').value=pr.b??100;$('wallBlur').value=pr.bl??0;$('wallDark').value=pr.d??45;}
+function wallAdjust(){const pr={b:+$('wallBright').value,bl:+$('wallBlur').value,d:+$('wallDark').value};localStorage.setItem('angi-wallprefs-'+chatWho,JSON.stringify(pr));applyWallpaper();}
+function resetWall(){localStorage.removeItem('angi-wall-'+chatWho);localStorage.removeItem('angi-wallprefs-'+chatWho);applyWallpaper();toggleWallPanel();}
+
 function applyWallpaper(){const w=localStorage.getItem('angi-wall-'+chatWho);const main=$('chatMain');if(!main)return;
  if(w){main.style.backgroundImage='linear-gradient(180deg,rgba(20,10,16,.45),rgba(20,10,16,.60)),url('+w+')';main.style.backgroundSize='cover';main.style.backgroundPosition='center';}
  else{main.style.backgroundImage='';}}
