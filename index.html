@@ -121,6 +121,10 @@ body.dark #bottomNav{background:rgba(43,29,40,.92)}
 #rRead.done{background:#e7f6ee;color:#1d7a4c;border-color:#bfe6cf}
 .bigdone{display:block;width:100%;margin:26px 0 8px;padding:16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,#fff,#fff0f6);font-size:17px;font-weight:700;color:var(--rose);cursor:pointer}
 .bigdone.done{background:#e7f6ee;color:#1d7a4c;border-color:#bfe6cf}
+.feelrow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.feel{border:1px solid var(--line);background:rgba(255,255,255,.6);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:700;color:inherit;cursor:pointer}
+.feel.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.feelbadge{display:inline-block;background:#fdf0f6;color:var(--rose);border:1px solid #f3cfe0;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img src="/assets/icon-512.png" alt="Angi"><div class="brand">Angi</div>
@@ -173,7 +177,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <h1 id="rtitle"></h1><p id="rsub"></p><div id="rbody"></div>
 <div class="terms" id="rterms" hidden><h3>Words in simple meaning</h3><ul id="rtermslist"></ul></div>
 <p class="note" id="rnote" hidden></p>
-<button class="bigdone" id="bigDone" onclick="toggleRead(currentId)">✓ I read this — done</button><button class="back" onclick="closeReader()">← Back to library</button>
+<div class="feelrow" id="feelRow"></div><button class="bigdone" id="bigDone" onclick="toggleRead(currentId)">✓ I read this — done</button><button class="back" onclick="closeReader()">← Back to library</button>
 </article>
 
 <script>
@@ -181,6 +185,13 @@ let today=[],library=[],filter='today',currentId=null,fs=18.5;
 const $=id=>document.getElementById(id);
 const saved=()=>JSON.parse(localStorage.getItem('angi-saved')||'[]');
 const readSet=()=>JSON.parse(localStorage.getItem('angi-read')||'[]');
+
+const FEELS=[['beautiful','✿ Beautiful'],['good','♡ Good'],['boring','🥱 Boring'],['notforme','✕ Not for me']];
+const feelMap=()=>JSON.parse(localStorage.getItem('angi-feel')||'{}');
+function setFeel(f){const m=feelMap();if(m[currentId]===f)delete m[currentId];else m[currentId]=f;localStorage.setItem('angi-feel',JSON.stringify(m));render();syncFeel();}
+function syncFeel(){const cur=feelMap()[currentId];$('feelRow').innerHTML=FEELS.map(([k,label])=>`<button class="feel${cur===k?' on':''}" onclick="setFeel('${k}')">${label}</button>`).join('');}
+function feelBadge(it){const f=feelMap()[idOf(it)];const found=FEELS.find(x=>x[0]===f);return found?`<span class="feelbadge">${found[1]}</span>`:'';}
+
 function toggleRead(id){let r=readSet();r=r.includes(id)?r.filter(x=>x!==id):[...r,id];localStorage.setItem('angi-read',JSON.stringify(r));render();syncRead();}
 function syncRead(){const done=readSet().includes(currentId);$('rRead').textContent=done?'✓ Read':'○ Mark read';$('rRead').classList.toggle('done',done);$('bigDone').textContent=done?'✓ Read — done ✿':'✓ I read this — done';$('bigDone').classList.toggle('done',done);}
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -220,7 +231,7 @@ function render(){
  $('empty').hidden=list.length>0;
  $('libRows').innerHTML=list.map((it,i)=>{const idx=library.indexOf(it);const sv=saved().includes(idOf(it));
  return `<div class="row" onclick="openBook(${idx})"><div class="num">${String(i+1).padStart(2,'0')}</div>
- <div><h3>${esc(it.title)}${readSet().includes(idOf(it))?'<span class="readbadge">✓ Read</span>':'<span class="unreaddot"></span>'}</h3><p>${esc(it.subtitle||'')} ${it.date?'· '+it.date:''}</p></div>
+ <div><h3>${esc(it.title)}${readSet().includes(idOf(it))?'<span class="readbadge">✓ Read</span>':'<span class="unreaddot"></span>'}${feelBadge(it)}</h3><p>${esc(it.subtitle||'')} ${it.date?'· '+it.date:''}</p></div>
  <span class="tag">${esc(it.category)}</span>
  <button class="bookmark ${sv?'saved':''}" onclick="event.stopPropagation();toggleSave('${idOf(it).replace(/'/g,"\\'")}')">${sv?'♥':'♡'}</button>
  <span class="go">Read →</span></div>`}).join('');
@@ -230,7 +241,7 @@ function show(it){currentId=idOf(it);history.pushState({reader:currentId},'', '#
  $('rbody').innerHTML=(it.body||[]).map(p=>`<p>${esc(p)}</p>`).join('');
  if(it.terms&&it.terms.length){$('rterms').hidden=false;$('rtermslist').innerHTML=it.terms.map(t=>`<li><b>${esc(t[0])}</b> — ${esc(t[1])}</li>`).join('');}else $('rterms').hidden=true;
  if(it.note){$('rnote').hidden=false;$('rnote').textContent=it.note;}else $('rnote').hidden=true;
- syncSave();syncRead();}
+ syncSave();syncRead();syncFeel();}
 function openBook(i){show(library[i]);}
 function openToday(i){const t=today[i];const full=library.find(x=>x.title===t.title);show(full?{...full,note:t.note||full.note,terms:t.terms||full.terms}:t);}
 function closeReader(){if(history.state&&history.state.reader){history.back();return;}hideReader();}
@@ -257,7 +268,7 @@ async function shareBook(){const it=library.find(x=>idOf(x)===currentId)||today.
 function markRead(it){let r=JSON.parse(localStorage.getItem('angi-reading')||'[]');r=r.filter(x=>x!==idOf(it));r.unshift(idOf(it));localStorage.setItem('angi-reading',JSON.stringify(r.slice(0,3)));renderContinue();}
 function renderContinue(){const r=JSON.parse(localStorage.getItem('angi-reading')||'[]');const items=r.map(id=>library.find(i=>idOf(i)===id)).filter(Boolean);
  $('contSec').hidden=!items.length;
- $('contRows').innerHTML=items.map(it=>`<div class="row" onclick="openBook(${library.indexOf(it)})"><div><h3>${esc(it.title)}${readSet().includes(idOf(it))?'<span class="readbadge">✓ Read</span>':'<span class="unreaddot"></span>'}</h3><p>${esc(it.category)} · continue</p></div><span class="go">Continue →</span></div>`).join('');}
+ $('contRows').innerHTML=items.map(it=>`<div class="row" onclick="openBook(${library.indexOf(it)})"><div><h3>${esc(it.title)}${readSet().includes(idOf(it))?'<span class="readbadge">✓ Read</span>':'<span class="unreaddot"></span>'}${feelBadge(it)}</h3><p>${esc(it.category)} · continue</p></div><span class="go">Continue →</span></div>`).join('');}
 const _show=show;show=function(it){_show(it);markRead(it);const w=(it.body||[]).join(' ').split(/\s+/).length;$('rTime').textContent=Math.max(1,Math.round(w/180))+' min read';};
 
 function toggleDoor(which){const rows=$(which==='lib'?'libRows':'verseRows');const arrow=$(which==='lib'?'libArrow':'verseArrow');const open=rows.hidden;rows.hidden=!open;if(which==='lib')$('libHead').hidden=!open;arrow.textContent=open?'‹':'›';if(open){history.pushState({door:which},'','#'+which);rows.scrollIntoView({behavior:'smooth',block:'start'});}}
