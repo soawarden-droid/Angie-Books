@@ -233,6 +233,19 @@ body.dark .chatpage,body.dark #chatMain{background:linear-gradient(180deg,rgba(3
 #toast{position:fixed;z-index:2002;left:50%;bottom:110px;transform:translateX(-50%);background:#2b1622;color:#ffeef5;border:1px solid rgba(255,170,200,.4);padding:12px 20px;border-radius:999px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:88vw;text-align:center}
 #askBox{position:fixed;inset:0;z-index:2001;background:rgba(10,4,8,.72);display:flex;align-items:center;justify-content:center}
 #askBox .card{background:#24121d;color:#ffeef5;border-radius:24px;padding:26px;width:min(86vw,340px);text-align:center;border:1px solid rgba(255,170,200,.35)}
+
+/* Angi chat stage1: glass night interface */
+#chatMain{font-family:Georgia,serif}
+.chathead{backdrop-filter:blur(18px);background:rgba(30,14,24,.55)!important;border-bottom:1px solid rgba(255,170,200,.25)}
+.chathead img{box-shadow:0 0 0 2px rgba(255,170,200,.7),0 0 18px rgba(255,120,170,.55)}
+.msg{backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(0,0,0,.28);animation:rise .35s ease}
+.msg.me{background:linear-gradient(135deg,rgba(214,90,140,.88),rgba(140,60,120,.88))!important;color:#fff!important}
+.msg.her{background:rgba(255,245,248,.92)!important}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.chatrow input,.composer input{backdrop-filter:blur(14px)}
+#lockBtn{font-size:20px}
+.heartdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#7ee2a0;box-shadow:0 0 10px #7ee2a0;animation:pulse 1.6s infinite;vertical-align:middle}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.65}}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img id="topAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="brand">Angi</div>
@@ -279,7 +292,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="pinPad" hidden><div style="font-size:40px">✿</div><b id="pinTitle">Enter PIN</b><div class="dots" id="pinDots">○○○○</div>
 <div class="keys" id="pinKeys"></div><button class="feel" id="pinAlt" hidden onclick="pinAltTap()"></button><button class="feel" onclick="pinCancel()">Cancel</button></div>
 <div id="chatMain" hidden><div id="wallLayer"></div>
-<div class="chathead"><button class="chatback" onclick="history.back()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="who"><b>Our chat ✿</b><small><span id="presenceLine">only two people ✿</span> · You: <span id="myStatusLine"></span></small></div><button class="chatback" onclick="toggleChatMenu()" aria-label="Menu">⋯</button></div>
+<div class="chathead"><button class="chatback" onclick="history.back()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="who"><b>Our chat ✿</b><small><span id="presenceLine">only two people ✿</span> · You: <span id="myStatusLine"></span></small></div><button class="chatback" id="lockBtn" onclick="instantLock()" aria-label="Lock">🔒</button><button class="chatback" onclick="toggleChatMenu()" aria-label="Menu">⋯</button></div>
 <div class="selectbar" id="selectBar" hidden><span id="selCount" style="flex:1">0 selected</span><button onclick="selectAllMine()">All mine</button><button class="danger" onclick="deleteSelected()">🗑 Delete</button><button onclick="clearMine()">Clear all mine</button><button onclick="toggleSelect()">✕</button></div><div class="replybar" id="pinnedBar" hidden>📌 <span id="pinnedText" style="flex:1"></span></div><div class="wallpanel" id="chatMenu" hidden><div style="display:flex;gap:6px;flex-wrap:wrap">
 <button class="feel" onclick="toggleStatus()">● Status</button>
 <button class="feel" onclick="toggleWallPanel()">🖼 Wallpaper</button>
@@ -309,7 +322,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Write something beautiful…" maxlength="2000" autocomplete="off"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v51</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v52</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -538,7 +551,7 @@ function applyPresence(state){const other=chatWho==='Zain'?'Angi':'Zain';const o
  const reallyOnline=o.last_active&&(Date.now()-new Date(o.last_active).getTime()<60000);
  const shown=o.status||'online';
  // secret hint: tiny ✿ after the status means really here, whatever the status says
- el.textContent=other+' · '+(STATUS_LABEL[shown]||shown)+(reallyOnline&&shown!=='online'?' ✿':'');}
+ el.innerHTML=(reallyOnline?'<span class="heartdot"></span> ':'')+other+' · '+(STATUS_LABEL[shown]||shown)+(reallyOnline&&shown!=='online'?' ✿':'');}
 
 
 async function reactMsg(id,emoji){closeActions();try{const d=await chatFetch('POST',{sender:chatWho,action:'react',id,emoji});refreshMsg(d.message);}catch(e){}}
@@ -595,6 +608,12 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTim
 let askResolve=null;
 function askBox(msg){return new Promise(res=>{askResolve=res;$('askText').textContent=msg;$('askBox').hidden=false;});}
 function askDone(v){$('askBox').hidden=true;const r=askResolve;askResolve=null;if(r)r(v);}
+
+
+function instantLock(){closeChatPage();toast('🔒 Locked');}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!$('chatMain').hidden&&localStorage.getItem('angi-pin-hash'))closeChatPage();});
+let shakeLast=0;
+window.addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity;if(!a)return;const m=Math.abs(a.x)+Math.abs(a.y)+Math.abs(a.z);if(m>38&&Date.now()-shakeLast>2000){shakeLast=Date.now();if(!$('chatMain').hidden)instantLock();}});
 
 const EMOJIS='😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 🤨 🧐 🤓 😎 🥸 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😠 😡 🤬 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🤭 🤫 🤥 😶 😐 😑 😬 🙄 😯 😦 😧 😮 😲 🥱 😴 🤤 😪 😵 🤐 🥴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 😈 👿 👹 👺 🤡 💩 👻 💀 ☠️ 👽 👾 🤖 🎃 😺 😸 😹 😻 😼 😽 🙀 😿 😾 ❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 ☮️ ✝️ ☪️ 🕉️ ☸️ ✡️ 🔯 🕎 ☯️ ☦️ 🛐 ⛎ ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ 🆔 ⚛️ 🉑 ☢️ ☣️ 📴 📳 🈶 🈚 🈸 🈺 🈷️ ✴️ 🆚 💮 🉐 ㊙️ ㊗️ 🈴 🈵 🈹 🈲 🅰️ 🅱️ 🆎 🆑 🅾️ 🆘 ❌ ⭕ 🛑 ⛔ 📛 🚫 💯 💢 ♨️ 🚷 🚯 🚳 🚱 🔞 📵 🚭 ❗ ❕ ❓ ❔ ‼️ ⁉️ 🔅 🔆 〽️ ⚠️ 🚸 🔱 ⚜️ 🔰 ♻️ ✅ 🈯 💹 ❇️ ✳️ ❎ 🌐 💠 Ⓜ️ 🌀 💤 🏧 🚾 ♿ 🅿️ 🈳 🈂️ 🛂 🛃 🛄 🛅 🚹 🚺 🚼 ⚧️ 🚻 🚮 🎦 📶 🈁 🔣 ℹ️ 🔤 🔡 🔠 🆖 🆗 🆙 🆒 🆕 🆓 0️⃣ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣ 🔟 🔢 #️⃣ *️⃣ ⏏️ ▶️ ⏸️ ⏯️ ⏹️ ⏺️ ⏭️ ⏮️ ⏩ ⏪ ⏫ ⏬ ◀️ 🔼 🔽 ➡️ ⬅️ ⬆️ ⬇️ ↗️ ↘️ ↙️ ↖️ ↕️ ↔️ ↪️ ↩️ ⤴️ ⤵️ 🔀 🔁 🔂 🔄 🔃 🎵 🎶 ➕ ➖ ➗ ✖️ ♾️ 💲 💱 ™️ ©️ ®️ 〰️ ➰ ➿ 🔚 🔙 🔛 🔝 🔜 ✔️ ☑️ 🔘 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪ 🟤 🔺 🔻 🔸 🔹 🔶 🔷 🔳 🔲 ▪️ ▫️ ◾ ◽ ◼️ ◻️ 🟥 🟧 🟨 🟩 🟦 🟪 ⬛ ⬜ 🟫 🔈 🔇 🔉 🔊 🔔 🔕 📣 📢 💬 💭 🗯️ ♠️ ♣️ ♥️ ♦️ 🃏 🎴 🀄 🕐 🕑 🕒 🕓 🕔 🕕 🕖 🕗 🕘 🕙 🕚 🕛 🕜 🕝 🕞 🕟 🕠 🕡 🕢 🕣 🕤 🕥 🕦 🕧 🌸 🌹 🌺 🌻 🌼 🌷 🌱 🌲 🌳 🌴 🌵 🌾 🌿 🍀 🍁 🍂 🍃 🌙 ⭐ 🌟 ✨ ⚡ ☀️ 🌤️ ⛅ 🌥️ ☁️ 🌦️ 🌧️ ⛈️ 🌩️ 🌨️ ❄️ ☃️ ⛄ 🌬️ 💨 🌪️ 🌫️ 🌈 ☂️ ☔ 💧 💦 🌊 🔥 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥬 🥒 🌶️ 🫑 🌽 🥕 🫒 🧄 🧅 🥔 🍠 🥐 🥯 🍞 🥖 🥨 🧀 🥚 🍳 🧈 🥞 🧇 🥓 🥩 🍗 🍖 🦴 🌭 🍔 🍟 🍕 🫓 🥪 🥙 🧆 🌮 🌯 🫔 🥗 🥘 🫕 🥫 🍝 🍜 🍲 🍛 🍣 🍱 🥟 🦪 🍤 🍙 🍚 🍘 🍥 🥠 🥮 🍢 🍡 🍧 🍨 🍦 🥧 🧁 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🍩 🍪 🌰 🥜 🍯 🥛 🍼 🫖 ☕ 🍵 🧃 🥤 🧋 🍶 🍺 🍻 🥂 🍷 🥃 🍸 🍹 🧉 🍾 🧊 🥄 🍴 🍽️ 🥣 🥡 🥢 🧂 🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐻‍❄️ 🐨 🐯 🦁 🐮 🐷 🐽 🐸 🐵 🙈 🙉 🙊 🐒 🐔 🐧 🐦 🐤 🐣 🐥 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🪱 🐛 🦋 🐌 🐞 🐜 🪰 🪲 🪳 🦟 🦗 🕷️ 🕸️ 🦂 🐢 🐍 🦎 🦖 🦕 🐙 🦑 🦐 🦞 🦀 🐡 🐠 🐟 🐬 🐳 🐋 🦈 🐊 🐅 🐆 🦓 🦍 🦧 🐘 🦛 🦏 🐪 🐫 🦒 🦘 🦬 🐃 🐂 🐄 🐎 🐖 🐏 🐑 🦙 🐐 🦌 🐕 🐩 🦮 🐕‍🦺 🐈 🐈‍⬛ 🪶 🐓 🦃 🦤 🦚 🦜 🦢 🦩 🕊️ 🐇 🦝 🦨 🦡 🦫 🦦 🦥 🐁 🐀 🐿️ 🦔 👣 🐾 🐉 🐲 🌵 🎄 🌲 🌳 🌴 🪵 🌱 🌿 ☘️ 🍀 🎍 🪴 🎋 🍃 🍂 🍁 🍄 🐚 🪨 🌾 💐 🌷 🌹 🥀 🌺 🌸 🌼 🌻 👋 🤚 🖐️ ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🫰 🤟 🤘 🤙 👈 👉 👆 🖕 👇 ☝️ 🫵 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 🫶 👐 🤲 🤝 🙏 ✍️ 💅 🤳 💪 🦾 🦿 🦵 🦶 👂 🦻 👃 🧠 🫀 🫁 🦷 🦴 👀 👁️ 👅 👄 🫦 👶 🧒 👦 👧 🧑 👱 👨 🧔 👩 🧓 👴 👵 🙍 🙎 🙅 🙆 💁 🙋 🧏 🙇 🤦 🤷 👮 🕵️ 💂 🥷 👷 🫅 🤴 👸 👳 👲 🧕 🤵 👰 🤰 🤱 👼 🎅 🤶 🦸 🦹 🧙 🧚 🧛 🧜 🧝 🧞 🧟 💆 💇 🚶 🧍 🧎 🏃 💃 🕺 🕴️ 👯 🧖 🧗 🤺 🏇 ⛷️ 🏂 🏌️ 🏄 🚣 🏊 ⛹️ 🏋️ 🚴 🚵 🤸 🤼 🤽 🤾 🤹 🧘 🛀 🛌 👭 👫 👬 💏 💑 👪 🗣️ 👤 👥 🫂 👣 🎒 🌂 ☂️ 🧵 🪡 🧶 🪢 👓 🕶️ 🥽 🥼 🦺 👔 👕 👖 🧣 🧤 🧥 🧦 👗 👘 🥻 🩱 🩲 🩳 👙 👚 🪭 👛 👜 👝 🛍️ 🎒 🩴 👞 👟 🥾 🥿 👠 👡 🩰 👢 🪮 👑 👒 🎩 🎓 🧢 🪖 ⛑️ 📿 💄 💍 💎 🔇 🔈 🔉 🔊 📢 📣 📯 🔔 🔕 🎼 🎵 🎶 🎙️ 🎚️ 🎛️ 🎤 🎧 📻 🎷 🪗 🎸 🎹 🎺 🎻 🪕 🥁 🪘 🪇 🪈 📱 📲 ☎️ 📞 📟 📠 🔋 🪫 🔌 💻 🖥️ 🖨️ ⌨️ 🖱️ 🖲️ 💽 💾 💿 📀 🧮 🎥 🎞️ 📽️ 🎬 📺 📷 📸 📹 📼 🔍 🔎 🕯️ 💡 🔦 🏮 🪔 📔 📕 📖 📗 📘 📙 📚 📓 📒 📃 📜 📄 📰 🗞️ 📑 🔖 🏷️ 💰 🪙 💴 💵 💶 💷 💸 💳 🧾 💹 ✉️ 📧 📨 📩 📤 📥 📦 📫 📪 📬 📭 📮 🗳️ ✏️ ✒️ 🖋️ 🖊️ 🖌️ 🖍️ 📝 💼 📁 📂 🗂️ 📅 📆 🗒️ 🗓️ 📇 📈 📉 📊 📋 📌 📍 📎 🖇️ 📏 📐 ✂️ 🗃️ 🗄️ 🗑️ 🔒 🔓 🔏 🔐 🔑 🗝️ 🔨 🪓 ⛏️ ⚒️ 🛠️ 🗡️ ⚔️ 🔫 🪃 🏹 🛡️ 🔧 🪛 🔩 ⚙️ 🗜️ ⚖️ 🦯 🔗 ⛓️ 🪝 🧰 🧲 🪜 ⚗️ 🧪 🧫 🧬 🔬 🔭 📡 💉 🩸 💊 🩹 🩺 🚪 🛗 🪞 🪟 🛏️ 🛋️ 🪑 🚽 🪠 🚿 🛁 🪤 🪒 🧴 🧷 🧹 🧺 🧻 🪣 🧼 🫧 🪥 🧽 🧯 🛒 🚬 ⚰️ 🪦 ⚱️ 🧿 🪬 🗿 🪧 🪪'.split(' ');
 $('emojiBar').innerHTML=[...new Set(EMOJIS)].map(e=>`<button onclick="addEmoji('${e}')">${e}</button>`).join('');
