@@ -140,6 +140,8 @@ body.dark #bottomNav{background:rgba(43,29,40,.92)}
 .emojibar button{border:0;background:transparent;font-size:21px;cursor:pointer;padding:3px}
 .iconbtn{border:1px solid var(--line)!important;background:#fff!important;color:inherit!important;padding:10px 13px!important}
 .iconbtn.rec{background:#c0392b!important;color:#fff!important}
+.typing{font-size:13px;color:var(--muted);padding:2px 6px;font-style:italic}
+.seenline{font-size:12px;color:var(--muted);text-align:right;padding:0 6px}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img src="/assets/icon-512.png" alt="Angi"><div class="brand">Angi</div>
@@ -307,14 +309,21 @@ function renderVerses(items){const box=document.getElementById('verseRows');if(!
 showVerse();
 
 showVerse();
+
+let lastMyId=0,typingSent=0;
+function handleState(state){if(!state)return;const other=chatWho==='Zain'?'Angi':'Zain';const o=state.find(x=>x.sender===other);
+ $('seenLine').textContent=(o&&lastMyId&&parseInt(o.last_seen)>=lastMyId)?'✓✓ Seen':'';
+ $('typingLine').textContent=(o&&o.typing_until&&new Date(o.typing_until)>new Date())?(other+' is typing…'):'';}
+async function markSeen(){if(chatLast)try{await chatFetch('POST',{sender:chatWho,action:'seen',seen:chatLast});}catch(e){}}
+
 let chatTimer=null,chatLast=0,chatWho=localStorage.getItem('angi-chat-who')||'';
 function setWho(w){chatWho=w;if(w)localStorage.setItem('angi-chat-who',w);else localStorage.removeItem('angi-chat-who');$('whoZain').classList.toggle('on',w==='Zain');$('whoAngi').classList.toggle('on',w==='Angi');$('chatWhoLabel').textContent=w||'';$('chatErr').textContent='';document.querySelectorAll('#chatMsgs .msg').forEach(d=>d.className='msg '+(d.dataset.sender===w?'me':'her'));}
 function changeWho(){clearInterval(chatTimer);$('chatMain').hidden=true;$('chatSetup').hidden=false;setWho('');}
 function toggleChat(){const b=$('chatBox');b.hidden=!b.hidden;$('chatArrow').textContent=b.hidden?'›':'‹';if(!b.hidden){setWho(chatWho);const c=localStorage.getItem('angi-chat-code');if(c)$('chatCode').value=c;if(c&&chatWho)enterChat();b.scrollIntoView({behavior:'smooth'});}else clearInterval(chatTimer);}
 async function chatFetch(method,body){const code=($('chatCode').value||localStorage.getItem('angi-chat-code')||'').trim().toLowerCase();const r=await fetch('/api/chat'+(method==='GET'?('?after='+chatLast):''),{method,headers:{'Content-Type':'application/json','x-angi-code':code},body:body?JSON.stringify(body):undefined});if(!r.ok)throw new Error(r.status);return r.json();}
-async function enterChat(){if(!chatWho){$('chatErr').textContent='Tap Zain or Angi first.';return;}try{const d=await chatFetch('GET');localStorage.setItem('angi-chat-code',$('chatCode').value.trim().toLowerCase());$('chatSetup').hidden=true;$('chatMain').hidden=false;$('chatErr').textContent='';d.messages.forEach(addMsg);clearInterval(chatTimer);chatTimer=setInterval(pollChat,4000);}catch(e){$('chatErr').textContent='Wrong code. Try again.';}}
-async function pollChat(){try{const d=await chatFetch('GET');d.messages.forEach(addMsg);}catch(e){}}
-function addMsg(m){if(m.id<=chatLast)return;chatLast=m.id;const div=document.createElement('div');div.dataset.sender=m.sender;div.className='msg '+(m.sender===chatWho?'me':'her');let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=esc(p.d);else if(p.t==='photo')inner='<img src="'+p.d+'">';else if(p.t==='voice')inner='<audio controls src="'+p.d+'"></audio>';}catch(e){}
+async function enterChat(){if(!chatWho){$('chatErr').textContent='Tap Zain or Angi first.';return;}try{const d=await chatFetch('GET');localStorage.setItem('angi-chat-code',$('chatCode').value.trim().toLowerCase());$('chatSetup').hidden=true;$('chatMain').hidden=false;$('chatErr').textContent='';d.messages.forEach(addMsg);handleState(d.state);markSeen();clearInterval(chatTimer);chatTimer=setInterval(pollChat,4000);}catch(e){$('chatErr').textContent='Wrong code. Try again.';}}
+async function pollChat(){try{const d=await chatFetch('GET');const had=d.messages.length;d.messages.forEach(addMsg);handleState(d.state);if(had)markSeen();}catch(e){}}
+function addMsg(m){if(m.id<=chatLast)return;chatLast=m.id;if(m.sender===chatWho)lastMyId=m.id;const div=document.createElement('div');div.dataset.sender=m.sender;div.className='msg '+(m.sender===chatWho?'me':'her');let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=esc(p.d);else if(p.t==='photo')inner='<img src="'+p.d+'">';else if(p.t==='voice')inner='<audio controls src="'+p.d+'"></audio>';}catch(e){}
  div.innerHTML=inner+'<small>'+esc(m.sender)+' · '+new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small>';$('chatMsgs').appendChild(div);$('chatMsgs').scrollTop=1e9;}
 async function sendChat(){if(!chatWho){changeWho();return;}const v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';try{await postChat({t:'text',d:v});}catch(e){$('chatInput').value=v;}}
 
@@ -332,6 +341,7 @@ async function toggleVoice(){const btn=$('voiceBtn');
  recorder.start();btn.classList.add('rec');btn.textContent='⏹';}catch(e){alert('Microphone permission needed for voice.');}}
 
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='chatInput')sendChat();});
+document.addEventListener('input',e=>{if(e.target.id==='chatInput'&&Date.now()-typingSent>3000){typingSent=Date.now();chatFetch('POST',{sender:chatWho,action:'typing'}).catch(()=>{});}});
 
 loadWeather();await load();renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
 

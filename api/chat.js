@@ -22,10 +22,17 @@ module.exports=async(req,res)=>{
   if(req.method==='GET'){
    const after=parseInt((req.query&&req.query.after)||'0',10)||0;
    const d=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[after]);
-   return res.json({messages:d.rows});
+   const st=await sql(url,'SELECT sender,last_seen,typing_until FROM angi_chat_state',[]);
+   return res.json({messages:d.rows,state:st.rows});
   }
   if(req.method==='POST'){
-   const {sender,body}=req.body||{};
+   const {sender,body,action,seen}=req.body||{};
+   if(action==='seen'||action==='typing'){
+    if(!['Zain','Angi'].includes(sender))return res.status(400).json({error:'bad'});
+    if(action==='seen')await sql(url,'INSERT INTO angi_chat_state(sender,last_seen) VALUES($1,$2) ON CONFLICT(sender) DO UPDATE SET last_seen=GREATEST(angi_chat_state.last_seen,$2)',[sender,parseInt(seen,10)||0]);
+    else await sql(url,"INSERT INTO angi_chat_state(sender,typing_until) VALUES($1,now()+interval '6 seconds') ON CONFLICT(sender) DO UPDATE SET typing_until=now()+interval '6 seconds'",[sender]);
+    return res.json({ok:true});
+   }
    if(!['Zain','Angi'].includes(sender)||!body||String(body).length>900000)return res.status(400).json({error:'bad message'});
    const d=await sql(url,'INSERT INTO angi_chat(sender,body) VALUES($1,$2) RETURNING id,sender,body,created_at',[sender,String(body)]);
    return res.json({message:d.rows[0]});
