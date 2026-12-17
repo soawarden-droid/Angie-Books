@@ -111,6 +111,9 @@ body.dark #bottomNav{background:rgba(43,29,40,.92)}
 .dailyverse .va{font-size:22px;line-height:1.9;margin:8px 0 4px}
 .dailyverse .vt{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;line-height:1.6}
 .dailyverse .vs{font-size:12px;color:var(--muted);margin-top:6px}
+.vmean{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:15px;line-height:1.7;text-align:left}
+.vrow{border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:12px 0;background:rgba(255,255,255,.55)}
+.vrow .va{font-size:20px;line-height:1.9;text-align:center}.vrow .vt{font-family:'Playfair Display',serif;font-style:italic;text-align:center}.vrow .vs{text-align:center;color:var(--muted);font-size:12px}.vdate{font-size:12px;color:var(--muted);letter-spacing:.1em}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img src="/assets/icon-512.png" alt="Angi"><div class="brand">Angi</div>
@@ -145,6 +148,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <section id="libSec"><div class="sechead"><div><h2 id="libTitle">The Library</h2><p id="libSub">Every book, newest first.</p></div></div>
 <div class="rows" id="libRows"></div><div class="empty" id="empty" hidden>Nothing here yet.</div></section>
 
+<section id="versesSec"><div class="sechead"><div><h2>Daily verses</h2><p>Every verse stays here. Nothing is lost.</p></div></div><div id="verseRows"></div></section>
 <footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿</footer>
 </main>
 <nav id="bottomNav">
@@ -247,7 +251,8 @@ function renderContinue(){const r=JSON.parse(localStorage.getItem('angi-reading'
 const _show=show;show=function(it){_show(it);markRead(it);const w=(it.body||[]).join(' ').split(/\s+/).length;$('rTime').textContent=Math.max(1,Math.round(w/180))+' min read';};
 window.addEventListener('popstate',()=>{if($('reader').style.display==='block')hideReader();});
 async function refreshAll(){const b=$('refreshBtn');if(b.disabled)return;b.disabled=true;b.textContent='↻ …';try{
-async function showVerse(){const el=document.getElementById('dailyVerse');const days=Math.floor(Date.now()/864e5);const n=(days%6236)+1;try{const d=await(await fetch(`https://api.alquran.cloud/v1/ayah/${n}/editions/quran-uthmani,en.sahih`)).json();const ar=d.data[0],en=d.data[1];el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">${ar.text}</div><div class="vt">“${en.text}”</div><div class="vs">Qur'an ${ar.surah.number}:${ar.numberInSurah} · ${ar.surah.englishName}</div>`;}catch(_){el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div><div class="vt">“Indeed, with hardship comes ease.”</div><div class="vs">Qur'an 94:6</div>`;}}
+async function showVerse(){const el=document.getElementById('dailyVerse');try{const d=await(await fetch('data/verses.json?t='+Date.now())).json();const v=d.items[0];el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean"><b>Deep meaning, in simple words</b><br>${v.meaning}</div>`;renderVerses(d.items);}catch(_){}}
+function renderVerses(items){const box=document.getElementById('verseRows');if(!box)return;box.innerHTML=items.map(v=>`<div class="vrow"><div class="vdate">${v.date}</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean">${v.meaning}</div></div>`).join('');}
 showVerse();
 
 showVerse();loadWeather();await load();renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
