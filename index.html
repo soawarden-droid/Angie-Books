@@ -114,6 +114,8 @@ body.dark #bottomNav{background:rgba(43,29,40,.92)}
 .vmean{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:15px;line-height:1.7;text-align:left}
 .vrow{border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:12px 0;background:rgba(255,255,255,.55)}
 .vrow .va{font-size:20px;line-height:1.9;text-align:center}.vrow .vt{font-family:'Playfair Display',serif;font-style:italic;text-align:center}.vrow .vs{text-align:center;color:var(--muted);font-size:12px}.vdate{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.door{width:100%;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.6);border-radius:20px;padding:18px 20px;font-size:17px;font-weight:700;color:inherit;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.door small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:3px}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img src="/assets/icon-512.png" alt="Angi"><div class="brand">Angi</div>
@@ -145,10 +147,10 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <section><div class="sechead"><div><h2>The four roads</h2><p>Choose a road. Each one grows every day.</p></div></div>
 <div class="grid" id="roads"></div></section>
 
-<section id="libSec"><div class="sechead"><div><h2 id="libTitle">The Library</h2><p id="libSub">Every book, newest first.</p></div></div>
-<div class="rows" id="libRows"></div><div class="empty" id="empty" hidden>Nothing here yet.</div></section>
+<section id="libSec"><button class="door" id="libDoor" onclick="toggleDoor('lib')"><span>📚 The Library<small id="libSub">Every book, newest first. Tap to open.</small></span><span id="libArrow">›</span></button><div class="sechead" id="libHead" hidden><div><h2 id="libTitle">The Library</h2></div></div>
+<div class="rows" id="libRows" hidden></div><div class="empty" id="empty" hidden>Nothing here yet.</div></section>
 
-<section id="versesSec"><div class="sechead"><div><h2>Daily verses</h2><p>Every verse stays here. Nothing is lost.</p></div></div><div id="verseRows"></div></section>
+<section id="versesSec"><button class="door" onclick="toggleDoor('verse')"><span>✿ Daily verses<small>Every verse stays here. Nothing is lost. Tap to open.</small></span><span id="verseArrow">›</span></button><div id="verseRows" hidden></div></section>
 <footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿</footer>
 </main>
 <nav id="bottomNav">
@@ -189,7 +191,7 @@ function renderRoads(){
  $('roads').innerHTML=roads.map(([c,sub])=>{const n=library.filter(i=>i.category===c).length;
  return `<div class="tile" onclick="setFilter('${c}')"><img src="/assets/section-${c.toLowerCase()}.jpg" alt=""><div class="shade"><h3>${c}</h3><span>${sub} · ${n} books</span></div></div>`}).join('');
 }
-function setFilter(f){if($('reader').style.display==='block')closeReader();filter=f;document.querySelectorAll('#nav button,#bottomNav button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+function setFilter(f){if(f!=='today'){const r=$('libRows');if(r.hidden)toggleDoor('lib');}else closeDoors();if($('reader').style.display==='block')closeReader();filter=f;document.querySelectorAll('#nav button,#bottomNav button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
  $('todaySec').style.display=(f==='today')?'':'none';
  $('libTitle').textContent=f==='today'?'The Library':f==='all'?'The Library':f==='saved'?'Saved books':f;
  $('libSub').textContent=f==='saved'?'Your saved books, kept on this phone.':'Every book, newest first.';
@@ -249,7 +251,11 @@ function renderContinue(){const r=JSON.parse(localStorage.getItem('angi-reading'
  $('contSec').hidden=!items.length;
  $('contRows').innerHTML=items.map(it=>`<div class="row" onclick="openBook(${library.indexOf(it)})"><div><h3>${esc(it.title)}</h3><p>${esc(it.category)} · continue</p></div><span class="go">Continue →</span></div>`).join('');}
 const _show=show;show=function(it){_show(it);markRead(it);const w=(it.body||[]).join(' ').split(/\s+/).length;$('rTime').textContent=Math.max(1,Math.round(w/180))+' min read';};
-window.addEventListener('popstate',()=>{if($('reader').style.display==='block')hideReader();});
+
+function toggleDoor(which){const rows=$(which==='lib'?'libRows':'verseRows');const arrow=$(which==='lib'?'libArrow':'verseArrow');const open=rows.hidden;rows.hidden=!open;if(which==='lib')$('libHead').hidden=!open;arrow.textContent=open?'‹':'›';if(open){history.pushState({door:which},'','#'+which);rows.scrollIntoView({behavior:'smooth',block:'start'});}}
+function closeDoors(){$('libRows').hidden=true;$('libHead').hidden=true;$('verseRows').hidden=true;$('libArrow').textContent='›';$('verseArrow').textContent='›';}
+
+window.addEventListener('popstate',()=>{if($('reader').style.display==='block')hideReader();else closeDoors();});
 async function refreshAll(){const b=$('refreshBtn');if(b.disabled)return;b.disabled=true;b.textContent='↻ …';try{
 async function showVerse(){const el=document.getElementById('dailyVerse');try{const d=await(await fetch('data/verses.json?t='+Date.now())).json();const v=d.items[0];el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean"><b>Deep meaning, in simple words</b><br>${v.meaning}</div>`;renderVerses(d.items);}catch(_){}}
 function renderVerses(items){const box=document.getElementById('verseRows');if(!box)return;box.innerHTML=items.map(v=>`<div class="vrow"><div class="vdate">${v.date}</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean">${v.meaning}</div></div>`).join('');}
