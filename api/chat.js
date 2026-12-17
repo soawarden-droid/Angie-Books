@@ -23,10 +23,18 @@ module.exports=async(req,res)=>{
    const after=parseInt((req.query&&req.query.after)||'0',10)||0;
    const d=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[after]);
    const st=await sql(url,'SELECT sender,last_seen,typing_until FROM angi_chat_state',[]);
-   return res.json({messages:d.rows,state:st.rows});
+   const del=await sql(url,'SELECT id FROM angi_chat_deleted',[]);return res.json({messages:d.rows,state:st.rows,deleted:del.rows.map(r=>String(r.id))});
   }
   if(req.method==='POST'){
    const {sender,body,action,seen}=req.body||{};
+   if(action==='delete'){
+    const mid=parseInt(req.body.id,10);
+    const own=await sql(url,'SELECT id FROM angi_chat WHERE id=$1 AND sender=$2',[mid,sender]);
+    if(!own.rows.length)return res.status(403).json({error:'not yours'});
+    await sql(url,'DELETE FROM angi_chat WHERE id=$1',[mid]);
+    await sql(url,'INSERT INTO angi_chat_deleted(id) VALUES($1) ON CONFLICT DO NOTHING',[mid]);
+    return res.json({ok:true});
+   }
    if(action==='seen'||action==='typing'){
     if(!['Zain','Angi'].includes(sender))return res.status(400).json({error:'bad'});
     if(action==='seen')await sql(url,'INSERT INTO angi_chat_state(sender,last_seen) VALUES($1,$2) ON CONFLICT(sender) DO UPDATE SET last_seen=GREATEST(angi_chat_state.last_seen,$2)',[sender,parseInt(seen,10)||0]);
