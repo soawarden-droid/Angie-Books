@@ -303,7 +303,7 @@ function toggleDoor(which){const rows=$(which==='lib'?'libRows':'verseRows');con
 function closeDoors(){$('libRows').hidden=true;$('libHead').hidden=true;$('verseRows').hidden=true;$('libArrow').textContent='›';$('verseArrow').textContent='›';}
 
 window.addEventListener('popstate',()=>{if($('reader').style.display==='block')hideReader();else closeDoors();});
-async function refreshAll(){const b=$('refreshBtn');if(b.disabled)return;b.disabled=true;b.textContent='↻ …';try{
+async function refreshAll(){const b=$('refreshBtn');if(b.disabled)return;b.disabled=true;b.textContent='↻ …';try{showVerse();loadWeather();await load();renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
 async function showVerse(){const el=document.getElementById('dailyVerse');try{const d=await(await fetch('data/verses.json?t='+Date.now())).json();const v=d.items[0];el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean"><b>Deep meaning, in simple words</b><br>${v.meaning}</div>`;renderVerses(d.items);}catch(_){}}
 function renderVerses(items){const box=document.getElementById('verseRows');if(!box)return;box.innerHTML=items.map(v=>`<div class="vrow"><div class="vdate">${v.date}</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean">${v.meaning}</div></div>`).join('');}
 showVerse();
@@ -343,7 +343,6 @@ async function toggleVoice(){const btn=$('voiceBtn');
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='chatInput')sendChat();});
 document.addEventListener('input',e=>{if(e.target.id==='chatInput'&&Date.now()-typingSent>3000){typingSent=Date.now();chatFetch('POST',{sender:chatWho,action:'typing'}).catch(()=>{});}});
 
-loadWeather();await load();renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
 
 const SYM={clearsky:['☀️','Sunny'],fair:['🌤️','Mostly sunny'],partlycloudy:['⛅','Partly cloudy'],cloudy:['☁️','Cloudy'],fog:['🌫️','Foggy'],lightrain:['🌦️','Light rain'],rain:['🌧️','Rainy'],heavyrain:['🌧️','Heavy rain'],lightsnow:['🌨️','Light snow'],snow:['❄️','Snowy'],heavysnow:['❄️','Heavy snow'],sleet:['🌨️','Sleet'],rainshowers:['🌦️','Rain showers'],snowshowers:['🌨️','Snow showers'],thunder:['⛈️','Thunderstorm']};
 function symInfo(code){const k=(code||'').replace(/_(day|night|polartwilight)$/,'');for(const key in SYM)if(k.includes(key))return SYM[key];return['🌤️','—'];}
