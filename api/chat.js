@@ -22,8 +22,8 @@ module.exports=async(req,res)=>{
   if(req.method==='GET'){
    const after=parseInt((req.query&&req.query.after)||'0',10)||0;
    const d=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[after]);
-   const st=await sql(url,'SELECT sender,last_seen,typing_until,avatar,status,last_active FROM angi_chat_state',[]);
-   const del=await sql(url,'SELECT id FROM angi_chat_deleted',[]);return res.json({messages:d.rows,state:st.rows,deleted:del.rows.map(r=>String(r.id))});
+   const st=await sql(url,'SELECT sender,last_seen,typing_until,avatar,status,last_active FROM angi_chat_state',[]);const pinRow=st.rows.find(r=>r.sender==='__pin__');
+   const del=await sql(url,'SELECT id FROM angi_chat_deleted',[]);return res.json({messages:d.rows,state:st.rows.filter(r=>r.sender!=='__pin__'),pinned:pinRow?String(pinRow.last_seen):null,deleted:del.rows.map(r=>String(r.id))});
   }
   if(req.method==='POST'){
    const {sender,body,action,seen}=req.body||{};
@@ -32,6 +32,12 @@ module.exports=async(req,res)=>{
     const d=await sql(url,'UPDATE angi_chat SET body=$1 WHERE id=$2 AND sender=$3 RETURNING id,sender,body,created_at',[String(body).slice(0,900000),mid,sender]);
     if(!d.rows.length)return res.status(403).json({error:'not yours'});
     return res.json({message:d.rows[0]});
+   }
+   if(action==='pin'){
+    const mid=parseInt(req.body.id,10);
+    await sql(url,"INSERT INTO angi_chat_state(sender,status) VALUES('__pin__',NULL) ON CONFLICT(sender) DO NOTHING",[]);
+    await sql(url,'UPDATE angi_chat_state SET last_seen=$1 WHERE sender=$2',[mid,'__pin__']);
+    return res.json({ok:true});
    }
    if(action==='react'){
     const mid=parseInt(req.body.id,10);const emoji=String(req.body.emoji||'').slice(0,8);
