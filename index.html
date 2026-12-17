@@ -225,13 +225,13 @@ body.dark .chatpage,body.dark #chatMain{background:linear-gradient(180deg,rgba(3
 #chatMain{background:transparent!important}
 .chatpage{background:transparent!important}
 .reactline{font-size:15px;margin-top:4px}
-#pinPad{position:fixed;inset:0;z-index:99;background:linear-gradient(180deg,#2b1622,#160a12);color:#ffeef5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#pinPad{position:fixed;inset:0;z-index:999;background:linear-gradient(180deg,#2b1622,#160a12);color:#ffeef5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 #pinPad .dots{font-size:30px;letter-spacing:14px}
 #pinPad .keys{display:grid;grid-template-columns:repeat(3,74px);gap:12px}
 #pinPad .keys button{height:74px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:26px}
 #pinPad .keys button:active{background:rgba(255,160,190,.45)}
-#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:120;background:#2b1622;color:#ffeef5;border:1px solid rgba(255,170,200,.4);padding:12px 20px;border-radius:999px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:88vw;text-align:center}
-#askBox{position:fixed;inset:0;z-index:121;background:rgba(10,4,8,.72);display:flex;align-items:center;justify-content:center}
+#toast{position:fixed;z-index:1001;left:50%;bottom:110px;transform:translateX(-50%);background:#2b1622;color:#ffeef5;border:1px solid rgba(255,170,200,.4);padding:12px 20px;border-radius:999px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:88vw;text-align:center}
+#askBox{position:fixed;inset:0;z-index:1000;background:rgba(10,4,8,.72);display:flex;align-items:center;justify-content:center}
 #askBox .card{background:#24121d;color:#ffeef5;border-radius:24px;padding:26px;width:min(86vw,340px);text-align:center;border:1px solid rgba(255,170,200,.35)}
 </style></head><body>
 <div id="progress"></div>
@@ -309,7 +309,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Write something beautiful…" maxlength="2000" autocomplete="off"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><small style="opacity:.55">Angi v48</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><small style="opacity:.55">Angi v49</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
