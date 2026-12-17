@@ -27,6 +27,12 @@ module.exports=async(req,res)=>{
   }
   if(req.method==='POST'){
    const {sender,body,action,seen}=req.body||{};
+   if(action==='edit'){
+    const mid=parseInt(req.body.id,10);
+    const d=await sql(url,'UPDATE angi_chat SET body=$1 WHERE id=$2 AND sender=$3 RETURNING id,sender,body,created_at',[String(body).slice(0,900000),mid,sender]);
+    if(!d.rows.length)return res.status(403).json({error:'not yours'});
+    return res.json({message:d.rows[0]});
+   }
    if(action==='delete'){
     const mid=parseInt(req.body.id,10);
     const own=await sql(url,'SELECT id FROM angi_chat WHERE id=$1 AND sender=$2',[mid,sender]);
