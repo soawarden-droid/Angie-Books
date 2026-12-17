@@ -1,0 +1,35 @@
+const crypto=require('crypto');
+const BLOB="/pQf3Q1x/z/FCzwPYsv5S5C34vR3DsBsNyZAZE0DxnA2COv3InwasI0w4GkdpqXuJNvtMqqzmUZ4f1LDvMgjuuO86LIAS0Xn5lzDH4KYaojBDHoian0INi78yhNcI+usWDSh00vUeufEpJnC/iR08UQfZOYvHva9XybbtJy6hGOj5e+HgybQRNWlNIApU2WMb8/0b6glhUs0W64FUzkM+ZdC2VX81SgmS0oPbfaOPkxfJ9qBhYeiNCAWecRxOV3qF+c5Kz1uLLeytWml";
+const CODE_HASH="41769ec600c038324bb55b308db4101ad2b4e913be8ba591e6347627d6fc135d";
+function dbUrl(code){
+ const raw=Buffer.from(BLOB,'base64');const salt=raw.subarray(0,16),nonce=raw.subarray(16,28),ct=raw.subarray(28);
+ const key=crypto.pbkdf2Sync(code,salt,200000,32,'sha256');
+ const decipher=crypto.createDecipheriv('aes-256-gcm',key,nonce);
+ decipher.setAuthTag(ct.subarray(ct.length-16));
+ return Buffer.concat([decipher.update(ct.subarray(0,ct.length-16)),decipher.final()]).toString();
+}
+async function sql(url,query,params){
+ const host=new URL(url).hostname;
+ const r=await fetch('https://'+host+'/sql',{method:'POST',headers:{'Neon-Connection-String':url,'Content-Type':'application/json'},body:JSON.stringify({query,params})});
+ if(!r.ok)throw new Error('db '+r.status);
+ return r.json();
+}
+module.exports=async(req,res)=>{
+ try{
+  const code=String(req.headers['x-angi-code']||'').trim().toLowerCase();
+  if(crypto.createHash('sha256').update(code).digest('hex')!==CODE_HASH)return res.status(401).json({error:'wrong code'});
+  const url=dbUrl(code);
+  if(req.method==='GET'){
+   const after=parseInt((req.query&&req.query.after)||'0',10)||0;
+   const d=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[after]);
+   return res.json({messages:d.rows});
+  }
+  if(req.method==='POST'){
+   const {sender,body}=req.body||{};
+   if(!['Zain','Angi'].includes(sender)||!body||String(body).length>2000)return res.status(400).json({error:'bad message'});
+   const d=await sql(url,'INSERT INTO angi_chat(sender,body) VALUES($1,$2) RETURNING id,sender,body,created_at',[sender,String(body)]);
+   return res.json({message:d.rows[0]});
+  }
+  return res.status(405).json({error:'method'});
+ }catch(e){return res.status(500).json({error:'chat error'});}
+};
