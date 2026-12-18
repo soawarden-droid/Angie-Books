@@ -264,13 +264,14 @@ body.dark .chatpage,body.dark #chatMain{background:linear-gradient(180deg,rgba(3
 .quote{border-radius:16px!important}
 .savegal{display:block;margin-top:6px;border:none;border-radius:999px;padding:7px 14px;background:linear-gradient(135deg,#e06a9a,#9a4a8a);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
 
-#photoViewer{position:fixed;inset:0;z-index:2000;background:rgba(8,4,10,.94);backdrop-filter:blur(18px);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px}
-#photoViewer img{max-width:100%;max-height:76dvh;border-radius:26px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
-.pvbar{display:flex;gap:10px;margin-top:18px}
-.pvbar button{border:none;border-radius:999px;padding:13px 22px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;backdrop-filter:blur(12px);cursor:pointer}
+#photoViewer{position:fixed;inset:0;z-index:2000;background:#050308;display:none;align-items:center;justify-content:center;padding:0}
+#photoViewer img{width:100%;height:100dvh;object-fit:contain;display:block}
+.pvbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(24,12,20,.62);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);box-shadow:0 16px 44px rgba(0,0,0,.45)}
+.pvbar button{border:none;border-radius:999px;padding:11px 18px;background:transparent;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
 .pvbar .primary{background:linear-gradient(135deg,#e06a9a,#9a4a8a)}
-.msg.photo img{cursor:pointer}
-.msg.photo{padding:4px!important;background:rgba(20,8,16,.55)!important;backdrop-filter:blur(10px)}.msg.photo img{border-radius:22px!important;display:block;max-width:100%}.msg.photo small{padding:4px 8px 2px}
+.msg.photo{padding:0!important;background:transparent!important;border:none!important;box-shadow:0 10px 28px rgba(0,0,0,.32)!important;position:relative;overflow:hidden;border-radius:22px!important;backdrop-filter:none}
+.msg.photo img{cursor:pointer;border-radius:22px!important;display:block;width:100%;max-width:100%}
+.msg.photo small{position:absolute;right:9px;bottom:9px;margin:0;padding:3px 9px;border-radius:999px;background:rgba(8,4,10,.52);color:#fff;backdrop-filter:blur(8px);opacity:1}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img id="topAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="brand">Angi</div>
@@ -348,7 +349,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Write something beautiful…" maxlength="2000" autocomplete="off"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v63</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v64</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -679,10 +680,10 @@ loadWeather();
 
 load();setTimeout(renderContinue,800);setInterval(load,5*60*1000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(r=>{r.update();setInterval(()=>r.update(),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update();});});
-function saveToGallery(btn){const img=btn.parentElement.querySelector('img');if(!img)return;const a=document.createElement('a');a.href=img.src;a.download='angi-photo-'+Date.now()+'.jpg';document.body.appendChild(a);a.click();a.remove();}
+function angiFileName(){const d=new Date(),z=n=>String(n).padStart(2,'0');return 'Angi-'+d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.jpg';}
 let pvData='';
 function openViewer(d){pvData=d;document.getElementById('pvImg').src=d;document.getElementById('photoViewer').style.display='flex';}
 function closeViewer(){document.getElementById('photoViewer').style.display='none';}
-function saveViewer(){const a=document.createElement('a');a.href=pvData;a.download='angi-photo-'+Date.now()+'.jpg';document.body.appendChild(a);a.click();a.remove();toast('Saved to gallery ✿');}
-async function shareViewer(){try{const r=await fetch(pvData);const b=await r.blob();const f=new File([b],'angi-photo.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else saveViewer();}catch(e){}}
+function saveViewer(){const a=document.createElement('a');a.href=pvData;a.download=angiFileName();document.body.appendChild(a);a.click();a.remove();}
+async function shareViewer(){try{const r=await fetch(pvData);const b=await r.blob();const f=new File([b],angiFileName(),{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else saveViewer();}catch(e){}}
 </script></body></html>
