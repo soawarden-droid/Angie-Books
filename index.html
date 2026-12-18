@@ -249,6 +249,19 @@ body.dark .chatpage,body.dark #chatMain{background:linear-gradient(180deg,rgba(3
 .actionbar{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;z-index:1002;background:rgba(28,14,22,.82);backdrop-filter:blur(18px);border:1px solid rgba(255,170,200,.28);border-radius:999px;padding:5px;display:flex;flex-wrap:nowrap;gap:2px;justify-content:center;box-shadow:0 12px 32px rgba(0,0,0,.45);max-width:94vw;overflow-x:auto}
 .actionbar button{background:transparent;color:#ffeef5;border:none;border-radius:999px;padding:7px 10px;font-size:13px;white-space:nowrap}
 .actionbar button.danger{background:rgba(220,60,80,.85)}
+
+/* Angi million-dollar polish */
+.msg{border-radius:26px!important;padding:11px 16px 8px!important;max-width:78%!important;line-height:1.45}
+.msg.me{border-bottom-right-radius:8px!important;margin-left:auto}
+.msg.her{border-bottom-left-radius:8px!important}
+.msg small{opacity:.72;font-size:11px}
+.chathead{border-radius:0 0 26px 26px;margin:0 8px}
+.chathead .chatback{border-radius:50%!important;width:42px;height:42px}
+#chatMsgs{gap:7px!important;padding:14px 12px 90px!important}
+.composer,.chatrow{border-radius:999px!important}
+#chatInput{border-radius:999px!important;padding:13px 18px!important}
+#sendBtn{border-radius:999px!important;padding:12px 20px!important;background:linear-gradient(135deg,#e06a9a,#9a4a8a)!important;color:#fff!important;border:none!important;font-weight:700}
+.quote{border-radius:16px!important}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img id="topAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="brand">Angi</div>
@@ -326,7 +339,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Write something beautiful…" maxlength="2000" autocomplete="off"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v57</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v58</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
