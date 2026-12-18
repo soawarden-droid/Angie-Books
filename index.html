@@ -327,6 +327,20 @@ body.dark .chatpage,body.dark #chatMain{background:linear-gradient(180deg,rgba(3
 .artboard canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #toast .retry{margin-left:10px;border:none;border-radius:999px;padding:7px 14px;background:linear-gradient(135deg,#e06a9a,#9a4a8a);color:#fff;font-weight:700;cursor:pointer}
 #handSendBtn:disabled{opacity:.55}
+/* --- v67: mood aura --- */
+#auraLayer{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.auraGlow{position:absolute;width:130%;height:62%;border-radius:50%;filter:blur(64px);opacity:0;transition:background-color 1.6s ease,opacity 1.6s ease}
+#auraHer{top:-24%;right:-38%}
+#auraMe{bottom:-24%;left:-38%}
+#chatAvatar{transition:box-shadow 1.6s ease}
+.mooddot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin:0 2px;box-shadow:0 0 8px currentColor}
+.moodtitle{font-size:14px;color:#ffd7e8;padding:2px 4px 8px}
+.moodgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}
+.moodorb{background:none;border:none;color:#ffeef5;font-family:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 0;cursor:pointer}
+.moodorb i{width:44px;height:44px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.28);transition:transform .25s ease,box-shadow .25s ease}
+.moodorb small{color:#e5b9cb;font-size:11px}
+.moodorb.on i{border-color:#fff;transform:scale(1.12)}
+.moodnote{font-size:12.5px;color:#e5b9cb;padding:10px 4px 2px;text-align:center}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img id="topAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="brand">Angi</div>
@@ -372,12 +386,14 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="toast" hidden></div><div id="askBox" hidden><div class="card"><div style="font-size:34px">✿</div><p id="askText"></p><div style="display:flex;gap:8px;justify-content:center"><button class="feel" onclick="askDone(false)">Cancel</button><button class="feel" onclick="askDone(true)">Yes</button></div></div></div>
 <div id="pinPad" hidden><div style="font-size:40px">✿</div><b id="pinTitle">Enter PIN</b><div class="dots" id="pinDots">○○○○</div>
 <div class="keys" id="pinKeys"></div><button class="feel" id="pinAlt" hidden onclick="pinAltTap()"></button><button class="feel" onclick="pinCancel()">Cancel</button></div>
-<div id="chatMain" hidden><div id="wallLayer"></div>
+<div id="chatMain" hidden><div id="wallLayer"></div><div id="auraLayer"><div class="auraGlow" id="auraHer"></div><div class="auraGlow" id="auraMe"></div></div>
 <div class="chathead"><button class="chatback" onclick="chatBack()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="who"><b>Our chat ✿</b><small><span id="presenceLine">only two people ✿</span></small></div><button class="chatback" id="lockBtn" onclick="instantLock()" aria-label="Lock">🔒</button><button class="chatback" onclick="toggleChatMenu()" aria-label="Menu">⋯</button></div>
-<div class="selectbar" id="selectBar" hidden><span id="selCount" style="flex:1">0 selected</span><button onclick="selectAllMine()">All mine</button><button class="danger" onclick="deleteSelected()">🗑 Delete</button><button onclick="clearMine()">Clear all mine</button><button onclick="toggleSelect()">✕</button></div><div class="replybar" id="pinnedBar" hidden>📌 <span id="pinnedText" style="flex:1"></span></div><div class="wallpanel" id="chatMenu" hidden><div style="display:flex;gap:6px;flex-wrap:wrap"><div style="width:100%;font-size:13px;color:#e5b9cb;padding:2px 4px 6px">You: <span id="myStatusLine"></span></div>
+<div class="selectbar" id="selectBar" hidden><span id="selCount" style="flex:1">0 selected</span><button onclick="selectAllMine()">All mine</button><button class="danger" onclick="deleteSelected()">🗑 Delete</button><button onclick="clearMine()">Clear all mine</button><button onclick="toggleSelect()">✕</button></div><div class="replybar" id="pinnedBar" hidden>📌 <span id="pinnedText" style="flex:1"></span></div><div class="wallpanel" id="chatMenu" hidden><div style="display:flex;gap:6px;flex-wrap:wrap"><div style="width:100%;font-size:13px;color:#e5b9cb;padding:2px 4px 2px">You: <span id="myStatusLine"></span></div>
+<div style="width:100%;font-size:13px;color:#e5b9cb;padding:0 4px 6px">🌈 Aura — You: <span id="myMoodLine">none</span> · <span id="herMoodName">Angi</span>: <span id="herMoodLine">none</span></div>
 <button class="feel" onclick="openDraw()">🎨 Draw together</button>
 <button class="feel" onclick="openHand()">✍️ Handwriting</button>
 <button class="feel" onclick="toggleStatus()">● Status</button>
+<button class="feel" onclick="toggleMood()">🌈 Mood aura</button>
 <button class="feel" onclick="toggleWallPanel()">🖼 Wallpaper</button>
 <button class="feel" onclick="toggleSelect()">Select messages</button>
 <button class="feel" onclick="document.getElementById('avatarPick').click()">📷 My profile picture</button>
@@ -394,6 +410,10 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <button class="feel" onclick="setStatus('busy')">🔴 Busy</button>
 <button class="feel" onclick="setStatus('working')">💼 Working</button>
 </div></div>
+<div class="wallpanel" id="moodPanel" hidden>
+<div class="moodtitle">How is your heart now? ✿</div>
+<div class="moodgrid" id="moodGrid"></div>
+<div class="moodnote" id="moodNote"></div></div>
 <div class="wallpanel" id="wallPanel" hidden>
 <label>☀️ Brightness <input type="range" id="wallBright" min="40" max="140" value="100" oninput="wallAdjust()"></label>
 <label>🌫️ Blur <input type="range" id="wallBlur" min="0" max="18" value="0" oninput="wallAdjust()"></label>
@@ -406,7 +426,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v66</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v67</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -552,7 +572,7 @@ function changeWho(){document.body.classList.remove('chat-open');document.body.s
 
 // v65: every open/close starts clean — no panel, menu or overlay from before may show
 function resetChatUI(){
- ['chatMenu','statusPanel','wallPanel','galleryPanel','selectBar','emojiBar','replyBar','pinnedBar'].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
+ ['chatMenu','statusPanel','moodPanel','wallPanel','galleryPanel','selectBar','emojiBar','replyBar','pinnedBar'].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
  closeActions();closeViewer();
  const pp=$('pinPad');if(pp)pp.hidden=true;if(pinResolve){const r=pinResolve;pinResolve=null;r(null);}
  const ab=$('askBox');if(ab)ab.hidden=true;if(askResolve){const r=askResolve;askResolve=null;r(false);}
@@ -584,12 +604,12 @@ async function enterChat(){if(!chatWho){$('chatErr').textContent='Tap Zain or An
  $('chatSetup').hidden=true;resetChatUI();$('chatMain').hidden=false;document.body.style.overflow='hidden';document.body.classList.add('chat-open');askNotify();const _b=$('chatBadge');if(_b)_b.hidden=true;if(!(history.state&&history.state.chat))history.pushState({chat:1},'','#chat');$('chatErr').textContent='';
  $('chatMsgs').innerHTML='';msgStore={};chatLast=0;lastMyId=0;
  (d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(addMsg);
- handleState(d.state);applyAvatars(d.state);applyPresence(d.state);applyPinned(d.pinned);showMyStatus();heartbeat();applyWallpaper();applyDeleted(d.deleted);scrollChatBottom();markSeen();clearInterval(chatTimer);chatTimer=setInterval(pollChat,3500);}catch(e){$('chatErr').textContent='Could not open ('+e.message+'). Check internet, tap Zain, try again.';}}
+ handleState(d.state);applyAvatars(d.state);applyMoods(d.moods);applyPresence(d.state);applyPinned(d.pinned);showMyStatus();heartbeat();applyWallpaper();loadMyMood();applyMoods(d.moods);applyAura();applyDeleted(d.deleted);scrollChatBottom();markSeen();clearInterval(chatTimer);chatTimer=setInterval(pollChat,3500);}catch(e){$('chatErr').textContent='Could not open ('+e.message+'). Check internet, tap Zain, try again.';}}
 let pollFails=0;
 async function pollChat(){try{const d=await chatFetch('GET',null,'after='+chatLast+'&meta=1');pollFails=0;const had=(d.messages||[]).length;
  (d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(addMsg);
  (d.meta||[]).forEach(m=>{if(msgStore[m.id])addMsg(m);});
- handleState(d.state);applyAvatars(d.state);applyPresence(d.state);applyPinned(d.pinned);applyDeleted(d.deleted);if(had)markSeen();
+ handleState(d.state);applyAvatars(d.state);applyMoods(d.moods);applyPresence(d.state);applyPinned(d.pinned);applyDeleted(d.deleted);if(had)markSeen();
  }catch(e){pollFails++;if(pollFails===3)toast('Connection weak — new messages will arrive when internet returns.');}}
 function normalizeMsg(m){try{const p=JSON.parse(m.body);if((p.t==='photo'||p.t==='voice')&&!p.d&&msgStore[m.id]){const op=JSON.parse(msgStore[m.id].body);if(op.d){p.d=op.d;m.body=JSON.stringify(p);}}}catch(e){}return m;}
 function scrollChatBottom(){const box=$('chatMsgs');if(!box)return;requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight;});setTimeout(()=>{box.scrollTop=box.scrollHeight;},80);}
@@ -682,8 +702,55 @@ function applyPresence(state){const other=chatWho==='Zain'?'Angi':'Zain';const o
  const reallyOnline=o.last_active&&(Date.now()-new Date(o.last_active).getTime()<60000);
  const shown=o.status||'online';
  // secret hint: tiny ✿ after the status means really here, whatever the status says
- el.innerHTML=(reallyOnline?'<span class="heartdot"></span> ':'')+other+' · '+(STATUS_LABEL[shown]||shown)+(reallyOnline&&shown!=='online'?' ✿':'');}
+ el.innerHTML=(reallyOnline?'<span class="heartdot"></span> ':'')+other+' · '+(STATUS_LABEL[shown]||shown)+(reallyOnline&&shown!=='online'?' ✿':'')+(herMood&&herMood!=='none'&&MOODS[herMood]?' · <span class="mooddot" style="background:'+MOODS[herMood].c+';color:'+MOODS[herMood].c+'"></span>'+MOODS[herMood].label:'');}
 
+
+
+// --- v67: mood aura (feature 7) — each picks a colour, both phones glow ---
+const MOODS={
+ rose:{label:'Rose',word:'love',c:'#ff5f8f'},
+ violet:{label:'Violet',word:'dream',c:'#9a6bff'},
+ blue:{label:'Blue',word:'calm',c:'#4aa8ff'},
+ green:{label:'Green',word:'peace',c:'#3fd68f'},
+ amber:{label:'Amber',word:'happy',c:'#ffb347'},
+ grey:{label:'Grey',word:'tired',c:'#9aa3ad'},
+ none:{label:'None',word:'off',c:'transparent'}};
+let myMood='none',herMood='none',moodSetAt=0;
+function moodKey(){return 'angi-mood-'+chatWho;}
+function loadMyMood(){const m=localStorage.getItem(moodKey());myMood=MOODS[m]?m:'none';}
+function otherWho(){return chatWho==='Zain'?'Angi':'Zain';}
+function buildMoodGrid(){const g=$('moodGrid');if(!g||g.children.length)return;
+ g.innerHTML=Object.keys(MOODS).map(k=>{const m=MOODS[k];
+  const orb=k==='none'
+   ?'background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)'
+   :'background:radial-gradient(circle at 35% 32%,#ffffffcc,'+m.c+' 46%,'+m.c+'55 78%,transparent);box-shadow:0 0 22px '+m.c+'88';
+  return '<button class="moodorb" data-mood="'+k+'" onclick="setMood(\''+k+'\')"><i style="'+orb+'"></i>'+m.label+'<small>'+m.word+'</small></button>';}).join('');}
+function toggleMood(){buildMoodGrid();applyAura();const p=$('moodPanel');p.hidden=!p.hidden;if(!p.hidden)$('statusPanel').hidden=true;}
+function moodLabel(m){return MOODS[m]&&m!=='none'?MOODS[m].label+' · '+MOODS[m].word:'none';}
+function applyAura(){
+ const me=$('auraMe'),her=$('auraHer');
+ if(me){if(myMood!=='none'&&MOODS[myMood]){me.style.backgroundColor=MOODS[myMood].c;me.style.opacity='0.34';}else me.style.opacity='0';}
+ if(her){if(herMood!=='none'&&MOODS[herMood]){her.style.backgroundColor=MOODS[herMood].c;her.style.opacity='0.34';}else her.style.opacity='0';}
+ const av=$('chatAvatar');
+ if(av)av.style.boxShadow=(herMood!=='none'&&MOODS[herMood])?'0 0 0 2px '+MOODS[herMood].c+',0 0 18px '+MOODS[herMood].c:'';
+ const ml=$('myMoodLine');if(ml)ml.textContent=moodLabel(myMood);
+ const hl=$('herMoodLine');if(hl)hl.textContent=moodLabel(herMood);
+ const hn=$('herMoodName');if(hn)hn.textContent=otherWho();
+ const note=$('moodNote');if(note)note.textContent='You: '+moodLabel(myMood)+'  ✿  '+otherWho()+': '+moodLabel(herMood);
+ document.querySelectorAll('#moodGrid .moodorb').forEach(b=>b.classList.toggle('on',b.dataset.mood===myMood));
+}
+function applyMoods(moods){if(!moods)return;const other=otherWho();
+ if(moods[other]&&MOODS[moods[other]]&&moods[other]!==herMood){herMood=moods[other];applyAura();}
+ // server is truth for my mood too (other phone), but never fight a just-tapped local change
+ if(moods[chatWho]&&MOODS[moods[chatWho]]&&moods[chatWho]!==myMood&&Date.now()-moodSetAt>10000){
+  myMood=moods[chatWho];localStorage.setItem(moodKey(),myMood);applyAura();}}
+async function saveMood(m){try{await chatFetch('POST',{sender:chatWho,action:'mood',mood:m});}
+ catch(e){toast('Aura did not save. Check internet.','Retry',()=>saveMood(m));}}
+function setMood(m){if(!MOODS[m])return;myMood=m;moodSetAt=Date.now();
+ localStorage.setItem(moodKey(),m);applyAura();
+ $('moodPanel').hidden=true;$('chatMenu').hidden=true;
+ toast(m==='none'?'🌈 Your aura is off.':'🌈 Your aura: '+MOODS[m].label+' — '+otherWho()+' will see it glow.');
+ saveMood(m);}
 
 async function reactMsg(id,emoji){closeActions();try{const d=await chatFetch('POST',{sender:chatWho,action:'react',id,emoji});refreshMsg(d.message);}catch(e){}}
 function reactHtml(p){if(!p.react)return'';const vals=Object.values(p.react);return vals.length?'<div class="reactline">'+vals.map(esc).join(' ')+'</div>':'';}

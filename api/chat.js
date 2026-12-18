@@ -36,9 +36,11 @@ module.exports=async(req,res)=>{
     :await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[after]);
    if(after===0)d.rows.reverse();
    const st=await sql(url,'SELECT sender,last_seen,typing_until,avatar,status,last_active FROM angi_chat_state',[]);const pinRow=st.rows.find(r=>r.sender==='__pin__');
+   const MOODS=['rose','violet','blue','green','amber','grey','none'];const moods={};
+   for(const r of st.rows){if(String(r.sender).startsWith('__mood__')){const who=String(r.sender).slice(8);if(['Zain','Angi'].includes(who)&&MOODS.includes(r.status))moods[who]=r.status;}}
    const del=await sql(url,'SELECT id FROM angi_chat_deleted',[]);let meta=null;
    if(req.query&&req.query.meta){const md=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT 200',[]);meta=md.rows.reverse().map(stripHeavy);}
-   return res.json({messages:d.rows,meta,state:st.rows.filter(r=>r.sender!=='__pin__'),pinned:pinRow?String(pinRow.last_seen):null,deleted:del.rows.map(r=>String(r.id))});
+   return res.json({messages:d.rows,meta,state:st.rows.filter(r=>!String(r.sender).startsWith('__')),moods,pinned:pinRow?String(pinRow.last_seen):null,deleted:del.rows.map(r=>String(r.id))});
   }
   if(req.method==='POST'){
    const {sender,body,action,seen}=req.body||{};
@@ -83,6 +85,12 @@ module.exports=async(req,res)=>{
     const st=['online','offline','sleeping','busy','working'].includes(req.body.status)?req.body.status:'online';
     await sql(url,'INSERT INTO angi_chat_state(sender,status,last_active) VALUES($1,$2,now()) ON CONFLICT(sender) DO UPDATE SET status=$2,last_active=now()',[sender,st]);
     return res.json({ok:true});
+   }
+   if(action==='mood'){
+    const mood=String(req.body.mood||'');
+    if(!['rose','violet','blue','green','amber','grey','none'].includes(mood))return res.status(400).json({error:'bad mood'});
+    await sql(url,'INSERT INTO angi_chat_state(sender,status) VALUES($1,$2) ON CONFLICT(sender) DO UPDATE SET status=$2',['__mood__'+sender,mood]);
+    return res.json({ok:true,mood});
    }
    if(action==='avatar'){
     const av=String(req.body.avatar||'');if(av.length>300000)return res.status(400).json({error:'too big'});
