@@ -342,6 +342,27 @@ body.dark .chatpage,body.dark #chatMain{background:linear-gradient(180deg,rgba(3
 .moodorb small{color:#e5b9cb;font-size:11px}
 .moodorb.on i{border-color:#fff;transform:scale(1.12)}
 .moodnote{font-size:12.5px;color:#e5b9cb;padding:10px 4px 2px;text-align:center}
+
+/* --- v69: chat must ALWAYS fit the visible screen (Zain screenshot: header
+   clipped at top, composer pushed off bottom, "chat area gone / crashed").
+   Root: #chatMain{position:fixed;inset:0;height:100dvh} — on Android Chrome
+   100dvh can exceed the VISUAL viewport (URL bar / keyboard / nav), and with
+   top:0 the extra height pushes the composer below the screen; the visual
+   viewport offset then clips the header. Fix: size to the visual viewport
+   via --vvh/--vvt (JS, visualViewport API), svh fallback (never taller than
+   the smallest visible viewport), message list is the ONLY flexible part. */
+#chatMain{top:var(--vvt,0px)!important;bottom:auto!important;height:100vh;height:100svh;height:var(--vvh,100svh);max-height:100dvh}
+body.chat-open{background:#180d14}
+.chathead{flex:0 0 auto!important}
+.chathead .who{min-width:0}
+.chathead .who small{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+#chatMsgs{flex:1 1 0!important;min-height:0!important;padding-bottom:18px!important;overscroll-behavior:contain}
+.chatfoot{flex:0 0 auto!important}
+#chatMain .wallpanel,#chatMain .selectbar,#chatMain .replybar{flex:0 1 auto;min-height:0;max-height:42dvh;overflow-y:auto}
+/* aura without GPU-expensive blur filter (two 145% blurred layers + backdrop
+   blurs can crash low-end Android renderers): radial gradient glow instead */
+.auraGlow{filter:none!important;will-change:auto}
+#drawPage,#handPage{top:var(--vvt,0px);bottom:auto;height:100vh;height:100svh;height:var(--vvh,100svh)}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img id="topAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="brand">Angi</div>
@@ -427,7 +448,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v68</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v69</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -602,7 +623,7 @@ async function chatFetch(method,body,qs){const code=($('chatCode').value||localS
  return await r.json();}catch(e){if(e&&e.name==='AbortError')throw new Error('internet too slow');throw e;}finally{if(to)clearTimeout(to);}}
 async function enterChat(){if(!chatWho){$('chatErr').textContent='Tap Zain or Angi first.';return;}try{const d=await chatFetch('GET',null,'after=0');localStorage.setItem('angi-chat-code',$('chatCode').value.replace(/[^a-zA-Z0-9-]/g,'').toLowerCase());
  if(pendingPinReset){pendingPinReset=false;localStorage.removeItem('angi-pin-hash');toast('PIN lock removed. Set a new PIN in ⋯ menu if you want.');}
- $('chatSetup').hidden=true;resetChatUI();$('chatMain').hidden=false;document.body.style.overflow='hidden';document.body.classList.add('chat-open');askNotify();const _b=$('chatBadge');if(_b)_b.hidden=true;if(!(history.state&&history.state.chat))history.pushState({chat:1},'','#chat');$('chatErr').textContent='';
+ $('chatSetup').hidden=true;resetChatUI();angiFitViewport();$('chatMain').hidden=false;document.body.style.overflow='hidden';document.body.classList.add('chat-open');askNotify();const _b=$('chatBadge');if(_b)_b.hidden=true;if(!(history.state&&history.state.chat))history.pushState({chat:1},'','#chat');$('chatErr').textContent='';
  $('chatMsgs').innerHTML='';msgStore={};chatLast=0;lastMyId=0;
  (d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(addMsg);
  handleState(d.state);applyAvatars(d.state);applyMoods(d.moods);applyPresence(d.state);applyPinned(d.pinned);showMyStatus();heartbeat();applyWallpaper();loadMyMood();applyMoods(d.moods);applyAura();applyDeleted(d.deleted);scrollChatBottom();markSeen();clearInterval(chatTimer);chatTimer=setInterval(pollChat,3500);}catch(e){$('chatErr').textContent='Could not open ('+e.message+'). Check internet, tap Zain, try again.';}}
@@ -627,7 +648,7 @@ async function sendChat(){if(!chatWho){changeWho();return;}const v=$('chatInput'
 
 
 function toggleEmoji(){const b=$('emojiBar');b.hidden=!b.hidden;if(!b.hidden)$('chatInput').blur();}
-function closeChatPage(){resetChatUI();document.body.classList.remove('chat-open');$('chatMain').hidden=true;const b=$('chatBox');b.hidden=true;$('chatArrow').textContent='›';clearInterval(chatTimer);chatTimer=null;document.body.style.overflow='';if(window.__angiUpdatePending){window.__angiUpdatePending=false;location.reload();}}
+function closeChatPage(){resetChatUI();document.body.classList.remove('chat-open');$('chatMain').hidden=true;const b=$('chatBox');b.hidden=true;$('chatArrow').textContent='›';clearInterval(chatTimer);chatTimer=null;document.body.style.overflow='';if(window.__angiUpdatePending){window.__angiUpdatePending=false;angiUpdateReload();}}
 async function unsend(id,el){if(!(await askBox('Unsend this message? It will disappear for both.')))return;try{await chatFetch('POST',{sender:chatWho,action:'delete',id});el.remove();}catch(e){toast('Could not unsend.');}}
 function applyDeleted(ids){if(!ids)return;ids.forEach(id=>{const el=document.querySelector('#chatMsgs .msg[data-id="'+id+'"]');if(el)el.remove();});}
 
@@ -647,8 +668,17 @@ function refreshMsg(m){m=normalizeMsg(m);msgStore[m.id]=m;const el=document.quer
  el.innerHTML=inner+'<small>'+esc(m.sender)+' · '+new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small>';}
 
 
-// auto-update: new version takes over and reloads once
-if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;if(!$('drawPage').hidden||!$('handPage').hidden){window.__angiUpdatePending=true;return;}reloaded=true;location.reload();});}
+// auto-update: new version takes over, but NEVER reload-loop and never yank
+// the page mid-chat (v68 crash report). One guarded reload per minute max,
+// and only when chat/draw/hand are closed; otherwise reload on chat close.
+function angiReloadAllowed(){try{const last=parseInt(sessionStorage.getItem('angi-update-reload')||'0');if(Date.now()-last<60000)return false;sessionStorage.setItem('angi-update-reload',String(Date.now()));return true;}catch(e){return true;}}
+function angiUpdateReload(){if(angiReloadAllowed())location.reload();}
+if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;if(!$('chatMain').hidden||!$('drawPage').hidden||!$('handPage').hidden){window.__angiUpdatePending=true;return;}reloaded=true;angiUpdateReload();});}
+// v69: fit chat to the VISUAL viewport (Android URL bar / keyboard / nav bar)
+function angiFitViewport(){try{const vv=window.visualViewport;const h=vv?vv.height:window.innerHeight;const t=vv?(vv.offsetTop||0):0;if(h>0){document.documentElement.style.setProperty('--vvh',Math.round(h)+'px');document.documentElement.style.setProperty('--vvt',Math.round(t)+'px');}}catch(e){}}
+angiFitViewport();
+if(window.visualViewport){visualViewport.addEventListener('resize',angiFitViewport);visualViewport.addEventListener('scroll',angiFitViewport);}
+window.addEventListener('resize',angiFitViewport);window.addEventListener('orientationchange',()=>setTimeout(angiFitViewport,120));
 // notifications + unread badge (works while Angi is open or in background tab)
 let notifyLast=parseInt(localStorage.getItem('angi-notify-last')||'0');
 async function checkNotify(){const code=localStorage.getItem('angi-chat-code');const who=localStorage.getItem('angi-chat-who');if(!code||!who)return;
@@ -730,8 +760,9 @@ function toggleMood(){buildMoodGrid();applyAura();const p=$('moodPanel');p.hidde
 function moodLabel(m){return MOODS[m]&&m!=='none'?MOODS[m].label+' · '+MOODS[m].word:'none';}
 function applyAura(){
  const me=$('auraMe'),her=$('auraHer');
- if(me){if(myMood!=='none'&&MOODS[myMood]){me.style.backgroundColor=MOODS[myMood].c;me.style.opacity='0.55';}else me.style.opacity='0';}
- if(her){if(herMood!=='none'&&MOODS[herMood]){her.style.backgroundColor=MOODS[herMood].c;her.style.opacity='0.55';}else her.style.opacity='0';}
+ const glow=c=>'radial-gradient(closest-side,'+c+' 0%,'+c+'99 42%,transparent 74%)';
+ if(me){if(myMood!=='none'&&MOODS[myMood]){me.style.background=glow(MOODS[myMood].c);me.style.opacity='0.6';}else me.style.opacity='0';}
+ if(her){if(herMood!=='none'&&MOODS[herMood]){her.style.background=glow(MOODS[herMood].c);her.style.opacity='0.6';}else her.style.opacity='0';}
  const av=$('chatAvatar');
  if(av)av.style.boxShadow=(herMood!=='none'&&MOODS[herMood])?'0 0 0 2px '+MOODS[herMood].c+',0 0 18px '+MOODS[herMood].c:'';
  const ml=$('myMoodLine');if(ml)ml.textContent=moodLabel(myMood);
@@ -898,7 +929,7 @@ function openDraw(){$('chatMenu').hidden=true;$('drawPage').hidden=false;
  drawStrokes=[];drawSeen=new Set();drawLastId=0;drawClearSeen=0;drawFails=0;setDrawLive(true);redrawDraw();pollDraw();
  clearInterval(drawTimer);drawTimer=setInterval(pollDraw,700);}
 function closeDraw(){$('drawPage').hidden=true;clearInterval(drawTimer);drawTimer=null;flushDraw(true);
- if(window.__angiUpdatePending){window.__angiUpdatePending=false;setTimeout(()=>location.reload(),60);}}
+ if(window.__angiUpdatePending){window.__angiUpdatePending=false;setTimeout(angiUpdateReload,60);}}
 async function pollDraw(){try{const d=await chatFetch('GET',null,'draw=1&drawAfter='+drawLastId);drawFails=0;setDrawLive(true);
  const clearId=parseInt(d.clearId||'0')||0;
  if(clearId>drawClearSeen){drawClearSeen=clearId;if(clearId>drawLastId&&drawStrokes.length){drawStrokes=[];redrawDraw();}}
@@ -953,7 +984,7 @@ function openHand(){$('chatMenu').hidden=true;$('handPage').hidden=false;handStr
   '<span class="sep"></span><button class="artbtn wide" data-act="undo">↩ Undo</button><button class="artbtn wide" data-act="clear">Clear</button>');
  redrawHand();}
 function closeHand(){$('handPage').hidden=true;handCurrent=null;
- if(window.__angiUpdatePending){window.__angiUpdatePending=false;setTimeout(()=>location.reload(),60);}}
+ if(window.__angiUpdatePending){window.__angiUpdatePending=false;setTimeout(angiUpdateReload,60);}}
 function handUndo(){handStrokes.pop();redrawHand();}
 let handSending=false;
 async function sendHand(){if(handSending)return;if(!handStrokes.length){toast('Write something first ✿');return;}
