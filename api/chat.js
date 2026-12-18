@@ -19,16 +19,17 @@ async function ensureDraw(url){if(drawReady)return;await sql(url,'CREATE TABLE I
 function stripHeavy(row){try{const p=JSON.parse(row.body);if((p.t==='photo'||p.t==='voice')&&p.d){delete p.d;return{...row,body:JSON.stringify(p)};}}catch(e){}return row;}
 module.exports=async(req,res)=>{
  try{
+  res.setHeader('Cache-Control','no-store');
   const code=String(req.headers['x-angi-code']||'').trim().toLowerCase();
   if(crypto.createHash('sha256').update(code).digest('hex')!==CODE_HASH)return res.status(401).json({error:'wrong code'});
   const url=dbUrl(code);
   if(req.method==='GET'){
    if(req.query&&req.query.draw){await ensureDraw(url);
     const da=parseInt(req.query.drawAfter||'0',10)||0;
-    const clr=await sql(url,"SELECT COALESCE(MAX(id),0) AS id FROM angi_draw WHERE stroke LIKE '%\"clear\":true%'",[]);
+    const clr=await sql(url,'SELECT COALESCE(MAX(id),0) AS id FROM angi_draw WHERE stroke=$1',['{"clear":true}']);
     const from=Math.max(da,parseInt(clr.rows[0].id)||0);
     const dr=await sql(url,'SELECT id,sender,stroke FROM angi_draw WHERE id>$1 ORDER BY id ASC LIMIT 1000',[from]);
-    return res.json({draw:dr.rows});}
+    return res.json({draw:dr.rows,clearId:parseInt(clr.rows[0].id)||0});}
    const after=parseInt((req.query&&req.query.after)||'0',10)||0;
    const d=after===0
     ?await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT 200',[])
@@ -56,9 +57,10 @@ module.exports=async(req,res)=>{
     const d=await sql(url,'INSERT INTO angi_draw(sender,stroke) VALUES($1,$2) RETURNING id',[sender,JSON.stringify(clean)]);
     return res.json({ok:true,id:d.rows[0].id});
    }
+   if(action&&!['Zain','Angi'].includes(sender))return res.status(400).json({error:'bad sender'});
    if(action==='edit'){
     const mid=parseInt(req.body.id,10);
-    const d=await sql(url,'UPDATE angi_chat SET body=$1 WHERE id=$2 AND sender=$3 RETURNING id,sender,body,created_at',[String(body).slice(0,900000),mid,sender]);
+    const d=await sql(url,'UPDATE angi_chat SET body=$1 WHERE id=$2 AND sender=$3 RETURNING id,sender,body,created_at',[String(body).slice(0,1500000),mid,sender]);
     if(!d.rows.length)return res.status(403).json({error:'not yours'});
     return res.json({message:d.rows[0]});
    }
@@ -117,10 +119,10 @@ module.exports=async(req,res)=>{
     else await sql(url,"INSERT INTO angi_chat_state(sender,typing_until) VALUES($1,now()+interval '6 seconds') ON CONFLICT(sender) DO UPDATE SET typing_until=now()+interval '6 seconds'",[sender]);
     return res.json({ok:true});
    }
-   if(!['Zain','Angi'].includes(sender)||!body||String(body).length>900000)return res.status(400).json({error:'bad message'});
+   if(!['Zain','Angi'].includes(sender)||!body||String(body).length>1500000)return res.status(400).json({error:'bad message'});
    const d=await sql(url,'INSERT INTO angi_chat(sender,body) VALUES($1,$2) RETURNING id,sender,body,created_at',[sender,String(body)]);
    return res.json({message:d.rows[0]});
   }
   return res.status(405).json({error:'method'});
- }catch(e){return res.status(500).json({error:'chat error'});}
+ }catch(e){console.error('angi chat error',e&&e.message);return res.status(500).json({error:'chat error'});}
 };
