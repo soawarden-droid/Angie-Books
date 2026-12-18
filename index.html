@@ -272,6 +272,48 @@ body.dark .chatpage,body.dark #chatMain{background:linear-gradient(180deg,rgba(3
 .msg.photo{padding:0!important;background:transparent!important;border:none!important;box-shadow:0 10px 28px rgba(0,0,0,.32)!important;position:relative;overflow:hidden;border-radius:22px!important;backdrop-filter:none}
 .msg.photo img{cursor:pointer;border-radius:22px!important;display:block;width:100%;max-width:100%}
 .msg.photo small{position:absolute;right:9px;bottom:9px;margin:0;padding:3px 9px;border-radius:999px;background:rgba(8,4,10,.52);color:#fff;backdrop-filter:blur(8px);opacity:1}
+
+/* --- v65: dark glass chat for BOTH phones + draw together + handwriting --- */
+#chatMain{background:linear-gradient(180deg,#2b1622,#180d14)!important;color:#ffeef5!important}
+.chathead{color:#ffeef5}.chathead small{color:#e5b9cb!important}
+.chatback{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,170,200,.30)!important;color:#ffd7e8!important}
+.msg.me{background:linear-gradient(135deg,rgba(214,90,140,.94),rgba(140,60,120,.94))!important;color:#fff!important}
+.msg.her{background:rgba(43,26,40,.88)!important;color:#ffeef5!important;border:1px solid rgba(255,170,200,.22)!important}
+.msg small{color:inherit}
+.msg .quote{background:rgba(255,170,200,.16)!important;color:#ffeef5}
+.chatfoot{background:rgba(24,12,20,.72)!important;border-top:1px solid rgba(255,170,200,.22)!important;backdrop-filter:blur(16px)}
+#typingLine,#seenLine{color:#e5b9cb!important}
+#chatInput{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,170,200,.28)!important;color:#fff!important}
+#chatInput::placeholder{color:rgba(255,215,232,.55)}
+.composerrow .iconbtn{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,170,200,.28)!important;color:#ffd7e8!important}
+.composerrow .iconbtn.rec{background:#c0392b!important;color:#fff!important}
+#chatMain .feel{background:rgba(255,255,255,.10);border:1px solid rgba(255,170,200,.30);color:#ffeef5}
+#chatMain .feel.on{background:var(--rose);color:#fff}
+.wallpanel,.selectbar,.replybar{background:rgba(24,12,20,.66);backdrop-filter:blur(14px);color:#ffeef5;border-bottom:1px solid rgba(255,170,200,.20)}
+.replybar{color:#e5b9cb}.selectbar button{border-color:rgba(255,170,200,.35);color:#ffeef5}
+.msg.photo .reactline{position:absolute;left:9px;bottom:9px;margin:0;padding:3px 9px;border-radius:999px;background:rgba(8,4,10,.52);color:#fff;backdrop-filter:blur(8px)}
+.reactline{color:#ffd7e8}
+#drawPage,#handPage{position:fixed;inset:0;z-index:1600;background:linear-gradient(180deg,#24121e,#140a11);color:#ffeef5;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+#drawPage[hidden],#handPage[hidden]{display:none!important}
+.arthead{display:flex;align-items:center;gap:10px;padding:2px 2px 10px}
+.arthead b{font-size:17px;flex:1}
+.arthead small{display:block;font-size:12px;color:#e5b9cb;font-weight:400}
+.artbtn{border:1px solid rgba(255,170,200,.32);background:rgba(255,255,255,.10);color:#ffeef5;border-radius:999px;width:40px;height:40px;font-size:17px;flex:0 0 auto}
+.artbtn.wide{width:auto;padding:0 16px;font-weight:700;font-size:14px}
+.artbtn.primary{background:linear-gradient(135deg,#e06a9a,#9a4a8a);border:none;color:#fff}
+.artwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.artboard{position:relative;width:min(100%,calc((100dvh - 215px)*0.75));aspect-ratio:3/4;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,170,200,.25)}
+#drawBoard{background:radial-gradient(120% 90% at 50% 0%,#3a1d30,#21101c 70%)}
+#handBoard{background:linear-gradient(180deg,#fffaf2,#fdf1e3)}
+.artboard canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.arttools{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;padding-top:12px}
+.swatch{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.35);padding:0;flex:0 0 auto}
+.swatch.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,170,200,.65),0 6px 16px rgba(0,0,0,.4)}
+.brush{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,170,200,.35);background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;padding:0;flex:0 0 auto}
+.brush i{display:block;border-radius:50%;background:#ffd7e8}
+.brush.on{background:rgba(255,170,200,.30);border-color:#fff}
+.arttools .sep{width:1px;height:26px;background:rgba(255,170,200,.30)}
+.livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7ee2a0;box-shadow:0 0 9px #7ee2a0;animation:pulse 1.6s infinite;vertical-align:middle}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img id="topAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="brand">Angi</div>
@@ -318,8 +360,10 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="pinPad" hidden><div style="font-size:40px">✿</div><b id="pinTitle">Enter PIN</b><div class="dots" id="pinDots">○○○○</div>
 <div class="keys" id="pinKeys"></div><button class="feel" id="pinAlt" hidden onclick="pinAltTap()"></button><button class="feel" onclick="pinCancel()">Cancel</button></div>
 <div id="chatMain" hidden><div id="wallLayer"></div>
-<div class="chathead"><button class="chatback" onclick="history.back()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="who"><b>Our chat ✿</b><small><span id="presenceLine">only two people ✿</span> · You: <span id="myStatusLine"></span></small></div><button class="chatback" id="lockBtn" onclick="instantLock()" aria-label="Lock">🔒</button><button class="chatback" onclick="toggleChatMenu()" aria-label="Menu">⋯</button></div>
+<div class="chathead"><button class="chatback" onclick="chatBack()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="who"><b>Our chat ✿</b><small><span id="presenceLine">only two people ✿</span> · You: <span id="myStatusLine"></span></small></div><button class="chatback" id="lockBtn" onclick="instantLock()" aria-label="Lock">🔒</button><button class="chatback" onclick="toggleChatMenu()" aria-label="Menu">⋯</button></div>
 <div class="selectbar" id="selectBar" hidden><span id="selCount" style="flex:1">0 selected</span><button onclick="selectAllMine()">All mine</button><button class="danger" onclick="deleteSelected()">🗑 Delete</button><button onclick="clearMine()">Clear all mine</button><button onclick="toggleSelect()">✕</button></div><div class="replybar" id="pinnedBar" hidden>📌 <span id="pinnedText" style="flex:1"></span></div><div class="wallpanel" id="chatMenu" hidden><div style="display:flex;gap:6px;flex-wrap:wrap">
+<button class="feel" onclick="openDraw()">🎨 Draw together</button>
+<button class="feel" onclick="openHand()">✍️ Handwriting</button>
 <button class="feel" onclick="toggleStatus()">● Status</button>
 <button class="feel" onclick="toggleWallPanel()">🖼 Wallpaper</button>
 <button class="feel" onclick="toggleSelect()">Select messages</button>
@@ -349,13 +393,20 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Write something beautiful…" maxlength="2000" autocomplete="off"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v64</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v65</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
 <button data-f="Novel">Novel</button><button data-f="Science">Science</button>
 <button data-f="Medical">Medical</button><button data-f="Improvement">Life</button>
 <button data-f="saved">Saved ♡</button></nav>
+
+<div id="drawPage" hidden><div class="arthead"><button class="artbtn" onclick="closeDraw()" aria-label="Close">✕</button><b>Draw together ✿<small><span class="livedot"></span> live — you both see every stroke</small></b><button class="artbtn wide" onclick="clearDraw()">Clear</button></div>
+<div class="artwrap"><div class="artboard" id="drawBoard"><canvas id="drawCanvas"></canvas></div></div>
+<div class="arttools" id="drawTools"></div></div>
+<div id="handPage" hidden><div class="arthead"><button class="artbtn" onclick="closeHand()" aria-label="Close">✕</button><b>Handwriting ✿<small>write with your finger, send as a note</small></b><button class="artbtn wide primary" onclick="sendHand()">Send ✿</button></div>
+<div class="artwrap"><div class="artboard" id="handBoard"><canvas id="handCanvas"></canvas></div></div>
+<div class="arttools" id="handTools"></div></div>
 <div id="photoViewer" onclick="if(event.target===this)closeViewer()"><img id="pvImg" alt=""><div class="pvbar"><button class="primary" onclick="saveViewer()">⬇ Save to gallery</button><button onclick="shareViewer()">Share</button><button onclick="closeViewer()">Close</button></div></div>
 <div class="installbar" id="installBar"><img src="/assets/icon-512.png" alt=""><div><b>Install Angi</b><span id="installText">Add Angi to your home screen, like a real app.</span></div><button class="act" id="installBtn">Install</button><button class="x" onclick="dismissInstall()">✕</button></div>
 
@@ -483,19 +534,34 @@ function handleState(state){if(!state)return;const other=chatWho==='Zain'?'Angi'
 async function markSeen(){if(chatLast)try{await chatFetch('POST',{sender:chatWho,action:'seen',seen:chatLast});}catch(e){}}
 
 let chatTimer=null,chatLast=0,chatWho=localStorage.getItem('angi-chat-who')||'';
-function setWho(w){const lock=localStorage.getItem('angi-chat-who');if(lock&&w&&lock!==w){w=lock;$('chatErr').textContent='This phone is '+lock+' 🔒 — identity is locked on this phone.';}chatWho=w;if(w)localStorage.setItem('angi-chat-who',w);$('whoZain').classList.toggle('on',w==='Zain');$('whoAngi').classList.toggle('on',w==='Angi');const _wl=$('chatWhoLabel');if(_wl)_wl.textContent=w||'';if(w)$('chatErr').textContent='';$('whoZain').disabled=!!w&&w!=='Zain';$('whoAngi').disabled=!!w&&w!=='Angi';$('whoZain').style.opacity=$('whoZain').disabled?.35:1;$('whoAngi').style.opacity=$('whoAngi').disabled?.35:1;document.querySelectorAll('#chatMsgs .msg').forEach(d=>d.className='msg '+(d.dataset.sender===w?'me':'her'));}
+function setWho(w){const lock=localStorage.getItem('angi-chat-who');if(lock&&w&&lock!==w){w=lock;$('chatErr').textContent='This phone is '+lock+' 🔒 — identity is locked on this phone.';}chatWho=w;if(w)localStorage.setItem('angi-chat-who',w);$('whoZain').classList.toggle('on',w==='Zain');$('whoAngi').classList.toggle('on',w==='Angi');const _wl=$('chatWhoLabel');if(_wl)_wl.textContent=w||'';if(w)$('chatErr').textContent='';$('whoZain').disabled=!!w&&w!=='Zain';$('whoAngi').disabled=!!w&&w!=='Angi';$('whoZain').style.opacity=$('whoZain').disabled?.35:1;$('whoAngi').style.opacity=$('whoAngi').disabled?.35:1;document.querySelectorAll('#chatMsgs .msg').forEach(d=>{d.classList.toggle('me',d.dataset.sender===w);d.classList.toggle('her',d.dataset.sender!==w);});}
 function changeWho(){document.body.classList.remove('chat-open');document.body.style.overflow='';clearInterval(chatTimer);$('emojiBar').hidden=true;$('chatMain').hidden=true;$('chatBox').hidden=false;$('chatSetup').hidden=false;setWho('');}
+
+// v65: every open/close starts clean — no panel, menu or overlay from before may show
+function resetChatUI(){
+ ['chatMenu','statusPanel','wallPanel','galleryPanel','selectBar','emojiBar','replyBar','pinnedBar'].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
+ closeActions();closeViewer();
+ const pp=$('pinPad');if(pp)pp.hidden=true;
+ const ab=$('askBox');if(ab)ab.hidden=true;if(askResolve){const r=askResolve;askResolve=null;r(false);}
+ const dp=$('drawPage');if(dp&&!dp.hidden)closeDraw();
+ const hp=$('handPage');if(hp&&!hp.hidden)closeHand();
+ selectMode=false;selected.clear();
+ document.querySelectorAll('#chatMsgs .msg.selected').forEach(el=>el.classList.remove('selected'));
+ replyTo=null;editId=null;const sb=$('sendBtn');if(sb)sb.textContent='Send';
+}
+function chatBack(){if(history.state&&history.state.chat)history.back();else closeChatPage();}
 async function toggleChat(){try{await toggleChatInner();}catch(e){toast('Chat error: '+e.message);}}
 async function toggleChatInner(){const b=$('chatBox');
- if(!$('chatMain').hidden){document.body.classList.remove('chat-open');document.body.style.overflow='';$('chatMain').hidden=true;b.hidden=true;clearInterval(chatTimer);return;}
+ if(!$('chatMain').hidden){closeChatPage();return;}
  if(!(await checkPin()))return;
  b.hidden=false;$('chatSetup').hidden=false;updDis();$('chatArrow').textContent='‹';
  setWho(chatWho);const c=localStorage.getItem('angi-chat-code');if(c)$('chatCode').value=c;
  if(c&&chatWho)enterChat();b.scrollIntoView({behavior:'smooth'});}
-async function chatFetch(method,body){const code=($('chatCode').value||localStorage.getItem('angi-chat-code')||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();const r=await fetch('/api/chat'+(method==='GET'?('?after='+chatLast):''),{method,headers:{'Content-Type':'application/json','x-angi-code':code},body:body?JSON.stringify(body):undefined});if(!r.ok)throw new Error(r.status);return r.json();}
-async function enterChat(){if(!chatWho){$('chatErr').textContent='Tap Zain or Angi first.';return;}try{const d=await chatFetch('GET');localStorage.setItem('angi-chat-code',$('chatCode').value.replace(/[^a-zA-Z0-9-]/g,'').toLowerCase());$('chatSetup').hidden=true;$('emojiBar').hidden=true;$('chatMain').hidden=false;document.body.style.overflow='hidden';document.body.classList.add('chat-open');askNotify();const _b=$('chatBadge');if(_b)_b.hidden=true;history.pushState({chat:1},'','#chat');$('chatErr').textContent='';d.messages.forEach(addMsg);handleState(d.state);applyAvatars(d.state);applyPresence(d.state);applyPinned(d.pinned);showMyStatus();heartbeat();applyWallpaper();applyDeleted(d.deleted);markSeen();clearInterval(chatTimer);chatTimer=setInterval(pollChat,4000);}catch(e){$('chatErr').textContent='Could not open ('+e.message+'). Check internet, tap Zain, try again.';}}
-async function pollChat(){try{const keep=chatLast;chatLast=0;const d=await chatFetch('GET');chatLast=keep;const had=d.messages.length;d.messages.forEach(addMsg);handleState(d.state);applyAvatars(d.state);applyPresence(d.state);applyPinned(d.pinned);applyDeleted(d.deleted);if(had)markSeen();}catch(e){}}
-function addMsg(m){if(JSON.parse(localStorage.getItem('angi-hidden')||'[]').includes(String(m.id)))return;try{const _p=JSON.parse(m.body);if(_p.exp&&Date.now()>_p.exp){const _el=document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]');if(_el)_el.remove();return;}}catch(e){}chatLast=Math.max(chatLast,parseInt(m.id));if(document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]')){if(!msgStore[m.id]||msgStore[m.id].body!==m.body)refreshMsg(m);return;}if(m.sender===chatWho)lastMyId=m.id;const div=document.createElement('div');div.dataset.sender=m.sender;div.dataset.id=m.id;msgStore[m.id]=m;let pressTimer;div.addEventListener('touchstart',()=>{pressTimer=setTimeout(()=>showActions(m,div),450);},{passive:true});div.addEventListener('touchend',()=>clearTimeout(pressTimer));div.addEventListener('contextmenu',e=>{e.preventDefault();showActions(m,div);});div.onclick=()=>{if(selectMode){if(m.sender!==chatWho){$('selCount').textContent='Only your own messages can be deleted';return;}const id=parseInt(m.id);if(selected.has(id)){selected.delete(id);div.classList.remove('selected');}else{selected.add(id);div.classList.add('selected');}updSel();}else{try{const pp=JSON.parse(m.body);if(pp.t==='photo'){openViewer(pp.d);return;}}catch(e){}showActions(m,div);}};div.className='msg '+(m.sender===chatWho?'me':'her');let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=(p.reply?'<div class="quote">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+esc(p.d)+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='photo'){div.classList.add('photo');inner='<img src="'+p.d+'">';}else if(p.t==='voice')inner='<audio controls src="'+p.d+'"></audio>';}catch(e){}
+async function chatFetch(method,body,qs){const code=($('chatCode').value||localStorage.getItem('angi-chat-code')||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();const r=await fetch('/api/chat'+(method==='GET'?('?'+(qs||('after='+chatLast))):''),{method,cache:'no-store',headers:{'Content-Type':'application/json','x-angi-code':code},body:body?JSON.stringify(body):undefined});if(!r.ok)throw new Error(r.status);return r.json();}
+async function enterChat(){if(!chatWho){$('chatErr').textContent='Tap Zain or Angi first.';return;}try{const d=await chatFetch('GET');localStorage.setItem('angi-chat-code',$('chatCode').value.replace(/[^a-zA-Z0-9-]/g,'').toLowerCase());$('chatSetup').hidden=true;resetChatUI();$('chatMain').hidden=false;document.body.style.overflow='hidden';document.body.classList.add('chat-open');askNotify();const _b=$('chatBadge');if(_b)_b.hidden=true;if(!(history.state&&history.state.chat))history.pushState({chat:1},'','#chat');$('chatErr').textContent='';d.messages.forEach(addMsg);handleState(d.state);applyAvatars(d.state);applyPresence(d.state);applyPinned(d.pinned);showMyStatus();heartbeat();applyWallpaper();applyDeleted(d.deleted);markSeen();clearInterval(chatTimer);chatTimer=setInterval(pollChat,4000);}catch(e){$('chatErr').textContent='Could not open ('+e.message+'). Check internet, tap Zain, try again.';}}
+async function pollChat(){try{const d=await chatFetch('GET',null,'after='+chatLast+'&meta=1');const had=d.messages.length;d.messages.forEach(addMsg);(d.meta||[]).forEach(addMsg);handleState(d.state);applyAvatars(d.state);applyPresence(d.state);applyPinned(d.pinned);applyDeleted(d.deleted);if(had)markSeen();}catch(e){}}
+function normalizeMsg(m){try{const p=JSON.parse(m.body);if((p.t==='photo'||p.t==='voice')&&!p.d&&msgStore[m.id]){const op=JSON.parse(msgStore[m.id].body);if(op.d){p.d=op.d;m.body=JSON.stringify(p);}}}catch(e){}return m;}
+function addMsg(m){m=normalizeMsg(m);if(JSON.parse(localStorage.getItem('angi-hidden')||'[]').includes(String(m.id)))return;try{const _p=JSON.parse(m.body);if(_p.exp&&Date.now()>_p.exp){const _el=document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]');if(_el)_el.remove();return;}}catch(e){}chatLast=Math.max(chatLast,parseInt(m.id));if(document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]')){if(!msgStore[m.id]||msgStore[m.id].body!==m.body)refreshMsg(m);return;}if(m.sender===chatWho)lastMyId=m.id;const div=document.createElement('div');div.dataset.sender=m.sender;div.dataset.id=m.id;msgStore[m.id]=m;let pressTimer;div.addEventListener('touchstart',()=>{pressTimer=setTimeout(()=>showActions(m,div),450);},{passive:true});div.addEventListener('touchend',()=>clearTimeout(pressTimer));div.addEventListener('contextmenu',e=>{e.preventDefault();showActions(m,div);});div.onclick=()=>{if(selectMode){if(m.sender!==chatWho){$('selCount').textContent='Only your own messages can be deleted';return;}const id=parseInt(m.id);if(selected.has(id)){selected.delete(id);div.classList.remove('selected');}else{selected.add(id);div.classList.add('selected');}updSel();}else{try{const pp=JSON.parse(m.body);if(pp.t==='photo'){openViewer(pp.d);return;}}catch(e){}showActions(m,div);}};div.className='msg '+(m.sender===chatWho?'me':'her');let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=(p.reply?'<div class="quote">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+esc(p.d)+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='photo'){div.classList.add('photo');inner='<img src="'+p.d+'">'+reactHtml(p);}else if(p.t==='voice')inner='<audio controls src="'+p.d+'"></audio>'+reactHtml(p);}catch(e){}
  div.innerHTML=inner+'<small>'+esc(m.sender)+' · '+new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small>';$('chatMsgs').appendChild(div);$('chatMsgs').scrollTop=1e9;}
 async function sendChat(){if(!chatWho){changeWho();return;}const v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';try{if(editId){const old=msgStore[editId];let payload={t:'text',d:v,edited:true};try{const op=JSON.parse(old.body);if(op.reply)payload.reply=op.reply;}catch(e){}
  const d=await chatFetch('POST',{sender:chatWho,action:'edit',id:editId,body:JSON.stringify(payload)});refreshMsg(d.message);cancelReply();}
@@ -503,7 +569,7 @@ async function sendChat(){if(!chatWho){changeWho();return;}const v=$('chatInput'
 
 
 function toggleEmoji(){const b=$('emojiBar');b.hidden=!b.hidden;if(!b.hidden)$('chatInput').blur();}
-function closeChatPage(){document.body.classList.remove('chat-open');$('chatMain').hidden=true;$('emojiBar').hidden=true;const b=$('chatBox');b.hidden=true;$('chatArrow').textContent='›';clearInterval(chatTimer);document.body.style.overflow='';}
+function closeChatPage(){resetChatUI();document.body.classList.remove('chat-open');$('chatMain').hidden=true;const b=$('chatBox');b.hidden=true;$('chatArrow').textContent='›';clearInterval(chatTimer);document.body.style.overflow='';if(window.__angiUpdatePending){window.__angiUpdatePending=false;location.reload();}}
 async function unsend(id,el){if(!(await askBox('Unsend this message? It will disappear for both.')))return;try{await chatFetch('POST',{sender:chatWho,action:'delete',id});el.remove();}catch(e){toast('Could not unsend.');}}
 function applyDeleted(ids){if(!ids)return;ids.forEach(id=>{const el=document.querySelector('#chatMsgs .msg[data-id="'+id+'"]');if(el)el.remove();});}
 
@@ -519,12 +585,12 @@ function cancelReply(){replyTo=null;editId=null;$('replyBar').hidden=true;$('cha
 function startEdit(id){closeActions();const m=msgStore[id];try{const p=JSON.parse(m.body);if(p.t!=='text'){toast('Only text messages can be edited.');return;}editId=id;$('chatInput').value=p.d;$('replyBar').hidden=false;$('replyText').textContent='✏️ Editing your message';$('sendBtn').textContent='Save';$('chatInput').focus();}catch(e){}}
 
 
-function refreshMsg(m){msgStore[m.id]=m;const el=document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]');if(!el)return;let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=(p.reply?'<div class="quote">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+esc(p.d)+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='photo')inner='<img src="'+p.d+'">';else if(p.t==='voice')inner='<audio controls src="'+p.d+'"></audio>';}catch(e){}
+function refreshMsg(m){m=normalizeMsg(m);msgStore[m.id]=m;const el=document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]');if(!el)return;let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=(p.reply?'<div class="quote">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+esc(p.d)+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='photo'){el.classList.add('photo');inner='<img src="'+p.d+'">'+reactHtml(p);}else if(p.t==='voice')inner='<audio controls src="'+p.d+'"></audio>'+reactHtml(p);}catch(e){}
  el.innerHTML=inner+'<small>'+esc(m.sender)+' · '+new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small>';}
 
 
 // auto-update: new version takes over and reloads once
-if('serviceWorker' in navigator){let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;location.reload();});}
+if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;if(document.body.classList.contains('chat-open')){window.__angiUpdatePending=true;return;}reloaded=true;location.reload();});}
 // notifications + unread badge (works while Angi is open or in background tab)
 let notifyLast=parseInt(localStorage.getItem('angi-notify-last')||'0');
 async function checkNotify(){const code=localStorage.getItem('angi-chat-code');const who=localStorage.getItem('angi-chat-who');if(!code||!who)return;
@@ -583,7 +649,7 @@ function applyPresence(state){const other=chatWho==='Zain'?'Angi':'Zain';const o
 
 
 async function reactMsg(id,emoji){closeActions();try{const d=await chatFetch('POST',{sender:chatWho,action:'react',id,emoji});refreshMsg(d.message);}catch(e){}}
-function reactHtml(p){if(!p.react)return'';const vals=Object.values(p.react);return vals.length?'<div class="reactline">'+vals.join(' ')+'</div>':'';}
+function reactHtml(p){if(!p.react)return'';const vals=Object.values(p.react);return vals.length?'<div class="reactline">'+vals.map(esc).join(' ')+'</div>':'';}
 
 
 // lock
@@ -638,7 +704,7 @@ function askBox(msg){return new Promise(res=>{askResolve=res;$('askText').textCo
 function askDone(v){$('askBox').hidden=true;const r=askResolve;askResolve=null;if(r)r(v);}
 
 
-function instantLock(){closeChatPage();toast('🔒 Locked');}
+function instantLock(){if(history.state&&history.state.chat){history.back();}else closeChatPage();toast('🔒 Locked');}
 let pickerOpen=false,hiddenAt=0;
 document.querySelectorAll('input[type=file]').forEach(i=>{i.addEventListener('click',()=>{pickerOpen=true;setTimeout(()=>pickerOpen=false,120000);});i.addEventListener('change',()=>{pickerOpen=false;});});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();}else if(hiddenAt&&Date.now()-hiddenAt>180000&&!pickerOpen&&!$('chatMain').hidden&&localStorage.getItem('angi-pin-hash'))closeChatPage();});
@@ -686,4 +752,77 @@ function openViewer(d){pvData=d;document.getElementById('pvImg').src=d;document.
 function closeViewer(){document.getElementById('photoViewer').style.display='none';}
 function saveViewer(){const a=document.createElement('a');a.href=pvData;a.download=angiFileName();document.body.appendChild(a);a.click();a.remove();}
 async function shareViewer(){try{const r=await fetch(pvData);const b=await r.blob();const f=new File([b],angiFileName(),{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else saveViewer();}catch(e){}}
+
+// ===== v65: Draw together LIVE + Handwriting =====
+const DRAW_COLORS=['#ff8fb8','#c39bff','#ffd166','#8fe3c0','#8fc7ff','#ffffff'];
+const HAND_COLORS=['#4a2c3a','#c24d74','#7a4a9a','#2b4a8a','#1a1a1a','#b8862f'];
+let drawColor=DRAW_COLORS[0],drawBrush=0.012,drawStrokes=[],drawLastId=0,drawTimer=null,drawSeen=new Set(),drawQueue=Promise.resolve(),drawPending=[],drawOverlapOnly=false,drawDrawing=false,drawLastPt=null,drawFlushAt=0;
+let handColor=HAND_COLORS[0],handBrush=0.012,handStrokes=[],handCurrent=null;
+function artTools(el,colors,getColor,setColor,getBrush,setBrush,extra){
+ el.innerHTML=colors.map(c=>'<button class="swatch'+(c===getColor()?' on':'')+'" style="background:'+c+'" data-c="'+c+'" aria-label="colour"></button>').join('')
+ +'<span class="sep"></span>'
+ +[0.006,0.012,0.024].map(w=>'<button class="brush'+(w===getBrush()?' on':'')+'" data-w="'+w+'" aria-label="brush size"><i style="width:'+Math.max(4,w*700)+'px;height:'+Math.max(4,w*700)+'px"></i></button>').join('')
+ +(extra||'');
+ el.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{setColor(b.dataset.c);artTools(el,colors,getColor,setColor,getBrush,setBrush,extra);});
+ el.querySelectorAll('.brush').forEach(b=>b.onclick=()=>{setBrush(parseFloat(b.dataset.w));artTools(el,colors,getColor,setColor,getBrush,setBrush,extra);});
+ const u=el.querySelector('[data-act="undo"]');if(u)u.onclick=handUndo;
+ const c=el.querySelector('[data-act="clear"]');if(c)c.onclick=()=>{handStrokes=[];redrawHand();};
+}
+function fitCanvas(cv){const r=cv.parentElement.getBoundingClientRect();const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);return{w:r.width,h:r.height,dpr};}
+function strokePath(ctx,pts,w,h){if(!pts.length)return;ctx.beginPath();ctx.moveTo(pts[0][0]*w,pts[0][1]*h);if(pts.length===1)ctx.lineTo(pts[0][0]*w+0.01,pts[0][1]*h+0.01);else for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0]*w,pts[i][1]*h);ctx.stroke();}
+function paintStroke(ctx,st,w,h,glow){ctx.save();ctx.strokeStyle=st.c;ctx.lineWidth=Math.max(1.5,st.w*w);ctx.lineCap='round';ctx.lineJoin='round';if(glow){ctx.shadowColor=st.c;ctx.shadowBlur=6;}strokePath(ctx,st.pts,w,h);ctx.restore();}
+function redrawDraw(){const cv=$('drawCanvas');const{w,h,dpr}=fitCanvas(cv);const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);drawStrokes.forEach(st=>paintStroke(ctx,st,w,h,true));}
+function openDraw(){$('chatMenu').hidden=true;$('drawPage').hidden=false;
+ artTools($('drawTools'),DRAW_COLORS,()=>drawColor,c=>drawColor=c,()=>drawBrush,w=>drawBrush=w);
+ drawStrokes=[];drawSeen=new Set();drawLastId=0;redrawDraw();pollDraw();
+ clearInterval(drawTimer);drawTimer=setInterval(pollDraw,900);}
+function closeDraw(){$('drawPage').hidden=true;clearInterval(drawTimer);drawTimer=null;flushDraw(true);}
+async function pollDraw(){try{const d=await chatFetch('GET',null,'draw=1&drawAfter='+drawLastId);
+ (d.draw||[]).forEach(row=>{drawLastId=Math.max(drawLastId,parseInt(row.id));if(drawSeen.has(String(row.id)))return;drawSeen.add(String(row.id));
+  let st;try{st=JSON.parse(row.stroke);}catch(e){return;}
+  if(st.clear){drawStrokes=[];redrawDraw();return;}
+  if(!st.pts||!st.pts.length)return;drawStrokes.push(st);
+  const cv=$('drawCanvas');const r=cv.parentElement.getBoundingClientRect();const ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);ctx.setTransform(dpr,0,0,dpr,0,0);paintStroke(ctx,st,r.width,r.height,true);});
+ }catch(e){}}
+function flushDraw(force){if(!drawPending.length||(drawPending.length<2&&drawOverlapOnly))return;if(!force&&Date.now()-drawFlushAt<180&&drawPending.length<40)return;drawFlushAt=Date.now();
+ const pts=drawPending;drawPending=[pts[pts.length-1]];drawOverlapOnly=true;const st={c:drawColor,w:drawBrush,pts};
+ drawQueue=drawQueue.then(async()=>{try{const d=await chatFetch('POST',{sender:chatWho,action:'draw',stroke:JSON.stringify(st)});if(d&&d.id)drawSeen.add(String(d.id));}catch(e){}});}
+async function clearDraw(){if(!(await askBox('Clear the whole drawing for both of you?')))return;
+ drawStrokes=[];redrawDraw();
+ try{const d=await chatFetch('POST',{sender:chatWho,action:'drawClear'});if(d&&d.id){drawSeen.add(String(d.id));drawLastId=Math.max(drawLastId,parseInt(d.id));}}catch(e){toast('Clear did not reach. Check internet.');}}
+function artPoint(e,cv){const r=cv.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))];}
+(function(){const cv=$('drawCanvas');
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);drawDrawing=true;const pt=artPoint(e,cv);drawLastPt=pt;drawPending=[pt];drawOverlapOnly=false;
+  const st={c:drawColor,w:drawBrush,pts:[pt]};drawStrokes.push(st);
+  const r=cv.parentElement.getBoundingClientRect();const ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);ctx.setTransform(dpr,0,0,dpr,0,0);paintStroke(ctx,st,r.width,r.height,true);});
+ cv.addEventListener('pointermove',e=>{if(!drawDrawing)return;e.preventDefault();const pt=artPoint(e,cv);
+  const seg={c:drawColor,w:drawBrush,pts:[drawLastPt,pt]};drawStrokes.push(seg);
+  const r=cv.parentElement.getBoundingClientRect();const ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);ctx.setTransform(dpr,0,0,dpr,0,0);paintStroke(ctx,seg,r.width,r.height,true);
+  drawPending.push(pt);drawOverlapOnly=false;drawLastPt=pt;flushDraw(false);});
+ const end=e=>{if(!drawDrawing)return;drawDrawing=false;flushDraw(true);};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+})();
+// --- handwriting ---
+function handPaper(ctx,w,h){const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#fffaf2');g.addColorStop(1,'#fdf1e3');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle='rgba(194,77,116,.16)';ctx.lineWidth=1;for(let y=h*0.10;y<h;y+=h*0.075){ctx.beginPath();ctx.moveTo(w*0.07,y);ctx.lineTo(w*0.93,y);ctx.stroke();}
+ ctx.fillStyle='rgba(194,77,116,.35)';ctx.font=(w*0.045)+'px Georgia';ctx.textAlign='center';ctx.fillText('✿',w/2,h*0.055);}
+function redrawHand(){const cv=$('handCanvas');const{w,h,dpr}=fitCanvas(cv);const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);handPaper(ctx,w,h);handStrokes.forEach(st=>paintStroke(ctx,st,w,h,true));if(handCurrent)paintStroke(ctx,handCurrent,w,h,true);}
+function openHand(){$('chatMenu').hidden=true;$('handPage').hidden=false;handStrokes=[];handCurrent=null;
+ artTools($('handTools'),HAND_COLORS,()=>handColor,c=>handColor=c,()=>handBrush,w=>handBrush=w,
+  '<span class="sep"></span><button class="artbtn wide" data-act="undo">↩ Undo</button><button class="artbtn wide" data-act="clear">Clear</button>');
+ redrawHand();}
+function closeHand(){$('handPage').hidden=true;handCurrent=null;}
+function handUndo(){handStrokes.pop();redrawHand();}
+async function sendHand(){if(!handStrokes.length){toast('Write something first ✿');return;}
+ const W=900,H=1200,c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');
+ handPaper(ctx,W,H);handStrokes.forEach(st=>paintStroke(ctx,st,W,H,true));
+ const d=c.toDataURL('image/jpeg',0.85);closeHand();
+ try{await postChat({t:'photo',d});toast('Note sent ✿');}catch(e){toast('Note did not send. Check internet.');}}
+(function(){const cv=$('handCanvas');
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);handCurrent={c:handColor,w:handBrush,pts:[artPoint(e,cv)]};redrawHand();});
+ cv.addEventListener('pointermove',e=>{if(!handCurrent)return;e.preventDefault();handCurrent.pts.push(artPoint(e,cv));redrawHand();});
+ const end=()=>{if(!handCurrent)return;handStrokes.push(handCurrent);handCurrent=null;redrawHand();};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+})();
+window.addEventListener('resize',()=>{if(!$('drawPage').hidden)redrawDraw();if(!$('handPage').hidden)redrawHand();});
 </script></body></html>

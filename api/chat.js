@@ -14,19 +14,48 @@ async function sql(url,query,params){
  if(!r.ok)throw new Error('db '+r.status);
  return r.json();
 }
+let drawReady=false;
+async function ensureDraw(url){if(drawReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_draw(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,stroke TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);drawReady=true;}
+function stripHeavy(row){try{const p=JSON.parse(row.body);if((p.t==='photo'||p.t==='voice')&&p.d){delete p.d;return{...row,body:JSON.stringify(p)};}}catch(e){}return row;}
 module.exports=async(req,res)=>{
  try{
   const code=String(req.headers['x-angi-code']||'').trim().toLowerCase();
   if(crypto.createHash('sha256').update(code).digest('hex')!==CODE_HASH)return res.status(401).json({error:'wrong code'});
   const url=dbUrl(code);
   if(req.method==='GET'){
+   if(req.query&&req.query.draw){await ensureDraw(url);
+    const da=parseInt(req.query.drawAfter||'0',10)||0;
+    const clr=await sql(url,"SELECT COALESCE(MAX(id),0) AS id FROM angi_draw WHERE stroke LIKE '%\"clear\":true%'",[]);
+    const from=Math.max(da,parseInt(clr.rows[0].id)||0);
+    const dr=await sql(url,'SELECT id,sender,stroke FROM angi_draw WHERE id>$1 ORDER BY id ASC LIMIT 1000',[from]);
+    return res.json({draw:dr.rows});}
    const after=parseInt((req.query&&req.query.after)||'0',10)||0;
-   const d=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[after]);
+   const d=after===0
+    ?await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT 200',[])
+    :await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[after]);
+   if(after===0)d.rows.reverse();
    const st=await sql(url,'SELECT sender,last_seen,typing_until,avatar,status,last_active FROM angi_chat_state',[]);const pinRow=st.rows.find(r=>r.sender==='__pin__');
-   const del=await sql(url,'SELECT id FROM angi_chat_deleted',[]);return res.json({messages:d.rows,state:st.rows.filter(r=>r.sender!=='__pin__'),pinned:pinRow?String(pinRow.last_seen):null,deleted:del.rows.map(r=>String(r.id))});
+   const del=await sql(url,'SELECT id FROM angi_chat_deleted',[]);let meta=null;
+   if(req.query&&req.query.meta){const md=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT 200',[]);meta=md.rows.reverse().map(stripHeavy);}
+   return res.json({messages:d.rows,meta,state:st.rows.filter(r=>r.sender!=='__pin__'),pinned:pinRow?String(pinRow.last_seen):null,deleted:del.rows.map(r=>String(r.id))});
   }
   if(req.method==='POST'){
    const {sender,body,action,seen}=req.body||{};
+   if(action==='draw'||action==='drawClear'){
+    if(!['Zain','Angi'].includes(sender))return res.status(400).json({error:'bad'});
+    await ensureDraw(url);
+    if(action==='drawClear'){
+     const d=await sql(url,'INSERT INTO angi_draw(sender,stroke) VALUES($1,$2) RETURNING id',[sender,'{"clear":true}']);
+     await sql(url,'DELETE FROM angi_draw WHERE id<$1',[d.rows[0].id]);
+     return res.json({ok:true,id:d.rows[0].id});}
+    let st;try{st=JSON.parse(String(req.body.stroke||''));}catch(e){return res.status(400).json({error:'bad stroke'});}
+    if(!st||!Array.isArray(st.pts)||!st.pts.length||st.pts.length>600)return res.status(400).json({error:'bad stroke'});
+    const clean={c:/^#[0-9a-fA-F]{6}$/.test(st.c||'')?st.c:'#ff8fb8',
+     w:Math.min(0.05,Math.max(0.002,parseFloat(st.w)||0.012)),
+     pts:st.pts.map(pt=>[Math.min(1,Math.max(0,parseFloat(pt[0])||0)),Math.min(1,Math.max(0,parseFloat(pt[1])||0))])};
+    const d=await sql(url,'INSERT INTO angi_draw(sender,stroke) VALUES($1,$2) RETURNING id',[sender,JSON.stringify(clean)]);
+    return res.json({ok:true,id:d.rows[0].id});
+   }
    if(action==='edit'){
     const mid=parseInt(req.body.id,10);
     const d=await sql(url,'UPDATE angi_chat SET body=$1 WHERE id=$2 AND sender=$3 RETURNING id,sender,body,created_at',[String(body).slice(0,900000),mid,sender]);
