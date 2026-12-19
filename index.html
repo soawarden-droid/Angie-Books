@@ -491,6 +491,43 @@ body.chat-open{background:#180d14}
 #chatMain.lowdata .msg{animation:none}
 #chatMain.lowdata .chathead,#chatMain.lowdata .chatfoot,#chatMain.lowdata .wallpanel{backdrop-filter:none}
 @media (prefers-reduced-motion:reduce){#heartRain span{animation-duration:.01s}#hugCard{animation:none}}
+
+/* --- v75: Instagram profile+bio, Aura Sky, Time Capsule --- */
+.chathead .who{cursor:pointer}
+.chathead .who b,.chathead .who small{display:block;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+#bioLine{color:#f3c6d8;font-size:11.5px}
+#chatAvatar{cursor:pointer}
+#auraLayer{background:linear-gradient(180deg,var(--sky1,rgba(40,16,34,.25)),var(--sky2,rgba(18,8,20,.35)) 55%,rgba(14,6,16,.45));transition:background 1.6s ease}
+#auraStars{position:absolute;inset:-6% -6%;pointer-events:none;animation:skyDrift 90s linear infinite alternate}
+#auraStars i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px #ffd7e8;animation:starTwinkle 3.4s ease-in-out infinite alternate}
+@keyframes skyDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-2.5%,1.6%,0)}}
+@keyframes starTwinkle{from{opacity:.25}to{opacity:1}}
+#chatMain.lowdata #auraStars{animation:none}
+#chatMain.lowdata #auraStars i{animation:none;opacity:.35!important}
+.profhead{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:4px 4px 8px}
+.profhead img{width:86px;height:86px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,190,215,.85)}
+.profhead b{font-size:20px}
+.profhead .pbio{color:#ffd7e8;font-size:14px;max-width:92%;overflow-wrap:anywhere}
+.profhead .pmeta{color:#e5b9cb;font-size:12.5px}
+.profstats{display:flex;justify-content:space-around;gap:8px;padding:9px 2px;border-top:1px solid rgba(255,170,200,.18);border-bottom:1px solid rgba(255,170,200,.18);margin-bottom:10px}
+.profstats div{text-align:center}
+.profstats b{display:block;font-size:17px}
+.profstats span{font-size:11.5px;color:#e5b9cb}
+.profactions{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.bioedit{display:flex;gap:6px;margin-top:10px}
+.bioedit input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,170,200,.28);border-radius:999px;color:#ffeef5;padding:10px 14px;font-size:14px;font-family:inherit}
+.capsule{align-self:center;width:min(88%,360px);text-align:center;padding:16px 18px;border-radius:24px;background:linear-gradient(160deg,rgba(64,32,62,.92),rgba(34,17,38,.94));border:1px solid rgba(255,190,215,.42);box-shadow:0 16px 40px rgba(0,0,0,.42),0 0 26px rgba(154,107,255,.28);color:#ffeef5;margin:8px 0}
+.capsule .capico{font-size:30px}
+.capsule b{display:block;margin:4px 0 2px}
+.capsule small{color:#e5b9cb}
+.capsule .captext{font-size:16px;line-height:1.55;margin-top:8px;overflow-wrap:anywhere}
+.capsule.opened{animation:capReveal .9s cubic-bezier(.22,1.4,.36,1)}
+@keyframes capReveal{0%{transform:scale(.92);filter:brightness(1.9)}100%{transform:none;filter:none}}
+#capsulePanel textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.08);border:1px solid rgba(255,170,200,.28);border-radius:18px;color:#ffeef5;padding:12px 14px;font-size:15px;font-family:inherit;resize:none}
+#capsulePanel input[type="datetime-local"]{background:rgba(255,255,255,.08);border:1px solid rgba(255,170,200,.28);border-radius:999px;color:#ffeef5;padding:9px 12px;font-family:inherit;color-scheme:dark}
+.capchips{display:flex;gap:6px;flex-wrap:wrap;padding:9px 0}
+.capchips .feel.on{background:linear-gradient(135deg,#e06a9a,#9a4a8a);color:#fff;border-color:transparent}
+@media (prefers-reduced-motion:reduce){#auraStars,#auraStars i,.capsule.opened{animation:none}}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img id="topAvatar" src="/assets/icon-192.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="brand">Angi</div>
@@ -537,8 +574,8 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="chatOpenCard" hidden><div class="opencard"><div class="openspin" id="openSpin">✿</div><b id="openTitle">Opening Our chat…</b><p id="openMsg">One moment ✿</p><div id="openBtns" hidden><button class="feel" onclick="chatOpenRetry()">↻ Tap to retry</button> <button class="feel" onclick="chatOpenUseCode()">Secret code</button> <button class="feel" onclick="hideOpenCard()">Close</button></div><small id="openCode"></small></div></div>
 <div id="pinPad" hidden><div style="font-size:40px">✿</div><b id="pinTitle">Enter PIN</b><div class="dots" id="pinDots"><i></i><i></i><i></i><i></i></div><div id="pinMsg" aria-live="polite"></div>
 <div class="keys" id="pinKeys"></div><button class="feel" id="pinAlt" hidden onclick="pinAltTap()"></button><button class="feel" onclick="pinCancel()">Cancel</button></div>
-<div id="chatMain" hidden><div id="wallLayer"></div><div id="auraLayer"><div class="auraGlow" id="auraHer"></div><div class="auraGlow" id="auraMe"></div></div><div id="heartRain" hidden></div><div id="hugCard" hidden></div>
-<div class="chathead"><button class="chatback" onclick="chatBack()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-192.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="who"><b>Our chat ✿</b><small><span id="presenceLine">only two people ✿</span></small></div><button class="chatback" id="lockBtn" onclick="instantLock()" aria-label="Lock">🔒</button><button class="chatback" onclick="toggleChatMenu()" aria-label="Menu">⋯</button></div>
+<div id="chatMain" hidden><div id="wallLayer"></div><div id="auraLayer"><div id="auraStars"></div><div class="auraGlow" id="auraHer"></div><div class="auraGlow" id="auraMe"></div></div><div id="heartRain" hidden></div><div id="hugCard" hidden></div>
+<div class="chathead"><button class="chatback" onclick="chatBack()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-192.png" alt="Angi" onclick="openProfile()" title="Profile"><div class="who" onclick="openProfile()"><b id="chatName">Our chat ✿</b><small><span id="presenceLine">only two people ✿</span></small><small id="bioLine"></small></div><button class="chatback" id="lockBtn" onclick="instantLock()" aria-label="Lock">🔒</button><button class="chatback" onclick="toggleChatMenu()" aria-label="Menu">⋯</button></div>
 <div class="selectbar" id="selectBar" hidden><span id="selCount" style="flex:1">0 selected</span><button onclick="selectAllMine()">All mine</button><button class="danger" onclick="deleteSelected()">🗑 Delete</button><button onclick="clearMine()">Clear all mine</button><button onclick="toggleSelect()">✕</button></div><div class="replybar" id="pinnedBar" hidden>📌 <span id="pinnedText" style="flex:1"></span></div><div class="wallpanel" id="chatMenu" hidden><div style="display:flex;gap:6px;flex-wrap:wrap"><div style="width:100%;font-size:13px;color:#e5b9cb;padding:2px 4px 2px">You: <span id="myStatusLine"></span></div>
 <div style="width:100%;font-size:13px;color:#e5b9cb;padding:0 4px 2px">🌈 Aura — You: <span id="myMoodLine">none</span> · <span id="herMoodName">Angi</span>: <span id="herMoodLine">none</span></div>
 <div style="width:100%;font-size:13px;color:#ffd7e8;padding:0 4px 6px" id="loveLine">💗 Your little world</div>
@@ -547,6 +584,8 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <button class="feel" onclick="toggleStatus()">● Status</button>
 <button class="feel" onclick="toggleMood()">🌈 Mood aura</button>
 <button class="feel" onclick="sendHug()">🤗 Send hug</button>
+<button class="feel" onclick="openProfile()">🌸 Profile &amp; bio</button>
+<button class="feel" onclick="toggleCapsule()">🕰️ Time capsule</button>
 <button class="feel" onclick="toggleSummary()">✨ Today summary</button>
 <button class="feel" onclick="toggleFont()">Aa Font</button>
 <button class="feel" onclick="toggleLowData()">📉 Low data: <span id="lowDataLabel">off</span></button>
@@ -584,13 +623,28 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <label>🌙 Darkness <input type="range" id="wallDark" min="0" max="85" value="20" oninput="wallAdjust()"></label>
 <div style="display:flex;gap:6px"><button class="feel" onclick="document.getElementById('wallPick').click()">🖼 Change picture</button><button class="feel" onclick="resetWall()">Reset</button><button class="feel" onclick="$('wallPanel').hidden=true">Done</button></div></div>
 <div class="wallpanel" id="galleryPanel" hidden><div id="galleryGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"></div><button class="feel" onclick="$('galleryPanel').hidden=true">Close gallery</button></div>
+
+<div class="wallpanel" id="profilePanel" hidden>
+<div class="profhead"><img id="profAvatar" src="/assets/icon-192.png" alt="Profile"><b id="profName">Angi ✿</b><div class="pbio" id="profBio"></div><div class="pmeta" id="profMeta"></div></div>
+<div class="profstats"><div><b id="profDays">–</b><span>days together</span></div><div><b id="profMsgs">–</b><span>messages</span></div><div><b id="profPhotos">–</b><span>photos</span></div></div>
+<div class="profactions"><button class="feel" onclick="sendHug()">🤗 Hug</button><button class="feel" onclick="openDraw()">🎨 Draw</button><button class="feel" onclick="openHand()">✍️ Handwriting</button><button class="feel" onclick="toggleMood()">🌈 Mood</button></div>
+<div class="bioedit"><input id="bioInput" maxlength="80" placeholder="Your bio… (80 letters)"><button class="feel" onclick="saveBio()">Save bio</button></div>
+<div style="display:flex;gap:6px;justify-content:center;padding-top:9px"><button class="feel" onclick="document.getElementById('avatarPick').click()">📷 My profile picture</button><button class="feel" onclick="$('profilePanel').hidden=true">Close</button></div>
+</div>
+<div class="wallpanel" id="capsulePanel" hidden>
+<div class="moodtitle">🕰️ Time capsule — seal a message for the future ✿</div>
+<textarea id="capsuleText" rows="3" maxlength="500" placeholder="Write words for a future day…"></textarea>
+<div class="capchips"><button class="feel capchip on" data-days="1" onclick="capPick(this,1)">Tomorrow</button><button class="feel capchip" data-days="7" onclick="capPick(this,7)">7 days</button><button class="feel capchip" data-days="30" onclick="capPick(this,30)">30 days</button><input type="datetime-local" id="capsuleWhen" onchange="capCustom()"></div>
+<div style="display:flex;gap:6px;justify-content:center"><button class="feel" onclick="sealCapsule()">🔒 Seal it</button><button class="feel" onclick="$('capsulePanel').hidden=true">Close</button></div>
+<div class="moodnote">Sealed until the day you choose. It opens by itself, for both of you ✿</div>
+</div>
 <div class="chatmsgs" id="chatMsgs"></div>
 <div class="chatfoot"><div id="typingLine"></div><div id="seenLine"></div>
 <div id="emojiBar" hidden><div id="emojiTabs"></div><div id="emojiGrid"></div></div>
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v74</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v75</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -763,7 +817,7 @@ function changeWho(){document.body.classList.remove('chat-open');document.body.s
 
 // v65: every open/close starts clean — no panel, menu or overlay from before may show
 function resetChatUI(){
- ['chatMenu','statusPanel','moodPanel','wallPanel','galleryPanel','selectBar','emojiBar','replyBar','pinnedBar','summaryPanel','fontPanel'].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
+ ['chatMenu','statusPanel','moodPanel','wallPanel','galleryPanel','selectBar','emojiBar','replyBar','pinnedBar','summaryPanel','fontPanel','profilePanel','capsulePanel'].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
  emojiOpen=false;const _eb=$('emojiBar');if(_eb)_eb.classList.remove('open');const _ebtn=$('emojiBtn');if(_ebtn)_ebtn.textContent='😊';
  closeActions();closeViewer();const _hc=$('hugCard');if(_hc)_hc.hidden=true;const _hr=$('heartRain');if(_hr){_hr.hidden=true;_hr.innerHTML='';}
  const pp=$('pinPad');if(pp)pp.hidden=true;if(pinResolve){const r=pinResolve;pinResolve=null;r(null);}
@@ -782,7 +836,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v74';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v75';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -813,13 +867,13 @@ async function enterChatInner(){restoreIdentity();if(!chatWho){hideOpenCard();$(
  $('chatMsgs').innerHTML='';msgStore={};msgEls={};daySeps=new Set();chatLast=0;lastMyId=0;
  bulkLoading=true;(d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(m=>angiSafe(()=>addMsg(m)));bulkLoading=false;
  if(!$('chatMsgs').querySelector('.msg'))$('chatMsgs').innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';
- [()=>handleState(d.state),()=>applyAvatars(d.state),()=>applyMoods(d.moods),()=>applyPresence(d.state),()=>applyPinned(d.pinned),showMyStatus,heartbeat,applyFont,applyLowDataUI,applyWallpaper,loadMyMood,()=>applyMoods(d.moods),applyAura,()=>applyCounts(d.counts),()=>applyHugs(d.hugs),()=>applyDeleted(d.deleted)].forEach(f=>angiSafe(f));scrollChatBottom();markSeen();restartPoll();hideOpenCard();}catch(e){const code=e&&e.status?('E'+e.status):(/slow/.test(e&&e.message||'')?'E-TIMEOUT':'E-NET');showOpenFail(code,e&&e.status===401?'The saved secret code was not accepted. Tap Secret code and type it once more.':'Check internet, then tap retry. Your messages are safe.');}}
+ [()=>handleState(d.state),()=>applyAvatars(d.state),()=>applyMoods(d.moods),()=>applyPresence(d.state),()=>applyPinned(d.pinned),showMyStatus,heartbeat,applyFont,applyLowDataUI,applyWallpaper,loadMyMood,()=>applyMoods(d.moods),applyAura,()=>applyCounts(d.counts),()=>applyHugs(d.hugs),()=>applyBios(d.bios),()=>applyCapsules(d.capsules),updateSky,()=>applyDeleted(d.deleted)].forEach(f=>angiSafe(f));scrollChatBottom();markSeen();restartPoll();hideOpenCard();}catch(e){const code=e&&e.status?('E'+e.status):(/slow/.test(e&&e.message||'')?'E-TIMEOUT':'E-NET');showOpenFail(code,e&&e.status===401?'The saved secret code was not accepted. Tap Secret code and type it once more.':'Check internet, then tap retry. Your messages are safe.');}}
 let pollFails=0,pollBusy=false;
 async function pollChat(){if(pollBusy||$('chatMain').hidden)return;pollBusy=true;
  try{const d=await chatFetch('GET',null,'after='+chatLast+'&meta=1'+(lowData?'&lite=1':'&mediaRecent=4'));pollFails=0;const had=(d.messages||[]).length;
  (d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(m=>angiSafe(()=>addMsg(m)));
  (d.meta||[]).forEach(m=>{if(msgStore[m.id])angiSafe(()=>addMsg(m));});
- [()=>handleState(d.state),()=>applyAvatars(d.state),()=>applyMoods(d.moods),()=>applyPresence(d.state),()=>applyPinned(d.pinned),()=>applyHugs(d.hugs),()=>{if(d.counts)applyCounts(d.counts);},()=>applyDeleted(d.deleted)].forEach(f=>angiSafe(f));if(had)markSeen();
+ [()=>handleState(d.state),()=>applyAvatars(d.state),()=>applyMoods(d.moods),()=>applyPresence(d.state),()=>applyPinned(d.pinned),()=>applyHugs(d.hugs),()=>applyBios(d.bios),()=>applyCapsules(d.capsules),updateSky,()=>{if(d.counts)applyCounts(d.counts);},()=>applyDeleted(d.deleted)].forEach(f=>angiSafe(f));if(had)markSeen();
  }catch(e){pollFails++;if(pollFails===3)toast('Connection weak — new messages will arrive when internet returns.');}
  finally{pollBusy=false;}}
 function normalizeMsg(m){try{const p=JSON.parse(m.body);if((p.t==='photo'||p.t==='voice')&&!p.d&&msgStore[m.id]){const op=JSON.parse(msgStore[m.id].body);if(op.d){p.d=op.d;m.body=JSON.stringify(p);}}}catch(e){}return m;}
@@ -969,7 +1023,8 @@ function setWallpaper(input){const f=input.files[0];if(!f)return;shrink(f,1200,.
 function setAvatar(input){const f=input.files[0];if(!f)return;shrink(f,256,.8,async d=>{localStorage.setItem('angi-avatar-'+chatWho,d);$('chatAvatar').src=d;const _ta=$('topAvatar');if(_ta)_ta.src=d;try{await chatFetch('POST',{sender:chatWho,action:'avatar',avatar:d});}catch(e){}});input.value='';}
 function applyAvatars(state){const other=chatWho==='Zain'?'Angi':'Zain';const o=(state||[]).find(x=>x.sender===other);const mine=localStorage.getItem('angi-avatar-'+chatWho);
  // header shows the other person's picture, like Telegram; tap it to change yours
- const want=(o&&o.avatar)||mine;const av=$('chatAvatar');if(want&&av&&av.src!==want)av.src=want;}
+ const want=(o&&o.avatar)||mine;const av=$('chatAvatar');if(want&&av&&av.src!==want)av.src=want;
+ const pa=$('profAvatar');if(want&&pa&&pa.src!==want)pa.src=want;}
 
 
 let myStatus=localStorage.getItem('angi-status')||'online';
@@ -984,8 +1039,11 @@ function applyPresence(state){const other=chatWho==='Zain'?'Angi':'Zain';const o
  const reallyOnline=o&&o.last_active&&(Date.now()-new Date(o.last_active).getTime()<60000);
  const shown=(o&&o.status)||'online';
  // secret hint: tiny ✿ after the status means really here, whatever the status says
+ const _cn=$('chatName');if(_cn)_cn.textContent=other+' ✿';
+ const _pm=$('profMeta');if(_pm)_pm.textContent=(STATUS_LABEL[shown]||shown)+(herMood&&herMood!=='none'&&MOODS[herMood]?' · '+MOODS[herMood].label+' '+MOODS[herMood].word:'');
+ const _pn=$('profName');if(_pn)_pn.textContent=other+' ✿';
  const html=(reallyOnline?'<span class="heartdot"></span> ':'')+other+' · '+(STATUS_LABEL[shown]||shown)+(reallyOnline&&shown!=='online'?' ✿':'')+(herMood&&herMood!=='none'&&MOODS[herMood]?' · <span class="mooddot" style="background:'+MOODS[herMood].c+';color:'+MOODS[herMood].c+'"></span>'+MOODS[herMood].label:'');
- if(el._lastHtml!==html){el._lastHtml=html;el.innerHTML=html;}}
+ if(el._lastHtml!==html){el._lastHtml=html;el.innerHTML=html;}renderBioLine();}
 
 
 
@@ -1022,6 +1080,12 @@ function applyAura(){
  const hn=$('herMoodName');if(hn)hn.textContent=otherWho();
  const note=$('moodNote');if(note)note.textContent='You: '+moodLabel(myMood)+'  ✿  '+otherWho()+': '+moodLabel(herMood);
  document.querySelectorAll('#moodGrid .moodorb').forEach(b=>b.classList.toggle('on',b.dataset.mood===myMood));
+ // Aura Sky: both moods blend into a living sky behind the chat
+ const sky=document.documentElement.style;
+ const hc=(herMood!=='none'&&MOODS[herMood])?MOODS[herMood].c+'55':'rgba(64,28,58,.35)';
+ const mc=(myMood!=='none'&&MOODS[myMood])?MOODS[myMood].c+'44':'rgba(24,10,28,.30)';
+ sky.setProperty('--sky1',hc);sky.setProperty('--sky2',mc);
+ updateSky();
 }
 function applyMoods(moods){if(!moods)return;const other=otherWho();
  if(moods[other]&&MOODS[moods[other]]&&moods[other]!==herMood){herMood=moods[other];applyAura();}
@@ -1035,6 +1099,100 @@ function setMood(m){if(!MOODS[m])return;myMood=m;moodSetAt=Date.now();
  $('moodPanel').hidden=true;$('chatMenu').hidden=true;
  toast(m==='none'?'🌈 Your aura is off.':'🌈 Your aura: '+MOODS[m].label+' ✿ — '+otherWho()+' will see it glow.');
  saveMood(m);}
+
+// --- v75: Instagram profile + bio, Aura Sky, Time Capsule ---
+let myBio='',herBio='',capsuleEls={},capsuleData={},capDays=1;
+function bioKey(){return 'angi-bio-'+chatWho;}
+function renderBioLine(){const el=$('bioLine');if(!el)return;
+ const fallback=(herMood&&herMood!=='none'&&MOODS[herMood])?('🌈 '+MOODS[herMood].label+' · '+MOODS[herMood].word):'only two people ✿';
+ el.textContent=herBio||fallback;
+ const pb=$('profBio');if(pb)pb.textContent=herBio||fallback;}
+function applyBios(bios){if(!bios)return;const other=otherWho();
+ if(typeof bios[other]==='string'&&bios[other]!==herBio){herBio=bios[other];renderBioLine();}
+ if(typeof bios[chatWho]==='string'&&bios[chatWho]!==myBio){myBio=bios[chatWho];
+  try{localStorage.setItem(bioKey(),myBio);}catch(e){}
+  const bi=$('bioInput');if(bi&&document.activeElement!==bi)bi.value=myBio;}}
+function openProfile(){const p=$('profilePanel');if(!p)return;
+ $('chatMenu').hidden=true;$('capsulePanel').hidden=true;
+ const other=otherWho();
+ const pn=$('profName');if(pn)pn.textContent=other+' ✿';
+ const cn=$('chatName');if(cn)cn.textContent=other+' ✿';
+ const bi=$('bioInput');if(bi)bi.value=myBio||localStorage.getItem(bioKey())||'';
+ renderBioLine();applyAura();refreshLove();
+ p.hidden=false;}
+async function saveBio(){const bi=$('bioInput');const bio=(bi?bi.value:'').trim().slice(0,80);
+ myBio=bio;try{localStorage.setItem(bioKey(),bio);}catch(e){}
+ try{await chatFetch('POST',{sender:chatWho,action:'bio',bio});
+  toast(bio?'🌸 Your bio is saved ✿':'🌸 Bio cleared ✿');}
+ catch(e){toast('Bio did not save. Check internet.','Retry',saveBio);}}
+// Aura Sky stars: more/brighter stars as today's messages grow
+function buildStars(){const box=$('auraStars');if(!box||box.children.length)return;
+ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+ for(let i=0;i<70;i++){const st=document.createElement('i');
+  const sz=(1+rnd()*2.2).toFixed(1);
+  st.style.left=(rnd()*100)+'%';st.style.top=(rnd()*100)+'%';
+  st.style.width=sz+'px';st.style.height=sz+'px';
+  st.style.animationDelay=(rnd()*3.4).toFixed(2)+'s';
+  box.appendChild(st);}}
+function todayMsgCount(){const now=new Date();let n=0;
+ for(const m of Object.values(msgStore||{})){const d=new Date(m.created_at);
+  if(d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate())n++;}
+ return n;}
+function updateSky(){buildStars();const box=$('auraStars');if(!box)return;
+ const n=todayMsgCount();
+ const visible=lowData?18:Math.min(70,12+n*2);
+ const bright=lowData?0.35:Math.min(1,0.45+n*0.02);
+ box.dataset.stars=visible;box.dataset.today=n;
+ [...box.children].forEach((st,i)=>{st.style.display=i<visible?'block':'none';
+  st.style.opacity=bright;});}
+// Time Capsule
+function toggleCapsule(){const p=$('capsulePanel');p.hidden=!p.hidden;
+ if(!p.hidden){$('chatMenu').hidden=true;$('profilePanel').hidden=true;}}
+function capPick(btn,days){capDays=days;const w=$('capsuleWhen');if(w)w.value='';
+ document.querySelectorAll('.capchip').forEach(b=>b.classList.toggle('on',b===btn));}
+function capCustom(){capDays=0;document.querySelectorAll('.capchip').forEach(b=>b.classList.remove('on'));}
+async function sealCapsule(){const ta=$('capsuleText');const text=(ta?ta.value:'').trim();
+ if(!text){toast('Write something for the future first ✿');return;}
+ let openAt;
+ if(capDays>0)openAt=Date.now()+capDays*86400000;
+ else{const w=$('capsuleWhen');openAt=w&&w.value?new Date(w.value).getTime():0;}
+ if(!openAt||openAt<=Date.now()){toast('Choose a future day for the capsule 🕰️');return;}
+ try{const d=await chatFetch('POST',{sender:chatWho,action:'capsule',text:text.slice(0,500),openAt});
+  if(ta)ta.value='';$('capsulePanel').hidden=true;
+  toast('🕰️ Sealed ✿ It opens '+new Date(openAt).toLocaleDateString([],{day:'numeric',month:'long'})+'.');
+  if(d.capsule)applyCapsules([{...d.capsule,created_at:new Date().toISOString()}]);
+  pollChat();}
+ catch(e){toast('Capsule did not seal. Check internet.','Retry',sealCapsule);}}
+function capCountdown(openAt){const ms=new Date(openAt).getTime()-Date.now();
+ if(ms<=0)return'opening…';
+ const mins=Math.floor(ms/60000),hrs=Math.floor(mins/60);
+ if(ms>=20*3600000){const days=Math.ceil(ms/86400000);return'opens in '+days+(days===1?' day':' days');}
+ if(hrs>=1)return'opens in '+hrs+(hrs===1?' hour':' hours');
+ return'opens in '+Math.max(1,mins)+(mins===1?' minute':' minutes');}
+function capsuleHtml(c){
+ if(c.opened&&c.text!=null)return '<div class="capico">🕰️✿</div><b>Time capsule from '+esc(c.sender)+'</b><small>opened '+new Date(c.open_at).toLocaleDateString([],{day:'numeric',month:'long'})+'</small><div class="captext">'+esc(c.text)+'</div>';
+ return '<div class="capico">🕰️</div><b>Sealed time capsule</b><small>from '+esc(c.sender)+' · <span class="capcount" data-open="'+esc(String(c.open_at))+'">'+capCountdown(c.open_at)+'</span></small><div class="captext">🔒</div>';}
+function applyCapsules(list){if(!list)return;const box=$('chatMsgs');if(!box)return;
+ for(const c of list){capsuleData[c.id]=c;
+  let el=capsuleEls[c.id];
+  const wasOpened=el&&el.classList.contains('opened');
+  if(!el){el=document.createElement('div');el.className='capsule';el.dataset.capsuleId=c.id;
+   capsuleEls[c.id]=el;
+   // insert in time order among messages, never disturb message order
+   const ct=new Date(c.created_at||c.open_at).getTime();let ref=null;
+   for(const child of box.children){if(child.classList.contains('msg')&&msgStore[child.dataset.id]
+     &&new Date(msgStore[child.dataset.id].created_at).getTime()>ct){ref=child;break;}}
+   if(ref)box.insertBefore(el,ref);else box.appendChild(el);}
+  el.classList.toggle('opened',!!(c.opened&&c.text!=null));
+  el.innerHTML=capsuleHtml(c);
+  if(c.opened&&c.text!=null&&!wasOpened&&el.dataset.revealed!=='1'){
+   el.dataset.revealed='1';el.classList.add('opened');}}}
+function updateCapsuleCountdowns(){let due=false;
+ document.querySelectorAll('.capcount').forEach(el=>{
+  el.textContent=capCountdown(el.dataset.open);
+  if(new Date(el.dataset.open).getTime()<=Date.now())due=true;});
+ if(due&&!$('chatMain').hidden)pollChat();}
+setInterval(()=>angiSafe(updateCapsuleCountdowns),30000);
 
 
 // --- v72: hug + heart rain, fonts, today summary (on-phone only),
@@ -1114,7 +1272,9 @@ function setFontSize(s){if(!FONT_SIZES[s])return;localStorage.setItem('angi-font
 // love counter (real server totals)
 function applyCounts(c){if(!c)return;lastCounts=c;const el=$('loveLine');if(!el)return;
  let days=1;if(c.first_at){days=Math.max(1,Math.floor((Date.now()-new Date(c.first_at).getTime())/86400000)+1);}
- el.textContent='💗 Day '+days+' together · '+(c.total||0)+' messages · '+(c.photos||0)+' photos';}
+ el.textContent='💗 Day '+days+' together · '+(c.total||0)+' messages · '+(c.photos||0)+' photos';
+ const pd=$('profDays'),pm2=$('profMsgs'),pp=$('profPhotos');
+ if(pd)pd.textContent=days;if(pm2)pm2.textContent=c.total||0;if(pp)pp.textContent=c.photos||0;}
 async function refreshLove(){try{const d=await chatFetch('GET',null,'after='+chatLast+'&counts=1');
  applyCounts(d.counts);applyHugs(d.hugs);}catch(e){}}
 // today summary — computed ON THIS PHONE, no API, nothing sent anywhere

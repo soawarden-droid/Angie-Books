@@ -14,7 +14,8 @@ async function sql(url,query,params){
  if(!r.ok)throw new Error('db '+r.status);
  return r.json();
 }
-let drawReady=false;
+let drawReady=false,capsuleReady=false;
+async function ensureCapsule(url){if(capsuleReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_capsule(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,text TEXT NOT NULL,open_at TIMESTAMPTZ NOT NULL,opened BOOLEAN DEFAULT false,created_at TIMESTAMPTZ DEFAULT now())',[]);capsuleReady=true;}
 async function ensureDraw(url){if(drawReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_draw(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,stroke TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);drawReady=true;}
 function stripHeavy(row){try{const p=JSON.parse(row.body);if((p.t==='photo'||p.t==='voice')&&p.d){delete p.d;return{...row,body:JSON.stringify(p)};}}catch(e){}return row;}
 module.exports=async(req,res)=>{
@@ -47,9 +48,10 @@ module.exports=async(req,res)=>{
     :await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1::bigint ORDER BY id ASC LIMIT '+lim,[after]);
    if(after===0)d.rows.reverse();
    const st=await sql(url,'SELECT sender,last_seen,typing_until,avatar,status,last_active FROM angi_chat_state',[]);const pinRow=st.rows.find(r=>r.sender==='__pin__');
-   const MOODS=['rose','violet','blue','green','amber','grey','none'];const moods={};const hugs={};
+   const MOODS=['rose','violet','blue','green','amber','grey','none'];const moods={};const hugs={};const bios={};
    for(const r of st.rows){if(String(r.sender).startsWith('__mood__')){const who=String(r.sender).slice(8);if(['Zain','Angi'].includes(who)&&MOODS.includes(r.status))moods[who]=r.status;}
-    if(String(r.sender).startsWith('__hug__')){const who=String(r.sender).slice(7);const at=parseInt(r.status)||0;if(['Zain','Angi'].includes(who)&&at)hugs[who]=at;}}
+    if(String(r.sender).startsWith('__hug__')){const who=String(r.sender).slice(7);const at=parseInt(r.status)||0;if(['Zain','Angi'].includes(who)&&at)hugs[who]=at;}
+    if(String(r.sender).startsWith('__bio__')){const who=String(r.sender).slice(7);if(['Zain','Angi'].includes(who))bios[who]=String(r.status||'').slice(0,80);}}
    const del=await sql(url,'SELECT id FROM angi_chat_deleted ORDER BY id DESC LIMIT 500',[]);let meta=null;
    if(req.query&&req.query.meta){const md=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT 60',[]);meta=md.rows.reverse().map(stripHeavy);}
    // v72 love counter: real totals from the server, never fake numbers.
@@ -76,7 +78,14 @@ module.exports=async(req,res)=>{
    const wantAvatar=after===0||(req.query&&req.query.avatar);
    const state=st.rows.filter(r=>!String(r.sender).startsWith('__'))
     .map(r=>wantAvatar?r:{...r,avatar:null});
-   return res.json({messages,meta,state,moods,hugs,counts,pinned:pinRow?String(pinRow.last_seen):null,deleted:del.rows.map(r=>String(r.id))});
+   // v75 time capsules: sealed text is NEVER sent before its open time.
+   let capsules=[];
+   try{await ensureCapsule(url);
+    await sql(url,'UPDATE angi_capsule SET opened=true WHERE opened=false AND open_at<=now()',[]);
+    const cq=await sql(url,'SELECT id,sender,text,open_at,opened,created_at FROM angi_capsule ORDER BY id DESC LIMIT 50',[]);
+    capsules=cq.rows.reverse().map(r=>({id:r.id,sender:r.sender,open_at:r.open_at,opened:!!r.opened,created_at:r.created_at,text:r.opened?r.text:null}));
+   }catch(e){capsules=[];}
+   return res.json({messages,meta,state,moods,hugs,bios,capsules,counts,pinned:pinRow?String(pinRow.last_seen):null,deleted:del.rows.map(r=>String(r.id))});
   }
   if(req.method==='POST'){
    const {sender,body,action,seen}=req.body||{};
@@ -146,6 +155,19 @@ module.exports=async(req,res)=>{
     const at=Date.now();
     await sql(url,'INSERT INTO angi_chat_state(sender,status) VALUES($1,$2) ON CONFLICT(sender) DO UPDATE SET status=$2',['__hug__'+sender,String(at)]);
     return res.json({ok:true,at});
+   }
+   if(action==='bio'){
+    const bio=String(req.body.bio||'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,80);
+    await sql(url,'INSERT INTO angi_chat_state(sender,status) VALUES($1,$2) ON CONFLICT(sender) DO UPDATE SET status=$2',['__bio__'+sender,bio]);
+    return res.json({ok:true,bio});
+   }
+   if(action==='capsule'){
+    const text=String(req.body.text||'').trim().slice(0,500);
+    const openAt=parseInt(req.body.openAt,10)||0;
+    if(!text||openAt<=Date.now()||openAt>Date.now()+366*86400000)return res.status(400).json({error:'bad capsule'});
+    await ensureCapsule(url);
+    const d=await sql(url,'INSERT INTO angi_capsule(sender,text,open_at) VALUES($1,$2,to_timestamp($3/1000.0)) RETURNING id,sender,open_at,opened,created_at',[sender,text,openAt]);
+    return res.json({ok:true,capsule:{...d.rows[0],text:null}});
    }
    if(action==='avatar'){
     const av=String(req.body.avatar||'');if(av.length>300000)return res.status(400).json({error:'too big'});
