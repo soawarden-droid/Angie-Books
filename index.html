@@ -593,7 +593,7 @@ body.chat-open{background:#180d14}
 </style></head><body>
 <div id="aiWrap" hidden><div id="aiBackdrop" onclick="closeAI()"></div><aside id="aiSide" aria-label="Angi AI">
 <div class="aihead"><div class="aispark">✨</div><div><b>Angi AI</b><small id="aiSub">free model · auto</small></div><div class="sp"></div><button onclick="clearAI()" aria-label="Clear AI chat" title="Clear">🗑</button><button onclick="closeAI()" aria-label="Close AI">✕</button></div>
-<div id="aiSetup" hidden><b>🔑 Your AI key</b><p>Paste a Gemini, Groq, OpenRouter or OpenAI key. Free model is chosen for you. Key stays only on this phone.</p><input id="aiKeyInput" type="password" placeholder="Paste AI key…" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="aiKeyTyped()"><div id="aiDetect"></div><div id="aiPicker" hidden><p style="margin:9px 0 7px">Which company is this key from?</p><div class="row" style="margin-top:0"><button class="feel" onclick="aiPickProvider('gemini')">Gemini</button><button class="feel" onclick="aiPickProvider('groq')">Groq</button><button class="feel" onclick="aiPickProvider('openrouter')">OpenRouter</button><button class="feel" onclick="aiPickProvider('openai')">OpenAI</button></div></div><div class="row"><button class="feel main" id="aiKeyTest" onclick="testSaveKey()">Test &amp; save key</button><button class="feel" id="aiKeyRemove" onclick="removeKey()" hidden>Remove key</button></div><div id="aiKeyState"></div></div>
+<div id="aiSetup" hidden><b>🔑 Your AI key</b><p>Paste a Gemini, Groq, OpenRouter or OpenAI key — or paste the whole message that holds it, Angi finds the key on this phone. Free model is chosen for you. Key stays only on this phone.</p><input id="aiKeyInput" type="password" placeholder="Paste key, or whole message…" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="aiKeyTyped()"><div id="aiDetect"></div><div id="aiPicker" hidden><p style="margin:9px 0 7px">Which company is this key from?</p><div class="row" style="margin-top:0"><button class="feel" onclick="aiPickProvider('gemini')">Gemini</button><button class="feel" onclick="aiPickProvider('groq')">Groq</button><button class="feel" onclick="aiPickProvider('openrouter')">OpenRouter</button><button class="feel" onclick="aiPickProvider('openai')">OpenAI</button></div></div><div class="row"><button class="feel main" id="aiKeyTest" onclick="testSaveKey()">Test &amp; save key</button><button class="feel" id="aiKeyRemove" onclick="removeKey()" hidden>Remove key</button></div><div id="aiKeyState"></div></div>
 <div id="aichips"><button onclick="toggleAISetup()">🔑 Key</button><button onclick="aiChip('meaning')">📖 Meaning of a word</button><button onclick="aiChip('translate')">🌐 Translate Dari ⇄ English</button><button onclick="aiChip('poem')">🌸 Make a poem</button><button onclick="aiChip('reply')">💬 Help me reply</button><button onclick="aiChip('summary')">✨ Summarize today</button><button onclick="aiChip('verse')">🕌 Verse meaning</button></div>
 <div id="aiMsgs"></div>
 <div class="aifoot"><div class="row"><textarea id="aiInput" rows="1" maxlength="4000" placeholder="Ask Angi AI…" onkeydown="aiKeyDown(event)"></textarea><button id="aiSend" onclick="sendAI()">Ask ✨</button></div><small>Private chat stays private.</small></div>
@@ -713,7 +713,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v76</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v78</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -906,7 +906,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v76';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v78';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -1709,7 +1709,14 @@ const AI_INFO={
  groq:{label:'Groq',free:'free model: GPT-OSS 120B'},
  openrouter:{label:'OpenRouter',free:'free model: auto-chosen free'},
  openai:{label:'OpenAI',free:'mini model',warn:'OpenAI has no free tier — this uses your paid balance.'}};
-function detectAIProvider(k){k=String(k||'').trim();
+function extractAIKey(raw){const s=String(raw||'').trim();
+ // He may copy the whole Telegram message, not only the key. Find the key
+ // inside the paste, on this phone only; the rest of the message is dropped
+ // and never sent anywhere. Order matters: sk-or- before sk-.
+ const pats=[/AIza[0-9A-Za-z_-]{20,}/,/AQ\.[0-9A-Za-z_-]{10,}/,/gsk_[0-9A-Za-z_-]{20,}/,/sk-or-[0-9A-Za-z_-]{20,}/,/sk-(?:proj-)?[0-9A-Za-z_-]{20,}/];
+ for(const p of pats){const m=s.match(p);if(m)return m[0];}
+ return s.replace(/^["'`“”‘’<(\[]+|["'`“”‘’>)\].,;:]+$/g,'');}
+function detectAIProvider(k){k=extractAIKey(k);
  if(/^AIza/.test(k)||/^AQ\./.test(k))return'gemini';
  if(/^gsk_/.test(k))return'groq';
  if(/^sk-or-/.test(k))return'openrouter';
@@ -1741,11 +1748,11 @@ function closeAI(instant){const w=$('aiWrap');if(!w||w.hidden)return;
  const tok=++aiCloseToken;setTimeout(()=>{if(tok===aiCloseToken)w.hidden=true;},420);}
 function aiHello(){$('aiMsgs').innerHTML='<div class="aihello"><div class="big">✨</div>Assalamu alaikum ✿<br>Ask me a word meaning, a translation,<br>a poem, or help with a reply.</div>';}
 function clearAI(){aiHistory=[];aiAnswers=[];aiHello();toast('AI chat cleared');}
-function aiKeyTyped(){const k=$('aiKeyInput').value.trim();const det=$('aiDetect'),pick=$('aiPicker');
- if(!k){det.textContent='';pick.hidden=true;aiPickedProvider='';return;}
+function aiKeyTyped(){const raw=$('aiKeyInput').value.trim();const k=extractAIKey(raw);const det=$('aiDetect'),pick=$('aiPicker');
+ if(!raw){det.textContent='';pick.hidden=true;aiPickedProvider='';return;}
  const p=detectAIProvider(k);
  if(p){aiPickedProvider='';pick.hidden=true;
-  det.innerHTML='✓ <b>'+AI_INFO[p].label+' key</b> — '+esc(AI_INFO[p].free)+(AI_INFO[p].warn?' <span class="warn">⚠ '+esc(AI_INFO[p].warn)+'</span>':'');
+  det.innerHTML='✓ <b>'+AI_INFO[p].label+' key</b> — '+esc(AI_INFO[p].free)+(k!==raw?' · Angi found the key inside your paste ✿':'')+(AI_INFO[p].warn?' <span class="warn">⚠ '+esc(AI_INFO[p].warn)+'</span>':'');
  }else if(k.length>8){det.textContent='Angi could not tell which company this key belongs to — choose it, Angi will remember ✿';pick.hidden=false;}
  else{det.textContent='Keep pasting the whole key…';pick.hidden=true;}}
 function aiPickProvider(p){aiPickedProvider=p;$('aiPicker').hidden=true;
@@ -1764,7 +1771,7 @@ async function aiFetch(payload,keyOverride,providerOverride){
   return d;
  }catch(e){if(e&&e.name==='AbortError')throw new Error('The AI is taking too long. Check internet and try again.');throw e;}
  finally{if(to)clearTimeout(to);}}
-async function testSaveKey(){const k=$('aiKeyInput').value.trim();const state=$('aiKeyState');
+async function testSaveKey(){const k=extractAIKey($('aiKeyInput').value);const state=$('aiKeyState');
  if(!k){state.textContent='Paste the key first ✿';return;}
  const provider=detectAIProvider(k)||aiPickedProvider;
  if(!provider){$('aiPicker').hidden=false;state.textContent='Choose which company this key is from — Angi will remember.';return;}
