@@ -24,6 +24,10 @@ module.exports=async(req,res)=>{
   if(crypto.createHash('sha256').update(code).digest('hex')!==CODE_HASH)return res.status(401).json({error:'wrong code'});
   const url=dbUrl(code);
   if(req.method==='GET'){
+   if(req.query&&req.query.one){const oid=parseInt(req.query.one,10)||0;
+    const od=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id=$1',[oid]);
+    if(!od.rows.length)return res.status(404).json({error:'gone'});
+    return res.json({message:od.rows[0]});}
    if(req.query&&req.query.draw){await ensureDraw(url);
     const da=parseInt(req.query.drawAfter||'0',10)||0;
     const clr=await sql(url,'SELECT COALESCE(MAX(id),0) AS id FROM angi_draw WHERE stroke=$1',['{"clear":true}']);
@@ -36,11 +40,22 @@ module.exports=async(req,res)=>{
     :await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[after]);
    if(after===0)d.rows.reverse();
    const st=await sql(url,'SELECT sender,last_seen,typing_until,avatar,status,last_active FROM angi_chat_state',[]);const pinRow=st.rows.find(r=>r.sender==='__pin__');
-   const MOODS=['rose','violet','blue','green','amber','grey','none'];const moods={};
-   for(const r of st.rows){if(String(r.sender).startsWith('__mood__')){const who=String(r.sender).slice(8);if(['Zain','Angi'].includes(who)&&MOODS.includes(r.status))moods[who]=r.status;}}
+   const MOODS=['rose','violet','blue','green','amber','grey','none'];const moods={};const hugs={};
+   for(const r of st.rows){if(String(r.sender).startsWith('__mood__')){const who=String(r.sender).slice(8);if(['Zain','Angi'].includes(who)&&MOODS.includes(r.status))moods[who]=r.status;}
+    if(String(r.sender).startsWith('__hug__')){const who=String(r.sender).slice(7);const at=parseInt(r.status)||0;if(['Zain','Angi'].includes(who)&&at)hugs[who]=at;}}
    const del=await sql(url,'SELECT id FROM angi_chat_deleted',[]);let meta=null;
    if(req.query&&req.query.meta){const md=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT 200',[]);meta=md.rows.reverse().map(stripHeavy);}
-   return res.json({messages:d.rows,meta,state:st.rows.filter(r=>!String(r.sender).startsWith('__')),moods,pinned:pinRow?String(pinRow.last_seen):null,deleted:del.rows.map(r=>String(r.id))});
+   // v72 love counter: real totals from the server, never fake numbers.
+   // Only on first load / explicit counts request, not every poll.
+   let counts=null;
+   if(after===0||(req.query&&req.query.counts)){
+    const cq=await sql(url,"SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE left(body,12)='{\"t\":\"photo\"')::int AS photos,COUNT(*) FILTER (WHERE left(body,12)='{\"t\":\"voice\"')::int AS voices,MIN(created_at) AS first_at FROM angi_chat",[]);
+    counts=cq.rows[0]||null;
+    if(counts){try{await ensureDraw(url);const dq=await sql(url,"SELECT COUNT(*)::int AS n FROM angi_draw WHERE created_at>=date_trunc('day',now()) AND stroke LIKE '{\"c\":%'",[]);counts.draw_today=dq.rows[0]?dq.rows[0].n:0;}catch(e){counts.draw_today=0;}}
+   }
+   // v72 low-data: lite strips photo/voice payloads until tap-to-load
+   const messages=(req.query&&req.query.lite)?d.rows.map(stripHeavy):d.rows;
+   return res.json({messages,meta,state:st.rows.filter(r=>!String(r.sender).startsWith('__')),moods,hugs,counts,pinned:pinRow?String(pinRow.last_seen):null,deleted:del.rows.map(r=>String(r.id))});
   }
   if(req.method==='POST'){
    const {sender,body,action,seen}=req.body||{};
@@ -105,6 +120,11 @@ module.exports=async(req,res)=>{
     if(!['rose','violet','blue','green','amber','grey','none'].includes(mood))return res.status(400).json({error:'bad mood'});
     await sql(url,'INSERT INTO angi_chat_state(sender,status) VALUES($1,$2) ON CONFLICT(sender) DO UPDATE SET status=$2',['__mood__'+sender,mood]);
     return res.json({ok:true,mood});
+   }
+   if(action==='hug'){
+    const at=Date.now();
+    await sql(url,'INSERT INTO angi_chat_state(sender,status) VALUES($1,$2) ON CONFLICT(sender) DO UPDATE SET status=$2',['__hug__'+sender,String(at)]);
+    return res.json({ok:true,at});
    }
    if(action==='avatar'){
     const av=String(req.body.avatar||'');if(av.length>300000)return res.status(400).json({error:'too big'});
