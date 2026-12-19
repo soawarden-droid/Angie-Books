@@ -405,6 +405,51 @@ body.chat-open{background:#180d14}
 #pinPad .keys button.pinback{font-size:30px;background:rgba(255,160,190,.16);border-color:rgba(255,170,200,.55)}
 #pinPad .keys button.pinghost{visibility:hidden}
 @media (prefers-reduced-motion:reduce){#chatMain,#drawPage,#handPage,.msg,.actionbar,#toast{animation:none}}
+
+/* --- v71: design pass (Zain not satisfied with layout, could not say why).
+   Diagnosis: serif font + edge-to-edge bars + sender-name lines + bright
+   wallpaper behind text = busy/cheap feel. Fix: system sans, floating
+   glass header + floating composer pill, dark veil over wallpaper, date
+   separators, time+ticks inside bubble corner, calmer spacing rhythm. --- */
+#chatMain{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:.1px}
+#wallLayer::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,9,17,.52),rgba(22,9,17,.34) 42%,rgba(22,9,17,.58));pointer-events:none}
+.chathead{margin:calc(8px + env(safe-area-inset-top)) 10px 0!important;border-radius:22px!important;border:1px solid rgba(255,170,200,.26)!important;background:rgba(34,17,28,.66)!important;box-shadow:0 14px 34px rgba(0,0,0,.38);padding:9px 10px!important;gap:9px}
+.chathead b{font-size:17px;font-weight:700;letter-spacing:.2px}
+.chathead small{font-size:12px}
+.chathead img{width:44px;height:44px;border:2px solid rgba(255,190,215,.75)}
+.chathead .chatback{width:40px;height:40px;background:rgba(255,255,255,.08)!important}
+#chatMsgs{gap:5px!important;padding:14px 12px 12px!important}
+#chatMsgs .msg{max-width:80%!important;font-size:15.5px;line-height:1.45;padding:9px 13px 7px!important;border-radius:20px!important;box-shadow:0 6px 18px rgba(0,0,0,.30)}
+#chatMsgs .msg.me{border-bottom-right-radius:7px!important}
+#chatMsgs .msg.her{border-bottom-left-radius:7px!important;background:rgba(46,29,43,.92)!important}
+#chatMsgs .msg small{display:inline-flex;float:right;align-items:center;gap:3px;margin:10px 0 0 10px;font-size:11px;opacity:.78;line-height:1}
+#chatMsgs .msg .ticks{font-size:11px;letter-spacing:-2px;color:#ffd7e8}
+#chatMsgs .msg .ticks.seen{color:#8fe3ff}
+#chatMsgs .msg.photo small{float:none;margin:0}
+.datesep{align-self:center;margin:12px 0 7px;padding:4px 13px;border-radius:999px;background:rgba(24,12,20,.58);border:1px solid rgba(255,170,200,.22);color:#ffd7e8;font-size:12px;font-weight:600;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+#chatEmpty{align-self:center;margin:auto;text-align:center;padding:26px 24px;border-radius:26px;background:rgba(34,17,28,.62);border:1px solid rgba(255,170,200,.26);color:#ffeef5;box-shadow:0 18px 44px rgba(0,0,0,.38);max-width:82%}
+#chatEmpty .big{font-size:38px}
+#chatEmpty p{margin:8px 0 0;color:#e5b9cb;font-size:14px;line-height:1.55}
+.chatfoot{margin:0 10px calc(10px + env(safe-area-inset-bottom))!important;border-radius:26px!important;border:1px solid rgba(255,170,200,.26)!important;background:rgba(30,15,25,.70)!important;box-shadow:0 16px 38px rgba(0,0,0,.42);padding:7px 8px!important}
+#typingLine,#seenLine{min-height:0;font-size:12px;padding:0 8px}
+#typingLine:not(:empty),#seenLine:not(:empty){min-height:15px;padding-top:2px}
+.composerrow{gap:6px}
+.composerrow .iconbtn{width:40px;height:40px;background:rgba(255,255,255,.07)!important;border-color:rgba(255,170,200,.20)!important}
+#chatInput{padding:12px 16px!important;background:rgba(255,255,255,.08)!important;border-color:rgba(255,170,200,.20)!important}
+#sendBtn{border-radius:999px;padding:12px 17px!important;font-weight:700}
+#chatMain .wallpanel{margin:8px 10px 0;border-radius:22px;border:1px solid rgba(255,170,200,.26);background:rgba(34,17,28,.78);box-shadow:0 16px 38px rgba(0,0,0,.40);padding:12px}
+#chatMain .selectbar,#chatMain .replybar{margin:8px 10px 0;border-radius:18px}
+/* message actions ON the message itself: anchored glass pill */
+.actionbar{left:auto;right:auto;bottom:auto;transform:none;flex-direction:column;align-items:stretch;border-radius:22px;padding:7px;max-width:min(94vw,360px);overflow:visible;animation:actIn .26s cubic-bezier(.22,1.35,.36,1);transform-origin:50% 100%}
+.actionbar.flip{transform-origin:50% 0}
+@keyframes actIn{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+.actionbar .actreact{display:flex;gap:2px;justify-content:space-between;padding:1px 4px 6px;border-bottom:1px solid rgba(255,170,200,.18)}
+.actionbar .actreact button{font-size:21px;padding:5px 9px;border-radius:999px}
+.actionbar .actrow{display:flex;flex-wrap:wrap;gap:2px;padding-top:6px}
+.actionbar .actrow button{flex:1 1 auto;padding:8px 10px;font-size:13px;font-weight:600}
+.actionbar button.danger{background:rgba(220,60,80,.28);color:#ffb3c0}
+.msg.actopen{outline:2px solid rgba(255,190,215,.85);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.actionbar{animation:none}}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img id="topAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="brand">Angi</div>
@@ -440,9 +485,9 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="rows" id="libRows" hidden></div><div class="empty" id="empty" hidden>Nothing here yet.</div></section>
 
 <section id="versesSec"><button class="door" onclick="toggleDoor('verse')"><span>✿ Daily verses<small>Every verse stays here. Nothing is lost. Tap to open.</small></span><span id="verseArrow">›</span></button><div id="verseRows" hidden></div></section>
-<section id="chatSec"><button class="door" onclick="toggleChat()"><span>💬 Our chat<small>Only two people. Secret code needed. <span class="badge" id="chatBadge" hidden></span></small></span><span id="chatArrow">›</span></button>
+<section id="chatSec"><button class="door" onclick="toggleChat()"><span>💬 Our chat<small>Only two people ✿ <span class="badge" id="chatBadge" hidden></span></small></span><span id="chatArrow">›</span></button>
 <div class="chatbox" id="chatBox" hidden>
-<div id="chatSetup">
+<div id="chatSetup" hidden>
 <p style="margin:4px 0">Who are you?</p>
 <div class="whoRow"><button class="feel" id="whoZain" onclick="setWho('Zain')">Zain</button><button class="feel" id="whoAngi" onclick="setWho('Angi')">Angi ✿</button></div>
 <div class="chatrow"><input id="chatCode" placeholder="Secret code…" autocomplete="off"><button onclick="enterChat()">Enter</button></div>
@@ -490,7 +535,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v70</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v71</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -627,12 +672,16 @@ showVerse();
 let lastMyId=0,typingSent=0,bulkLoading=false,emojiOpen=false;
 function handleState(state){if(!state)return;const other=chatWho==='Zain'?'Angi':'Zain';const o=state.find(x=>x.sender===other);
  if($('seenLine'))$('seenLine').textContent=(o&&lastMyId&&parseInt(o.last_seen)>=lastMyId)?'✓✓ Seen':'';
+ updateTicks(o?parseInt(o.last_seen)||0:0);
  if($('typingLine'))$('typingLine').textContent=(o&&o.typing_until&&new Date(o.typing_until)>new Date())?(other+' is typing…'):'';}
 async function markSeen(){if(chatLast)try{await chatFetch('POST',{sender:chatWho,action:'seen',seen:chatLast});}catch(e){}}
 
 let chatTimer=null,chatLast=0,chatWho=localStorage.getItem('angi-chat-who')||'';
 function setWho(w){const lock=localStorage.getItem('angi-chat-who');if(lock&&w&&lock!==w){w=lock;$('chatErr').textContent='This phone is '+lock+' 🔒 — identity is locked on this phone.';}chatWho=w;if(w)localStorage.setItem('angi-chat-who',w);$('whoZain').classList.toggle('on',w==='Zain');$('whoAngi').classList.toggle('on',w==='Angi');const _wl=$('chatWhoLabel');if(_wl)_wl.textContent=w||'';if(w)$('chatErr').textContent='';$('whoZain').disabled=!!w&&w!=='Zain';$('whoAngi').disabled=!!w&&w!=='Angi';$('whoZain').style.opacity=$('whoZain').disabled?.35:1;$('whoAngi').style.opacity=$('whoAngi').disabled?.35:1;document.querySelectorAll('#chatMsgs .msg').forEach(d=>{d.classList.toggle('me',d.dataset.sender===w);d.classList.toggle('her',d.dataset.sender!==w);});}
-function changeWho(){document.body.classList.remove('chat-open');document.body.style.overflow='';clearInterval(chatTimer);emojiOpen=false;$('emojiBar').hidden=true;$('emojiBar').classList.remove('open');$('chatMain').hidden=true;$('chatBox').hidden=false;$('chatSetup').hidden=false;setWho('');}
+function savedWho(){const w=localStorage.getItem('angi-chat-who');return (w==='Zain'||w==='Angi')?w:'';}
+function savedCode(){return (localStorage.getItem('angi-chat-code')||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();}
+function restoreIdentity(){if(!chatWho){const w=savedWho();if(w)chatWho=w;}return chatWho;}
+function changeWho(){document.body.classList.remove('chat-open');document.body.style.overflow='';clearInterval(chatTimer);emojiOpen=false;$('emojiBar').hidden=true;$('emojiBar').classList.remove('open');$('chatMain').hidden=true;$('chatBox').hidden=false;$('chatSetup').hidden=false;localStorage.removeItem('angi-chat-who');setWho('');}
 
 // v65: every open/close starts clean — no panel, menu or overlay from before may show
 function resetChatUI(){
@@ -653,23 +702,30 @@ async function toggleChat(){try{await toggleChatInner();}catch(e){toast('Chat er
 let pendingPinReset=false;
 async function toggleChatInner(){const b=$('chatBox');
  if(!$('chatMain').hidden){exitChat();return;}
+ restoreIdentity();
  const pinOk=await checkPin();if(!pinOk)return;
- b.hidden=false;$('chatSetup').hidden=false;updDis();$('chatArrow').textContent='‹';
+ updDis();
+ if(pinOk==='forgot'){pendingPinReset=true;b.hidden=false;$('chatSetup').hidden=false;setWho(chatWho);$('chatCode').value='';$('chatErr').textContent='Type the secret code to remove the PIN lock.';$('chatArrow').textContent='‹';b.scrollIntoView({behavior:'smooth'});return;}
+ const c=savedCode();
+ // v71 PIN-only: identity + code were entered once and saved on this phone.
+ // After the PIN, go STRAIGHT into chat — never show the identity/code form.
+ if(c&&chatWho){$('chatCode').value=c;setWho(chatWho);await enterChat();return;}
+ b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';
  setWho(chatWho);
- if(pinOk==='forgot'){pendingPinReset=true;$('chatCode').value='';$('chatErr').textContent='Type the secret code to remove the PIN lock.';b.scrollIntoView({behavior:'smooth'});return;}
- const c=localStorage.getItem('angi-chat-code');if(c)$('chatCode').value=c;
- if(c&&chatWho)enterChat();b.scrollIntoView({behavior:'smooth'});}
-async function chatFetch(method,body,qs){const code=($('chatCode').value||localStorage.getItem('angi-chat-code')||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();
+ if(c)$('chatCode').value=c;
+ b.scrollIntoView({behavior:'smooth'});}
+async function chatFetch(method,body,qs){const typed=($('chatCode').value||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();const code=typed||savedCode();
  const ctl=('AbortController' in window)?new AbortController():null;const to=ctl?setTimeout(()=>ctl.abort(),25000):null;
  try{const r=await fetch('/api/chat'+(method==='GET'?('?'+(qs||('after='+chatLast))):''),{method,cache:'no-store',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','x-angi-code':code},body:body?JSON.stringify(body):undefined});
  if(!r.ok){const e=new Error(r.status===401?'wrong secret code':r.status===400?'too big or invalid':'server '+r.status);e.status=r.status;throw e;}
  return await r.json();}catch(e){if(e&&e.name==='AbortError')throw new Error('internet too slow');throw e;}finally{if(to)clearTimeout(to);}}
-async function enterChat(){if(!chatWho){$('chatErr').textContent='Tap Zain or Angi first.';return;}try{const d=await chatFetch('GET',null,'after=0');localStorage.setItem('angi-chat-code',$('chatCode').value.replace(/[^a-zA-Z0-9-]/g,'').toLowerCase());
+async function enterChat(){restoreIdentity();if(!chatWho){$('chatBox').hidden=false;$('chatSetup').hidden=false;$('chatErr').textContent='Tap Zain or Angi first.';return;}try{const d=await chatFetch('GET',null,'after=0');const _typed=($('chatCode').value||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();if(_typed)localStorage.setItem('angi-chat-code',_typed);localStorage.setItem('angi-chat-who',chatWho);
  if(pendingPinReset){pendingPinReset=false;localStorage.removeItem('angi-pin-hash');toast('PIN lock removed. Set a new PIN in ⋯ menu if you want.');}
  $('chatSetup').hidden=true;resetChatUI();angiFitViewport();$('chatMain').hidden=false;document.body.style.overflow='hidden';document.body.classList.add('chat-open');askNotify();const _b=$('chatBadge');if(_b)_b.hidden=true;if(!(history.state&&history.state.chat))history.pushState({chat:1},'','#chat');$('chatErr').textContent='';
  $('chatMsgs').innerHTML='';msgStore={};chatLast=0;lastMyId=0;
  bulkLoading=true;(d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(addMsg);bulkLoading=false;
- handleState(d.state);applyAvatars(d.state);applyMoods(d.moods);applyPresence(d.state);applyPinned(d.pinned);showMyStatus();heartbeat();applyWallpaper();loadMyMood();applyMoods(d.moods);applyAura();applyDeleted(d.deleted);scrollChatBottom();markSeen();clearInterval(chatTimer);chatTimer=setInterval(pollChat,3500);}catch(e){$('chatErr').textContent='Could not open ('+e.message+'). Check internet, tap Zain, try again.';}}
+ if(!$('chatMsgs').querySelector('.msg'))$('chatMsgs').innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';
+ handleState(d.state);applyAvatars(d.state);applyMoods(d.moods);applyPresence(d.state);applyPinned(d.pinned);showMyStatus();heartbeat();applyWallpaper();loadMyMood();applyMoods(d.moods);applyAura();applyDeleted(d.deleted);scrollChatBottom();markSeen();clearInterval(chatTimer);chatTimer=setInterval(pollChat,3500);}catch(e){const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;$('chatErr').textContent='Could not open ('+e.message+'). Check internet, then tap Enter.';b.scrollIntoView({behavior:'smooth'});}}
 let pollFails=0;
 async function pollChat(){try{const d=await chatFetch('GET',null,'after='+chatLast+'&meta=1');pollFails=0;const had=(d.messages||[]).length;
  (d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(addMsg);
@@ -679,18 +735,23 @@ async function pollChat(){try{const d=await chatFetch('GET',null,'after='+chatLa
 function normalizeMsg(m){try{const p=JSON.parse(m.body);if((p.t==='photo'||p.t==='voice')&&!p.d&&msgStore[m.id]){const op=JSON.parse(msgStore[m.id].body);if(op.d){p.d=op.d;m.body=JSON.stringify(p);}}}catch(e){}return m;}
 function scrollChatBottom(smooth){const box=$('chatMsgs');if(!box)return;const go=()=>{try{box.scrollTo({top:box.scrollHeight,behavior:smooth?'smooth':'auto'});}catch(e){box.scrollTop=box.scrollHeight;}};requestAnimationFrame(go);if(!smooth)setTimeout(go,80);}
 function chatImgLoaded(){const box=$('chatMsgs');if(!box||!document.body.classList.contains('chat-open'))return;if(box.scrollHeight-box.scrollTop-box.clientHeight<700)box.scrollTop=box.scrollHeight;}
-function addMsg(m){m=normalizeMsg(m);if(JSON.parse(localStorage.getItem('angi-hidden')||'[]').includes(String(m.id)))return;try{const _p=JSON.parse(m.body);if(_p.exp&&Date.now()>_p.exp){const _el=document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]');if(_el)_el.remove();return;}}catch(e){}chatLast=Math.max(chatLast,parseInt(m.id));if(document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]')){if(!msgStore[m.id]||msgStore[m.id].body!==m.body)refreshMsg(m);return;}if(m.sender===chatWho)lastMyId=m.id;const div=document.createElement('div');div.dataset.sender=m.sender;div.dataset.id=m.id;msgStore[m.id]=m;let pressTimer;div.addEventListener('touchstart',()=>{pressTimer=setTimeout(()=>showActions(m,div),450);},{passive:true});div.addEventListener('touchend',()=>clearTimeout(pressTimer));div.addEventListener('contextmenu',e=>{e.preventDefault();showActions(m,div);});div.onclick=()=>{if(selectMode){if(m.sender!==chatWho){$('selCount').textContent='Only your own messages can be deleted';return;}const id=parseInt(m.id);if(selected.has(id)){selected.delete(id);div.classList.remove('selected');}else{selected.add(id);div.classList.add('selected');}updSel();}else{try{const pp=JSON.parse(m.body);if(pp.t==='photo'){openViewer(pp.d);return;}}catch(e){}showActions(m,div);}};div.className='msg '+(m.sender===chatWho?'me':'her')+(bulkLoading?' noanim':'');let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=(p.reply?'<div class="quote">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+esc(p.d)+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='photo'){div.classList.add('photo');inner='<img src="'+p.d+'" onload="chatImgLoaded()">'+reactHtml(p);}else if(p.t==='voice')inner='<audio controls src="'+p.d+'"></audio>'+reactHtml(p);}catch(e){}
- div.innerHTML=inner+'<small>'+esc(m.sender)+' · '+new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small>';
+function msgDayLabel(ts){const d=new Date(ts),now=new Date();const day=x=>x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate();if(day(d)===day(now))return'Today';const y=new Date(now);y.setDate(now.getDate()-1);if(day(d)===day(y))return'Yesterday';return d.toLocaleDateString([],{day:'numeric',month:'long',year:d.getFullYear()===now.getFullYear()?undefined:'numeric'});}
+function bubbleMeta(m){return '<small><span class="mtime">'+new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</span>'+(m.sender===chatWho?'<span class="ticks">✓</span>':'')+'</small>';}
+function updateTicks(seenUpTo){document.querySelectorAll('#chatMsgs .msg.me .ticks').forEach(t=>{const el=t.closest('.msg');const id=parseInt(el&&el.dataset.id);const seen=seenUpTo&&id<=seenUpTo;t.textContent=seen?'✓✓':'✓';t.classList.toggle('seen',!!seen);});}
+function addMsg(m){m=normalizeMsg(m);const _empty=$('chatEmpty');if(_empty)_empty.remove();if(JSON.parse(localStorage.getItem('angi-hidden')||'[]').includes(String(m.id)))return;try{const _p=JSON.parse(m.body);if(_p.exp&&Date.now()>_p.exp){const _el=document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]');if(_el)_el.remove();return;}}catch(e){}chatLast=Math.max(chatLast,parseInt(m.id));if(document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]')){if(!msgStore[m.id]||msgStore[m.id].body!==m.body)refreshMsg(m);return;}if(m.sender===chatWho)lastMyId=m.id;const div=document.createElement('div');div.dataset.sender=m.sender;div.dataset.id=m.id;msgStore[m.id]=m;let pressTimer;div.addEventListener('touchstart',()=>{pressTimer=setTimeout(()=>{div.dataset.longpress=Date.now();showActions(m,div);},450);},{passive:true});div.addEventListener('touchend',()=>clearTimeout(pressTimer));div.addEventListener('touchmove',()=>clearTimeout(pressTimer),{passive:true});div.addEventListener('contextmenu',e=>{e.preventDefault();showActions(m,div);});div.onclick=()=>{if(div.dataset.longpress&&Date.now()-parseInt(div.dataset.longpress)<700)return;if(selectMode){if(m.sender!==chatWho){$('selCount').textContent='Only your own messages can be deleted';return;}const id=parseInt(m.id);if(selected.has(id)){selected.delete(id);div.classList.remove('selected');}else{selected.add(id);div.classList.add('selected');}updSel();}else{try{const pp=JSON.parse(m.body);if(pp.t==='photo'){openViewer(pp.d);return;}}catch(e){}showActions(m,div);}};div.className='msg '+(m.sender===chatWho?'me':'her')+(bulkLoading?' noanim':'');let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=(p.reply?'<div class="quote">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+esc(p.d)+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='photo'){div.classList.add('photo');inner='<img src="'+p.d+'" onload="chatImgLoaded()">'+reactHtml(p);}else if(p.t==='voice')inner='<audio controls src="'+p.d+'"></audio>'+reactHtml(p);}catch(e){}
+ div.innerHTML=inner+bubbleMeta(m);
  const box=$('chatMsgs');const nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<240;
- let ref=null;for(const el of box.children){if(parseInt(el.dataset.id)>parseInt(m.id)){ref=el;break;}}
+ let ref=null;for(const el of box.children){if(el.classList.contains('msg')&&parseInt(el.dataset.id)>parseInt(m.id)){ref=el;break;}}
+ const dayKey=new Date(m.created_at).toDateString();
+ if(!box.querySelector('.datesep[data-day="'+dayKey+'"]')){const sep=document.createElement('div');sep.className='datesep';sep.dataset.day=dayKey;sep.textContent=msgDayLabel(m.created_at);if(ref)box.insertBefore(sep,ref);else box.appendChild(sep);}
  if(ref)box.insertBefore(div,ref);else box.appendChild(div);
  if(!bulkLoading&&(m.sender===chatWho||nearBottom))scrollChatBottom(true);}
-async function sendChat(){if(!chatWho){changeWho();return;}const v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';let tmp=null;try{if(editId){const old=msgStore[editId];let payload={t:'text',d:v,edited:true};try{const op=JSON.parse(old.body);if(op.reply)payload.reply=op.reply;}catch(e){}
+async function sendChat(){restoreIdentity();if(!chatWho){changeWho();return;}const v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';let tmp=null;try{if(editId){const old=msgStore[editId];let payload={t:'text',d:v,edited:true};try{const op=JSON.parse(old.body);if(op.reply)payload.reply=op.reply;}catch(e){}
  const d=await chatFetch('POST',{sender:chatWho,action:'edit',id:editId,body:JSON.stringify(payload)});refreshMsg(d.message);cancelReply();}
  else{const payload={t:'text',d:v};if(disappearHrs)payload.exp=Date.now()+disappearHrs*3600000;if(replyTo)payload.reply={sender:replyTo.sender,text:msgText(replyTo).slice(0,80)};
  // optimistic bubble: feels instant like Telegram, replaced by the real one
  tmp=document.createElement('div');tmp.className='msg me sending';tmp.dataset.id='tmp-'+Date.now();
- tmp.innerHTML=(payload.reply?'<div class="quote">'+esc(payload.reply.sender)+': '+esc(payload.reply.text)+'</div>':'')+esc(v)+'<small>'+esc(chatWho)+' · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small>';
+ tmp.innerHTML=(payload.reply?'<div class="quote">'+esc(payload.reply.sender)+': '+esc(payload.reply.text)+'</div>':'')+esc(v)+'<small><span class="mtime">'+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</span></small>';
  $('chatMsgs').appendChild(tmp);scrollChatBottom(true);
  const sent=await postChat(payload);if(tmp)tmp.remove();tmp=null;cancelReply();}}catch(e){if(tmp)tmp.remove();$('chatInput').value=v;toast('Message did not send. Check internet and code, then try again.');}}
 
@@ -713,17 +774,53 @@ function applyDeleted(ids){if(!ids)return;ids.forEach(id=>{const el=document.que
 
 let replyTo=null,editId=null,msgStore={};
 function msgText(m){try{const p=JSON.parse(m.body);return p.t==='text'?p.d:(p.t==='photo'?'📷 Photo':'🎤 Voice');}catch(e){return m.body;}}
-function showActions(m,el){closeActions();const bar=document.createElement('div');bar.className='actionbar';bar.id='actionBar';
- bar.innerHTML='<button onclick="reactMsg('+m.id+',\'❤️\')">❤️</button><button onclick="reactMsg('+m.id+',\'😂\')">😂</button><button onclick="reactMsg('+m.id+',\'🥺\')">🥺</button><button onclick="startReply('+m.id+')">↩ Reply</button>'+'<button onclick="deleteForMe('+m.id+')">Delete for me</button>'+(m.sender===chatWho?'<button onclick="startEdit('+m.id+')">✏️ Edit</button><button class="danger" onclick="unsend('+m.id+',document.querySelector(\'#chatMsgs .msg[data-id=&quot;'+m.id+'&quot;]\'))">Delete for both</button>':'')+'<button onclick="closeActions()">✕</button>';
- document.body.appendChild(bar);}
-function closeActions(){const b=$('actionBar');if(b)b.remove();}
+let actionForId=null,actionOutsideHandler=null;
+function showActions(m,el){
+ if(actionForId===String(m.id)&&$('actionBar')){closeActions();return;}
+ closeActions();actionForId=String(m.id);el.classList.add('actopen');
+ const mine=m.sender===chatWho;let isText=false;try{isText=JSON.parse(m.body).t==='text';}catch(e){}
+ const bar=document.createElement('div');bar.className='actionbar';bar.id='actionBar';bar.dataset.forId=m.id;
+ bar.innerHTML='<div class="actreact">'
+  +['❤️','😂','🥺','😍','👍','✿'].map(e=>'<button onclick="reactMsg('+m.id+',\''+e+'\')" aria-label="React '+e+'">'+e+'</button>').join('')
+  +'</div><div class="actrow">'
+  +'<button onclick="startReply('+m.id+')">↩ Reply</button>'
+  +(mine&&isText?'<button onclick="startEdit('+m.id+')">✏️ Edit</button>':'')
+  +'<button onclick="copyMsg('+m.id+')">Copy</button>'
+  +'<button onclick="startSelect('+m.id+')">Select</button>'
+  +'<button onclick="pinMsg('+m.id+')">📌 Pin</button>'
+  +'<button onclick="deleteForMe('+m.id+')">Delete for me</button>'
+  +(mine?'<button class="danger" onclick="unsend('+m.id+',document.querySelector(\'#chatMsgs .msg[data-id=&quot;'+m.id+'&quot;]\'))">Delete for both</button>':'')
+  +'</div>';
+ document.body.appendChild(bar);
+ // anchor the pill to THIS bubble, flip below when near the top
+ const r=el.getBoundingClientRect(),bw=bar.offsetWidth||300,bh=bar.offsetHeight||110;
+ let left=mine?r.right-bw:r.left;
+ left=Math.max(8,Math.min(left,window.innerWidth-bw-8));
+ let top=r.top-bh-8;
+ if(top<64){top=r.bottom+8;bar.classList.add('flip');}
+ top=Math.max(8,Math.min(top,window.innerHeight-bh-8));
+ bar.style.left=left+'px';bar.style.top=top+'px';
+ actionOutsideHandler=e=>{if(bar.contains(e.target)||el.contains(e.target))return;closeActions();};
+ setTimeout(()=>document.addEventListener('pointerdown',actionOutsideHandler),0);
+ const box=$('chatMsgs');if(box)box.addEventListener('scroll',closeActions,{once:true,passive:true});
+}
+function closeActions(){const b=$('actionBar');if(b)b.remove();actionForId=null;
+ document.querySelectorAll('#chatMsgs .msg.actopen').forEach(el=>el.classList.remove('actopen'));
+ if(actionOutsideHandler){document.removeEventListener('pointerdown',actionOutsideHandler);actionOutsideHandler=null;}}
+async function copyMsg(id){closeActions();const text=msgText(msgStore[id]);
+ try{await navigator.clipboard.writeText(text);toast('Copied ✿');}
+ catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied ✿');}catch(_){toast('Copy did not work on this phone.');}ta.remove();}}
+function startSelect(id){closeActions();if(!selectMode)toggleSelect();
+ const m=msgStore[id];const el=document.querySelector('#chatMsgs .msg[data-id="'+id+'"]');
+ if(m&&m.sender===chatWho&&el&&!selected.has(parseInt(id))){selected.add(parseInt(id));el.classList.add('selected');}
+ updSel();}
 function startReply(id){closeActions();replyTo=msgStore[id];$('replyBar').hidden=false;$('replyText').textContent='↩ '+replyTo.sender+': '+msgText(replyTo).slice(0,60);$('chatInput').focus();}
 function cancelReply(){replyTo=null;editId=null;$('replyBar').hidden=true;$('chatInput').value='';$('sendBtn').textContent='Send';}
 function startEdit(id){closeActions();const m=msgStore[id];try{const p=JSON.parse(m.body);if(p.t!=='text'){toast('Only text messages can be edited.');return;}editId=id;$('chatInput').value=p.d;$('replyBar').hidden=false;$('replyText').textContent='✏️ Editing your message';$('sendBtn').textContent='Save';$('chatInput').focus();}catch(e){}}
 
 
 function refreshMsg(m){m=normalizeMsg(m);msgStore[m.id]=m;const el=document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]');if(!el)return;let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=(p.reply?'<div class="quote">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+esc(p.d)+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='photo'){el.classList.add('photo');inner='<img src="'+p.d+'" onload="chatImgLoaded()">'+reactHtml(p);}else if(p.t==='voice')inner='<audio controls src="'+p.d+'"></audio>'+reactHtml(p);}catch(e){}
- el.innerHTML=inner+'<small>'+esc(m.sender)+' · '+new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small>';}
+ el.innerHTML=inner+bubbleMeta(m);}
 
 
 // auto-update: new version takes over, but NEVER reload-loop and never yank
@@ -990,7 +1087,8 @@ async function shareViewer(){try{const r=await fetch(pvData);const b=await r.blo
 // ===== v65: Draw together LIVE + Handwriting =====
 const DRAW_COLORS=['#ff8fb8','#c39bff','#ffd166','#8fe3c0','#8fc7ff','#ffffff'];
 const HAND_COLORS=['#4a2c3a','#c24d74','#7a4a9a','#2b4a8a','#1a1a1a','#b8862f'];
-let drawColor=DRAW_COLORS[0],drawBrush=0.012,drawStrokes=[],drawLastId=0,drawTimer=null,drawSeen=new Set(),drawQueue=Promise.resolve(),drawPending=[],drawOverlapOnly=false,drawDrawing=false,drawLastPt=null,drawFlushAt=0,drawFails=0,drawClearSeen=0;
+let drawColor=DRAW_COLORS[0],drawBrush=0.012,drawStrokes=[],drawLastId=0,drawTimer=null,drawSeen=new Set(),drawQueue=Promise.resolve(),drawPending=[],drawOverlapOnly=false,drawDrawing=false,drawLastPt=null,drawFlushAt=0,drawFails=0,drawClearSeen=0,drawGid=null,drawRedoStack=[],drawUndoBusy=false;
+function newGid(){return 'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
 let handColor=HAND_COLORS[0],handBrush=0.012,handStrokes=[],handCurrent=null;
 function artTools(el,colors,getColor,setColor,getBrush,setBrush,extra){
  el.innerHTML=colors.map(c=>'<button class="swatch'+(c===getColor()?' on':'')+'" style="background:'+c+'" data-c="'+c+'" aria-label="colour"></button>').join('')
@@ -1008,29 +1106,53 @@ function paintStroke(ctx,st,w,h,glow){ctx.save();ctx.strokeStyle=st.c;ctx.lineWi
 function redrawDraw(){const cv=$('drawCanvas');const{w,h,dpr}=fitCanvas(cv);const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);drawStrokes.forEach(st=>paintStroke(ctx,st,w,h,true));}
 function setDrawLive(ok){const dot=$('drawDot'),tx=$('drawLiveText');if(dot)dot.classList.toggle('off',!ok);if(tx)tx.textContent=ok?'live — you both see every stroke':'connection weak — trying again…';}
 function openDraw(){$('chatMenu').hidden=true;$('drawPage').hidden=false;
- artTools($('drawTools'),DRAW_COLORS,()=>drawColor,c=>drawColor=c,()=>drawBrush,w=>drawBrush=w);
- drawStrokes=[];drawSeen=new Set();drawLastId=0;drawClearSeen=0;drawFails=0;setDrawLive(true);redrawDraw();pollDraw();
+ artTools($('drawTools'),DRAW_COLORS,()=>drawColor,c=>drawColor=c,()=>drawBrush,w=>drawBrush=w,
+  '<span class="sep"></span><button class="artbtn wide" onclick="drawUndo()">↩ Undo mine</button><button class="artbtn wide" onclick="drawRedo()">↪ Redo</button>');
+ drawStrokes=[];drawSeen=new Set();drawLastId=0;drawClearSeen=0;drawFails=0;drawRedoStack=[];setDrawLive(true);redrawDraw();pollDraw();
  clearInterval(drawTimer);drawTimer=setInterval(pollDraw,700);}
 function closeDraw(){$('drawPage').hidden=true;clearInterval(drawTimer);drawTimer=null;flushDraw(true);
  if(window.__angiUpdatePending){window.__angiUpdatePending=false;setTimeout(angiUpdateReload,60);}}
 async function pollDraw(){try{const d=await chatFetch('GET',null,'draw=1&drawAfter='+drawLastId);drawFails=0;setDrawLive(true);
  const clearId=parseInt(d.clearId||'0')||0;
- if(clearId>drawClearSeen){drawClearSeen=clearId;if(clearId>drawLastId&&drawStrokes.length){drawStrokes=[];redrawDraw();}}
+ if(clearId>drawClearSeen){drawClearSeen=clearId;if(clearId>drawLastId&&drawStrokes.length){drawStrokes=[];drawRedoStack=[];redrawDraw();}}
  (d.draw||[]).forEach(row=>{drawLastId=Math.max(drawLastId,parseInt(row.id));if(drawSeen.has(String(row.id)))return;drawSeen.add(String(row.id));
   let st;try{st=JSON.parse(row.stroke);}catch(e){return;}
-  if(st.clear){drawStrokes=[];redrawDraw();return;}
-  if(!st.pts||!st.pts.length)return;drawStrokes.push(st);
+  if(st.clear){drawStrokes=[];drawRedoStack=[];redrawDraw();return;}
+  if(st.undo){drawStrokes=drawStrokes.filter(x=>x.gid!==st.undo);redrawDraw();return;}
+  if(st.undoId){drawStrokes=drawStrokes.filter(x=>String(x._id)!==String(st.undoId));redrawDraw();return;}
+  if(!st.pts||!st.pts.length)return;st._sender=row.sender;st._id=row.id;drawStrokes.push(st);
   const cv=$('drawCanvas');const r=cv.parentElement.getBoundingClientRect();const ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);ctx.setTransform(dpr,0,0,dpr,0,0);paintStroke(ctx,st,r.width,r.height,true);});
  if(clearId>drawLastId)drawLastId=clearId;
  }catch(e){drawFails++;if(drawFails>=3)setDrawLive(false);}}
 function flushDraw(force){if(!drawPending.length||(drawPending.length<2&&drawOverlapOnly))return;if(!force&&Date.now()-drawFlushAt<180&&drawPending.length<40)return;drawFlushAt=Date.now();
- const pts=drawPending;drawPending=[pts[pts.length-1]];drawOverlapOnly=true;const st={c:drawColor,w:drawBrush,pts};
+ const pts=drawPending;drawPending=[pts[pts.length-1]];drawOverlapOnly=true;const st={c:drawColor,w:drawBrush,pts,gid:drawGid};
  drawQueue=drawQueue.then(async()=>{for(let i=0;i<3;i++){try{const d=await chatFetch('POST',{sender:chatWho,action:'draw',stroke:JSON.stringify(st)});if(d&&d.id)drawSeen.add(String(d.id));setDrawLive(true);return;}catch(e){await new Promise(r=>setTimeout(r,600*(i+1)));}}setDrawLive(false);toast('Drawing connection weak — a stroke may not reach.');});}
 async function clearDraw(){if(!(await askBox('Clear the whole drawing for both of you?')))return;
  try{const d=await chatFetch('POST',{sender:chatWho,action:'drawClear'});
-  drawStrokes=[];redrawDraw();
+  drawStrokes=[];drawRedoStack=[];redrawDraw();
   if(d&&d.id){drawSeen.add(String(d.id));drawClearSeen=Math.max(drawClearSeen,parseInt(d.id));drawLastId=Math.max(drawLastId,parseInt(d.id));}
  }catch(e){setDrawLive(false);toast('Clear did not reach. Check internet.','Retry',clearDraw);}}
+async function drawUndo(){if(drawUndoBusy)return;drawUndoBusy=true;
+ try{await drawQueue;flushDraw(true);await drawQueue;
+  const d=await chatFetch('POST',{sender:chatWho,action:'drawUndo'});
+  if(!d||!d.undone){toast('Nothing of yours to undo ✿');return;}
+  let removed=[];
+  if(d.gid){removed=drawStrokes.filter(x=>x.gid===d.gid);drawStrokes=drawStrokes.filter(x=>x.gid!==d.gid);}
+  else if(d.undoId){removed=drawStrokes.filter(x=>String(x._id)===String(d.undoId));drawStrokes=drawStrokes.filter(x=>String(x._id)!==String(d.undoId));}
+  if(removed.length)drawRedoStack.push(removed.map(x=>({c:x.c,w:x.w,pts:x.pts})));
+  redrawDraw();toast('Your last line is undone ↩');
+ }catch(e){toast('Undo did not reach. Check internet.','Retry',drawUndo);}
+ finally{drawUndoBusy=false;}}
+async function drawRedo(){if(drawUndoBusy)return;const segs=drawRedoStack.pop();
+ if(!segs||!segs.length){toast('Nothing to redo ✿');return;}
+ drawUndoBusy=true;const gid=newGid();
+ try{for(const s of segs){const st={c:s.c,w:s.w,pts:s.pts,gid};
+   const d=await chatFetch('POST',{sender:chatWho,action:'draw',stroke:JSON.stringify(st)});
+   if(d&&d.id)drawSeen.add(String(d.id));
+   drawStrokes.push({...st,_sender:chatWho,_id:d&&d.id});}
+  redrawDraw();toast('Line is back ↪');
+ }catch(e){drawRedoStack.push(segs);toast('Redo did not reach. Check internet.','Retry',drawRedo);}
+ finally{drawUndoBusy=false;}}
 function artPoint(e,cv){const r=cv.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))];}
 function bindArtInput(cv,down,move,up){
  if(window.PointerEvent){
@@ -1048,11 +1170,11 @@ function bindArtInput(cv,down,move,up){
 }
 (function(){const cv=$('drawCanvas');
  bindArtInput(cv,
-  e=>{if(drawDrawing)return;drawDrawing=true;const pt=artPoint(e,cv);drawLastPt=pt;drawPending=[pt];drawOverlapOnly=false;
-   const st={c:drawColor,w:drawBrush,pts:[pt]};drawStrokes.push(st);
+  e=>{if(drawDrawing)return;drawDrawing=true;drawGid=newGid();drawRedoStack=[];const pt=artPoint(e,cv);drawLastPt=pt;drawPending=[pt];drawOverlapOnly=false;
+   const st={c:drawColor,w:drawBrush,pts:[pt],gid:drawGid,_sender:chatWho};drawStrokes.push(st);
    const r=cv.parentElement.getBoundingClientRect();const ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);ctx.setTransform(dpr,0,0,dpr,0,0);paintStroke(ctx,st,r.width,r.height,true);},
   e=>{if(!drawDrawing)return;const pt=artPoint(e,cv);
-   const seg={c:drawColor,w:drawBrush,pts:[drawLastPt,pt]};drawStrokes.push(seg);
+   const seg={c:drawColor,w:drawBrush,pts:[drawLastPt,pt],gid:drawGid,_sender:chatWho};drawStrokes.push(seg);
    const r=cv.parentElement.getBoundingClientRect();const ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);ctx.setTransform(dpr,0,0,dpr,0,0);paintStroke(ctx,seg,r.width,r.height,true);
    drawPending.push(pt);drawOverlapOnly=false;drawLastPt=pt;if(drawPending.length>=300)flushDraw(true);else flushDraw(false);},
   ()=>{if(!drawDrawing)return;drawDrawing=false;flushDraw(true);});

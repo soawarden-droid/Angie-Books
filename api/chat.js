@@ -44,18 +44,32 @@ module.exports=async(req,res)=>{
   }
   if(req.method==='POST'){
    const {sender,body,action,seen}=req.body||{};
-   if(action==='draw'||action==='drawClear'){
+   if(action==='draw'||action==='drawClear'||action==='drawUndo'){
     if(!['Zain','Angi'].includes(sender))return res.status(400).json({error:'bad'});
     await ensureDraw(url);
     if(action==='drawClear'){
      const d=await sql(url,'INSERT INTO angi_draw(sender,stroke) VALUES($1,$2) RETURNING id',[sender,'{"clear":true}']);
      await sql(url,'DELETE FROM angi_draw WHERE id<$1',[d.rows[0].id]);
      return res.json({ok:true,id:d.rows[0].id});}
+    if(action==='drawUndo'){
+     // undo MY latest stroke only (grouped by gid); tombstone syncs to other phone
+     const last=await sql(url,"SELECT id,stroke FROM angi_draw WHERE sender=$1 AND stroke NOT LIKE '{\"clear\":%' AND stroke NOT LIKE '{\"undo%' ORDER BY id DESC LIMIT 1",[sender]);
+     if(!last.rows.length)return res.json({ok:true,undone:0});
+     let gid=null;try{gid=JSON.parse(last.rows[0].stroke).gid||null;}catch(e){}
+     if(gid&&/^[a-zA-Z0-9-]{1,64}$/.test(gid)){
+      const del=await sql(url,"DELETE FROM angi_draw WHERE sender=$1 AND (stroke::jsonb->>'gid')=$2 RETURNING id",[sender,gid]);
+      const t=await sql(url,'INSERT INTO angi_draw(sender,stroke) VALUES($1,$2) RETURNING id',[sender,JSON.stringify({undo:gid,by:sender})]);
+      return res.json({ok:true,undone:del.rows.length,gid,id:t.rows[0].id});}
+     const mid=last.rows[0].id;
+     await sql(url,'DELETE FROM angi_draw WHERE id=$1 AND sender=$2',[mid,sender]);
+     const t2=await sql(url,'INSERT INTO angi_draw(sender,stroke) VALUES($1,$2) RETURNING id',[sender,JSON.stringify({undoId:mid,by:sender})]);
+     return res.json({ok:true,undone:1,undoId:mid,id:t2.rows[0].id});}
     let st;try{st=JSON.parse(String(req.body.stroke||''));}catch(e){return res.status(400).json({error:'bad stroke'});}
     if(!st||!Array.isArray(st.pts)||!st.pts.length||st.pts.length>600)return res.status(400).json({error:'bad stroke'});
     const clean={c:/^#[0-9a-fA-F]{6}$/.test(st.c||'')?st.c:'#ff8fb8',
      w:Math.min(0.05,Math.max(0.002,parseFloat(st.w)||0.012)),
      pts:st.pts.map(pt=>[Math.min(1,Math.max(0,parseFloat(pt[0])||0)),Math.min(1,Math.max(0,parseFloat(pt[1])||0))])};
+    if(typeof st.gid==='string'&&/^[a-zA-Z0-9-]{1,64}$/.test(st.gid))clean.gid=st.gid;
     const d=await sql(url,'INSERT INTO angi_draw(sender,stroke) VALUES($1,$2) RETURNING id',[sender,JSON.stringify(clean)]);
     return res.json({ok:true,id:d.rows[0].id});
    }
