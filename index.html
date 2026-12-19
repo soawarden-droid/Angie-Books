@@ -363,6 +363,48 @@ body.chat-open{background:#180d14}
    blurs can crash low-end Android renderers): radial gradient glow instead */
 .auraGlow{filter:none!important;will-change:auto}
 #drawPage,#handPage{top:var(--vvt,0px);bottom:auto;height:100vh;height:100svh;height:var(--vvh,100svh)}
+
+/* --- v70: smooth chat (Zain: "make the chat feels so smooth"), PIN backspace/
+   retry in place, emoji panel auto-close. Heavy backdrop blurs reduced:
+   every .msg had blur(12px) repainting on scroll = jank on low-end Android. */
+#chatMain{animation:chatIn .32s cubic-bezier(.22,1,.36,1)}
+@keyframes chatIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#drawPage:not([hidden]),#handPage:not([hidden]){animation:chatIn .3s cubic-bezier(.22,1,.36,1)}
+#chatMain .wallpanel:not([hidden]),#chatMain .selectbar:not([hidden]),#chatMain .replybar:not([hidden]){animation:panelIn .28s cubic-bezier(.22,1,.36,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.actionbar{animation:popIn .24s cubic-bezier(.22,1.4,.36,1)}
+@keyframes popIn{from{opacity:0;transform:translateX(-50%) translateY(10px) scale(.96)}to{opacity:1;transform:translateX(-50%)}}
+#toast:not([hidden]){animation:toastIn .26s cubic-bezier(.22,1.4,.36,1)}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(12px)}to{opacity:1;transform:translateX(-50%)}}
+.msg{backdrop-filter:none!important;box-shadow:0 4px 14px rgba(0,0,0,.22);animation:rise .3s cubic-bezier(.22,1,.36,1)}
+.msg.noanim{animation:none}
+.msg.sending{opacity:.62}
+.msg.sending small::after{content:' · sending…'}
+.chathead{backdrop-filter:blur(10px)}
+.chatfoot{backdrop-filter:blur(10px)}
+.wallpanel,.selectbar,.replybar{backdrop-filter:blur(8px)}
+.actionbar{backdrop-filter:blur(10px)}
+.pvbar{backdrop-filter:blur(10px)}
+#chatMsgs{scroll-behavior:auto;-webkit-overflow-scrolling:touch;will-change:scroll-position}
+.composerrow .iconbtn,#sendBtn,.chatback,#chatMain .feel,.moodorb i{transition:transform .14s ease,background .2s ease}
+.composerrow .iconbtn:active,#sendBtn:active,.chatback:active,#chatMain .feel:active{transform:scale(.92)}
+#emojiBar{max-height:0;opacity:0;overflow:hidden;padding-top:0;padding-bottom:0;transition:max-height .3s cubic-bezier(.22,1,.36,1),opacity .22s ease,padding .3s cubic-bezier(.22,1,.36,1)}
+#emojiBar.open{max-height:min(42dvh,320px);opacity:1;padding-top:6px;padding-bottom:8px}
+#emojiBar button{transition:transform .12s ease}
+#emojiBar button:active{transform:scale(1.25)}
+#pinPad:not([hidden]){animation:pinIn .3s cubic-bezier(.22,1,.36,1)}
+@keyframes pinIn{from{opacity:0}to{opacity:1}}
+#pinPad .dots{display:flex;gap:16px;min-height:34px;align-items:center}
+#pinPad .dots i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,170,200,.75);display:block;transition:background .15s ease,transform .18s cubic-bezier(.22,1.6,.36,1)}
+#pinPad .dots i.on{background:#ff9ec4;transform:scale(1.18)}
+#pinPad .dots.shake{animation:pinShake .45s ease}
+@keyframes pinShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(11px)}60%{transform:translateX(-8px)}80%{transform:translateX(6px)}}
+#pinMsg{min-height:22px;font-size:15px;color:#ffb3c8;text-align:center;margin-top:-8px}
+#pinPad .keys button{transition:transform .12s ease,background .15s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#pinPad .keys button:active{transform:scale(.9)}
+#pinPad .keys button.pinback{font-size:30px;background:rgba(255,160,190,.16);border-color:rgba(255,170,200,.55)}
+#pinPad .keys button.pinghost{visibility:hidden}
+@media (prefers-reduced-motion:reduce){#chatMain,#drawPage,#handPage,.msg,.actionbar,#toast{animation:none}}
 </style></head><body>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img id="topAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="brand">Angi</div>
@@ -406,7 +448,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="chatrow"><input id="chatCode" placeholder="Secret code…" autocomplete="off"><button onclick="enterChat()">Enter</button></div>
 <p id="chatErr" style="color:#c0392b;font-size:13px"></p><button class="feel" onclick="localStorage.removeItem('angi-chat-code');location.reload()">Forget saved code</button></div>
 <div id="toast" hidden></div><div id="askBox" hidden><div class="card"><div style="font-size:34px">✿</div><p id="askText"></p><div style="display:flex;gap:8px;justify-content:center"><button class="feel" onclick="askDone(false)">Cancel</button><button class="feel" onclick="askDone(true)">Yes</button></div></div></div>
-<div id="pinPad" hidden><div style="font-size:40px">✿</div><b id="pinTitle">Enter PIN</b><div class="dots" id="pinDots">○○○○</div>
+<div id="pinPad" hidden><div style="font-size:40px">✿</div><b id="pinTitle">Enter PIN</b><div class="dots" id="pinDots"><i></i><i></i><i></i><i></i></div><div id="pinMsg" aria-live="polite"></div>
 <div class="keys" id="pinKeys"></div><button class="feel" id="pinAlt" hidden onclick="pinAltTap()"></button><button class="feel" onclick="pinCancel()">Cancel</button></div>
 <div id="chatMain" hidden><div id="wallLayer"></div><div id="auraLayer"><div class="auraGlow" id="auraHer"></div><div class="auraGlow" id="auraMe"></div></div>
 <div class="chathead"><button class="chatback" onclick="chatBack()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="who"><b>Our chat ✿</b><small><span id="presenceLine">only two people ✿</span></small></div><button class="chatback" id="lockBtn" onclick="instantLock()" aria-label="Lock">🔒</button><button class="chatback" onclick="toggleChatMenu()" aria-label="Menu">⋯</button></div>
@@ -445,10 +487,10 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="chatmsgs" id="chatMsgs"></div>
 <div class="chatfoot"><div id="typingLine"></div><div id="seenLine"></div>
 <div class="emojipanel" id="emojiBar" hidden></div>
-<div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
+<div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v69</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v70</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -582,7 +624,7 @@ showVerse();
 
 showVerse();
 
-let lastMyId=0,typingSent=0;
+let lastMyId=0,typingSent=0,bulkLoading=false,emojiOpen=false;
 function handleState(state){if(!state)return;const other=chatWho==='Zain'?'Angi':'Zain';const o=state.find(x=>x.sender===other);
  if($('seenLine'))$('seenLine').textContent=(o&&lastMyId&&parseInt(o.last_seen)>=lastMyId)?'✓✓ Seen':'';
  if($('typingLine'))$('typingLine').textContent=(o&&o.typing_until&&new Date(o.typing_until)>new Date())?(other+' is typing…'):'';}
@@ -590,11 +632,12 @@ async function markSeen(){if(chatLast)try{await chatFetch('POST',{sender:chatWho
 
 let chatTimer=null,chatLast=0,chatWho=localStorage.getItem('angi-chat-who')||'';
 function setWho(w){const lock=localStorage.getItem('angi-chat-who');if(lock&&w&&lock!==w){w=lock;$('chatErr').textContent='This phone is '+lock+' 🔒 — identity is locked on this phone.';}chatWho=w;if(w)localStorage.setItem('angi-chat-who',w);$('whoZain').classList.toggle('on',w==='Zain');$('whoAngi').classList.toggle('on',w==='Angi');const _wl=$('chatWhoLabel');if(_wl)_wl.textContent=w||'';if(w)$('chatErr').textContent='';$('whoZain').disabled=!!w&&w!=='Zain';$('whoAngi').disabled=!!w&&w!=='Angi';$('whoZain').style.opacity=$('whoZain').disabled?.35:1;$('whoAngi').style.opacity=$('whoAngi').disabled?.35:1;document.querySelectorAll('#chatMsgs .msg').forEach(d=>{d.classList.toggle('me',d.dataset.sender===w);d.classList.toggle('her',d.dataset.sender!==w);});}
-function changeWho(){document.body.classList.remove('chat-open');document.body.style.overflow='';clearInterval(chatTimer);$('emojiBar').hidden=true;$('chatMain').hidden=true;$('chatBox').hidden=false;$('chatSetup').hidden=false;setWho('');}
+function changeWho(){document.body.classList.remove('chat-open');document.body.style.overflow='';clearInterval(chatTimer);emojiOpen=false;$('emojiBar').hidden=true;$('emojiBar').classList.remove('open');$('chatMain').hidden=true;$('chatBox').hidden=false;$('chatSetup').hidden=false;setWho('');}
 
 // v65: every open/close starts clean — no panel, menu or overlay from before may show
 function resetChatUI(){
  ['chatMenu','statusPanel','moodPanel','wallPanel','galleryPanel','selectBar','emojiBar','replyBar','pinnedBar'].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
+ emojiOpen=false;const _eb=$('emojiBar');if(_eb)_eb.classList.remove('open');const _ebtn=$('emojiBtn');if(_ebtn)_ebtn.textContent='😊';
  closeActions();closeViewer();
  const pp=$('pinPad');if(pp)pp.hidden=true;if(pinResolve){const r=pinResolve;pinResolve=null;r(null);}
  const ab=$('askBox');if(ab)ab.hidden=true;if(askResolve){const r=askResolve;askResolve=null;r(false);}
@@ -625,7 +668,7 @@ async function enterChat(){if(!chatWho){$('chatErr').textContent='Tap Zain or An
  if(pendingPinReset){pendingPinReset=false;localStorage.removeItem('angi-pin-hash');toast('PIN lock removed. Set a new PIN in ⋯ menu if you want.');}
  $('chatSetup').hidden=true;resetChatUI();angiFitViewport();$('chatMain').hidden=false;document.body.style.overflow='hidden';document.body.classList.add('chat-open');askNotify();const _b=$('chatBadge');if(_b)_b.hidden=true;if(!(history.state&&history.state.chat))history.pushState({chat:1},'','#chat');$('chatErr').textContent='';
  $('chatMsgs').innerHTML='';msgStore={};chatLast=0;lastMyId=0;
- (d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(addMsg);
+ bulkLoading=true;(d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(addMsg);bulkLoading=false;
  handleState(d.state);applyAvatars(d.state);applyMoods(d.moods);applyPresence(d.state);applyPinned(d.pinned);showMyStatus();heartbeat();applyWallpaper();loadMyMood();applyMoods(d.moods);applyAura();applyDeleted(d.deleted);scrollChatBottom();markSeen();clearInterval(chatTimer);chatTimer=setInterval(pollChat,3500);}catch(e){$('chatErr').textContent='Could not open ('+e.message+'). Check internet, tap Zain, try again.';}}
 let pollFails=0;
 async function pollChat(){try{const d=await chatFetch('GET',null,'after='+chatLast+'&meta=1');pollFails=0;const had=(d.messages||[]).length;
@@ -634,20 +677,35 @@ async function pollChat(){try{const d=await chatFetch('GET',null,'after='+chatLa
  handleState(d.state);applyAvatars(d.state);applyMoods(d.moods);applyPresence(d.state);applyPinned(d.pinned);applyDeleted(d.deleted);if(had)markSeen();
  }catch(e){pollFails++;if(pollFails===3)toast('Connection weak — new messages will arrive when internet returns.');}}
 function normalizeMsg(m){try{const p=JSON.parse(m.body);if((p.t==='photo'||p.t==='voice')&&!p.d&&msgStore[m.id]){const op=JSON.parse(msgStore[m.id].body);if(op.d){p.d=op.d;m.body=JSON.stringify(p);}}}catch(e){}return m;}
-function scrollChatBottom(){const box=$('chatMsgs');if(!box)return;requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight;});setTimeout(()=>{box.scrollTop=box.scrollHeight;},80);}
+function scrollChatBottom(smooth){const box=$('chatMsgs');if(!box)return;const go=()=>{try{box.scrollTo({top:box.scrollHeight,behavior:smooth?'smooth':'auto'});}catch(e){box.scrollTop=box.scrollHeight;}};requestAnimationFrame(go);if(!smooth)setTimeout(go,80);}
 function chatImgLoaded(){const box=$('chatMsgs');if(!box||!document.body.classList.contains('chat-open'))return;if(box.scrollHeight-box.scrollTop-box.clientHeight<700)box.scrollTop=box.scrollHeight;}
-function addMsg(m){m=normalizeMsg(m);if(JSON.parse(localStorage.getItem('angi-hidden')||'[]').includes(String(m.id)))return;try{const _p=JSON.parse(m.body);if(_p.exp&&Date.now()>_p.exp){const _el=document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]');if(_el)_el.remove();return;}}catch(e){}chatLast=Math.max(chatLast,parseInt(m.id));if(document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]')){if(!msgStore[m.id]||msgStore[m.id].body!==m.body)refreshMsg(m);return;}if(m.sender===chatWho)lastMyId=m.id;const div=document.createElement('div');div.dataset.sender=m.sender;div.dataset.id=m.id;msgStore[m.id]=m;let pressTimer;div.addEventListener('touchstart',()=>{pressTimer=setTimeout(()=>showActions(m,div),450);},{passive:true});div.addEventListener('touchend',()=>clearTimeout(pressTimer));div.addEventListener('contextmenu',e=>{e.preventDefault();showActions(m,div);});div.onclick=()=>{if(selectMode){if(m.sender!==chatWho){$('selCount').textContent='Only your own messages can be deleted';return;}const id=parseInt(m.id);if(selected.has(id)){selected.delete(id);div.classList.remove('selected');}else{selected.add(id);div.classList.add('selected');}updSel();}else{try{const pp=JSON.parse(m.body);if(pp.t==='photo'){openViewer(pp.d);return;}}catch(e){}showActions(m,div);}};div.className='msg '+(m.sender===chatWho?'me':'her');let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=(p.reply?'<div class="quote">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+esc(p.d)+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='photo'){div.classList.add('photo');inner='<img src="'+p.d+'" onload="chatImgLoaded()">'+reactHtml(p);}else if(p.t==='voice')inner='<audio controls src="'+p.d+'"></audio>'+reactHtml(p);}catch(e){}
+function addMsg(m){m=normalizeMsg(m);if(JSON.parse(localStorage.getItem('angi-hidden')||'[]').includes(String(m.id)))return;try{const _p=JSON.parse(m.body);if(_p.exp&&Date.now()>_p.exp){const _el=document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]');if(_el)_el.remove();return;}}catch(e){}chatLast=Math.max(chatLast,parseInt(m.id));if(document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]')){if(!msgStore[m.id]||msgStore[m.id].body!==m.body)refreshMsg(m);return;}if(m.sender===chatWho)lastMyId=m.id;const div=document.createElement('div');div.dataset.sender=m.sender;div.dataset.id=m.id;msgStore[m.id]=m;let pressTimer;div.addEventListener('touchstart',()=>{pressTimer=setTimeout(()=>showActions(m,div),450);},{passive:true});div.addEventListener('touchend',()=>clearTimeout(pressTimer));div.addEventListener('contextmenu',e=>{e.preventDefault();showActions(m,div);});div.onclick=()=>{if(selectMode){if(m.sender!==chatWho){$('selCount').textContent='Only your own messages can be deleted';return;}const id=parseInt(m.id);if(selected.has(id)){selected.delete(id);div.classList.remove('selected');}else{selected.add(id);div.classList.add('selected');}updSel();}else{try{const pp=JSON.parse(m.body);if(pp.t==='photo'){openViewer(pp.d);return;}}catch(e){}showActions(m,div);}};div.className='msg '+(m.sender===chatWho?'me':'her')+(bulkLoading?' noanim':'');let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=(p.reply?'<div class="quote">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+esc(p.d)+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='photo'){div.classList.add('photo');inner='<img src="'+p.d+'" onload="chatImgLoaded()">'+reactHtml(p);}else if(p.t==='voice')inner='<audio controls src="'+p.d+'"></audio>'+reactHtml(p);}catch(e){}
  div.innerHTML=inner+'<small>'+esc(m.sender)+' · '+new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small>';
  const box=$('chatMsgs');const nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<240;
  let ref=null;for(const el of box.children){if(parseInt(el.dataset.id)>parseInt(m.id)){ref=el;break;}}
  if(ref)box.insertBefore(div,ref);else box.appendChild(div);
- if(m.sender===chatWho||nearBottom)box.scrollTop=box.scrollHeight;}
-async function sendChat(){if(!chatWho){changeWho();return;}const v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';try{if(editId){const old=msgStore[editId];let payload={t:'text',d:v,edited:true};try{const op=JSON.parse(old.body);if(op.reply)payload.reply=op.reply;}catch(e){}
+ if(!bulkLoading&&(m.sender===chatWho||nearBottom))scrollChatBottom(true);}
+async function sendChat(){if(!chatWho){changeWho();return;}const v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';let tmp=null;try{if(editId){const old=msgStore[editId];let payload={t:'text',d:v,edited:true};try{const op=JSON.parse(old.body);if(op.reply)payload.reply=op.reply;}catch(e){}
  const d=await chatFetch('POST',{sender:chatWho,action:'edit',id:editId,body:JSON.stringify(payload)});refreshMsg(d.message);cancelReply();}
- else{const payload={t:'text',d:v};if(disappearHrs)payload.exp=Date.now()+disappearHrs*3600000;if(replyTo)payload.reply={sender:replyTo.sender,text:msgText(replyTo).slice(0,80)};await postChat(payload);cancelReply();}}catch(e){$('chatInput').value=v;toast('Message did not send. Check internet and code, then try again.');}}
+ else{const payload={t:'text',d:v};if(disappearHrs)payload.exp=Date.now()+disappearHrs*3600000;if(replyTo)payload.reply={sender:replyTo.sender,text:msgText(replyTo).slice(0,80)};
+ // optimistic bubble: feels instant like Telegram, replaced by the real one
+ tmp=document.createElement('div');tmp.className='msg me sending';tmp.dataset.id='tmp-'+Date.now();
+ tmp.innerHTML=(payload.reply?'<div class="quote">'+esc(payload.reply.sender)+': '+esc(payload.reply.text)+'</div>':'')+esc(v)+'<small>'+esc(chatWho)+' · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small>';
+ $('chatMsgs').appendChild(tmp);scrollChatBottom(true);
+ const sent=await postChat(payload);if(tmp)tmp.remove();tmp=null;cancelReply();}}catch(e){if(tmp)tmp.remove();$('chatInput').value=v;toast('Message did not send. Check internet and code, then try again.');}}
 
 
-function toggleEmoji(){const b=$('emojiBar');b.hidden=!b.hidden;if(!b.hidden)$('chatInput').blur();}
+let emojiCloseTimer=null;
+function openEmoji(){const b=$('emojiBar');if(!b||emojiOpen)return;emojiOpen=true;clearTimeout(emojiCloseTimer);
+ $('chatInput').blur();b.hidden=false;requestAnimationFrame(()=>b.classList.add('open'));
+ const btn=$('emojiBtn');if(btn)btn.textContent='⌨️';
+ const box=$('chatMsgs');if(box&&box.scrollHeight-box.scrollTop-box.clientHeight<320)setTimeout(()=>scrollChatBottom(true),300);}
+function closeEmoji(){const b=$('emojiBar');if(!b||!emojiOpen)return;emojiOpen=false;b.classList.remove('open');
+ const btn=$('emojiBtn');if(btn)btn.textContent='😊';
+ clearTimeout(emojiCloseTimer);emojiCloseTimer=setTimeout(()=>{if(!emojiOpen)b.hidden=true;},320);}
+function toggleEmoji(){if(emojiOpen){closeEmoji();$('chatInput').focus();}else openEmoji();}
+// tapping the message form always closes the emoji panel (Telegram behaviour)
+['pointerdown','focus','click'].forEach(ev=>{const inp=$('chatInput');if(inp)inp.addEventListener(ev,()=>closeEmoji());});
 function closeChatPage(){resetChatUI();document.body.classList.remove('chat-open');$('chatMain').hidden=true;const b=$('chatBox');b.hidden=true;$('chatArrow').textContent='›';clearInterval(chatTimer);chatTimer=null;document.body.style.overflow='';if(window.__angiUpdatePending){window.__angiUpdatePending=false;angiUpdateReload();}}
 async function unsend(id,el){if(!(await askBox('Unsend this message? It will disappear for both.')))return;try{await chatFetch('POST',{sender:chatWho,action:'delete',id});el.remove();}catch(e){toast('Could not unsend.');}}
 function applyDeleted(ids){if(!ids)return;ids.forEach(id=>{const el=document.querySelector('#chatMsgs .msg[data-id="'+id+'"]');if(el)el.remove();});}
@@ -792,15 +850,14 @@ function reactHtml(p){if(!p.react)return'';const vals=Object.values(p.react);ret
 async function hashPin(pin){try{if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('angi-pin-'+pin));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}}catch(e){}
  let h=5381;const str='angi-pin-'+pin;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return 'fb'+h.toString(16);}
 async function setPin(){try{$('chatMenu').hidden=true;const cur=localStorage.getItem('angi-pin-hash');
- if(cur){const old=await pinAsk('Enter current PIN');if(old===null)return;if(await hashPin(old)!==cur){toast('Wrong PIN.');return;}}
+ if(cur){const old=await pinAsk('Enter current PIN',null,{verify:async p=>(await hashPin(p))===cur,wrong:'Wrong PIN — try again ✿'});if(old===null)return;}
  const pin=await pinAsk('Choose new 4-digit PIN',cur?'Remove lock':null);
  if(pin===null)return;if(pin===''){localStorage.removeItem('angi-pin-hash');toast('Chat lock removed.');return;}
- const again=await pinAsk('Enter new PIN again');if(again===null)return;
- if(again!==pin){toast('PINs did not match. Nothing changed.');return;}
+ const again=await pinAsk('Enter new PIN again',null,{verify:p=>p===pin,wrong:'PINs did not match — try again ✿'});if(again===null)return;
  localStorage.setItem('angi-pin-hash',await hashPin(pin));toast('🔐 Chat lock is on. It asks before Our chat opens.');}catch(e){toast('PIN error: '+e.message);}}
 async function checkPin(){try{const h=localStorage.getItem('angi-pin-hash');if(!h)return true;
- for(let i=0;i<3;i++){const pin=await pinAsk(i?'Wrong PIN — try again':'🔐 Enter PIN for Our chat','Forgot PIN?');if(pin===null)return false;if(pin==='')return 'forgot';if(await hashPin(pin)===h)return true;}
- toast('Wrong PIN. Chat stays locked.');return false;}catch(e){toast('PIN error: '+e.message);return false;}}
+ const pin=await pinAsk('🔐 Enter PIN for Our chat','Forgot PIN?',{verify:async p=>(await hashPin(p))===h,wrong:'Wrong PIN — try again ✿'});
+ if(pin===null)return false;if(pin==='')return 'forgot';return true;}catch(e){toast('PIN error: '+e.message);return false;}}
 // gallery
 function openGallery(){const g=$('galleryGrid');const photos=Object.values(msgStore).filter(m=>{try{return JSON.parse(m.body).t==='photo';}catch(e){return false;}});
  g.innerHTML=photos.length?photos.map(m=>'<img src="'+JSON.parse(m.body).d+'" style="width:100%;height:110px;object-fit:cover;border-radius:12px">').join(''):'<p>No photos yet.</p>';
@@ -822,16 +879,38 @@ function applyPinned(id){const bar=$('pinnedBar');if(!id||!msgStore[id]){bar.hid
 
 
 ['pinPad','toast','askBox'].forEach(id=>{const el=document.getElementById(id);if(el)document.body.appendChild(el);});
-let pinResolve=null,pinEntered='';
-function pinAsk(title,alt){return new Promise(res=>{if(pinResolve){const old=pinResolve;pinResolve=null;old(null);}pinResolve=res;pinEntered='';$('pinTitle').textContent=title;updPinDots();
- const k=$('pinKeys');k.innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(n=>'<button onclick="pinKey(\''+n+'\')">'+n+'</button>').join('');
+let pinResolve=null,pinEntered='',pinOpts=null,pinBusy=false,pinLongTimer=null,pinLongFired=false;
+// v70: wrong PIN shakes + clears IN THE SAME pad and he retries immediately —
+// no closing/reopening the section, unlimited calm retries, ⌫ deletes one
+// digit, long-press ⌫ clears all. Validator runs inside the pad.
+function pinAsk(title,alt,opts){return new Promise(res=>{if(pinResolve){const old=pinResolve;pinResolve=null;old(null);}pinResolve=res;pinOpts=opts||null;pinBusy=false;pinEntered='';$('pinTitle').textContent=title;pinSay('');updPinDots();
+ const k=$('pinKeys');k.innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(n=>{
+  if(n==='')return '<button class="pinghost" aria-hidden="true" tabindex="-1"></button>';
+  if(n==='⌫')return '<button class="pinback" aria-label="Delete last number" onclick="pinKey(\'⌫\')" onpointerdown="pinBackDown()" onpointerup="pinBackUp()" onpointerleave="pinBackUp()" oncontextmenu="return false">⌫</button>';
+  return '<button onclick="pinKey(\''+n+'\')">'+n+'</button>';}).join('');
  const a=$('pinAlt');a.hidden=!alt;a.textContent=alt||'';
  $('pinPad').hidden=false;});}
-function pinAltTap(){$('pinPad').hidden=true;const r=pinResolve;pinResolve=null;if(r)r('');}
-function updPinDots(){$('pinDots').textContent='●'.repeat(pinEntered.length)+'○'.repeat(4-pinEntered.length);}
-function pinKey(n){if(n==='⌫')pinEntered=pinEntered.slice(0,-1);else if(n!==''&&pinEntered.length<4)pinEntered+=n;updPinDots();
- if(pinEntered.length===4){const v=pinEntered;$('pinPad').hidden=true;const r=pinResolve;pinResolve=null;if(r)r(v);}}
-function pinCancel(){$('pinPad').hidden=true;const r=pinResolve;pinResolve=null;if(r)r(null);}
+function pinSay(t){const el=$('pinMsg');if(el)el.textContent=t||'';}
+function pinDone(v){$('pinPad').hidden=true;pinOpts=null;pinBusy=false;const r=pinResolve;pinResolve=null;if(r)r(v);}
+function pinAltTap(){pinDone('');}
+function updPinDots(){const d=$('pinDots');if(!d)return;d.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',i<pinEntered.length));}
+function pinBackDown(){pinLongFired=false;clearTimeout(pinLongTimer);pinLongTimer=setTimeout(()=>{pinLongFired=true;pinEntered='';pinSay('');updPinDots();},450);}
+function pinBackUp(){clearTimeout(pinLongTimer);}
+async function pinKey(n){if(pinBusy)return;
+ if(n==='⌫'){if(pinLongFired){pinLongFired=false;return;}pinEntered=pinEntered.slice(0,-1);pinSay('');updPinDots();return;}
+ if(n===''||pinEntered.length>=4)return;
+ pinEntered+=n;pinSay('');updPinDots();
+ if(pinEntered.length<4)return;
+ const v=pinEntered;
+ if(pinOpts&&pinOpts.verify){pinBusy=true;let ok=false;try{ok=await pinOpts.verify(v);}catch(e){ok=false;}pinBusy=false;
+  if(!ok){const d=$('pinDots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');
+   pinEntered='';updPinDots();pinSay((pinOpts&&pinOpts.wrong)||'Wrong PIN — try again ✿');return;}}
+ pinDone(v);}
+function pinCancel(){pinDone(null);}
+document.addEventListener('keydown',e=>{const pad=$('pinPad');if(!pad||pad.hidden)return;
+ if(/^[0-9]$/.test(e.key))pinKey(e.key);
+ else if(e.key==='Backspace'){e.preventDefault();pinKey('⌫');}
+ else if(e.key==='Escape')pinCancel();});
 
 
 let toastTimer=null;
@@ -857,8 +936,12 @@ function deleteForMe(id){closeActions();const hidden=JSON.parse(localStorage.get
 
 const EMOJIS='😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 🤨 🧐 🤓 😎 🥸 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😠 😡 🤬 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🤭 🤫 🤥 😶 😐 😑 😬 🙄 😯 😦 😧 😮 😲 🥱 😴 🤤 😪 😵 🤐 🥴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 😈 👿 👹 👺 🤡 💩 👻 💀 ☠️ 👽 👾 🤖 🎃 😺 😸 😹 😻 😼 😽 🙀 😿 😾 ❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 ☮️ ✝️ ☪️ 🕉️ ☸️ ✡️ 🔯 🕎 ☯️ ☦️ 🛐 ⛎ ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ 🆔 ⚛️ 🉑 ☢️ ☣️ 📴 📳 🈶 🈚 🈸 🈺 🈷️ ✴️ 🆚 💮 🉐 ㊙️ ㊗️ 🈴 🈵 🈹 🈲 🅰️ 🅱️ 🆎 🆑 🅾️ 🆘 ❌ ⭕ 🛑 ⛔ 📛 🚫 💯 💢 ♨️ 🚷 🚯 🚳 🚱 🔞 📵 🚭 ❗ ❕ ❓ ❔ ‼️ ⁉️ 🔅 🔆 〽️ ⚠️ 🚸 🔱 ⚜️ 🔰 ♻️ ✅ 🈯 💹 ❇️ ✳️ ❎ 🌐 💠 Ⓜ️ 🌀 💤 🏧 🚾 ♿ 🅿️ 🈳 🈂️ 🛂 🛃 🛄 🛅 🚹 🚺 🚼 ⚧️ 🚻 🚮 🎦 📶 🈁 🔣 ℹ️ 🔤 🔡 🔠 🆖 🆗 🆙 🆒 🆕 🆓 0️⃣ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣ 🔟 🔢 #️⃣ *️⃣ ⏏️ ▶️ ⏸️ ⏯️ ⏹️ ⏺️ ⏭️ ⏮️ ⏩ ⏪ ⏫ ⏬ ◀️ 🔼 🔽 ➡️ ⬅️ ⬆️ ⬇️ ↗️ ↘️ ↙️ ↖️ ↕️ ↔️ ↪️ ↩️ ⤴️ ⤵️ 🔀 🔁 🔂 🔄 🔃 🎵 🎶 ➕ ➖ ➗ ✖️ ♾️ 💲 💱 ™️ ©️ ®️ 〰️ ➰ ➿ 🔚 🔙 🔛 🔝 🔜 ✔️ ☑️ 🔘 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪ 🟤 🔺 🔻 🔸 🔹 🔶 🔷 🔳 🔲 ▪️ ▫️ ◾ ◽ ◼️ ◻️ 🟥 🟧 🟨 🟩 🟦 🟪 ⬛ ⬜ 🟫 🔈 🔇 🔉 🔊 🔔 🔕 📣 📢 💬 💭 🗯️ ♠️ ♣️ ♥️ ♦️ 🃏 🎴 🀄 🕐 🕑 🕒 🕓 🕔 🕕 🕖 🕗 🕘 🕙 🕚 🕛 🕜 🕝 🕞 🕟 🕠 🕡 🕢 🕣 🕤 🕥 🕦 🕧 🌸 🌹 🌺 🌻 🌼 🌷 🌱 🌲 🌳 🌴 🌵 🌾 🌿 🍀 🍁 🍂 🍃 🌙 ⭐ 🌟 ✨ ⚡ ☀️ 🌤️ ⛅ 🌥️ ☁️ 🌦️ 🌧️ ⛈️ 🌩️ 🌨️ ❄️ ☃️ ⛄ 🌬️ 💨 🌪️ 🌫️ 🌈 ☂️ ☔ 💧 💦 🌊 🔥 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥬 🥒 🌶️ 🫑 🌽 🥕 🫒 🧄 🧅 🥔 🍠 🥐 🥯 🍞 🥖 🥨 🧀 🥚 🍳 🧈 🥞 🧇 🥓 🥩 🍗 🍖 🦴 🌭 🍔 🍟 🍕 🫓 🥪 🥙 🧆 🌮 🌯 🫔 🥗 🥘 🫕 🥫 🍝 🍜 🍲 🍛 🍣 🍱 🥟 🦪 🍤 🍙 🍚 🍘 🍥 🥠 🥮 🍢 🍡 🍧 🍨 🍦 🥧 🧁 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🍩 🍪 🌰 🥜 🍯 🥛 🍼 🫖 ☕ 🍵 🧃 🥤 🧋 🍶 🍺 🍻 🥂 🍷 🥃 🍸 🍹 🧉 🍾 🧊 🥄 🍴 🍽️ 🥣 🥡 🥢 🧂 🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐻‍❄️ 🐨 🐯 🦁 🐮 🐷 🐽 🐸 🐵 🙈 🙉 🙊 🐒 🐔 🐧 🐦 🐤 🐣 🐥 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🪱 🐛 🦋 🐌 🐞 🐜 🪰 🪲 🪳 🦟 🦗 🕷️ 🕸️ 🦂 🐢 🐍 🦎 🦖 🦕 🐙 🦑 🦐 🦞 🦀 🐡 🐠 🐟 🐬 🐳 🐋 🦈 🐊 🐅 🐆 🦓 🦍 🦧 🐘 🦛 🦏 🐪 🐫 🦒 🦘 🦬 🐃 🐂 🐄 🐎 🐖 🐏 🐑 🦙 🐐 🦌 🐕 🐩 🦮 🐕‍🦺 🐈 🐈‍⬛ 🪶 🐓 🦃 🦤 🦚 🦜 🦢 🦩 🕊️ 🐇 🦝 🦨 🦡 🦫 🦦 🦥 🐁 🐀 🐿️ 🦔 👣 🐾 🐉 🐲 🌵 🎄 🌲 🌳 🌴 🪵 🌱 🌿 ☘️ 🍀 🎍 🪴 🎋 🍃 🍂 🍁 🍄 🐚 🪨 🌾 💐 🌷 🌹 🥀 🌺 🌸 🌼 🌻 👋 🤚 🖐️ ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🫰 🤟 🤘 🤙 👈 👉 👆 🖕 👇 ☝️ 🫵 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 🫶 👐 🤲 🤝 🙏 ✍️ 💅 🤳 💪 🦾 🦿 🦵 🦶 👂 🦻 👃 🧠 🫀 🫁 🦷 🦴 👀 👁️ 👅 👄 🫦 👶 🧒 👦 👧 🧑 👱 👨 🧔 👩 🧓 👴 👵 🙍 🙎 🙅 🙆 💁 🙋 🧏 🙇 🤦 🤷 👮 🕵️ 💂 🥷 👷 🫅 🤴 👸 👳 👲 🧕 🤵 👰 🤰 🤱 👼 🎅 🤶 🦸 🦹 🧙 🧚 🧛 🧜 🧝 🧞 🧟 💆 💇 🚶 🧍 🧎 🏃 💃 🕺 🕴️ 👯 🧖 🧗 🤺 🏇 ⛷️ 🏂 🏌️ 🏄 🚣 🏊 ⛹️ 🏋️ 🚴 🚵 🤸 🤼 🤽 🤾 🤹 🧘 🛀 🛌 👭 👫 👬 💏 💑 👪 🗣️ 👤 👥 🫂 👣 🎒 🌂 ☂️ 🧵 🪡 🧶 🪢 👓 🕶️ 🥽 🥼 🦺 👔 👕 👖 🧣 🧤 🧥 🧦 👗 👘 🥻 🩱 🩲 🩳 👙 👚 🪭 👛 👜 👝 🛍️ 🎒 🩴 👞 👟 🥾 🥿 👠 👡 🩰 👢 🪮 👑 👒 🎩 🎓 🧢 🪖 ⛑️ 📿 💄 💍 💎 🔇 🔈 🔉 🔊 📢 📣 📯 🔔 🔕 🎼 🎵 🎶 🎙️ 🎚️ 🎛️ 🎤 🎧 📻 🎷 🪗 🎸 🎹 🎺 🎻 🪕 🥁 🪘 🪇 🪈 📱 📲 ☎️ 📞 📟 📠 🔋 🪫 🔌 💻 🖥️ 🖨️ ⌨️ 🖱️ 🖲️ 💽 💾 💿 📀 🧮 🎥 🎞️ 📽️ 🎬 📺 📷 📸 📹 📼 🔍 🔎 🕯️ 💡 🔦 🏮 🪔 📔 📕 📖 📗 📘 📙 📚 📓 📒 📃 📜 📄 📰 🗞️ 📑 🔖 🏷️ 💰 🪙 💴 💵 💶 💷 💸 💳 🧾 💹 ✉️ 📧 📨 📩 📤 📥 📦 📫 📪 📬 📭 📮 🗳️ ✏️ ✒️ 🖋️ 🖊️ 🖌️ 🖍️ 📝 💼 📁 📂 🗂️ 📅 📆 🗒️ 🗓️ 📇 📈 📉 📊 📋 📌 📍 📎 🖇️ 📏 📐 ✂️ 🗃️ 🗄️ 🗑️ 🔒 🔓 🔏 🔐 🔑 🗝️ 🔨 🪓 ⛏️ ⚒️ 🛠️ 🗡️ ⚔️ 🔫 🪃 🏹 🛡️ 🔧 🪛 🔩 ⚙️ 🗜️ ⚖️ 🦯 🔗 ⛓️ 🪝 🧰 🧲 🪜 ⚗️ 🧪 🧫 🧬 🔬 🔭 📡 💉 🩸 💊 🩹 🩺 🚪 🛗 🪞 🪟 🛏️ 🛋️ 🪑 🚽 🪠 🚿 🛁 🪤 🪒 🧴 🧷 🧹 🧺 🧻 🪣 🧼 🫧 🪥 🧽 🧯 🛒 🚬 ⚰️ 🪦 ⚱️ 🧿 🪬 🗿 🪧 🪪'.split(' ');
 $('emojiBar').innerHTML=[...new Set(EMOJIS)].map(e=>`<button onclick="addEmoji('${e}')">${e}</button>`).join('');
-function addEmoji(e){$('chatInput').value+=e;}
-async function postChat(payload){let lastErr=null;for(let i=0;i<3;i++){try{const d=await chatFetch('POST',{sender:chatWho,body:JSON.stringify(payload)});addMsg(d.message);scrollChatBottom();return d.message;}catch(e){lastErr=e;if(e.status===400||e.status===401)break;await new Promise(r=>setTimeout(r,700*(i+1)));}}throw lastErr;}
+function addEmoji(e){const inp=$('chatInput');const st=(inp.selectionStart==null?inp.value.length:inp.selectionStart);
+ const en=(inp.selectionEnd==null?st:inp.selectionEnd);
+ inp.value=inp.value.slice(0,st)+e+inp.value.slice(en);
+ const pos=st+e.length;try{inp.setSelectionRange(pos,pos);}catch(_){}
+ inp.dispatchEvent(new Event('input',{bubbles:true}));}
+async function postChat(payload){let lastErr=null;for(let i=0;i<3;i++){try{const d=await chatFetch('POST',{sender:chatWho,body:JSON.stringify(payload)});addMsg(d.message);scrollChatBottom(true);return d.message;}catch(e){lastErr=e;if(e.status===400||e.status===401)break;await new Promise(r=>setTimeout(r,700*(i+1)));}}throw lastErr;}
 function shrinkDataUrl(canvas,maxChars){let q=0.82,d=canvas.toDataURL('image/jpeg',q);while(d.length>maxChars&&q>0.45){q-=0.12;d=canvas.toDataURL('image/jpeg',q);}return d;}
 function loadImgEl(f){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(f);img.onload=()=>res(img);img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('photo format not supported on this phone'));};img.src=url;});}
 function loadBitmap(f){if(!window.createImageBitmap)return loadImgEl(f);
