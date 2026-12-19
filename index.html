@@ -487,7 +487,7 @@ body.chat-open{background:#180d14}
 @media (prefers-reduced-motion:reduce){#heartRain span{animation-duration:.01s}#hugCard{animation:none}}
 </style></head><body>
 <div id="progress"></div>
-<header class="top"><div class="topin"><img id="topAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="brand">Angi</div>
+<header class="top"><div class="topin"><img id="topAvatar" src="/assets/icon-192.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="brand">Angi</div>
 <nav id="nav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
 <button data-f="Novel">Novel</button><button data-f="Science">Science</button>
@@ -531,7 +531,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="pinPad" hidden><div style="font-size:40px">✿</div><b id="pinTitle">Enter PIN</b><div class="dots" id="pinDots"><i></i><i></i><i></i><i></i></div><div id="pinMsg" aria-live="polite"></div>
 <div class="keys" id="pinKeys"></div><button class="feel" id="pinAlt" hidden onclick="pinAltTap()"></button><button class="feel" onclick="pinCancel()">Cancel</button></div>
 <div id="chatMain" hidden><div id="wallLayer"></div><div id="auraLayer"><div class="auraGlow" id="auraHer"></div><div class="auraGlow" id="auraMe"></div></div><div id="heartRain" hidden></div><div id="hugCard" hidden></div>
-<div class="chathead"><button class="chatback" onclick="chatBack()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-512.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="who"><b>Our chat ✿</b><small><span id="presenceLine">only two people ✿</span></small></div><button class="chatback" id="lockBtn" onclick="instantLock()" aria-label="Lock">🔒</button><button class="chatback" onclick="toggleChatMenu()" aria-label="Menu">⋯</button></div>
+<div class="chathead"><button class="chatback" onclick="chatBack()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-192.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="who"><b>Our chat ✿</b><small><span id="presenceLine">only two people ✿</span></small></div><button class="chatback" id="lockBtn" onclick="instantLock()" aria-label="Lock">🔒</button><button class="chatback" onclick="toggleChatMenu()" aria-label="Menu">⋯</button></div>
 <div class="selectbar" id="selectBar" hidden><span id="selCount" style="flex:1">0 selected</span><button onclick="selectAllMine()">All mine</button><button class="danger" onclick="deleteSelected()">🗑 Delete</button><button onclick="clearMine()">Clear all mine</button><button onclick="toggleSelect()">✕</button></div><div class="replybar" id="pinnedBar" hidden>📌 <span id="pinnedText" style="flex:1"></span></div><div class="wallpanel" id="chatMenu" hidden><div style="display:flex;gap:6px;flex-wrap:wrap"><div style="width:100%;font-size:13px;color:#e5b9cb;padding:2px 4px 2px">You: <span id="myStatusLine"></span></div>
 <div style="width:100%;font-size:13px;color:#e5b9cb;padding:0 4px 2px">🌈 Aura — You: <span id="myMoodLine">none</span> · <span id="herMoodName">Angi</span>: <span id="herMoodLine">none</span></div>
 <div style="width:100%;font-size:13px;color:#ffd7e8;padding:0 4px 6px" id="loveLine">💗 Your little world</div>
@@ -583,7 +583,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v72</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v73</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -598,7 +598,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="artwrap"><div class="artboard" id="handBoard"><canvas id="handCanvas"></canvas></div></div>
 <div class="arttools" id="handTools"></div></div>
 <div id="photoViewer" onclick="if(event.target===this)closeViewer()"><img id="pvImg" alt=""><div class="pvbar"><button class="primary" onclick="saveViewer()">⬇ Save to gallery</button><button onclick="shareViewer()">Share</button><button onclick="closeViewer()">Close</button></div></div>
-<div class="installbar" id="installBar"><img src="/assets/icon-512.png" alt=""><div><b>Install Angi</b><span id="installText">Add Angi to your home screen, like a real app.</span></div><button class="act" id="installBtn">Install</button><button class="x" onclick="dismissInstall()">✕</button></div>
+<div class="installbar" id="installBar"><img src="/assets/icon-192.png" alt=""><div><b>Install Angi</b><span id="installText">Add Angi to your home screen, like a real app.</span></div><button class="act" id="installBtn">Install</button><button class="x" onclick="dismissInstall()">✕</button></div>
 
 <article id="reader">
 <button class="back" onclick="closeReader()">← Back</button>
@@ -611,6 +611,13 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <p class="feellabel">How was this book?</p><div class="feelrow" id="feelRow"></div><button class="bigdone" id="bigDone" onclick="toggleRead(currentId)">✓ I read this — done</button><button class="back" onclick="closeReader()">← Back to library</button>
 </article>
 
+<script>
+// v73 stability: one broken feature must never crash the whole app.
+window.__angiErrors=[];
+addEventListener('error',e=>{try{if(window.__angiErrors.length<20)window.__angiErrors.push(String(e.message||e.error||'error'));}catch(_){}});
+addEventListener('unhandledrejection',e=>{try{if(window.__angiErrors.length<20)window.__angiErrors.push('promise: '+String(e.reason&&e.reason.message||e.reason));}catch(_){}});
+function angiSafe(fn){try{return fn();}catch(e){try{window.__angiErrors.push(String(e&&e.message||e));}catch(_){}}}
+</script>
 <script>
 if(location.search.includes('reset')){['angi-pin-hash','angi-chat-code','angi-chat-who'].forEach(k=>localStorage.removeItem(k));history.replaceState(null,'','/');}
 let today=[],library=[],filter='today',currentId=null,fs=18.5;
@@ -630,17 +637,29 @@ const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"
 const idOf=it=>(it.date||'today')+'|'+it.title;
 function toggleSave(id){let s=saved();s=s.includes(id)?s.filter(x=>x!==id):[...s,id];localStorage.setItem('angi-saved',JSON.stringify(s));render();syncSave();}
 function syncSave(){$('rSave').textContent=saved().includes(currentId)?'♥ Saved':'♡ Save';}
-async function load(){
- try{const d=await(await fetch('/data/daily.json?t='+Date.now())).json();today=d.items||[];$('todayLabel').textContent=d.label||d.date||'';}catch(e){}
- try{const a=await(await fetch('/data/archive.json?t='+Date.now())).json();library=a.items||[];}catch(e){}
+let archiveLoadedAt=0,archiveLoading=false;
+async function loadArchive(force){
+ if(archiveLoading)return;
+ if(!force&&library.length&&Date.now()-archiveLoadedAt<30*60*1000)return;
+ archiveLoading=true;
+ try{const a=await(await fetch('/data/archive.json'+(force?'?t='+Date.now():''))).json();library=a.items||[];archiveLoadedAt=Date.now();}catch(e){}
+ archiveLoading=false;
  $('stBooks').textContent=library.length;
  $('stDays').textContent=new Set(library.map(i=>i.date)).size;
- renderRoads();render();
+ angiSafe(renderRoads);angiSafe(render);angiSafe(renderContinue);
+}
+async function load(force){
+ try{const d=await(await fetch('/data/daily.json'+(force?'?t='+Date.now():''))).json();today=d.items||[];$('todayLabel').textContent=d.label||d.date||'';}catch(e){}
+ angiSafe(renderRoads);angiSafe(render);
+ // archive (200KB, every book body) loads AFTER first paint, cached by SW
+ if(force)await loadArchive(true);
+ else if(window.requestIdleCallback)requestIdleCallback(()=>loadArchive(false),{timeout:900});
+ else setTimeout(()=>loadArchive(false),600);
 }
 function renderRoads(){
  const roads=[['Novel','Stories that stay in the heart'],['Science','The universe, simply'],['Medical','Your body, simply'],['Improvement','A better life, step by step']];
  $('roads').innerHTML=roads.map(([c,sub])=>{const n=library.filter(i=>i.category===c).length;
- return `<div class="tile" onclick="setFilter('${c}')"><img src="/assets/section-${c.toLowerCase()}.jpg" alt=""><div class="shade"><h3>${c}</h3><span>${sub} · ${n} books</span></div></div>`}).join('');
+ return `<div class="tile" onclick="setFilter('${c}')"><img loading="lazy" decoding="async" src="/assets/section-${c.toLowerCase()}.jpg" alt=""><div class="shade"><h3>${c}</h3><span>${sub} · ${n} books</span></div></div>`}).join('');
 }
 function setFilter(f){if(f!=='today'){const r=$('libRows');if(r.hidden)toggleDoor('lib');}else closeDoors();if($('reader').style.display==='block')closeReader();filter=f;document.querySelectorAll('#nav button,#bottomNav button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
  $('todaySec').style.display=(f==='today')?'':'none';
@@ -648,7 +667,7 @@ function setFilter(f){if(f!=='today'){const r=$('libRows');if(r.hidden)toggleDoo
  $('libSub').textContent=f==='saved'?'Your saved books, kept on this phone.':'Every book, newest first.';
  render();document.getElementById('libSec').scrollIntoView({behavior:'smooth'});}
 document.querySelectorAll('#nav button,#bottomNav button').forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
-function doSearch(){const q=$('q').value.trim().toLowerCase();if(!q)return;filter='search:'+q;render();
+function doSearch(){const q=$('q').value.trim().toLowerCase();if(!q)return;filter='search:'+q;if($('libRows').hidden)toggleDoor('lib');if(!library.length)loadArchive(false).then(()=>render());render();
  document.getElementById('libSec').scrollIntoView({behavior:'smooth'});}
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
 function visible(){
@@ -659,6 +678,7 @@ function visible(){
 }
 function render(){
  $('todayGrid').innerHTML=today.map((it,i)=>`<div class="tcard" onclick="openToday(${i})"><span class="tag">${esc(it.category)}</span><h3>${esc(it.title)}</h3><p>${esc(it.summary||it.subtitle||'')}</p><div class="read">${readSet().includes(idOf(it))?'✓ Read':'Read the full book →'}</div></div>`).join('');
+ if($('libRows').hidden&&filter==='today'){$('empty').hidden=true;return;}
  const list=visible();
  $('empty').hidden=list.length>0;
  $('libRows').innerHTML=list.map((it,i)=>{const idx=library.indexOf(it);const sv=saved().includes(idOf(it));
@@ -679,7 +699,7 @@ function openToday(i){const t=today[i];const full=library.find(x=>x.title===t.ti
 function closeReader(){if(history.state&&history.state.reader){history.back();return;}hideReader();}
 function hideReader(){$('reader').style.display='none';$('home').style.display='';$('bottomNav').style.visibility='';$('installBar').style.visibility='';$('progress').style.width='0';}
 function fontSize(d){fs=Math.min(24,Math.max(15,fs+d));document.documentElement.style.setProperty('--fs',fs+'px');}
-window.addEventListener('scroll',()=>{if($('reader').style.display==='block'){const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;$('progress').style.width=p+'%';}});
+window.addEventListener('scroll',()=>{if($('reader').style.display==='block'){const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;$('progress').style.width=p+'%';}},{passive:true});
 
 function toggleTheme(){document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');localStorage.setItem('angi-theme',d?'dark':'light');$('themeBtn').textContent=d?'☀':'☾';}
 if(localStorage.getItem('angi-theme')==='dark'||(!localStorage.getItem('angi-theme')&&matchMedia('(prefers-color-scheme: dark)').matches)){document.body.classList.add('dark');$('themeBtn').textContent='☀';}
@@ -706,16 +726,15 @@ function renderContinue(){const r=JSON.parse(localStorage.getItem('angi-reading'
  $('contRows').innerHTML=items.map(it=>`<div class="row" onclick="openBook(${library.indexOf(it)})"><div><h3>${esc(it.title)}${readSet().includes(idOf(it))?'<span class="readbadge">✓ Read</span>':'<span class="unreaddot"></span>'}${feelBadge(it)}</h3><p>${esc(it.category)} · continue</p></div><span class="go">Continue →</span></div>`).join('');}
 const _show=show;show=function(it){_show(it);markRead(it);const w=(it.body||[]).join(' ').split(/\s+/).length;$('rTime').textContent=Math.max(1,Math.round(w/180))+' min read';};
 
-function toggleDoor(which){const rows=$(which==='lib'?'libRows':'verseRows');const arrow=$(which==='lib'?'libArrow':'verseArrow');const open=rows.hidden;rows.hidden=!open;if(which==='lib')$('libHead').hidden=!open;arrow.textContent=open?'‹':'›';if(open){history.pushState({door:which},'','#'+which);rows.scrollIntoView({behavior:'smooth',block:'start'});}}
+function toggleDoor(which){const rows=$(which==='lib'?'libRows':'verseRows');const arrow=$(which==='lib'?'libArrow':'verseArrow');const open=rows.hidden;rows.hidden=!open;if(which==='lib'){$('libHead').hidden=!open;if(open){if(!library.length)loadArchive(false);angiSafe(render);}}arrow.textContent=open?'‹':'›';if(open){history.pushState({door:which},'','#'+which);rows.scrollIntoView({behavior:'smooth',block:'start'});}}
 function closeDoors(){$('libRows').hidden=true;$('libHead').hidden=true;$('verseRows').hidden=true;$('libArrow').textContent='›';$('verseArrow').textContent='›';}
 
 window.addEventListener('popstate',()=>{if(!$('drawPage').hidden){closeDraw();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('handPage').hidden){closeHand();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(document.body.classList.contains('chat-open'))closeChatPage();else if($('reader').style.display==='block')hideReader();else closeDoors();});
-async function refreshAll(){const b=$('refreshBtn');if(b.disabled)return;b.disabled=true;b.textContent='↻ …';try{showVerse();loadWeather();await load();renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
-async function showVerse(){const el=document.getElementById('dailyVerse');try{const d=await(await fetch('data/verses.json?t='+Date.now())).json();const v=d.items[0];el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean"><b>Deep meaning, in simple words</b><br>${v.meaning}</div>`;renderVerses(d.items);}catch(_){}}
+async function refreshAll(){const b=$('refreshBtn');if(b.disabled)return;b.disabled=true;b.textContent='↻ …';try{showVerse(true);loadWeather();await load(true);renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
+async function showVerse(force){const el=document.getElementById('dailyVerse');try{const d=await(await fetch('data/verses.json'+(force?'?t='+Date.now():''))).json();const v=d.items[0];el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean"><b>Deep meaning, in simple words</b><br>${v.meaning}</div>`;renderVerses(d.items);}catch(_){}}
 function renderVerses(items){const box=document.getElementById('verseRows');if(!box)return;box.innerHTML=items.map(v=>`<div class="vrow"><div class="vdate">${v.date}</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean">${v.meaning}</div></div>`).join('');}
-showVerse();
+angiSafe(()=>showVerse());
 
-showVerse();
 
 let lastMyId=0,typingSent=0,bulkLoading=false,emojiOpen=false;
 function handleState(state){if(!state)return;const other=chatWho==='Zain'?'Angi':'Zain';const o=state.find(x=>x.sender===other);
@@ -767,31 +786,34 @@ async function chatFetch(method,body,qs){const typed=($('chatCode').value||'').r
  try{const r=await fetch('/api/chat'+(method==='GET'?('?'+(qs||('after='+chatLast))):''),{method,cache:'no-store',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','x-angi-code':code},body:body?JSON.stringify(body):undefined});
  if(!r.ok){const e=new Error(r.status===401?'wrong secret code':r.status===400?'too big or invalid':'server '+r.status);e.status=r.status;throw e;}
  return await r.json();}catch(e){if(e&&e.name==='AbortError')throw new Error('internet too slow');throw e;}finally{if(to)clearTimeout(to);}}
-async function enterChat(){restoreIdentity();if(!chatWho){$('chatBox').hidden=false;$('chatSetup').hidden=false;$('chatErr').textContent='Tap Zain or Angi first.';return;}try{const d=await chatFetch('GET',null,'after=0'+(lowData?'&lite=1':''));const _typed=($('chatCode').value||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();if(_typed)localStorage.setItem('angi-chat-code',_typed);localStorage.setItem('angi-chat-who',chatWho);
+async function enterChat(){restoreIdentity();if(!chatWho){$('chatBox').hidden=false;$('chatSetup').hidden=false;$('chatErr').textContent='Tap Zain or Angi first.';return;}try{const d=await chatFetch('GET',null,'after=0&limit=80'+(lowData?'&lite=1':'&mediaRecent=10'));const _typed=($('chatCode').value||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();if(_typed)localStorage.setItem('angi-chat-code',_typed);localStorage.setItem('angi-chat-who',chatWho);
  if(pendingPinReset){pendingPinReset=false;localStorage.removeItem('angi-pin-hash');toast('PIN lock removed. Set a new PIN in ⋯ menu if you want.');}
  $('chatSetup').hidden=true;resetChatUI();angiFitViewport();$('chatMain').hidden=false;document.body.style.overflow='hidden';document.body.classList.add('chat-open');askNotify();const _b=$('chatBadge');if(_b)_b.hidden=true;if(!(history.state&&history.state.chat))history.pushState({chat:1},'','#chat');$('chatErr').textContent='';
- $('chatMsgs').innerHTML='';msgStore={};chatLast=0;lastMyId=0;
- bulkLoading=true;(d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(addMsg);bulkLoading=false;
+ $('chatMsgs').innerHTML='';msgStore={};msgEls={};daySeps=new Set();chatLast=0;lastMyId=0;
+ bulkLoading=true;(d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(m=>angiSafe(()=>addMsg(m)));bulkLoading=false;
  if(!$('chatMsgs').querySelector('.msg'))$('chatMsgs').innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';
- handleState(d.state);applyAvatars(d.state);applyMoods(d.moods);applyPresence(d.state);applyPinned(d.pinned);showMyStatus();heartbeat();applyFont();applyLowDataUI();applyWallpaper();loadMyMood();applyMoods(d.moods);applyAura();applyCounts(d.counts);applyHugs(d.hugs);applyDeleted(d.deleted);scrollChatBottom();markSeen();restartPoll();}catch(e){const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;$('chatErr').textContent='Could not open ('+e.message+'). Check internet, then tap Enter.';b.scrollIntoView({behavior:'smooth'});}}
-let pollFails=0;
-async function pollChat(){try{const d=await chatFetch('GET',null,'after='+chatLast+'&meta=1'+(lowData?'&lite=1':''));pollFails=0;const had=(d.messages||[]).length;
- (d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(addMsg);
- (d.meta||[]).forEach(m=>{if(msgStore[m.id])addMsg(m);});
- handleState(d.state);applyAvatars(d.state);applyMoods(d.moods);applyPresence(d.state);applyPinned(d.pinned);applyHugs(d.hugs);if(d.counts)applyCounts(d.counts);applyDeleted(d.deleted);if(had)markSeen();
- }catch(e){pollFails++;if(pollFails===3)toast('Connection weak — new messages will arrive when internet returns.');}}
+ [()=>handleState(d.state),()=>applyAvatars(d.state),()=>applyMoods(d.moods),()=>applyPresence(d.state),()=>applyPinned(d.pinned),showMyStatus,heartbeat,applyFont,applyLowDataUI,applyWallpaper,loadMyMood,()=>applyMoods(d.moods),applyAura,()=>applyCounts(d.counts),()=>applyHugs(d.hugs),()=>applyDeleted(d.deleted)].forEach(f=>angiSafe(f));scrollChatBottom();markSeen();restartPoll();}catch(e){const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;$('chatErr').textContent='Could not open ('+e.message+'). Check internet, then tap Enter.';b.scrollIntoView({behavior:'smooth'});}}
+let pollFails=0,pollBusy=false;
+async function pollChat(){if(pollBusy||$('chatMain').hidden)return;pollBusy=true;
+ try{const d=await chatFetch('GET',null,'after='+chatLast+'&meta=1'+(lowData?'&lite=1':'&mediaRecent=10'));pollFails=0;const had=(d.messages||[]).length;
+ (d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(m=>angiSafe(()=>addMsg(m)));
+ (d.meta||[]).forEach(m=>{if(msgStore[m.id])angiSafe(()=>addMsg(m));});
+ [()=>handleState(d.state),()=>applyAvatars(d.state),()=>applyMoods(d.moods),()=>applyPresence(d.state),()=>applyPinned(d.pinned),()=>applyHugs(d.hugs),()=>{if(d.counts)applyCounts(d.counts);},()=>applyDeleted(d.deleted)].forEach(f=>angiSafe(f));if(had)markSeen();
+ }catch(e){pollFails++;if(pollFails===3)toast('Connection weak — new messages will arrive when internet returns.');}
+ finally{pollBusy=false;}}
 function normalizeMsg(m){try{const p=JSON.parse(m.body);if((p.t==='photo'||p.t==='voice')&&!p.d&&msgStore[m.id]){const op=JSON.parse(msgStore[m.id].body);if(op.d){p.d=op.d;m.body=JSON.stringify(p);}}}catch(e){}return m;}
 function scrollChatBottom(smooth){const box=$('chatMsgs');if(!box)return;const go=()=>{try{box.scrollTo({top:box.scrollHeight,behavior:smooth?'smooth':'auto'});}catch(e){box.scrollTop=box.scrollHeight;}};requestAnimationFrame(go);if(!smooth)setTimeout(go,80);}
 function chatImgLoaded(){const box=$('chatMsgs');if(!box||!document.body.classList.contains('chat-open'))return;if(box.scrollHeight-box.scrollTop-box.clientHeight<700)box.scrollTop=box.scrollHeight;}
 function msgDayLabel(ts){const d=new Date(ts),now=new Date();const day=x=>x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate();if(day(d)===day(now))return'Today';const y=new Date(now);y.setDate(now.getDate()-1);if(day(d)===day(y))return'Yesterday';return d.toLocaleDateString([],{day:'numeric',month:'long',year:d.getFullYear()===now.getFullYear()?undefined:'numeric'});}
 function bubbleMeta(m){return '<small><span class="mtime">'+new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</span>'+(m.sender===chatWho?'<span class="ticks">✓</span>':'')+'</small>';}
-function updateTicks(seenUpTo){document.querySelectorAll('#chatMsgs .msg.me .ticks').forEach(t=>{const el=t.closest('.msg');const id=parseInt(el&&el.dataset.id);const seen=seenUpTo&&id<=seenUpTo;t.textContent=seen?'✓✓':'✓';t.classList.toggle('seen',!!seen);});}
-function addMsg(m){m=normalizeMsg(m);const _empty=$('chatEmpty');if(_empty)_empty.remove();if(JSON.parse(localStorage.getItem('angi-hidden')||'[]').includes(String(m.id)))return;try{const _p=JSON.parse(m.body);if(_p.exp&&Date.now()>_p.exp){const _el=document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]');if(_el)_el.remove();return;}}catch(e){}chatLast=Math.max(chatLast,parseInt(m.id));if(document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]')){if(!msgStore[m.id]||msgStore[m.id].body!==m.body)refreshMsg(m);return;}if(m.sender===chatWho)lastMyId=m.id;const div=document.createElement('div');div.dataset.sender=m.sender;div.dataset.id=m.id;msgStore[m.id]=m;let pressTimer;div.addEventListener('touchstart',()=>{pressTimer=setTimeout(()=>{div.dataset.longpress=Date.now();showActions(m,div);},450);},{passive:true});div.addEventListener('touchend',()=>clearTimeout(pressTimer));div.addEventListener('touchmove',()=>clearTimeout(pressTimer),{passive:true});div.addEventListener('contextmenu',e=>{e.preventDefault();showActions(m,div);});div.onclick=()=>{if(div.dataset.longpress&&Date.now()-parseInt(div.dataset.longpress)<700)return;if(selectMode){if(m.sender!==chatWho){$('selCount').textContent='Only your own messages can be deleted';return;}const id=parseInt(m.id);if(selected.has(id)){selected.delete(id);div.classList.remove('selected');}else{selected.add(id);div.classList.add('selected');}updSel();}else{try{const pp=JSON.parse(m.body);if(pp.t==='photo'&&pp.d){openViewer(pp.d);return;}}catch(e){}showActions(m,div);}};div.className='msg '+(m.sender===chatWho?'me':'her')+(bulkLoading?' noanim':'');let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=(p.reply?'<div class="quote">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+esc(p.d)+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='photo'||p.t==='voice'){if(p.t==='photo'&&p.d)div.classList.add('photo');inner=mediaInner(p,m.id)+reactHtml(p);}}catch(e){}
+let _ticksSeen=-1;function updateTicks(seenUpTo){seenUpTo=parseInt(seenUpTo)||0;if(seenUpTo===_ticksSeen)return;_ticksSeen=seenUpTo;Object.values(msgEls).forEach(el=>{if(!el.classList.contains('me'))return;const t=el.querySelector('.ticks');if(!t)return;const seen=seenUpTo&&parseInt(el.dataset.id)<=seenUpTo;const txt=seen?'✓✓':'✓';if(t.textContent!==txt)t.textContent=txt;t.classList.toggle('seen',!!seen);});}
+function addMsg(m){m=normalizeMsg(m);const _empty=$('chatEmpty');if(_empty)_empty.remove();if(hiddenSet().has(String(m.id)))return;try{const _p=JSON.parse(m.body);if(_p.exp&&Date.now()>_p.exp){const _el=msgEls[m.id];if(_el){_el.remove();delete msgEls[m.id];}return;}}catch(e){}const _prevLast=chatLast;chatLast=Math.max(chatLast,parseInt(m.id));if(msgEls[m.id]){if(!msgStore[m.id]||msgStore[m.id].body!==m.body)refreshMsg(m);return;}if(m.sender===chatWho)lastMyId=m.id;const div=document.createElement('div');div.dataset.sender=m.sender;div.dataset.id=m.id;msgStore[m.id]=m;msgEls[m.id]=div;let pressTimer;div.addEventListener('touchstart',()=>{pressTimer=setTimeout(()=>{div.dataset.longpress=Date.now();showActions(m,div);},450);},{passive:true});div.addEventListener('touchend',()=>clearTimeout(pressTimer));div.addEventListener('touchmove',()=>clearTimeout(pressTimer),{passive:true});div.addEventListener('contextmenu',e=>{e.preventDefault();showActions(m,div);});div.onclick=()=>{if(div.dataset.longpress&&Date.now()-parseInt(div.dataset.longpress)<700)return;if(selectMode){if(m.sender!==chatWho){$('selCount').textContent='Only your own messages can be deleted';return;}const id=parseInt(m.id);if(selected.has(id)){selected.delete(id);div.classList.remove('selected');}else{selected.add(id);div.classList.add('selected');}updSel();}else{try{const pp=JSON.parse(m.body);if(pp.t==='photo'&&pp.d){openViewer(pp.d);return;}}catch(e){}showActions(m,div);}};div.className='msg '+(m.sender===chatWho?'me':'her')+(bulkLoading?' noanim':'');let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=(p.reply?'<div class="quote">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+esc(p.d)+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='photo'||p.t==='voice'){if(p.t==='photo'&&p.d)div.classList.add('photo');inner=mediaInner(p,m.id)+reactHtml(p);}}catch(e){}
  div.innerHTML=inner+bubbleMeta(m);
  const box=$('chatMsgs');const nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<240;
- let ref=null;for(const el of box.children){if(el.classList.contains('msg')&&parseInt(el.dataset.id)>parseInt(m.id)){ref=el;break;}}
+ let ref=null;
+ if(parseInt(m.id)<=_prevLast){for(const el of box.children){if(el.classList.contains('msg')&&parseInt(el.dataset.id)>parseInt(m.id)){ref=el;break;}}}
  const dayKey=new Date(m.created_at).toDateString();
- if(!box.querySelector('.datesep[data-day="'+dayKey+'"]')){const sep=document.createElement('div');sep.className='datesep';sep.dataset.day=dayKey;sep.textContent=msgDayLabel(m.created_at);if(ref)box.insertBefore(sep,ref);else box.appendChild(sep);}
+ if(!daySeps.has(dayKey)){daySeps.add(dayKey);const sep=document.createElement('div');sep.className='datesep';sep.dataset.day=dayKey;sep.textContent=msgDayLabel(m.created_at);if(ref)box.insertBefore(sep,ref);else box.appendChild(sep);}
  if(ref)box.insertBefore(div,ref);else box.appendChild(div);
  if(!bulkLoading&&(m.sender===chatWho||nearBottom))scrollChatBottom(true);}
 async function sendChat(){restoreIdentity();if(!chatWho){changeWho();return;}const v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';let tmp=null;try{if(editId){const old=msgStore[editId];let payload={t:'text',d:v,edited:true};try{const op=JSON.parse(old.body);if(op.reply)payload.reply=op.reply;}catch(e){}
@@ -817,10 +839,11 @@ function toggleEmoji(){if(emojiOpen){closeEmoji();$('chatInput').focus();}else o
 ['pointerdown','focus','click'].forEach(ev=>{const inp=$('chatInput');if(inp)inp.addEventListener(ev,()=>closeEmoji());});
 function closeChatPage(){resetChatUI();document.body.classList.remove('chat-open');$('chatMain').hidden=true;const b=$('chatBox');b.hidden=true;$('chatArrow').textContent='›';clearInterval(chatTimer);chatTimer=null;document.body.style.overflow='';if(window.__angiUpdatePending){window.__angiUpdatePending=false;angiUpdateReload();}}
 async function unsend(id,el){if(!(await askBox('Unsend this message? It will disappear for both.')))return;try{await chatFetch('POST',{sender:chatWho,action:'delete',id});delete msgStore[id];el.remove();}catch(e){toast('Could not unsend.');}}
-function applyDeleted(ids){if(!ids)return;ids.forEach(id=>{delete msgStore[id];const el=document.querySelector('#chatMsgs .msg[data-id="'+id+'"]');if(el)el.remove();});}
+function applyDeleted(ids){if(!ids)return;ids.forEach(id=>{delete msgStore[id];const el=msgEls[id];if(el){el.remove();delete msgEls[id];}});}
 
 
-let replyTo=null,editId=null,msgStore={};
+let replyTo=null,editId=null,msgStore={},msgEls={},daySeps=new Set(),hiddenCache=null;
+function hiddenSet(){if(!hiddenCache){try{hiddenCache=new Set(JSON.parse(localStorage.getItem('angi-hidden')||'[]').map(String));}catch(e){hiddenCache=new Set();}}return hiddenCache;}
 function msgText(m){try{const p=JSON.parse(m.body);return p.t==='text'?p.d:(p.t==='photo'?'📷 Photo':'🎤 Voice');}catch(e){return m.body;}}
 let actionForId=null,actionOutsideHandler=null;
 function showActions(m,el){
@@ -867,7 +890,7 @@ function cancelReply(){replyTo=null;editId=null;$('replyBar').hidden=true;$('cha
 function startEdit(id){closeActions();const m=msgStore[id];try{const p=JSON.parse(m.body);if(p.t!=='text'){toast('Only text messages can be edited.');return;}editId=id;$('chatInput').value=p.d;$('replyBar').hidden=false;$('replyText').textContent='✏️ Editing your message';$('sendBtn').textContent='Save';$('chatInput').focus();}catch(e){}}
 
 
-function refreshMsg(m){m=normalizeMsg(m);msgStore[m.id]=m;const el=document.querySelector('#chatMsgs .msg[data-id="'+m.id+'"]');if(!el)return;let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=(p.reply?'<div class="quote">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+esc(p.d)+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='photo'||p.t==='voice'){el.classList.toggle('photo',p.t==='photo'&&!!p.d);inner=mediaInner(p,m.id)+reactHtml(p);}}catch(e){}
+function refreshMsg(m){m=normalizeMsg(m);msgStore[m.id]=m;const el=msgEls[m.id];if(!el)return;let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=(p.reply?'<div class="quote">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+esc(p.d)+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='photo'||p.t==='voice'){el.classList.toggle('photo',p.t==='photo'&&!!p.d);inner=mediaInner(p,m.id)+reactHtml(p);}}catch(e){}
  el.innerHTML=inner+bubbleMeta(m);}
 
 
@@ -880,19 +903,22 @@ if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.c
 // v69: fit chat to the VISUAL viewport (Android URL bar / keyboard / nav bar)
 function angiFitViewport(){try{const vv=window.visualViewport;const h=vv?vv.height:window.innerHeight;const t=vv?(vv.offsetTop||0):0;if(h>0){document.documentElement.style.setProperty('--vvh',Math.round(h)+'px');document.documentElement.style.setProperty('--vvt',Math.round(t)+'px');}}catch(e){}}
 angiFitViewport();
-if(window.visualViewport){visualViewport.addEventListener('resize',angiFitViewport);visualViewport.addEventListener('scroll',angiFitViewport);}
-window.addEventListener('resize',angiFitViewport);window.addEventListener('orientationchange',()=>setTimeout(angiFitViewport,120));
+let _fitQueued=false;function angiFitSoon(){if(_fitQueued)return;_fitQueued=true;requestAnimationFrame(()=>{_fitQueued=false;angiFitViewport();});}
+if(window.visualViewport){visualViewport.addEventListener('resize',angiFitSoon);visualViewport.addEventListener('scroll',angiFitSoon);}
+window.addEventListener('resize',angiFitSoon);window.addEventListener('orientationchange',()=>setTimeout(angiFitViewport,120));
 // notifications + unread badge (works while Angi is open or in background tab)
-let notifyLast=parseInt(localStorage.getItem('angi-notify-last')||'0');
-async function checkNotify(){const code=localStorage.getItem('angi-chat-code');const who=localStorage.getItem('angi-chat-who');if(!code||!who)return;
- try{const r=await fetch('/api/chat?after='+notifyLast,{cache:'no-store',headers:{'x-angi-code':code}});if(!r.ok)return;const d=await r.json();
+let notifyLast=parseInt(localStorage.getItem('angi-notify-last')||'0'),notifyBusy=false;
+async function checkNotify(){const code=localStorage.getItem('angi-chat-code');const who=localStorage.getItem('angi-chat-who');if(!code||!who||notifyBusy)return;
+ if(document.body.classList.contains('chat-open'))return; // pollChat already covers it
+ notifyBusy=true;
+ try{const r=await fetch('/api/chat?notify='+notifyLast,{cache:'no-store',headers:{'x-angi-code':code}});if(!r.ok)return;const d=await r.json();
  const fresh=d.messages.filter(m=>m.sender!==who);
  if(fresh.length){const last=fresh[fresh.length-1];notifyLast=parseInt(last.id);localStorage.setItem('angi-notify-last',String(notifyLast));
   const b=$('chatBadge');if(b&&!document.body.classList.contains('chat-open')){b.hidden=false;b.textContent=fresh.length;}
   if('Notification' in window&&Notification.permission==='granted'&&document.hidden){new Notification('Angi ✿',{body:'New message in Our chat',icon:'/assets/icon-192.png'});}}
  else if(d.messages.length){notifyLast=Math.max(notifyLast,...d.messages.map(m=>parseInt(m.id)));localStorage.setItem('angi-notify-last',String(notifyLast));}
- }catch(e){}}
-setInterval(checkNotify,15000);setTimeout(checkNotify,3000);
+ }catch(e){}finally{notifyBusy=false;}}
+setInterval(()=>angiSafe(checkNotify),20000);setTimeout(()=>angiSafe(checkNotify),4000);
 function askNotify(){if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();}
 
 
@@ -917,27 +943,28 @@ function applyWallpaper(){const w=localStorage.getItem('angi-wall-'+chatWho);con
  if(lowData){layer.style.backgroundImage='linear-gradient(180deg,#2b1622,#180d14)';layer.style.filter='none';return;}const pr=wallPrefs();const b=pr.b??100,bl=pr.bl??0,d=pr.d??20;const img=w||'/assets/section-novel.jpg';
  layer.style.backgroundImage='linear-gradient(180deg,rgba(20,10,16,'+(d/100)+'),rgba(20,10,16,'+Math.min(1,(d+12)/100)+')),url("'+img+'")';
  layer.style.backgroundSize='cover';layer.style.backgroundPosition='center';
- layer.style.filter='brightness('+(b/100)+') blur('+bl+'px)';}
+ layer.style.filter=(b===100&&bl===0)?'none':'brightness('+(b/100)+') blur('+bl+'px)';}
 function setWallpaper(input){const f=input.files[0];if(!f)return;shrink(f,1200,.78,d=>{try{localStorage.setItem('angi-wall-'+chatWho,d);}catch(e){toast('Picture too big for this phone.');return;}applyWallpaper();});input.value='';}
 function setAvatar(input){const f=input.files[0];if(!f)return;shrink(f,256,.8,async d=>{localStorage.setItem('angi-avatar-'+chatWho,d);$('chatAvatar').src=d;const _ta=$('topAvatar');if(_ta)_ta.src=d;try{await chatFetch('POST',{sender:chatWho,action:'avatar',avatar:d});}catch(e){}});input.value='';}
 function applyAvatars(state){const other=chatWho==='Zain'?'Angi':'Zain';const o=(state||[]).find(x=>x.sender===other);const mine=localStorage.getItem('angi-avatar-'+chatWho);
  // header shows the other person's picture, like Telegram; tap it to change yours
- if(o&&o.avatar)$('chatAvatar').src=o.avatar;else if(mine)$('chatAvatar').src=mine;}
+ const want=(o&&o.avatar)||mine;const av=$('chatAvatar');if(want&&av&&av.src!==want)av.src=want;}
 
 
 let myStatus=localStorage.getItem('angi-status')||'online';
 function toggleChatMenu(){const m=$('chatMenu');m.hidden=!m.hidden;if(!m.hidden)refreshLove();}
 function toggleStatus(){$('statusPanel').hidden=!$('statusPanel').hidden;}
 async function setStatus(st){myStatus=st;localStorage.setItem('angi-status',st);showMyStatus();$('statusPanel').hidden=true;try{await chatFetch('POST',{sender:chatWho,action:'presence',status:st});}catch(e){}}
-async function heartbeat(){if(!chatWho||!localStorage.getItem('angi-chat-code'))return;try{await chatFetch('POST',{sender:chatWho,action:'presence',status:myStatus});}catch(e){}}
-setInterval(heartbeat,20000);
+async function heartbeat(){if(!chatWho||!localStorage.getItem('angi-chat-code'))return;if($('chatMain').hidden||document.hidden)return;try{await chatFetch('POST',{sender:chatWho,action:'presence',status:myStatus});}catch(e){}}
+setInterval(()=>angiSafe(heartbeat),25000);
 function showMyStatus(){const el=$('myStatusLine');if(el)el.textContent=(STATUS_LABEL[myStatus]||myStatus);}
 const STATUS_LABEL={online:'🟢 online',offline:'⚪ offline',sleeping:'🌙 sleeping',busy:'🔴 busy',working:'💼 working'};
 function applyPresence(state){const other=chatWho==='Zain'?'Angi':'Zain';const o=(state||[]).find(x=>x.sender===other);const el=$('presenceLine');if(!el)return;
  const reallyOnline=o&&o.last_active&&(Date.now()-new Date(o.last_active).getTime()<60000);
  const shown=(o&&o.status)||'online';
  // secret hint: tiny ✿ after the status means really here, whatever the status says
- el.innerHTML=(reallyOnline?'<span class="heartdot"></span> ':'')+other+' · '+(STATUS_LABEL[shown]||shown)+(reallyOnline&&shown!=='online'?' ✿':'')+(herMood&&herMood!=='none'&&MOODS[herMood]?' · <span class="mooddot" style="background:'+MOODS[herMood].c+';color:'+MOODS[herMood].c+'"></span>'+MOODS[herMood].label:'');}
+ const html=(reallyOnline?'<span class="heartdot"></span> ':'')+other+' · '+(STATUS_LABEL[shown]||shown)+(reallyOnline&&shown!=='online'?' ✿':'')+(herMood&&herMood!=='none'&&MOODS[herMood]?' · <span class="mooddot" style="background:'+MOODS[herMood].c+';color:'+MOODS[herMood].c+'"></span>'+MOODS[herMood].label:'');
+ if(el._lastHtml!==html){el._lastHtml=html;el.innerHTML=html;}}
 
 
 
@@ -1007,7 +1034,7 @@ function toggleLowData(){lowData=!lowData;localStorage.setItem('angi-lowdata',lo
 // tap-to-load media (low-data lite payloads have no data until tapped)
 const revealedMedia=new Set();
 function mediaInner(p,id){
- if(p.d)return p.t==='photo'?'<img src="'+p.d+'" onload="chatImgLoaded()">':'<audio controls src="'+p.d+'"></audio>';
+ if(p.d)return p.t==='photo'?'<img loading="lazy" decoding="async" src="'+p.d+'" onload="chatImgLoaded()">':'<audio controls preload="none" src="'+p.d+'"></audio>';
  return '<button class="mediatap" onclick="revealMedia('+id+')">'+(p.t==='photo'?'📷 Photo — tap to load':'🎤 Voice — tap to load')+'</button>';}
 async function revealMedia(id){try{const d=await chatFetch('GET',null,'one='+id);
   if(d.message){revealedMedia.add(String(id));refreshMsg(d.message);}}catch(e){toast('Could not load. Check internet.');}}
@@ -1129,7 +1156,7 @@ async function checkPin(){try{const h=localStorage.getItem('angi-pin-hash');if(!
  if(pin===null)return false;if(pin==='')return 'forgot';return true;}catch(e){toast('PIN error: '+e.message);return false;}}
 // gallery
 function openGallery(){const g=$('galleryGrid');const photos=Object.values(msgStore).filter(m=>{try{const p=JSON.parse(m.body);return p.t==='photo'&&p.d;}catch(e){return false;}});
- g.innerHTML=photos.length?photos.map(m=>'<img src="'+JSON.parse(m.body).d+'" style="width:100%;height:110px;object-fit:cover;border-radius:12px">').join(''):'<p>No photos yet.</p>';
+ g.innerHTML=photos.length?photos.slice(-60).map(m=>'<img loading="lazy" decoding="async" src="'+JSON.parse(m.body).d+'" style="width:100%;height:110px;object-fit:cover;border-radius:12px">').join(''):'<p>No photos yet.</p>';
  $('galleryPanel').hidden=false;$('chatMenu').hidden=true;}
 // translate + read aloud
 async function translateMsg(id){closeActions();const m=msgStore[id];const text=msgText(m);const isDari=/[\u0600-\u06FF]/.test(text);
@@ -1199,7 +1226,7 @@ let shakeLast=0;
 window.addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity;if(!a)return;const m=Math.abs(a.x)+Math.abs(a.y)+Math.abs(a.z);if(m>38&&Date.now()-shakeLast>2000){shakeLast=Date.now();if(!$('chatMain').hidden)instantLock();}});
 
 
-function deleteForMe(id){closeActions();const hidden=JSON.parse(localStorage.getItem('angi-hidden')||'[]');hidden.push(String(id));localStorage.setItem('angi-hidden',JSON.stringify(hidden));const el=document.querySelector('#chatMsgs .msg[data-id="'+id+'"]');if(el)el.remove();toast('Deleted for you');}
+function deleteForMe(id){closeActions();hiddenSet().add(String(id));localStorage.setItem('angi-hidden',JSON.stringify([...hiddenCache].slice(-500)));const el=msgEls[id];if(el){el.remove();delete msgEls[id];}toast('Deleted for you');}
 
 
 
@@ -1222,15 +1249,20 @@ function emojiRecent(){try{return JSON.parse(localStorage.getItem('angi-emoji-re
 function emojiCatList(id){
  if(id==='recent')return emojiRecent();
  const c=EMOJI_CATS.find(x=>x.id===id);return c?c.list.split(' ').filter(Boolean):[];}
+const emojiGridCache={};
 function renderEmoji(){
  const tabs=$('emojiTabs'),grid=$('emojiGrid');if(!tabs||!grid)return;
  if(emojiCat==='recent'&&!emojiRecent().length)emojiCat='smileys';
- tabs.innerHTML=EMOJI_CATS.map(c=>'<button data-cat="'+c.id+'" class="'+(c.id===emojiCat?'on':'')
+ if(!tabs.children.length)tabs.innerHTML=EMOJI_CATS.map(c=>'<button data-cat="'+c.id
   +'" title="'+c.label+'" aria-label="'+c.label+'" onclick="setEmojiCat(\''+c.id+'\')">'+c.icon+'</button>').join('');
- const list=emojiCatList(emojiCat);
- grid.innerHTML=list.length
-  ?list.map(e=>'<button onclick="addEmoji(\''+e+'\')" aria-label="emoji">'+e+'</button>').join('')
-  :'<div class="emojinote">No recent emojis yet — pick one ✿</div>';
+ tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.cat===emojiCat));
+ if(emojiCat!=='recent'&&emojiGridCache[emojiCat]){grid.innerHTML=emojiGridCache[emojiCat];}
+ else{const list=emojiCatList(emojiCat);
+  const html=list.length
+   ?list.map(e=>'<button onclick="addEmoji(\''+e+'\')" aria-label="emoji">'+e+'</button>').join('')
+   :'<div class="emojinote">No recent emojis yet — pick one ✿</div>';
+  if(emojiCat!=='recent')emojiGridCache[emojiCat]=html;
+  grid.innerHTML=html;}
  grid.scrollTop=0;}
 function setEmojiCat(id){emojiCat=id;renderEmoji();}
 const EMOJIS=EMOJI_CATS.slice(1).flatMap(c=>c.list.split(' '));
@@ -1277,10 +1309,10 @@ const[lo,hi]=mm(days[0]);
 const next=days.slice(1,4).map(day=>{const mid=byDay[day][Math.floor(byDay[day].length/2)];const c=(mid.data.next_6_hours||mid.data.next_1_hours||{}).summary?.symbol_code;const[de]=symInfo(c);const dn=new Date(day+'T12:00').toLocaleDateString('en',{weekday:'short'});return `<span>${dn} ${de} ${mm(day)[1]}°</span>`}).join('');
 document.getElementById(id).innerHTML=`<div class="city">${name}</div><div class="big">${e}</div><div class="temp">${temp}°C</div><div class="cond">${t} · today ${lo}° – ${hi}°</div><div class="days">${next}</div>`;}catch(_){document.getElementById(id).querySelector('.cond').textContent='weather could not load';}}
 function loadWeather(){weatherOne('w-kabul','Kabul',34.53,69.17);weatherOne('w-tehran','Tehran',35.69,51.42);}
-loadWeather();
+angiSafe(loadWeather);
 
-load();setTimeout(renderContinue,800);setInterval(load,5*60*1000);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(r=>{r.update();setInterval(()=>r.update(),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update();});});
+angiSafe(()=>load(false));setTimeout(()=>angiSafe(renderContinue),800);setInterval(()=>angiSafe(()=>load(false)),15*60*1000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(r=>{angiSafe(()=>r.update());setInterval(()=>angiSafe(()=>r.update()),5*60*1000);let _swCheck=0;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-_swCheck>60000){_swCheck=Date.now();angiSafe(()=>r.update());}});}).catch(()=>{});
 function angiFileName(){const d=new Date(),z=n=>String(n).padStart(2,'0');return 'Angi-'+d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.jpg';}
 let pvData='';
 function openViewer(d){pvData=d;document.getElementById('pvImg').src=d;document.getElementById('photoViewer').style.display='flex';}
@@ -1316,7 +1348,8 @@ function openDraw(){$('chatMenu').hidden=true;$('drawPage').hidden=false;
  clearInterval(drawTimer);drawTimer=setInterval(pollDraw,700);}
 function closeDraw(){$('drawPage').hidden=true;clearInterval(drawTimer);drawTimer=null;flushDraw(true);
  if(window.__angiUpdatePending){window.__angiUpdatePending=false;setTimeout(angiUpdateReload,60);}}
-async function pollDraw(){try{const d=await chatFetch('GET',null,'draw=1&drawAfter='+drawLastId);drawFails=0;setDrawLive(true);
+let drawPollBusy=false;
+async function pollDraw(){if(drawPollBusy)return;drawPollBusy=true;try{const d=await chatFetch('GET',null,'draw=1&drawAfter='+drawLastId);drawFails=0;setDrawLive(true);
  const clearId=parseInt(d.clearId||'0')||0;
  if(clearId>drawClearSeen){drawClearSeen=clearId;if(clearId>drawLastId&&drawStrokes.length){drawStrokes=[];drawRedoStack=[];redrawDraw();}}
  (d.draw||[]).forEach(row=>{drawLastId=Math.max(drawLastId,parseInt(row.id));if(drawSeen.has(String(row.id)))return;drawSeen.add(String(row.id));
@@ -1327,7 +1360,7 @@ async function pollDraw(){try{const d=await chatFetch('GET',null,'draw=1&drawAft
   if(!st.pts||!st.pts.length)return;st._sender=row.sender;st._id=row.id;drawStrokes.push(st);
   const cv=$('drawCanvas');const r=cv.parentElement.getBoundingClientRect();const ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);ctx.setTransform(dpr,0,0,dpr,0,0);paintStroke(ctx,st,r.width,r.height,true);});
  if(clearId>drawLastId)drawLastId=clearId;
- }catch(e){drawFails++;if(drawFails>=3)setDrawLive(false);}}
+ }catch(e){drawFails++;if(drawFails>=3)setDrawLive(false);}finally{drawPollBusy=false;}}
 function flushDraw(force){if(!drawPending.length||(drawPending.length<2&&drawOverlapOnly))return;if(!force&&Date.now()-drawFlushAt<180&&drawPending.length<40)return;drawFlushAt=Date.now();
  const pts=drawPending;drawPending=[pts[pts.length-1]];drawOverlapOnly=true;const st={c:drawColor,w:drawBrush,pts,gid:drawGid};
  drawQueue=drawQueue.then(async()=>{for(let i=0;i<3;i++){try{const d=await chatFetch('POST',{sender:chatWho,action:'draw',stroke:JSON.stringify(st)});if(d&&d.id)drawSeen.add(String(d.id));setDrawLive(true);return;}catch(e){await new Promise(r=>setTimeout(r,600*(i+1)));}}setDrawLive(false);toast('Drawing connection weak — a stroke may not reach.');});}

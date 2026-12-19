@@ -34,17 +34,22 @@ module.exports=async(req,res)=>{
     const from=Math.max(da,parseInt(clr.rows[0].id)||0);
     const dr=await sql(url,'SELECT id,sender,stroke FROM angi_draw WHERE id>$1 ORDER BY id ASC LIMIT 1000',[from]);
     return res.json({draw:dr.rows,clearId:parseInt(clr.rows[0].id)||0});}
+   if(req.query&&req.query.notify!=null){
+    const na=parseInt(req.query.notify,10)||0;
+    const nd=await sql(url,'SELECT id,sender FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[na]);
+    return res.json({messages:nd.rows});}
    const after=parseInt((req.query&&req.query.after)||'0',10)||0;
+   const lim=Math.min(200,Math.max(20,parseInt((req.query&&req.query.limit)||'200',10)||200));
    const d=after===0
-    ?await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT 200',[])
-    :await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[after]);
+    ?await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT $1',[lim])
+    :await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT $2',[after,lim]);
    if(after===0)d.rows.reverse();
    const st=await sql(url,'SELECT sender,last_seen,typing_until,avatar,status,last_active FROM angi_chat_state',[]);const pinRow=st.rows.find(r=>r.sender==='__pin__');
    const MOODS=['rose','violet','blue','green','amber','grey','none'];const moods={};const hugs={};
    for(const r of st.rows){if(String(r.sender).startsWith('__mood__')){const who=String(r.sender).slice(8);if(['Zain','Angi'].includes(who)&&MOODS.includes(r.status))moods[who]=r.status;}
     if(String(r.sender).startsWith('__hug__')){const who=String(r.sender).slice(7);const at=parseInt(r.status)||0;if(['Zain','Angi'].includes(who)&&at)hugs[who]=at;}}
-   const del=await sql(url,'SELECT id FROM angi_chat_deleted',[]);let meta=null;
-   if(req.query&&req.query.meta){const md=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT 200',[]);meta=md.rows.reverse().map(stripHeavy);}
+   const del=await sql(url,'SELECT id FROM angi_chat_deleted ORDER BY id DESC LIMIT 500',[]);let meta=null;
+   if(req.query&&req.query.meta){const md=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT 60',[]);meta=md.rows.reverse().map(stripHeavy);}
    // v72 love counter: real totals from the server, never fake numbers.
    // Only on first load / explicit counts request, not every poll.
    let counts=null;
@@ -53,9 +58,23 @@ module.exports=async(req,res)=>{
     counts=cq.rows[0]||null;
     if(counts){try{await ensureDraw(url);const dq=await sql(url,"SELECT COUNT(*)::int AS n FROM angi_draw WHERE created_at>=date_trunc('day',now()) AND stroke LIKE '{\"c\":%'",[]);counts.draw_today=dq.rows[0]?dq.rows[0].n:0;}catch(e){counts.draw_today=0;}}
    }
-   // v72 low-data: lite strips photo/voice payloads until tap-to-load
-   const messages=(req.query&&req.query.lite)?d.rows.map(stripHeavy):d.rows;
-   return res.json({messages,meta,state:st.rows.filter(r=>!String(r.sender).startsWith('__')),moods,hugs,counts,pinned:pinRow?String(pinRow.last_seen):null,deleted:del.rows.map(r=>String(r.id))});
+   // v72 low-data: lite strips photo/voice payloads until tap-to-load.
+   // v73: mediaRecent=N keeps only the newest N photo/voice payloads full;
+   // older media arrive as tap-to-load placeholders (chat-open payload cap).
+   let messages=d.rows;
+   if(req.query&&req.query.lite)messages=d.rows.map(stripHeavy);
+   else if(req.query&&req.query.mediaRecent!=null){
+    let keep=Math.max(0,parseInt(req.query.mediaRecent,10)||0);
+    const rev=[...d.rows].reverse().map(row=>{
+     let heavy=false;try{const pp=JSON.parse(row.body);heavy=(pp.t==='photo'||pp.t==='voice')&&!!pp.d;}catch(e){}
+     if(heavy){if(keep>0){keep--;return row;}return stripHeavy(row);}
+     return row;});
+    messages=rev.reverse();}
+   // avatars are base64 — send them on first load only, never every poll
+   const wantAvatar=after===0||(req.query&&req.query.avatar);
+   const state=st.rows.filter(r=>!String(r.sender).startsWith('__'))
+    .map(r=>wantAvatar?r:{...r,avatar:null});
+   return res.json({messages,meta,state,moods,hugs,counts,pinned:pinRow?String(pinRow.last_seen):null,deleted:del.rows.map(r=>String(r.id))});
   }
   if(req.method==='POST'){
    const {sender,body,action,seen}=req.body||{};
