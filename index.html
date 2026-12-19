@@ -528,7 +528,66 @@ body.chat-open{background:#180d14}
 .capchips{display:flex;gap:6px;flex-wrap:wrap;padding:9px 0}
 .capchips .feel.on{background:linear-gradient(135deg,#e06a9a,#9a4a8a);color:#fff;border-color:transparent}
 @media (prefers-reduced-motion:reduce){#auraStars,#auraStars i,.capsule.opened{animation:none}}
+/* v76 Angi AI sidebar (Gemini) — slides over chat, body-level, never trapped */
+#aiBtn{background:linear-gradient(135deg,#e06a9a,#8a5cf6)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 6px 18px rgba(154,92,246,.45)}
+.chathead{gap:7px!important}
+.chathead .chatback{width:37px!important;height:37px!important;flex:0 0 auto}
+.chathead img{width:40px!important;height:40px!important}
+#aiWrap{position:fixed;inset:0;z-index:1500}
+#aiWrap[hidden]{display:none}
+#aiBackdrop{position:absolute;inset:0;background:rgba(12,5,10,.55);opacity:0;transition:opacity .34s ease}
+#aiWrap.open #aiBackdrop{opacity:1}
+#aiSide{position:absolute;top:var(--vvt,0px);right:0;height:100vh;height:100svh;height:var(--vvh,100svh);width:min(88vw,380px);display:flex;flex-direction:column;color:#ffeef5;background:linear-gradient(180deg,rgba(46,22,40,.97),rgba(26,13,24,.98));border-left:1px solid rgba(255,170,200,.32);box-shadow:-22px 0 54px rgba(0,0,0,.55);transform:translateX(106%);transition:transform .4s cubic-bezier(.22,1.15,.36,1);padding-top:env(safe-area-inset-top)}
+#aiWrap.open #aiSide{transform:none}
+.aihead{display:flex;align-items:center;gap:9px;padding:13px 14px 10px;border-bottom:1px solid rgba(255,170,200,.20);flex:0 0 auto}
+.aihead .aispark{width:40px;height:40px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(135deg,#e06a9a,#8a5cf6);box-shadow:0 6px 18px rgba(154,92,246,.5)}
+.aihead b{font-size:17px;display:block;line-height:1.15}
+.aihead small{color:#e5b9cb;font-size:11.5px}
+.aihead .sp{flex:1}
+.aihead button{width:36px;height:36px;flex:0 0 auto;border-radius:50%;border:1px solid rgba(255,170,200,.3);background:rgba(255,255,255,.08);color:#ffeef5;font-size:15px;cursor:pointer}
+.aihead button:active{transform:scale(.92)}
+#aiSetup{margin:12px 12px 0;padding:14px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,190,215,.35);flex:0 0 auto}
+#aiSetup b{font-size:15px}
+#aiSetup p{color:#e5b9cb;font-size:13px;line-height:1.5;margin:7px 0 10px}
+#aiKeyInput{width:100%;box-sizing:border-box;background:rgba(0,0,0,.28);border:1px solid rgba(255,170,200,.35);border-radius:999px;color:#ffeef5;padding:11px 15px;font-size:14px;font-family:inherit}
+#aiSetup .row{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+#aiSetup .feel{background:rgba(255,255,255,.10);border:1px solid rgba(255,170,200,.32);color:#ffeef5}
+#aiSetup .feel.main{background:linear-gradient(135deg,#e06a9a,#8a5cf6);border-color:transparent;color:#fff;font-weight:700}
+#aiKeyState{font-size:12.5px;color:#b8e6c8;margin-top:8px;min-height:16px;line-height:1.5}
+#aiDetect{font-size:13px;color:#ffd7e8;margin-top:9px;line-height:1.5;min-height:18px}
+#aiDetect .warn{color:#ffcf9e}
+#aichips{display:flex;gap:6px;flex-wrap:wrap;padding:11px 12px 2px;flex:0 0 auto}
+#aichips button{border:1px solid rgba(255,170,200,.32);background:rgba(255,255,255,.08);color:#ffeef5;border-radius:999px;padding:7px 11px;font-size:12.5px;cursor:pointer;font-family:inherit}
+#aichips button:active{transform:scale(.95);background:rgba(224,106,154,.35)}
+#aiMsgs{flex:1 1 0;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;overscroll-behavior:contain}
+.aimsg{max-width:88%;padding:10px 13px;border-radius:19px;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap;animation:panelIn .26s cubic-bezier(.22,1,.36,1)}
+.aimsg.me{align-self:flex-end;background:linear-gradient(135deg,#c94f7c,#8a4a9a);color:#fff;border-bottom-right-radius:6px}
+.aimsg.ai{align-self:flex-start;background:rgba(255,255,255,.09);border:1px solid rgba(255,170,200,.24);border-bottom-left-radius:6px}
+.aimsg.err{align-self:flex-start;background:rgba(220,60,80,.20);border:1px solid rgba(255,140,160,.4)}
+.aimsg .aicopy{display:block;margin-top:7px;border:none;background:rgba(255,255,255,.12);color:#ffd7e8;border-radius:999px;padding:4px 11px;font-size:11.5px;cursor:pointer;font-family:inherit}
+.aihello{align-self:center;text-align:center;color:#e5b9cb;font-size:13.5px;line-height:1.6;padding:14px 10px}
+.aihello .big{font-size:34px}
+.aipetals{display:inline-flex;gap:5px;padding:4px 2px}
+.aipetals i{width:8px;height:8px;border-radius:50% 50% 50% 4px;background:#ff9ec4;animation:petalPulse 1s ease-in-out infinite}
+.aipetals i:nth-child(2){animation-delay:.16s;background:#c49aff}
+.aipetals i:nth-child(3){animation-delay:.32s;background:#ffd7e8}
+@keyframes petalPulse{0%,100%{transform:scale(.65);opacity:.45}50%{transform:scale(1.2);opacity:1}}
+.aifoot{flex:0 0 auto;padding:9px 11px calc(11px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,170,200,.20)}
+.aifoot .row{display:flex;gap:7px;align-items:flex-end}
+#aiInput{flex:1;min-width:0;box-sizing:border-box;background:rgba(255,255,255,.09);border:1px solid rgba(255,170,200,.32);border-radius:22px;color:#ffeef5;padding:11px 15px;font-size:15px;font-family:inherit;resize:none;max-height:110px}
+#aiSend{flex:0 0 auto;border:none;border-radius:999px;padding:12px 17px;background:linear-gradient(135deg,#e06a9a,#8a5cf6);color:#fff;font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit}
+#aiSend:active{transform:scale(.94)}
+#aiSend:disabled{opacity:.5}
+.aifoot small{display:block;text-align:center;color:#b98ba0;font-size:11px;margin-top:8px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){#aiSide,#aiBackdrop,.aimsg,.aipetals i{animation:none;transition:none}}
 </style></head><body>
+<div id="aiWrap" hidden><div id="aiBackdrop" onclick="closeAI()"></div><aside id="aiSide" aria-label="Angi AI">
+<div class="aihead"><div class="aispark">✨</div><div><b>Angi AI</b><small id="aiSub">your AI key · free model auto</small></div><div class="sp"></div><button onclick="clearAI()" aria-label="Clear AI chat" title="Clear">🗑</button><button onclick="closeAI()" aria-label="Close AI">✕</button></div>
+<div id="aiSetup" hidden><b>🔑 Your AI key</b><p>Paste any AI key — <b>Gemini, Groq, OpenRouter or OpenAI</b>. Angi detects it and chooses a <b>free model automatically</b>. The key is saved <b>only on this phone</b> — never in our chat, never on the server.</p><input id="aiKeyInput" type="password" placeholder="Paste AI key…" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="aiKeyTyped()"><div id="aiDetect"></div><div id="aiPicker" hidden><p style="margin:9px 0 7px">Which company is this key from?</p><div class="row" style="margin-top:0"><button class="feel" onclick="aiPickProvider('gemini')">Gemini</button><button class="feel" onclick="aiPickProvider('groq')">Groq</button><button class="feel" onclick="aiPickProvider('openrouter')">OpenRouter</button><button class="feel" onclick="aiPickProvider('openai')">OpenAI</button></div></div><div class="row"><button class="feel main" id="aiKeyTest" onclick="testSaveKey()">Test &amp; save key</button><button class="feel" id="aiKeyRemove" onclick="removeKey()" hidden>Remove key</button></div><div id="aiKeyState"></div></div>
+<div id="aichips"><button onclick="toggleAISetup()">🔑 Key</button><button onclick="aiChip('meaning')">📖 Meaning of a word</button><button onclick="aiChip('translate')">🌐 Translate Dari ⇄ English</button><button onclick="aiChip('poem')">🌸 Make a poem</button><button onclick="aiChip('reply')">💬 Help me reply</button><button onclick="aiChip('summary')">✨ Summarize today</button><button onclick="aiChip('verse')">🕌 Verse meaning</button></div>
+<div id="aiMsgs"></div>
+<div class="aifoot"><div class="row"><textarea id="aiInput" rows="1" maxlength="4000" placeholder="Ask Angi AI…" onkeydown="aiKeyDown(event)"></textarea><button id="aiSend" onclick="sendAI()">Ask ✨</button></div><small>Only what you type here goes to your AI provider.<br>Your private chat stays private — unless you tap “Summarize today”.</small></div>
+</aside></div>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img id="topAvatar" src="/assets/icon-192.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="brand">Angi</div>
 <nav id="nav">
@@ -575,7 +634,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="pinPad" hidden><div style="font-size:40px">✿</div><b id="pinTitle">Enter PIN</b><div class="dots" id="pinDots"><i></i><i></i><i></i><i></i></div><div id="pinMsg" aria-live="polite"></div>
 <div class="keys" id="pinKeys"></div><button class="feel" id="pinAlt" hidden onclick="pinAltTap()"></button><button class="feel" onclick="pinCancel()">Cancel</button></div>
 <div id="chatMain" hidden><div id="wallLayer"></div><div id="auraLayer"><div id="auraStars"></div><div class="auraGlow" id="auraHer"></div><div class="auraGlow" id="auraMe"></div></div><div id="heartRain" hidden></div><div id="hugCard" hidden></div>
-<div class="chathead"><button class="chatback" onclick="chatBack()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-192.png" alt="Angi" onclick="openProfile()" title="Profile"><div class="who" onclick="openProfile()"><b id="chatName">Our chat ✿</b><small><span id="presenceLine">only two people ✿</span></small><small id="bioLine"></small></div><button class="chatback" id="lockBtn" onclick="instantLock()" aria-label="Lock">🔒</button><button class="chatback" onclick="toggleChatMenu()" aria-label="Menu">⋯</button></div>
+<div class="chathead"><button class="chatback" onclick="chatBack()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-192.png" alt="Angi" onclick="openProfile()" title="Profile"><div class="who" onclick="openProfile()"><b id="chatName">Our chat ✿</b><small><span id="presenceLine">only two people ✿</span></small><small id="bioLine"></small></div><button class="chatback" id="aiBtn" onclick="openAI()" aria-label="Angi AI" title="Angi AI">✨</button><button class="chatback" id="lockBtn" onclick="instantLock()" aria-label="Lock">🔒</button><button class="chatback" onclick="toggleChatMenu()" aria-label="Menu">⋯</button></div>
 <div class="selectbar" id="selectBar" hidden><span id="selCount" style="flex:1">0 selected</span><button onclick="selectAllMine()">All mine</button><button class="danger" onclick="deleteSelected()">🗑 Delete</button><button onclick="clearMine()">Clear all mine</button><button onclick="toggleSelect()">✕</button></div><div class="replybar" id="pinnedBar" hidden>📌 <span id="pinnedText" style="flex:1"></span></div><div class="wallpanel" id="chatMenu" hidden><div style="display:flex;gap:6px;flex-wrap:wrap"><div style="width:100%;font-size:13px;color:#e5b9cb;padding:2px 4px 2px">You: <span id="myStatusLine"></span></div>
 <div style="width:100%;font-size:13px;color:#e5b9cb;padding:0 4px 2px">🌈 Aura — You: <span id="myMoodLine">none</span> · <span id="herMoodName">Angi</span>: <span id="herMoodLine">none</span></div>
 <div style="width:100%;font-size:13px;color:#ffd7e8;padding:0 4px 6px" id="loveLine">💗 Your little world</div>
@@ -644,7 +703,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v75</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v76</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -794,7 +853,7 @@ const _show=show;show=function(it){_show(it);markRead(it);const w=(it.body||[]).
 function toggleDoor(which){const rows=$(which==='lib'?'libRows':'verseRows');const arrow=$(which==='lib'?'libArrow':'verseArrow');const open=rows.hidden;rows.hidden=!open;if(which==='lib'){$('libHead').hidden=!open;if(open){if(!library.length)loadArchive(false);angiSafe(render);}}arrow.textContent=open?'‹':'›';if(open){history.pushState({door:which},'','#'+which);rows.scrollIntoView({behavior:'smooth',block:'start'});}}
 function closeDoors(){$('libRows').hidden=true;$('libHead').hidden=true;$('verseRows').hidden=true;$('libArrow').textContent='›';$('verseArrow').textContent='›';}
 
-window.addEventListener('popstate',()=>{if(!$('drawPage').hidden){closeDraw();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('handPage').hidden){closeHand();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(document.body.classList.contains('chat-open'))closeChatPage();else if($('reader').style.display==='block')hideReader();else closeDoors();});
+window.addEventListener('popstate',()=>{if(typeof aiIsOpen==='function'&&aiIsOpen()){closeAI();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('drawPage').hidden){closeDraw();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('handPage').hidden){closeHand();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(document.body.classList.contains('chat-open'))closeChatPage();else if($('reader').style.display==='block')hideReader();else closeDoors();});
 async function refreshAll(){const b=$('refreshBtn');if(b.disabled)return;b.disabled=true;b.textContent='↻ …';try{showVerse(true);loadWeather();await load(true);renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
 async function showVerse(force){const el=document.getElementById('dailyVerse');try{const d=await(await fetch('data/verses.json'+(force?'?t='+Date.now():''))).json();const v=d.items[0];el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean"><b>Deep meaning, in simple words</b><br>${v.meaning}</div>`;renderVerses(d.items);}catch(_){}}
 function renderVerses(items){const box=document.getElementById('verseRows');if(!box)return;box.innerHTML=items.map(v=>`<div class="vrow"><div class="vdate">${v.date}</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean">${v.meaning}</div></div>`).join('');}
@@ -818,6 +877,7 @@ function changeWho(){document.body.classList.remove('chat-open');document.body.s
 // v65: every open/close starts clean — no panel, menu or overlay from before may show
 function resetChatUI(){
  ['chatMenu','statusPanel','moodPanel','wallPanel','galleryPanel','selectBar','emojiBar','replyBar','pinnedBar','summaryPanel','fontPanel','profilePanel','capsulePanel'].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
+ if(typeof closeAI==='function')closeAI(true);
  emojiOpen=false;const _eb=$('emojiBar');if(_eb)_eb.classList.remove('open');const _ebtn=$('emojiBtn');if(_ebtn)_ebtn.textContent='😊';
  closeActions();closeViewer();const _hc=$('hugCard');if(_hc)_hc.hidden=true;const _hr=$('heartRain');if(_hr){_hr.hidden=true;_hr.innerHTML='';}
  const pp=$('pinPad');if(pp)pp.hidden=true;if(pinResolve){const r=pinResolve;pinResolve=null;r(null);}
@@ -836,7 +896,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v75';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v76';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -932,6 +992,7 @@ function showActions(m,el){
   +'<button onclick="startReply('+m.id+')">↩ Reply</button>'
   +(mine&&isText?'<button onclick="startEdit('+m.id+')">✏️ Edit</button>':'')
   +'<button onclick="copyMsg('+m.id+')">Copy</button>'
+  +(isText?'<button onclick="askAIAbout('+m.id+')">✨ Ask AI</button>':'')
   +'<button onclick="startSelect('+m.id+')">Select</button>'
   +'<button onclick="pinMsg('+m.id+')">📌 Pin</button>'
   +'<button onclick="deleteForMe('+m.id+')">Delete for me</button>'
@@ -1628,4 +1689,145 @@ async function sendHand(){if(handSending)return;if(!handStrokes.length){toast('W
 })();
 window.addEventListener('resize',()=>{if(!$('drawPage').hidden)redrawDraw();if(!$('handPage').hidden)redrawHand();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(!$('drawPage').hidden)pollDraw();if(document.body.classList.contains('chat-open'))pollChat();});
+
+// ===== v76 Angi AI sidebar — automatic provider detection + free model =====
+// The key lives ONLY in this phone's localStorage and travels per-request in
+// a header. It is never sent in chat with Muse, never stored on the server.
+let aiHistory=[],aiBusy=false,aiPickedProvider='',aiCloseToken=0,aiSwipeBound=false,aiAnswers=[];
+const AI_INFO={
+ gemini:{label:'Gemini',free:'free model: Gemini Flash'},
+ groq:{label:'Groq',free:'free model: GPT-OSS 120B'},
+ openrouter:{label:'OpenRouter',free:'free model: auto-chosen free'},
+ openai:{label:'OpenAI',free:'mini model',warn:'OpenAI has no free tier — this uses your paid balance.'}};
+function detectAIProvider(k){k=String(k||'').trim();
+ if(/^AIza/.test(k)||/^AQ\./.test(k))return'gemini';
+ if(/^gsk_/.test(k))return'groq';
+ if(/^sk-or-/.test(k))return'openrouter';
+ if(/^sk-/.test(k))return'openai';
+ return null;}
+function aiSaved(){return{key:localStorage.getItem('angi-ai-key')||'',provider:localStorage.getItem('angi-ai-provider')||'',model:localStorage.getItem('angi-ai-model')||''};}
+function aiIsOpen(){const w=$('aiWrap');return!!w&&!w.hidden&&w.classList.contains('open');}
+function updateAISub(){const s=aiSaved(),el=$('aiSub');if(!el)return;
+ el.textContent=s.provider&&AI_INFO[s.provider]?(AI_INFO[s.provider].label+(s.model?' · '+s.model:'')+(s.provider==='openai'?' · paid':' · free')):'your AI key · free model auto';}
+function refreshAISetup(force){const s=aiSaved();
+ $('aiSetup').hidden=!(force||!s.key);
+ $('aiKeyRemove').hidden=!s.key;
+ if(s.key&&s.provider&&AI_INFO[s.provider])$('aiKeyState').textContent='✓ '+AI_INFO[s.provider].label+' key saved on this phone'+(s.model?' · '+s.model:'')+'. Paste a new key to change it.';
+ updateAISub();}
+function toggleAISetup(){const p=$('aiSetup');const show=p.hidden;refreshAISetup(show);if(show)$('aiKeyInput').focus();}
+function openAI(prefill){const w=$('aiWrap');if(!w)return;angiFitViewport();
+ aiCloseToken++;w.hidden=false;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('open')));
+ refreshAISetup(false);
+ if(!$('aiMsgs').children.length)aiHello();
+ if(prefill!=null){$('aiInput').value=prefill;}
+ if(!aiSwipeBound){aiSwipeBound=true;let sx=null;const side=$('aiSide');
+  side.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+  side.addEventListener('touchend',e=>{if(sx!=null&&e.changedTouches[0].clientX-sx>72)closeAI();sx=null;},{passive:true});}
+ setTimeout(()=>{if(prefill!=null)$('aiInput').focus();},420);}
+function closeAI(instant){const w=$('aiWrap');if(!w||w.hidden)return;
+ w.classList.remove('open');
+ if(instant){w.hidden=true;return;}
+ const tok=++aiCloseToken;setTimeout(()=>{if(tok===aiCloseToken)w.hidden=true;},420);}
+function aiHello(){$('aiMsgs').innerHTML='<div class="aihello"><div class="big">✨</div>Assalamu alaikum ✿<br>Ask me a word meaning, a translation,<br>a poem, or help with a reply.</div>';}
+function clearAI(){aiHistory=[];aiAnswers=[];aiHello();toast('AI chat cleared');}
+function aiKeyTyped(){const k=$('aiKeyInput').value.trim();const det=$('aiDetect'),pick=$('aiPicker');
+ if(!k){det.textContent='';pick.hidden=true;aiPickedProvider='';return;}
+ const p=detectAIProvider(k);
+ if(p){aiPickedProvider='';pick.hidden=true;
+  det.innerHTML='✓ <b>'+AI_INFO[p].label+' key</b> — '+esc(AI_INFO[p].free)+(AI_INFO[p].warn?' <span class="warn">⚠ '+esc(AI_INFO[p].warn)+'</span>':'');
+ }else if(k.length>8){det.textContent='Angi could not tell which company this key belongs to — choose it, Angi will remember ✿';pick.hidden=false;}
+ else{det.textContent='Keep pasting the whole key…';pick.hidden=true;}}
+function aiPickProvider(p){aiPickedProvider=p;$('aiPicker').hidden=true;
+ $('aiDetect').innerHTML='✓ <b>'+AI_INFO[p].label+' key</b> (your choice) — '+esc(AI_INFO[p].free)+(AI_INFO[p].warn?' <span class="warn">⚠ '+esc(AI_INFO[p].warn)+'</span>':'');}
+async function aiFetch(payload,keyOverride,providerOverride){
+ const s=aiSaved();const key=keyOverride||s.key;const provider=providerOverride||s.provider||detectAIProvider(key)||'';
+ const typed=($('chatCode')&&$('chatCode').value||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();
+ const headers={'Content-Type':'application/json','x-angi-code':typed||savedCode()};
+ if(key)headers['x-ai-key']=key;
+ const ctl=('AbortController' in window)?new AbortController():null;
+ const to=ctl?setTimeout(()=>ctl.abort(),30000):null;
+ try{const r=await fetch('/api/ai',{method:'POST',cache:'no-store',signal:ctl?ctl.signal:undefined,headers,
+   body:JSON.stringify({...payload,provider:provider||undefined})});
+  let d=null;try{d=await r.json();}catch(e){}
+  if(!r.ok){const e=new Error((d&&d.message)||'The AI could not answer. Try again.');e.code=d&&d.error;e.status=r.status;throw e;}
+  return d;
+ }catch(e){if(e&&e.name==='AbortError')throw new Error('The AI is taking too long. Check internet and try again.');throw e;}
+ finally{if(to)clearTimeout(to);}}
+async function testSaveKey(){const k=$('aiKeyInput').value.trim();const state=$('aiKeyState');
+ if(!k){state.textContent='Paste the key first ✿';return;}
+ const provider=detectAIProvider(k)||aiPickedProvider;
+ if(!provider){$('aiPicker').hidden=false;state.textContent='Choose which company this key is from — Angi will remember.';return;}
+ const btn=$('aiKeyTest');btn.disabled=true;btn.textContent='Testing…';
+ try{const d=await aiFetch({test:true},k,provider);
+  localStorage.setItem('angi-ai-key',k);
+  localStorage.setItem('angi-ai-provider',d.provider||provider);
+  if(d.model)localStorage.setItem('angi-ai-model',d.model);
+  $('aiKeyInput').value='';$('aiDetect').textContent='';
+  refreshAISetup(true);updateAISub();
+  state.textContent='✓ '+AI_INFO[provider].label+' key works — '+AI_INFO[provider].free+(d.model?' ('+d.model+')':'')+'. It answered: “'+String(d.answer||'OK').slice(0,40)+'”';
+  toast('✨ Angi AI is ready');
+  setTimeout(()=>{if(aiSaved().key)$('aiSetup').hidden=true;},2600);
+ }catch(e){state.textContent='🥀 '+e.message;}
+ finally{btn.disabled=false;btn.textContent='Test & save key';}}
+function removeKey(){localStorage.removeItem('angi-ai-key');localStorage.removeItem('angi-ai-provider');localStorage.removeItem('angi-ai-model');
+ $('aiKeyInput').value='';$('aiDetect').textContent='';aiPickedProvider='';
+ refreshAISetup(true);$('aiKeyState').textContent='Key removed from this phone.';updateAISub();}
+function aiBubble(cls,text){const box=$('aiMsgs');const hello=box.querySelector('.aihello');if(hello)hello.remove();
+ const div=document.createElement('div');div.className='aimsg '+cls;div.textContent=text;
+ box.appendChild(div);box.scrollTop=box.scrollHeight;return div;}
+function aiAnswerBubble(text){const div=aiBubble('ai',text);const idx=aiAnswers.push(text)-1;
+ const b=document.createElement('button');b.className='aicopy';b.textContent='Copy answer';
+ b.onclick=()=>copyAIAnswer(idx);div.appendChild(b);
+ $('aiMsgs').scrollTop=$('aiMsgs').scrollHeight;return div;}
+async function copyAIAnswer(idx){const text=aiAnswers[idx]||'';
+ try{await navigator.clipboard.writeText(text);toast('Copied ✿');}
+ catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('Copied ✿');}catch(_){toast('Copy did not work on this phone.');}ta.remove();}}
+function aiKeyDown(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendAI();}}
+async function sendAI(promptOverride,displayText){
+ if(aiBusy)return;
+ const prompt=String(promptOverride!=null?promptOverride:$('aiInput').value).trim();
+ if(!prompt)return;
+ if(promptOverride==null)$('aiInput').value='';
+ aiBubble('me',displayText||prompt);
+ const load=aiBubble('ai','');load.innerHTML='<span class="aipetals"><i></i><i></i><i></i></span>';
+ aiBusy=true;$('aiSend').disabled=true;
+ try{const d=await aiFetch({prompt,history:aiHistory});
+  load.remove();aiAnswerBubble(d.answer);
+  aiHistory.push({role:'user',text:prompt.slice(0,4000)},{role:'model',text:String(d.answer).slice(0,4000)});
+  aiHistory=aiHistory.slice(-12);
+  if(d.provider)localStorage.setItem('angi-ai-provider',d.provider);
+  if(d.model)localStorage.setItem('angi-ai-model',d.model);
+  updateAISub();
+ }catch(e){load.remove();aiBubble('err','🥀 '+e.message);
+  if(e.code==='no-key'||e.code==='unknown-provider'||e.code==='bad-key')refreshAISetup(true);
+ }finally{aiBusy=false;$('aiSend').disabled=false;}}
+function aiChip(kind){
+ if(kind==='summary'){aiSummarizeToday();return;}
+ const pre={
+  meaning:'What does the word "" mean? Simple meaning, one easy example, and Dari meaning.',
+  translate:'Translate this Dari ⇄ English, simple and beautiful: ',
+  poem:'Make a short poem for Angi about ',
+  reply:'Help me reply to this message. Give 3 short beautiful choices: ',
+  verse:'Explain the deep meaning of this Qur\'an verse in simple words: '}[kind]||'';
+ $('aiInput').value=pre;$('aiInput').focus();
+ try{const pos=kind==='meaning'?pre.indexOf('""')+1:pre.length;$('aiInput').setSelectionRange(pos,pos);}catch(e){}}
+async function aiSummarizeToday(){
+ const s=aiSaved();const label=s.provider&&AI_INFO[s.provider]?AI_INFO[s.provider].label:'your AI provider';
+ if(localStorage.getItem('angi-ai-summary-ok')!=='1'){
+  const ok=await askBox('Today\'s messages will go to '+label+' — Continue?');
+  if(!ok)return;localStorage.setItem('angi-ai-summary-ok','1');}
+ const now=new Date();const sameDay=d=>d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate();
+ const lines=Object.values(msgStore||{})
+  .filter(m=>sameDay(new Date(m.created_at)))
+  .sort((a,b)=>parseInt(a.id)-parseInt(b.id))
+  .map(m=>{try{const p=JSON.parse(m.body);return p.t==='text'?m.sender+': '+p.d:null;}catch(e){return null;}})
+  .filter(Boolean).slice(-120);
+ if(!lines.length){aiBubble('err','No text messages today yet to summarize ✿');return;}
+ let transcript=lines.join('\n');if(transcript.length>12000)transcript=transcript.slice(-12000);
+ sendAI('Summarize today\'s chat between Zain and Angi in simple warm words. What did they talk about, what was the feeling of the day, one sweet moment. Messages:\n\n'+transcript,
+  '✨ Summarize today');}
+function askAIAbout(id){closeActions();const m=msgStore[id];if(!m)return;
+ openAI('Explain this message in simple words, and translate it if it is Dari: "'+msgText(m).slice(0,500)+'"');}
 </script></body></html>

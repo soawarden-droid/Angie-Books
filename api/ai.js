@@ -1,0 +1,245 @@
+// Angi AI — multi-provider proxy with automatic key detection (v76).
+// Zain pastes any AI key in the sidebar; Angi detects the provider by key
+// shape and automatically chooses a FREE model (OpenAI has no free tier —
+// cheapest mini + honest warning in the UI).
+// Key safety: key arrives per-request in the x-ai-key header (saved only on
+// the user's phone) or GEMINI_API_KEY server env. Never stored, never
+// logged, never in a URL. Chat content is never logged.
+// Same secret-code auth as api/chat.js.
+const crypto = require('crypto');
+const CODE_HASH = "41769ec600c038324bb55b308db4101ad2b4e913be8ba591e6347627d6fc135d";
+const SYSTEM = [
+  'You are Angi AI, a warm little helper inside a private chat between two people, Zain and Angi.',
+  'If asked who you are, honestly say you are Angi AI powered by the AI provider whose key the user added. Never claim to be Muse or a human.',
+  'Answer in the language the user writes in (English or Dari/Persian). Use most simple words, short clear sentences,',
+  'but keep the meaning deep and mature. Be warm and kind, never cheap or childish filler.',
+  'Keep answers short and beautiful unless asked for more. If asked the meaning of a word, give the simple meaning,',
+  'one easy example sentence, and the Dari meaning when useful. If asked to translate, give the translation first,',
+  'then one tiny note only if it truly helps. If asked for a poem, write a short original poem in simple deep words.',
+  'If asked to help reply, give 2-3 short reply choices they can copy. If given today\'s messages to summarize,',
+  'summarize warmly in simple words: what they talked about, the feeling of the day, one sweet moment. Never invent messages that are not there.'
+].join(' ');
+
+// Provider table. models = preference order; first that the provider's
+// models list confirms (or first that does not 404) wins.
+const PROVIDERS = {
+  gemini: {
+    label: 'Gemini', freeLabel: 'Gemini Flash · free',
+    models: ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'],
+    modelsUrl: 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200'
+  },
+  groq: {
+    label: 'Groq', freeLabel: 'GPT-OSS 120B · free on Groq',
+    // Groq retired free Llama (llama-3.3-70b-versatile) 2026-08-16;
+    // free replacements per Groq deprecation page:
+    models: ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'],
+    chatUrl: 'https://api.groq.com/openai/v1/chat/completions',
+    modelsUrl: 'https://api.groq.com/openai/v1/models'
+  },
+  openrouter: {
+    label: 'OpenRouter', freeLabel: 'free model · auto-chosen',
+    // Resolved live from the models list (:free variants); router fallback.
+    models: ['openrouter/free'],
+    chatUrl: 'https://openrouter.ai/api/v1/chat/completions',
+    modelsUrl: 'https://openrouter.ai/api/v1/models'
+  },
+  openai: {
+    label: 'OpenAI', freeLabel: 'mini model · paid balance',
+    models: ['gpt-5-mini', 'gpt-4.1-mini', 'gpt-4o-mini'],
+    chatUrl: 'https://api.openai.com/v1/chat/completions',
+    modelsUrl: 'https://api.openai.com/v1/models'
+  }
+};
+
+function detectProvider(key) {
+  const k = String(key || '').trim();
+  if (/^AIza/.test(k) || /^AQ\./.test(k)) return 'gemini';
+  if (/^gsk_/.test(k)) return 'groq';
+  if (/^sk-or-/.test(k)) return 'openrouter';
+  if (/^sk-/.test(k)) return 'openai'; // includes sk-proj-
+  return null;
+}
+
+// Basic in-memory rate limit: 20 asks/minute per secret-code holder.
+const hits = new Map();
+function rateLimited(id) {
+  const now = Date.now();
+  const arr = (hits.get(id) || []).filter(t => now - t < 60000);
+  if (arr.length >= 20) { hits.set(id, arr); return true; }
+  arr.push(now); hits.set(id, arr);
+  if (hits.size > 50) hits.clear();
+  return false;
+}
+
+// Resolved-model cache (1h), keyed by a hash of the key — never the key.
+const modelCache = new Map();
+function cacheId(provider, key) {
+  return provider + ':' + crypto.createHash('sha256').update(key).digest('hex').slice(0, 16);
+}
+
+function authHeaders(provider, key) {
+  return provider === 'gemini'
+    ? { 'x-goog-api-key': key }
+    : { 'Authorization': 'Bearer ' + key };
+}
+
+async function fetchJson(url, opts, timeoutMs) {
+  const ctl = new AbortController();
+  const to = setTimeout(() => ctl.abort(), timeoutMs || 25000);
+  try {
+    const r = await fetch(url, { ...opts, signal: ctl.signal });
+    const txt = await r.text().catch(() => '');
+    let json = null; try { json = JSON.parse(txt); } catch (e) {}
+    return { ok: r.ok, status: r.status, json, txt };
+  } finally { clearTimeout(to); }
+}
+
+// Ask the provider which models exist; pick the best free/cheap one.
+// Any failure here is non-fatal — preference list + 404 fallback still work.
+async function resolveModel(provider, key) {
+  const id = cacheId(provider, key);
+  const hit = modelCache.get(id);
+  if (hit && Date.now() - hit.at < 3600000) return hit.model;
+  const cfg = PROVIDERS[provider];
+  let chosen = cfg.models[0];
+  try {
+    const r = await fetchJson(cfg.modelsUrl, { headers: authHeaders(provider, key) }, 6000);
+    if (r.ok && r.json) {
+      let ids = [];
+      if (provider === 'gemini') ids = (r.json.models || []).map(m => String(m.name || '').replace(/^models\//, ''));
+      else ids = (r.json.data || []).map(m => String(m.id || ''));
+      if (provider === 'openrouter') {
+        const free = ids.filter(x => x.endsWith(':free'));
+        const prefer = ['gemma', 'nemotron-3.5-lightning', 'llama', 'qwen', 'deepseek', 'nemotron'];
+        chosen = null;
+        for (const p of prefer) { const f = free.find(x => x.toLowerCase().includes(p)); if (f) { chosen = f; break; } }
+        if (!chosen && free.length) chosen = free[0];
+        if (!chosen) chosen = 'openrouter/free';
+      } else {
+        const found = cfg.models.find(m => ids.includes(m));
+        if (found) chosen = found;
+        else if (provider === 'openai') {
+          const mini = ids.filter(x => /mini/.test(x) && !/audio|realtime|tts|transcribe|image/.test(x)).sort();
+          if (mini.length) chosen = mini[0];
+        }
+      }
+    }
+  } catch (e) { /* keep preference default */ }
+  modelCache.set(id, { model: chosen, at: Date.now() });
+  if (modelCache.size > 50) modelCache.clear();
+  return chosen;
+}
+
+function plainError(provider, status, upstreamText) {
+  const name = PROVIDERS[provider].label;
+  const t = String(upstreamText || '').toLowerCase();
+  if (status === 400 && (t.includes('api key') || t.includes('api_key') || t.includes('invalid_api_key')))
+    return [400, 'bad-key', 'That ' + name + ' key was not accepted. Check the key and paste it again.'];
+  if (status === 401) return [401, 'bad-key', 'That ' + name + ' key was not accepted. Check the key and paste it again.'];
+  if (status === 403) {
+    if (t.includes('location') || t.includes('region') || t.includes('country') || t.includes('not supported'))
+      return [403, 'blocked-region', name + ' says this service is not available for this key\'s region yet.'];
+    return [403, 'bad-key', 'That ' + name + ' key was not accepted. Check the key and paste it again.'];
+  }
+  if (status === 402) return [402, 'quota', name + ' balance is finished. Add credit, or use a free Gemini / Groq / OpenRouter key.'];
+  if (status === 429) return [429, 'quota', name + ' free limit is finished for now. Wait a little and try again.'];
+  if (status === 404) return [502, 'model', 'The chosen ' + name + ' model was not found. Tap Test key again and Angi will choose another.'];
+  return [502, 'upstream', name + ' could not answer right now. Try again in a moment.'];
+}
+
+async function askProvider(provider, key, model, prompt, history, maxTokens) {
+  if (provider === 'gemini') {
+    const contents = history.map(h => ({ role: h.role, parts: [{ text: h.text }] }));
+    contents.push({ role: 'user', parts: [{ text: prompt }] });
+    const r = await fetchJson(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent',
+      { method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders(provider, key) },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents,
+          generationConfig: { temperature: 0.8, maxOutputTokens: maxTokens } }) });
+    if (!r.ok) return { error: plainError(provider, r.status, r.txt), status: r.status };
+    const cand = r.json && r.json.candidates && r.json.candidates[0];
+    const parts = cand && cand.content && Array.isArray(cand.content.parts) ? cand.content.parts : [];
+    const answer = parts.map(p => p && p.text ? p.text : '').join('').trim();
+    if (!answer) {
+      const blocked = r.json && r.json.promptFeedback && r.json.promptFeedback.blockReason;
+      return { error: [422, 'blocked', blocked ? 'Gemini would not answer that one. Ask it in another way ✿' : 'Gemini gave an empty answer. Try again.'] };
+    }
+    return { answer };
+  }
+  // OpenAI-compatible: Groq / OpenRouter / OpenAI
+  const messages = [{ role: 'system', content: SYSTEM }];
+  for (const h of history) messages.push({ role: h.role === 'model' ? 'assistant' : 'user', content: h.text });
+  messages.push({ role: 'user', content: prompt });
+  const payload = { model, messages, temperature: 0.8 };
+  if (provider === 'openai') payload.max_completion_tokens = maxTokens;
+  else payload.max_tokens = maxTokens;
+  const r = await fetchJson(PROVIDERS[provider].chatUrl,
+    { method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders(provider, key) },
+      body: JSON.stringify(payload) });
+  if (!r.ok) return { error: plainError(provider, r.status, r.txt), status: r.status };
+  const answer = r.json && r.json.choices && r.json.choices[0] && r.json.choices[0].message
+    ? String(r.json.choices[0].message.content || '').trim() : '';
+  if (!answer) return { error: [422, 'blocked', PROVIDERS[provider].label + ' gave an empty answer. Try again.'] };
+  return { answer, usedModel: r.json.model || model };
+}
+
+module.exports = async (req, res) => {
+  try {
+    res.setHeader('Cache-Control', 'no-store');
+    const code = String(req.headers['x-angi-code'] || '').trim().toLowerCase();
+    if (crypto.createHash('sha256').update(code).digest('hex') !== CODE_HASH)
+      return res.status(401).json({ error: 'wrong code' });
+    if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
+    if (rateLimited(CODE_HASH))
+      return res.status(429).json({ error: 'rate', message: 'Too many questions in one minute. Breathe a little, then ask again ✿' });
+
+    const body = req.body || {};
+    const headerKey = String(req.headers['x-ai-key'] || '').trim();
+    let key = '', provider = null;
+    if (headerKey && headerKey.length >= 12 && headerKey.length <= 300 && /^[A-Za-z0-9._-]+$/.test(headerKey)) {
+      key = headerKey;
+      provider = detectProvider(key);
+      if (!provider && PROVIDERS[body.provider]) provider = body.provider; // picker choice, remembered on phone
+      if (!provider) return res.status(400).json({ error: 'unknown-provider', message: 'Angi could not tell which company this key belongs to. Choose it below ✿' });
+    } else if (process.env.GEMINI_API_KEY) {
+      key = process.env.GEMINI_API_KEY; provider = 'gemini';
+    }
+    if (!key) return res.status(400).json({ error: 'no-key', message: 'Paste your AI key in the AI sidebar first — it stays only on this phone.' });
+
+    const isTest = !!body.test;
+    const prompt = isTest ? 'Say only: OK ✿' : String(body.prompt || '').trim();
+    if (!prompt) return res.status(400).json({ error: 'empty', message: 'Write a question first ✿' });
+    if (prompt.length > 16000) return res.status(400).json({ error: 'too-long', message: 'That is too long for one question. Make it shorter.' });
+    const history = (Array.isArray(body.history) ? body.history.slice(-12) : [])
+      .map(h => ({ role: h && h.role === 'model' ? 'model' : 'user', text: String((h && h.text) || '').slice(0, 4000).trim() }))
+      .filter(h => h.text);
+
+    // Auto free-model choice, verified against the provider's models list.
+    let model = await resolveModel(provider, key);
+    const prefs = PROVIDERS[provider].models;
+    const tryModels = [model, ...prefs.filter(m => m !== model)];
+    let lastErr = null;
+    for (const m of tryModels) {
+      try {
+        const out = await askProvider(provider, key, m, prompt, isTest ? [] : history, isTest ? 32 : 1024);
+        if (out.answer) {
+          modelCache.set(cacheId(provider, key), { model: m, at: Date.now() });
+          return res.json({ ok: true, answer: out.answer, provider, model: out.usedModel || m,
+            providerLabel: PROVIDERS[provider].label, freeLabel: PROVIDERS[provider].freeLabel });
+        }
+        lastErr = out.error;
+        if (out.status !== 404) break; // only model-not-found falls through to next choice
+      } catch (e) {
+        if (e && e.name === 'AbortError')
+          return res.status(504).json({ error: 'timeout', message: PROVIDERS[provider].label + ' is taking too long. Check internet and try again.' });
+        return res.status(502).json({ error: 'network', message: 'Could not reach ' + PROVIDERS[provider].label + '. Check internet and try again.' });
+      }
+    }
+    const [st, err, msg] = lastErr || [502, 'upstream', 'The AI could not answer right now.'];
+    return res.status(st).json({ error: err, message: msg, provider });
+  } catch (e) {
+    return res.status(500).json({ error: 'ai error', message: 'Something stopped the AI. Try again.' });
+  }
+};
+module.exports.detectProvider = detectProvider;
+module.exports.PROVIDERS = PROVIDERS;
