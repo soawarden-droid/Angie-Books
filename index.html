@@ -580,13 +580,23 @@ body.chat-open{background:#180d14}
 #aiSend:disabled{opacity:.5}
 .aifoot small{display:block;text-align:center;color:#b98ba0;font-size:11px;margin-top:8px;line-height:1.45}
 @media (prefers-reduced-motion:reduce){#aiSide,#aiBackdrop,.aimsg,.aipetals i{animation:none;transition:none}}
+
+/* v77 Angi AI compact tidy */
+#aiSide{width:min(92vw,360px);font-size:14px}
+.aihead{padding:10px 12px 8px;gap:8px}.aihead .aispark{width:34px;height:34px;font-size:16px}.aihead b{font-size:15px}.aihead small{font-size:11px;white-space:nowrap}.aihead button{width:32px;height:32px;font-size:13px}
+#aiSetup{margin:10px 10px 0;padding:11px 12px;border-radius:16px}#aiSetup b{font-size:13.5px}#aiSetup p{font-size:12px;line-height:1.45;margin:4px 0 8px}
+#aiKeyInput{padding:9px 13px;font-size:13px}#aiSetup .row{margin-top:8px;gap:6px}#aiSetup .feel{padding:8px 14px!important;font-size:13px!important;border-radius:999px}
+#aiDetect{font-size:12px;margin-top:6px;min-height:0}#aiDetect:empty{display:none}#aiKeyState{font-size:12px;margin-top:6px;min-height:0}#aiKeyState:empty{display:none}
+#aichips{padding:9px 10px 0;gap:5px}#aichips button{padding:6px 10px;font-size:11.5px;white-space:nowrap}
+#aiMsgs{padding:10px;gap:7px}.aimsg{font-size:13.5px;padding:8px 11px;border-radius:16px}.aihello{font-size:12.5px;padding:10px}.aihello .big{font-size:26px}
+.aifoot{padding:8px 10px calc(9px + env(safe-area-inset-bottom))}#aiInput{padding:9px 13px;font-size:14px;border-radius:20px}#aiSend{padding:10px 14px;font-size:13px}.aifoot small{font-size:10.5px;margin-top:5px}
 </style></head><body>
 <div id="aiWrap" hidden><div id="aiBackdrop" onclick="closeAI()"></div><aside id="aiSide" aria-label="Angi AI">
-<div class="aihead"><div class="aispark">✨</div><div><b>Angi AI</b><small id="aiSub">your AI key · free model auto</small></div><div class="sp"></div><button onclick="clearAI()" aria-label="Clear AI chat" title="Clear">🗑</button><button onclick="closeAI()" aria-label="Close AI">✕</button></div>
-<div id="aiSetup" hidden><b>🔑 Your AI key</b><p>Paste any AI key — <b>Gemini, Groq, OpenRouter or OpenAI</b>. Angi detects it and chooses a <b>free model automatically</b>. The key is saved <b>only on this phone</b> — never in our chat, never on the server.</p><input id="aiKeyInput" type="password" placeholder="Paste AI key…" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="aiKeyTyped()"><div id="aiDetect"></div><div id="aiPicker" hidden><p style="margin:9px 0 7px">Which company is this key from?</p><div class="row" style="margin-top:0"><button class="feel" onclick="aiPickProvider('gemini')">Gemini</button><button class="feel" onclick="aiPickProvider('groq')">Groq</button><button class="feel" onclick="aiPickProvider('openrouter')">OpenRouter</button><button class="feel" onclick="aiPickProvider('openai')">OpenAI</button></div></div><div class="row"><button class="feel main" id="aiKeyTest" onclick="testSaveKey()">Test &amp; save key</button><button class="feel" id="aiKeyRemove" onclick="removeKey()" hidden>Remove key</button></div><div id="aiKeyState"></div></div>
+<div class="aihead"><div class="aispark">✨</div><div><b>Angi AI</b><small id="aiSub">free model · auto</small></div><div class="sp"></div><button onclick="clearAI()" aria-label="Clear AI chat" title="Clear">🗑</button><button onclick="closeAI()" aria-label="Close AI">✕</button></div>
+<div id="aiSetup" hidden><b>🔑 Your AI key</b><p>Paste a Gemini, Groq, OpenRouter or OpenAI key. Free model is chosen for you. Key stays only on this phone.</p><input id="aiKeyInput" type="password" placeholder="Paste AI key…" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="aiKeyTyped()"><div id="aiDetect"></div><div id="aiPicker" hidden><p style="margin:9px 0 7px">Which company is this key from?</p><div class="row" style="margin-top:0"><button class="feel" onclick="aiPickProvider('gemini')">Gemini</button><button class="feel" onclick="aiPickProvider('groq')">Groq</button><button class="feel" onclick="aiPickProvider('openrouter')">OpenRouter</button><button class="feel" onclick="aiPickProvider('openai')">OpenAI</button></div></div><div class="row"><button class="feel main" id="aiKeyTest" onclick="testSaveKey()">Test &amp; save key</button><button class="feel" id="aiKeyRemove" onclick="removeKey()" hidden>Remove key</button></div><div id="aiKeyState"></div></div>
 <div id="aichips"><button onclick="toggleAISetup()">🔑 Key</button><button onclick="aiChip('meaning')">📖 Meaning of a word</button><button onclick="aiChip('translate')">🌐 Translate Dari ⇄ English</button><button onclick="aiChip('poem')">🌸 Make a poem</button><button onclick="aiChip('reply')">💬 Help me reply</button><button onclick="aiChip('summary')">✨ Summarize today</button><button onclick="aiChip('verse')">🕌 Verse meaning</button></div>
 <div id="aiMsgs"></div>
-<div class="aifoot"><div class="row"><textarea id="aiInput" rows="1" maxlength="4000" placeholder="Ask Angi AI…" onkeydown="aiKeyDown(event)"></textarea><button id="aiSend" onclick="sendAI()">Ask ✨</button></div><small>Only what you type here goes to your AI provider.<br>Your private chat stays private — unless you tap “Summarize today”.</small></div>
+<div class="aifoot"><div class="row"><textarea id="aiInput" rows="1" maxlength="4000" placeholder="Ask Angi AI…" onkeydown="aiKeyDown(event)"></textarea><button id="aiSend" onclick="sendAI()">Ask ✨</button></div><small>Private chat stays private.</small></div>
 </aside></div>
 <div id="progress"></div>
 <header class="top"><div class="topin"><img id="topAvatar" src="/assets/icon-192.png" alt="Angi" onclick="document.getElementById('avatarPick').click()" title="Your profile picture"><div class="brand">Angi</div>
@@ -1708,7 +1718,7 @@ function detectAIProvider(k){k=String(k||'').trim();
 function aiSaved(){return{key:localStorage.getItem('angi-ai-key')||'',provider:localStorage.getItem('angi-ai-provider')||'',model:localStorage.getItem('angi-ai-model')||''};}
 function aiIsOpen(){const w=$('aiWrap');return!!w&&!w.hidden&&w.classList.contains('open');}
 function updateAISub(){const s=aiSaved(),el=$('aiSub');if(!el)return;
- el.textContent=s.provider&&AI_INFO[s.provider]?(AI_INFO[s.provider].label+(s.model?' · '+s.model:'')+(s.provider==='openai'?' · paid':' · free')):'your AI key · free model auto';}
+ el.textContent=s.provider&&AI_INFO[s.provider]?(AI_INFO[s.provider].label+(s.model?' · '+s.model:'')+(s.provider==='openai'?' · paid':' · free')):'free model · auto';}
 function refreshAISetup(force){const s=aiSaved();
  $('aiSetup').hidden=!(force||!s.key);
  $('aiKeyRemove').hidden=!s.key;

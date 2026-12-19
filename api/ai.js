@@ -142,7 +142,7 @@ function plainError(provider, status, upstreamText) {
     return [403, 'bad-key', 'That ' + name + ' key was not accepted. Check the key and paste it again.'];
   }
   if (status === 402) return [402, 'quota', name + ' balance is finished. Add credit, or use a free Gemini / Groq / OpenRouter key.'];
-  if (status === 429) return [429, 'quota', name + ' free limit is finished for now. Wait a little and try again.'];
+  if (status === 429) return [429, 'quota', 'Free limit finished. Wait a little, or paste another key ✿'];
   if (status === 404) return [502, 'model', 'The chosen ' + name + ' model was not found. Tap Test key again and Angi will choose another.'];
   return [502, 'upstream', name + ' could not answer right now. Try again in a moment.'];
 }
