@@ -40,9 +40,11 @@ module.exports=async(req,res)=>{
     return res.json({messages:nd.rows});}
    const after=parseInt((req.query&&req.query.after)||'0',10)||0;
    const lim=Math.min(200,Math.max(20,parseInt((req.query&&req.query.limit)||'200',10)||200));
+   // v74: LIMIT as a validated integer literal — a bound LIMIT parameter is
+   // a needless risk on the Neon HTTP driver; lim is clamped 20..200 above.
    const d=after===0
-    ?await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT $1',[lim])
-    :await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT $2',[after,lim]);
+    ?await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT '+lim,[])
+    :await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1::bigint ORDER BY id ASC LIMIT '+lim,[after]);
    if(after===0)d.rows.reverse();
    const st=await sql(url,'SELECT sender,last_seen,typing_until,avatar,status,last_active FROM angi_chat_state',[]);const pinRow=st.rows.find(r=>r.sender==='__pin__');
    const MOODS=['rose','violet','blue','green','amber','grey','none'];const moods={};const hugs={};
