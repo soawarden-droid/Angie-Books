@@ -766,6 +766,26 @@ body.chat-open{background:#180d14}
 #earthLoading[hidden]{display:none}
 @media(max-width:640px){.earthlayers{top:auto;bottom:calc(38% + 46px + env(safe-area-inset-bottom))}.earthlive{top:auto;bottom:calc(38% + 92px + env(safe-area-inset-bottom))}}
 @media(max-width:640px){.earthlayers{top:calc(156px + env(safe-area-inset-top));bottom:auto}.earthlive{top:calc(202px + env(safe-area-inset-top));bottom:auto}}
+/* --- v88: clear full-screen map, hideable UI, On/Off only --- */
+#earthInfo{max-height:30%}
+#earthPage.mapmode #earthInfo{bottom:calc(64px + env(safe-area-inset-bottom))}
+#earthUiBtn{position:absolute;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:20;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(14,12,38,.72);color:#fff;font-size:19px;font-weight:900;backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#gpsPill{position:absolute;left:10px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);background:rgba(14,12,38,.72);color:#fff;border-radius:999px;padding:7px 12px 7px 9px;font-weight:900;font-size:13.5px;backdrop-filter:blur(10px)}
+#gpsPill .sw{width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.22);position:relative;flex:0 0 auto;transition:.2s}
+#gpsPill .sw::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+#gpsPill.on .sw{background:#22c55e}#gpsPill.on .sw::after{left:19px}
+#gpsPill .heart{color:#ff8fb5}
+#earthPage.uihidden .earthhead,#earthPage.uihidden .earthchips,#earthPage.uihidden .earthsearch,
+#earthPage.uihidden .earthlayers,#earthPage.uihidden .earthlive,#earthPage.uihidden .earthtools,
+#earthPage.uihidden #earthInfo,#earthPage.uihidden #earthAttrib,#earthPage.uihidden #earthResults,
+#earthPage.uihidden #gpsPill{display:none!important}
+#earthPage.uihidden #earthUiBtn{bottom:calc(18px + env(safe-area-inset-bottom));opacity:.85}
+#earthPage.infohidden #earthInfo{display:none!important}
+.earthinfox{position:sticky;float:right;top:0;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:15px;font-weight:900;margin:-2px -4px 4px 8px}
+.gpsswitch{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:#fff;font-weight:900;font-size:15px;padding:4px 0;cursor:pointer;text-align:left}
+.gpsswitch .sw{width:46px;height:26px;border-radius:999px;background:rgba(255,255,255,.22);position:relative;flex:0 0 auto;transition:.2s}
+.gpsswitch .sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.gpsswitch.on .sw{background:#22c55e}.gpsswitch.on .sw::after{left:23px}
 </style></head><body>
 <div id="aiWrap" hidden><div id="aiBackdrop" onclick="closeAI()"></div><aside id="aiSide" aria-label="Angi AI">
 <div class="aihead"><div class="aispark">✨</div><div><b>Angi AI</b><small id="aiSub">free model · auto</small></div><div class="sp"></div><button onclick="clearAI()" aria-label="Clear AI chat" title="Clear">🗑</button><button onclick="closeAI()" aria-label="Close AI">✕</button></div>
@@ -893,7 +913,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v87</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v88</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -972,9 +992,11 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="earthtools">
 <button onclick="earthZoomBtn(1.35)" aria-label="Zoom in">+</button>
 <button onclick="earthZoomBtn(.74)" aria-label="Zoom out">−</button>
-<button id="gpsToolBtn" onclick="gpsToolTap()" aria-label="My place">📍</button>
+<button id="gpsToolBtn" onclick="gpsToolTap()" aria-label="On or off">📍</button>
 <button onclick="earthHome()" aria-label="Reset view">⌂</button>
 </div>
+<button id="gpsPill" onclick="gpsPillTap()" aria-label="On or off"><span class="sw"></span><span id="gpsPillTxt">Off</span><span class="heart" id="gpsPillHeart" hidden>💗</span></button>
+<button id="earthUiBtn" onclick="earthToggleUi()" aria-label="Hide or show">⛶</button>
 <div id="earthLoading" hidden>Loading real pictures… ✿</div>
 <div id="earthInfo"></div>
 <div id="earthAttrib"></div>
@@ -2077,8 +2099,8 @@ let issData=null,quakeData=null,earthTimers=[];
 const EARTH_ATTRIB={
  globe:'Day: NASA Blue Marble · Night lights: NASA VIIRS (2012) · Sun line: real for this minute',
  mapSat:'Satellite: Esri, Maxar, Earthstar Geographics · Names/roads: Esri · Photos are not live — usually a few years old',
- mapStreets:'Map: © OpenStreetMap contributors · Streets and names from people who map the world',
- mapNight:'Night map: Esri, HERE, Garmin, OpenStreetMap contributors',
+ mapStreets:'© OpenStreetMap contributors · © CARTO',
+ mapNight:'© OpenStreetMap contributors · © CARTO',
  moon:'Moon photo map: NASA Lunar Reconnaissance Orbiter (LRO) WAC mosaic · NASA Moon Trek'};
 function earthClampLat(v){return Math.max(-85,Math.min(85,v));}
 function earthNormLon(v){return ((v+540)%360)-180;}
@@ -2312,12 +2334,10 @@ function drawGlobeGL(W,H){
 // ---------- street map (real tiles, zoom to buildings) ----------
 const TILE_LAYERS={
  sat:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-      'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
-      'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'],
- streets:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
- night:['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-        'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}']};
-const TILE_MAXZ={sat:19,streets:19,night:16};
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],
+ streets:['https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png'],
+ night:['https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}@2x.png']};
+const TILE_MAXZ={sat:19,streets:20,night:20};
 const tileCache=new Map();
 function tileImg(layer,li,z,x,y){
  const key=layer+li+'/'+z+'/'+x+'/'+y;
@@ -2330,24 +2350,36 @@ function tileImg(layer,li,z,x,y){
  if(tileCache.size>260){const first=tileCache.keys().next().value;tileCache.delete(first);}
  return t;
 }
+let earthUiHidden=false;
+function mapCenterY(H){return earthUiHidden?H/2:H*0.46;}
 function mapProject(lat,lon,W,H){
  const cx=mercX(mapLon,mapZoom),cy=mercY(mapLat,mapZoom);
  let dx=mercX(lon,mapZoom)-cx;
  const world=256*Math.pow(2,mapZoom);
  if(dx>world/2)dx-=world;if(dx<-world/2)dx+=world;
- return{x:W/2+dx,y:H*0.44+(mercY(lat,mapZoom)-cy)};
+ return{x:W/2+dx,y:mapCenterY(H)+(mercY(lat,mapZoom)-cy)};
 }
 function mapUnproject(px,py,W,H){
  const cx=mercX(mapLon,mapZoom)+(px-W/2);
- const cy=mercY(mapLat,mapZoom)+(py-H*0.44);
+ const cy=mercY(mapLat,mapZoom)+(py-mapCenterY(H));
  return{lat:earthClampLat(mercLat(cy,mapZoom)),lon:earthNormLon(mercLon(cx,mapZoom))};
 }
+function earthToggleUi(force){
+ earthUiHidden=(force!==undefined)?force:!earthUiHidden;
+ const pg=$('earthPage');if(pg)pg.classList.toggle('uihidden',earthUiHidden);
+ const b=$('earthUiBtn');if(b)b.textContent=earthUiHidden?'👁':'⛶';
+}
+function earthInfoShow(){const pg=$('earthPage');if(pg)pg.classList.remove('infohidden');}
+function earthInfoHide(){const pg=$('earthPage');if(pg)pg.classList.add('infohidden');}
+let earthInfoKeepHidden=false;
+function earthInfoSet(html){if(!earthInfoKeepHidden)earthInfoShow();earthInfoKeepHidden=false;$('earthInfo').innerHTML='<button class="earthinfox" onclick="earthInfoHide()" aria-label="Hide">✕</button>'+html;}
 function drawMap(ctx,W,H){
  const iz=Math.max(2,Math.min(TILE_MAXZ[earthLayer],Math.round(mapZoom)));
  const scale=Math.pow(2,mapZoom-iz),ts=256*scale;
  const cx=mercX(mapLon,iz),cy=mercY(mapLat,iz);
  const x0=Math.floor((cx-W/2/scale)/256),x1=Math.floor((cx+W/2/scale)/256);
- const y0=Math.floor((cy-H*0.44/scale)/256),y1=Math.floor((cy+(H-H*0.44)/scale)/256);
+ const cyp=mapCenterY(H);
+ const y0=Math.floor((cy-cyp/scale)/256),y1=Math.floor((cy+(H-cyp)/scale)/256);
  const n=Math.pow(2,iz);
  ctx.fillStyle=earthLayer==='night'?'#0b0e1a':'#0a1a2a';ctx.fillRect(0,0,W,H);
  for(let li=0;li<TILE_LAYERS[earthLayer].length;li++)
@@ -2355,9 +2387,18 @@ function drawMap(ctx,W,H){
    for(let tx=x0;tx<=x1;tx++){
     const wx=((tx%n)+n)%n;
     const t=tileImg(earthLayer,li,iz,wx,ty);
-    const px=W/2+(tx*256-cx)*scale,py=H*0.44+(ty*256-cy)*scale;
-    if(t.ok)ctx.drawImage(t.img,px,py,ts+1,ts+1);
-    else if(li===0){ctx.fillStyle='rgba(255,255,255,.05)';ctx.fillRect(px,py,ts,ts);}
+    const px=W/2+(tx*256-cx)*scale,py=cyp+(ty*256-cy)*scale;
+    if(t.ok){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+     ctx.drawImage(t.img,px,py,ts+1,ts+1);}
+    else if(li===0){
+     // parent tile while the sharp one loads — never a blank messy map
+     let done=false;
+     for(let pz=iz-1;pz>=2&&!done;pz--){
+      const f=Math.pow(2,iz-pz),pt=tileImg(earthLayer,0,pz,Math.floor(wx/f),Math.floor(ty/f));
+      if(pt.ok){const sx=(wx%f)/f*pt.img.naturalWidth,sy=(ty%f)/f*pt.img.naturalHeight;
+       const sw=pt.img.naturalWidth/f,sh=pt.img.naturalHeight/f;
+       ctx.drawImage(pt.img,sx,sy,sw,sh,px,py,ts+1,ts+1);done=true;}}
+     if(!done){ctx.fillStyle='rgba(255,255,255,.05)';ctx.fillRect(px,py,ts,ts);}}
    }}
 }
 function drawMarker(ctx,x,y,color,label,pulse){
@@ -2407,13 +2448,13 @@ function earthDraw(){
    if(gpsOther.acc){const mpp=156543.03*Math.cos(earthRad(gpsOther.lat))/Math.pow(2,mapZoom);
     ctx.save();ctx.globalAlpha=.16;ctx.fillStyle='#ff5f8f';
     ctx.beginPath();ctx.arc(p.x,p.y,Math.min(220,gpsOther.acc/mpp),0,7);ctx.fill();ctx.restore();}
-   drawMarker(ctx,p.x,p.y,'#ff5f8f','💗 '+otherWho(),true);
+   drawMarker(ctx,p.x,p.y,'#ff5f8f','💗',true);
    earthHitMarks.push({x:p.x,y:p.y,kind:'other'});}
   if(gpsMe){const p=P(gpsMe.lat,gpsMe.lon);
    if(gpsMe.acc){const mpp=156543.03*Math.cos(earthRad(gpsMe.lat))/Math.pow(2,mapZoom);
     ctx.save();ctx.globalAlpha=.16;ctx.fillStyle='#4ade80';
     ctx.beginPath();ctx.arc(p.x,p.y,Math.min(220,gpsMe.acc/mpp),0,7);ctx.fill();ctx.restore();}
-   drawMarker(ctx,p.x,p.y,'#22c55e','You',gpsSharing);
+   drawMarker(ctx,p.x,p.y,'#22c55e','',gpsSharing);
    earthHitMarks.push({x:p.x,y:p.y,kind:'me'});}
  }else{
   $('glCanvas').style.display='block';
@@ -2433,9 +2474,9 @@ function earthDraw(){
     if(liveIss&&issData){const p=projectGlobe(issData.lat,issData.lon,globeLat,globeLon,g.cx,g.cy,g.R*1.06);
      if(p.z>0.02){drawMarker(ctx,p.x,p.y,'#38bdf8','🛰️',true);earthHitMarks.push({x:p.x,y:p.y,kind:'iss'});}}
     if(gpsOther&&gpsFresh(gpsOther)){const p=projectGlobe(gpsOther.lat,gpsOther.lon,globeLat,globeLon,g.cx,g.cy,g.R);
-     if(p.z>0.02){drawMarker(ctx,p.x,p.y,'#ff5f8f','💗 '+otherWho(),true);earthHitMarks.push({x:p.x,y:p.y,kind:'other'});}}
+     if(p.z>0.02){drawMarker(ctx,p.x,p.y,'#ff5f8f','💗',true);earthHitMarks.push({x:p.x,y:p.y,kind:'other'});}}
     if(gpsMe){const p=projectGlobe(gpsMe.lat,gpsMe.lon,globeLat,globeLon,g.cx,g.cy,g.R);
-     if(p.z>0.02){drawMarker(ctx,p.x,p.y,'#22c55e','You',gpsSharing);earthHitMarks.push({x:p.x,y:p.y,kind:'me'});}}
+     if(p.z>0.02){drawMarker(ctx,p.x,p.y,'#22c55e','',gpsSharing);earthHitMarks.push({x:p.x,y:p.y,kind:'me'});}}
     if(earthPin){const p=projectGlobe(earthPin.lat,earthPin.lon,globeLat,globeLon,g.cx,g.cy,g.R);
      if(p.z>0.02)drawMarker(ctx,p.x,p.y,'#ffd76a',earthPin.name||'',false);}
    }else{
@@ -2481,6 +2522,8 @@ function earthFlyMap(lat,lon,zoom){
 }
 function earthSetMode(m){
  earthMode=m;
+ const pg=$('earthPage');if(pg){pg.classList.toggle('mapmode',m==='map');
+  if(m==='map')pg.classList.add('infohidden');}
  ['Globe','Map','Moon'].forEach(k=>{const b=$('echip'+k);
   if(b)b.classList.toggle('on',k.toLowerCase()===m);});
  $('earthLayers').hidden=m!=='map';
@@ -2524,6 +2567,7 @@ function earthGoSaturn(){
 function openEarth(mode){
  $('universePage').hidden=false;
  $('earthPage').hidden=false;
+ earthToggleUi(false);gpsPillRefresh();
  earthBind();
  earthSetMode(mode||'globe');
  earthLastT=performance.now();
@@ -2564,7 +2608,7 @@ function earthBind(){
   const dx=e.clientX-prev.x,dy=e.clientY-prev.y;
   earthMoved+=Math.abs(dx)+Math.abs(dy);
   if(earthMode==='map'){
-   const c=mapUnproject(W/2-dx,H*0.44-dy,W,H);mapLat=c.lat;mapLon=c.lon;
+   const c=mapUnproject(W/2-dx,mapCenterY(H)-dy,W,H);mapLat=c.lat;mapLon=c.lon;
   }else if(earthMode==='moon'){
    moonLon=earthNormLon(moonLon-dx*.28/moonZoom);
    moonLat=Math.max(-55,Math.min(55,moonLat+dy*.22/moonZoom));
@@ -2589,7 +2633,7 @@ function earthPinchZoom(f,px,py,W,H){
   const before=mapUnproject(px,py,W,H);
   mapZoom=Math.max(2,Math.min(TILE_MAXZ[earthLayer],mapZoom+Math.log2(f)));
   const after=mapProject(before.lat,before.lon,W,H);
-  const c=mapUnproject(W/2-(after.x-px),H*0.44-(after.y-py),W,H);
+  const c=mapUnproject(W/2-(after.x-px),mapCenterY(H)-(after.y-py),W,H);
   mapLat=c.lat;mapLon=c.lon;
   if(mapZoom<=2.35&&f<1){globeLat=mapLat;globeLon=mapLon;globeZoom=1.5;earthSetMode('globe');}
  }else if(earthMode==='moon'){
@@ -2600,6 +2644,7 @@ function earthPinchZoom(f,px,py,W,H){
  }
 }
 function earthTap(px,py){
+ if(earthUiHidden){earthToggleUi(false);return;}
  const cv=$('earthCanvas'),W=cv.clientWidth,H=cv.clientHeight;
  let best=null,bd=1e9;
  for(const m of earthHitMarks){const d=Math.hypot(m.x-px,m.y-py);if(d<bd){bd=d;best=m;}}
@@ -2665,9 +2710,9 @@ async function placeInfo(lat,lon,name,tz){
  const el=$('earthInfo');
  const latS=Math.abs(lat).toFixed(3)+'° '+(lat>=0?'N':'S');
  const lonS=Math.abs(lon).toFixed(3)+'° '+(lon>=0?'E':'W');
- el.innerHTML='<h3>📍 '+(name?esc(name):'This place')+'</h3>'
+ earthInfoSet('<h3>📍 '+(name?esc(name):'This place')+'</h3>'
   +'<p>Finding the name and weather…</p>'
-  +'<div class="facts"><span>'+latS+', '+lonS+'</span></div>'+gpsPanelHtml();
+  +'<div class="facts"><span>'+latS+', '+lonS+'</span></div>'+gpsPanelHtml());
  let placeName=name||'',country='';
  const jobs=[];
  if(!placeName)jobs.push((async()=>{
@@ -2702,7 +2747,7 @@ async function placeInfo(lat,lon,name,tz){
  const sp=sunSubPoint(new Date());
  const sunHere=Math.cos(earthRad(lat))*Math.cos(earthRad(sp.lat))*Math.cos(earthRad(lon-sp.lon))
   +Math.sin(earthRad(lat))*Math.sin(earthRad(sp.lat));
- el.innerHTML='<h3>📍 '+esc(placeName||'This place')+(country?', '+esc(country):'')+'</h3>'
+ earthInfoSet('<h3>📍 '+esc(placeName||'This place')+(country?', '+esc(country):'')+'</h3>'
   +'<p>'+(sunHere>0.08?'☀️ It is <b>day</b> there now.':sunHere<-0.08?'🌙 It is <b>night</b> there now.':'🌅 The Sun is rising or setting there now.')
   +(wx?' Weather: <b>'+Math.round(wx.t)+'°C</b>'+(wx.c!=null?', '+weatherWords(wx.c):'')
     +', wind '+Math.round(wx.w)+' km/h.':' Weather could not load.')
@@ -2711,7 +2756,7 @@ async function placeInfo(lat,lon,name,tz){
   +'<div class="uniactions"><button onclick="earthZoomPlace('+lat+','+lon+')">🔍 Zoom to streets</button>'
   +'<button class="ghost" onclick="earthInfoDefault()">← Earth</button></div>'
   +'<p class="src">Name: OpenStreetMap. Weather: '+(wxSrc||'—')+', live for this hour. '
-  +'Satellite photos are not live — usually a few years old.</p>'+gpsPanelHtml();
+  +'Satellite photos are not live — usually a few years old.</p>'+gpsPanelHtml());
 }
 function earthZoomPlace(lat,lon){
  if(earthMode!=='map')earthSetMode('map');
@@ -2738,8 +2783,8 @@ function earthToggleLive(kind){
   if(liveQuake){fetchQuakes().then(()=>quakeSummary());}else earthInfoDefault();}
 }
 function issInfo(){
- if(!issData){$('earthInfo').innerHTML='<h3>🛰️ Space station</h3><p>Finding it…</p>'+gpsPanelHtml();return;}
- $('earthInfo').innerHTML='<h3>🛰️ Space station (ISS)</h3>'
+ if(!issData){earthInfoSet('<h3>🛰️ Space station</h3><p>Finding it…</p>'+gpsPanelHtml());return;}
+ earthInfoSet('<h3>🛰️ Space station (ISS)</h3>'
   +'<p>People live and work up there. It flies around Earth every <b>93 minutes</b> — '
   +'about 16 sunrises every day. This dot is its real place, updated every 10 seconds.</p>'
   +'<div class="facts"><span>Height '+Math.round(issData.alt)+' km</span>'
@@ -2748,7 +2793,7 @@ function issInfo(){
   +'<div class="uniactions"><button onclick="earthFollowIss()">🗺️ See it on the map</button>'
   +'<button class="ghost" onclick="earthInfoDefault()">← Earth</button></div>'
   +'<p class="src">Live data: wheretheiss.at. The station is 109 m wide — too small to see in satellite photos.</p>'
-  +gpsPanelHtml();
+  +gpsPanelHtml());
 }
 function earthFollowIss(){if(!issData)return;
  if(earthMode!=='map')earthSetMode('map');
@@ -2756,23 +2801,23 @@ function earthFollowIss(){if(!issData)return;
 function quakeSummary(){
  const q=quakeData||[];
  const big=q.length?q.reduce((a,b)=>b.mag>a.mag?b:a):null;
- $('earthInfo').innerHTML='<h3>🌋 Earthquakes — last 24 hours</h3>'
+ earthInfoSet('<h3>🌋 Earthquakes — last 24 hours</h3>'
   +'<p>'+(q.length?'<b>'+q.length+'</b> earthquakes of size 2.5 or more. '
     +'The biggest was <b>'+big.mag.toFixed(1)+'</b> — '+esc(big.place||'')+', '+agoStr(big.time)+'. '
     +'Tap a dot on the map to learn it.'
     :'No earthquakes of size 2.5 or more in the last day. Good and quiet.')
   +'</p><div class="facts"><span>Yellow = smaller</span><span>Orange = 5+</span><span>Red = 6+</span></div>'
   +'<p class="src">Live data: USGS (United States Geological Survey), updated every minute. '
-  +'Size means magnitude — each +1 is about 32 times more energy.</p>'+gpsPanelHtml();
+  +'Size means magnitude — each +1 is about 32 times more energy.</p>'+gpsPanelHtml());
 }
 function quakeInfo(q){
- $('earthInfo').innerHTML='<h3>🌋 Earthquake '+q.mag.toFixed(1)+'</h3>'
+ earthInfoSet('<h3>🌋 Earthquake '+q.mag.toFixed(1)+'</h3>'
   +'<p>'+esc(q.place||'Far away')+'. It happened <b>'+agoStr(q.time)+'</b>, '
   +Math.round(q.depth)+' km under the ground. '
   +(q.mag>=6?'This is a strong one.':q.mag>=5?'This is a medium one — people near it feel it well.'
     :'This is a small one — most people do not feel it.')+'</p>'
   +'<div class="facts"><span>Size '+q.mag.toFixed(1)+'</span><span>Depth '+Math.round(q.depth)+' km</span></div>'
-  +'<p class="src">Live data: USGS.</p>'+gpsPanelHtml();
+  +'<p class="src">Live data: USGS.</p>'+gpsPanelHtml());
 }
 
 // ---------- info panels (simple words, source + date) ----------
@@ -2780,7 +2825,7 @@ function earthInfoDefault(){
  const sp=sunSubPoint(new Date());
  const now=new Date();
  const utc=now.toUTCString().slice(17,25);
- $('earthInfo').innerHTML='<h3>🌍 Earth — real, now</h3>'
+ earthInfoSet('<h3>🌍 Earth — real, now</h3>'
   +'<p>This is a real NASA picture of Earth. The bright side is <b>day</b>. '
   +'The dark side is <b>night</b> — the little lights are real cities. '
   +'The line between them is real for this minute. Drag to turn Earth. '
@@ -2793,29 +2838,30 @@ function earthInfoDefault(){
   +'<button class="ghost" onclick="earthSetMode(\'moon\')">🌙 Moon close</button></div>'
   +'<p class="src">Day picture: NASA Blue Marble. Night lights: NASA VIIRS, 2012. '
   +'Satellite photos are not live — usually a few years old. Weather, space station '
-  +'and earthquakes are live.</p>';
+  +'and earthquakes are live.</p>');
 }
 function mapInfo(){
+ earthInfoKeepHidden=true;
  const z=mapZoom;
  const what=z<5?'You see countries and seas. Keep zooming in.'
   :z<9?'You see a country and its cities. Keep zooming in.'
   :z<13?'You see a city. Keep zooming in for streets.'
   :z<16?'You see streets and big buildings. Zoom more.'
   :'You see streets, houses and buildings — as close as the photos go.';
- $('earthInfo').innerHTML='<h3>🗺️ Earth map — '+(earthLayer==='sat'?'satellite photos':earthLayer==='streets'?'streets':'night')+'</h3>'
+ earthInfoSet('<h3>🗺️ Earth map — '+(earthLayer==='sat'?'satellite photos':earthLayer==='streets'?'streets':'night')+'</h3>'
   +'<p>'+what+' Drag to move. Pinch to zoom. <b>Tap any place</b> to learn its name, time and weather. '
-  +'Search a city above, or tap 📍 for your own place.</p>'
+  +'Tap ⛶ to hide everything and see the whole map. Tap the map to bring it back.</p>'
   +'<div class="facts"><span>Zoom '+z.toFixed(0)+' / '+TILE_MAXZ[earthLayer]+'</span></div>'
   +'<p class="src">'+(earthLayer==='sat'
     ?'Photos: Esri / Maxar. They are not live — usually a few years old, and some places are newer than others.'
     :earthLayer==='streets'
-    ?'Streets and names: © OpenStreetMap contributors — people all over the world draw this map.'
-    :'Night map: Esri. City lights on the globe are NASA VIIRS, 2012.')
-  +'</p>'+gpsPanelHtml();
+    ?'Streets, names and shops: © OpenStreetMap contributors · © CARTO.'
+    :'Night streets and names: © OpenStreetMap contributors · © CARTO.')
+  +'</p>'+gpsPanelHtml());
 }
 function moonInfo(){
  const ph=moonPhase(new Date());
- $('earthInfo').innerHTML='<h3>🌙 The Moon — real NASA pictures</h3>'
+ earthInfoSet('<h3>🌙 The Moon — real NASA pictures</h3>'
   +'<p>Tonight the Moon is <b>'+ph.name+'</b> — '+Math.round(ph.illum*100)+'% lit, '
   +ph.age.toFixed(1)+' days old in its month. The dark seas are old lava plains. '
   +'The bright land is old, broken rock. Drag to turn it a little. Pinch to come close.</p>'
@@ -2827,7 +2873,7 @@ function moonInfo(){
   +'space rocks hitting it. There is no wind and no rain, so footprints stay for millions of years.</p></div>'
   +'<p class="src">Picture map: NASA Lunar Reconnaissance Orbiter (LRO), Moon Trek. '
   +'Phase: real math for today. Temperature: NASA. We always see the same face of the Moon.</p>'
-  +gpsPanelHtml();
+  +gpsPanelHtml());
 }
 
 // ---------- secret GPS dots (encrypted on the phone) ----------
@@ -2865,36 +2911,36 @@ async function gpsDecrypt(row){
  if(!isFinite(o.lat)||!isFinite(o.lon)||Math.abs(o.lat)>90||Math.abs(o.lon)>180)throw new Error('bad');
  return{lat:o.lat,lon:o.lon,acc:o.acc||null,ts:o.ts||Date.now()};
 }
+function gpsIsOn(){return gpsSharing||gpsWish();}
 function gpsPanelHtml(){
- const me=chatWho||'You',other=otherWho();
- const meState=gpsDenied?['','You: GPS is blocked on this phone']
-  :gpsSharing&&gpsMe?['live','You are sharing your place 💗']
-  :gpsSharing?['wait','You: finding your place…']
-  :gpsWish()?['wait','You: sharing is on, waiting for GPS…']
-  :['','You: not sharing'];
- let otherState;
- if(gpsOther&&gpsFresh(gpsOther))
-  otherState=['live',other+' is sharing · updated '+agoStr(gpsOther.ts)];
- else otherState=['',other+': not sharing now'];
+ const on=gpsIsOn();
+ const otherOn=!!(gpsOther&&gpsFresh(gpsOther));
  let dist='';
- if(gpsMe&&gpsOther&&gpsFresh(gpsOther))
-  dist='<div class="grow">💗 You are <b>'+fmtDist(haversineKm(gpsMe.lat,gpsMe.lon,gpsOther.lat,gpsOther.lon))
-   +'</b> apart</div>';
- const btn=gpsSharing||gpsWish()
-  ?'<button class="gpsbig stop" onclick="gpsStop(true)">Stop sharing my place</button>'
-  :'<button class="gpsbig" onclick="gpsStart(true)">📍 Share my place with '+esc(other)+'</button>';
+ if(gpsMe&&otherOn)
+  dist='<div class="grow">💗 <b>'+fmtDist(haversineKm(gpsMe.lat,gpsMe.lon,gpsOther.lat,gpsOther.lon))+'</b></div>';
  return '<div class="gpsbox" id="gpsBox">'
-  +'<div class="grow"><span class="gpsdot '+meState[0]+'"></span>'+meState[1]+'</div>'
-  +'<div class="grow"><span class="gpsdot '+otherState[0]+'"></span>'+otherState[1]+'</div>'
-  +dist+btn
-  +(gpsDenied?'<div class="gpsnote">GPS is blocked on this phone. Fix: open phone Settings → '
-    +'Apps / Safari → Location → Allow for Angi. Then tap Share again.</div>':'')
-  +'<div class="gpsnote">🔒 Secret between you two only. Your dot is locked with your secret code '
-  +'on this phone — even the server cannot read it. Only the newest dot is kept, never a history. '
-  +'It hides 5 minutes after you stop or close Angi, then it is deleted. '
-  +'GPS works while Angi is open; a closed app cannot share.</div></div>';
+  +'<button class="gpsswitch'+(on?' on':'')+'" onclick="gpsPillTap()" aria-label="On or off">'
+  +'<span class="sw"></span><span>'+(on?'On':'Off')+'</span>'
+  +(gpsSharing&&!gpsMe?'<span style="font-weight:700;color:#ffd76a">…</span>':'')
+  +'</button>'
+  +'<div class="grow"><span class="gpsdot '+(otherOn?'live':'')+'"></span>💗 '+(otherOn?'On':'Off')
+  +(otherOn?' · '+agoStr(gpsOther.ts):'')+'</div>'
+  +dist
+  +(gpsDenied?'<div class="gpsnote">Blocked on this phone. Allow it in phone Settings, then tap On.</div>':'')
+  +'<div class="gpsnote">🔒 Only two phones. Locked with your secret code on this phone — '
+  +'even the server cannot read it. Only the newest dot is kept, never a history. '
+  +'It hides 5 minutes after Off or closing Angi, then it is deleted.</div></div>';
+}
+function gpsPillTap(){if(gpsIsOn())gpsStop(true);else gpsStart(true);}
+function gpsPillRefresh(){
+ const pill=$('gpsPill');if(!pill)return;
+ const on=gpsIsOn();
+ pill.classList.toggle('on',on);
+ const t=$('gpsPillTxt');if(t)t.textContent=on?'On':'Off';
+ const h=$('gpsPillHeart');if(h)h.hidden=!(gpsOther&&gpsFresh(gpsOther));
 }
 function gpsRefreshPanel(){
+ gpsPillRefresh();
  const box=$('gpsBox');if(!box||$('earthPage').hidden)return;
  const tmp=document.createElement('div');tmp.innerHTML=gpsPanelHtml();
  box.replaceWith(tmp.firstChild);
@@ -2951,25 +2997,21 @@ function gpsToolTap(){
   earthFlyMap(gpsMe.lat,gpsMe.lon,16);
   gpsMeInfo();
  }else if(!gpsSharing&&!gpsWish()){gpsStart(true);}
- else{gpsRefreshPanel();
-  const info=$('earthInfo');if(info)info.scrollTop=info.scrollHeight;}
+ else{gpsRefreshPanel();}
 }
 function gpsMeInfo(){
  if(!gpsMe)return;
- $('earthInfo').innerHTML='<h3>📍 You are here</h3>'
-  +'<p>This is your place from your phone GPS. '
-  +(gpsMe.acc?'The circle shows how sure the phone is: about <b>'+Math.round(gpsMe.acc)+' m</b>. ':'')
-  +'Only '+esc(otherWho())+' can see your dot, and only while you share.</p>'
-  +'<div class="facts"><span>Updated '+agoStr(gpsMe.ts)+'</span></div>'+gpsPanelHtml();
+ earthInfoSet('<h3>📍 ●</h3>'
+  +'<p>'+(gpsMe.acc?'The circle shows how sure the phone is: about <b>'+Math.round(gpsMe.acc)+' m</b>.':'')+'</p>'
+  +'<div class="facts"><span>'+agoStr(gpsMe.ts)+'</span></div>'+gpsPanelHtml());
 }
 function gpsOtherInfo(){
  if(!gpsOther)return;
  const dist=gpsMe?fmtDist(haversineKm(gpsMe.lat,gpsMe.lon,gpsOther.lat,gpsOther.lon)):null;
- $('earthInfo').innerHTML='<h3>💗 '+esc(otherWho())+' is here</h3>'
-  +'<p>'+esc(otherWho())+' is sharing this place with you. Updated <b>'+agoStr(gpsOther.ts)+'</b>.'
-  +(dist?' You are <b>'+dist+'</b> apart.':'')+'</p>'
-  +'<div class="uniactions"><button onclick="earthFlyOther()">🗺️ Fly to '+esc(otherWho())+'</button></div>'
-  +gpsPanelHtml();
+ earthInfoSet('<h3>💗</h3>'
+  +'<p><b>'+agoStr(gpsOther.ts)+'</b>'+(dist?' · <b>'+dist+'</b>':'')+'</p>'
+  +'<div class="uniactions"><button onclick="earthFlyOther()">🗺️ Fly there</button></div>'
+  +gpsPanelHtml());
 }
 function earthFlyOther(){if(!gpsOther)return;
  if(earthMode!=='map')earthSetMode('map');
