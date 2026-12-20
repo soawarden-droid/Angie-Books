@@ -842,7 +842,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v85</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v86</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -1610,10 +1610,10 @@ const UNI_PLANETS=[
 {name:'Venus',c:'#f2c879',d:12104,period:224.7,moons:0,temp:'464°C mean',el:[0.72333566,0.00677672,3.39467605,181.97909950,131.60246718,76.67984255],rate:[0.00000390,-0.00004107,-0.00078890,58517.81538729,0.00268329,-0.27769418],fact:'Hottest planet. Thick CO₂ air traps heat; it spins backwards, slowly.'},
 {name:'Earth',c:'#5aa7ff',d:12756,period:365.2,moons:1,temp:'15°C mean',el:[1.00000261,0.01671123,-0.00001531,100.46457166,102.93768193,0.0],rate:[0.00000562,-0.00004392,-0.01294668,35999.37244981,0.32327364,0.0],fact:'Our home. The only known world with liquid-water oceans and life.'},
 {name:'Mars',c:'#ff7a4d',d:6792,period:687.0,moons:2,temp:'-65°C mean',el:[1.52371034,0.09339410,1.84969142,-4.55343205,-23.94362959,49.55953891],rate:[0.00001847,0.00007882,-0.00813131,19140.30268499,0.44441088,-0.29257343],fact:'Red desert world. Olympus Mons is the tallest volcano known.'},
-{name:'Jupiter',c:'#e8b07d',d:142984,period:4331,moons:95,temp:'-110°C mean',el:[5.20288700,0.04838624,1.30439695,34.39644051,14.72847983,100.47390909],rate:[-0.00011607,-0.00013253,-0.00183714,3034.74612775,0.21252668,0.20469106],fact:'King of planets — 318 Earth masses. The Great Red Spot is a storm wider than Earth.'},
-{name:'Saturn',c:'#f4d79a',d:120536,period:10747,moons:146,temp:'-140°C mean',el:[9.53667594,0.05386179,2.48599187,49.95424423,92.59887831,113.66242448],rate:[-0.00125060,-0.00050991,0.00193609,1222.49362201,-0.41897216,-0.28867794],fact:'Ring world. Its rings are ice and rock, wide yet only about 10 metres thick in places.'},
-{name:'Uranus',c:'#8fe3e0',d:51118,period:30589,moons:28,temp:'-195°C mean',el:[19.18916464,0.04725744,0.77263783,313.23810451,170.95427630,74.01692503],rate:[-0.00196176,-0.00004397,-0.00242939,428.48202785,0.40805281,0.04240589],fact:'Ice giant tipped on its side — axial tilt 98°, so it rolls around the Sun.'},
-{name:'Neptune',c:'#5f7dff',d:49528,period:59800,moons:16,temp:'-200°C mean',el:[30.06992276,0.00859048,1.77004347,-55.12002969,44.96476227,131.78422574],rate:[0.00026291,0.00005105,0.00035372,218.45945325,-0.32241464,-0.00508664],fact:'Farthest planet. Fastest winds known: up to about 2,100 km/h.'}];
+{name:'Jupiter',c:'#e8b07d',d:142984,period:4331,moons:115,temp:'-110°C mean',el:[5.20288700,0.04838624,1.30439695,34.39644051,14.72847983,100.47390909],rate:[-0.00011607,-0.00013253,-0.00183714,3034.74612775,0.21252668,0.20469106],fact:'King of planets — 318 Earth masses. The Great Red Spot is a storm wider than Earth.'},
+{name:'Saturn',c:'#f4d79a',d:120536,period:10747,moons:293,temp:'-140°C mean',el:[9.53667594,0.05386179,2.48599187,49.95424423,92.59887831,113.66242448],rate:[-0.00125060,-0.00050991,0.00193609,1222.49362201,-0.41897216,-0.28867794],fact:'Ring world. Its rings are ice and rock, wide yet only about 10 metres thick in places.'},
+{name:'Uranus',c:'#8fe3e0',d:51118,period:30589,moons:29,temp:'-195°C mean',el:[19.18916464,0.04725744,0.77263783,313.23810451,170.95427630,74.01692503],rate:[-0.00196176,-0.00004397,-0.00242939,428.48202785,0.40805281,0.04240589],fact:'Ice giant tipped on its side — axial tilt 98°, so it rolls around the Sun.'},
+{name:'Neptune',c:'#5f7dff',d:49528,period:60190,moons:16,temp:'-200°C mean',el:[30.06992276,0.00859048,1.77004347,-55.12002969,44.96476227,131.78422574],rate:[0.00026291,0.00005105,0.00035372,218.45945325,-0.32241464,-0.00508664],fact:'Farthest planet. Fastest winds known: up to about 2,100 km/h.'}];
 const UNI_STARS=[ // name, RA hours, Dec deg, distance ly, colour, fact
 ['Alpha Centauri',14.66,-60.83,4.37,'#ffe9b8','Nearest star system. Proxima Centauri, its red dwarf, holds a rocky planet in the habitable zone.'],
 ['Sirius',6.75,-16.72,8.60,'#dbeaff','Brightest star in our night sky. A white star with a tiny white-dwarf companion.'],
@@ -1627,7 +1627,7 @@ const UNI_STARS=[ // name, RA hours, Dec deg, distance ly, colour, fact
 ['Betelgeuse',5.92,7.41,550,'#ff8a5c','Red supergiant shoulder of Orion. One day it will explode as a supernova.'],
 ['Rigel',5.24,-8.20,860,'#bcd6ff','Blue supergiant foot of Orion, tens of thousands of times brighter than the Sun.'],
 ['Polaris',2.53,89.26,447,'#fff6da','The North Star — almost exactly above Earth’s north pole.']];
-let uniMode='solar',uniYaw=-0.6,uniPitch=0.85,uniZoomVal=1,uniRAF=null,uniSimDays=0,uniSpeed=1,uniLastT=0;
+let uniMode='solar',uniYaw=-0.6,uniPitch=0.85,uniZoomVal=1,uniRAF=null,uniSimDays=0,uniSpeed=0,uniLastT=0;
 let uniSel=null,uniFocus=null,uniFocusT=0,uniFocusZoom=1,uniHits=[],uniPointers=new Map(),uniPinch=0,uniMoved=0,uniSyncTimer=null,uniLastSyncId=0,uniSyncSeen=new Set(),uniHighlight=null,uniGalaxy=null,uniBelt=null;
 function uniJulian(ms){return ms/86400000+2440587.5;}
 function uniKepler(Mdeg,e){let M=((Mdeg+180)%360+360)%360-180;const eStar=57.29578*e;let E=M+eStar*Math.sin(M*Math.PI/180);
@@ -1653,13 +1653,14 @@ function uniBuildBelt(){if(uniBelt)return uniBelt;const rnd=skySeedRand(3200);co
  for(let i=0;i<900;i++){const a=rnd()*Math.PI*2,R=2.2+rnd()*1.0;pts.push({x:Math.cos(a)*R,y:Math.sin(a)*R,z:(rnd()-0.5)*0.08});}
  uniBelt=pts;return pts;}
 function uniInfo(html){const el=$('uniInfo');if(el)el.innerHTML=html;}
-function uniDefaultInfo(){if(uniMode==='solar')uniInfo('<h3>☀️ Solar System — today, real positions</h3><p>Drag to fly around. Pinch to zoom. <b>Tap the Sun, a planet or a star to fly close</b> — '+esc(otherWho())+' sees it shine too ✿</p><div class="facts"><span>Math: NASA/JPL Kepler elements</span><span>1 AU = 149.6M km</span></div>'+uniTimeHtml());
+function uniDefaultInfo(){if(uniMode==='solar')uniInfo('<h3>☀️ Solar System — today, real positions</h3><p>Drag to fly around. Pinch to zoom. <b>Tap the Sun, a planet or a star to fly close</b> — '+esc(otherWho())+' sees it shine too ✿</p><div class="facts"><span>📅 '+uniDateStr()+(uniSpeed?' · time flowing':' · today, paused')+'</span><span>Math: NASA/JPL Kepler elements</span><span>1 AU = 149.6M km</span></div>'+uniTimeHtml());
  else if(uniMode==='galaxy')uniInfo('<h3>🌌 Milky Way — our galaxy</h3><p>About 100,000 light-years across, 100–400 billion stars. We live in the Orion arm, ~26,000 light-years from the centre, where Sagittarius A* — a black hole of ~4 million Suns — sleeps. Drag to turn the galaxy.</p><div class="facts"><span>☀️ = our Sun</span><span>Barred spiral</span><span>One galactic year ≈ 230M years</span></div>');
  else uniInfo('<h3>✨ Near Stars — real neighbours</h3><p>True directions and distances from the Sun. Tap a star to learn it — and to make it shine on '+esc(otherWho())+'’s phone.</p><div class="facts"><span>Nearest: Alpha Centauri 4.37 ly</span><span>Light-year = 9.46 trillion km</span></div>');}
+function uniDateStr(){const d=new Date(Date.now()+uniSimDays*86400000);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
 function uniTimeHtml(){const sp=[[0,'⏸ Now'],[1,'1 day/s'],[30,'30 days/s'],[365,'1 year/s']];
  return '<div class="unitime">'+sp.map(([v,l])=>'<button class="'+(uniSpeed===v?'on':'')+'" onclick="uniSetSpeed('+v+')">'+l+'</button>').join('')+'<button onclick="uniToday()">↺ Today</button></div>';}
 function uniSetSpeed(v){uniSpeed=v;if(uniSel&&uniSel.kind==='planet')uniShowPlanet(uniSel.p);else uniDefaultInfo();}
-function uniToday(){uniSimDays=0;uniSpeed=1;uniDefaultInfo();}
+function uniToday(){uniSimDays=0;uniSpeed=0;uniDefaultInfo();}
 function uniShowPlanet(p){const ms=Date.now()+uniSimDays*86400000;const pos=uniPlanetPos(p,ms);
  uniInfo('<h3><span style="color:'+p.c+'">●</span> '+p.name+'</h3><p>'+p.fact+'</p><div class="facts"><span>☀️ '+pos.r.toFixed(3)+' AU now</span><span>⌀ '+p.d.toLocaleString()+' km</span><span>Year '+p.period.toLocaleString()+' days</span><span>Moons '+p.moons+'</span><span>'+p.temp+'</span></div>'+uniTimeHtml());}
 function uniSetMode(m){uniMode=m;uniSel=null;uniFocus=null;uniFocusT=0;uniReset(true);
@@ -1668,7 +1669,7 @@ function uniSetMode(m){uniMode=m;uniSel=null;uniFocus=null;uniFocusT=0;uniReset(
 function uniReset(keep){uniYaw=uniMode==='galaxy'?-0.4:-0.6;uniPitch=uniMode==='galaxy'?1.05:0.85;uniZoomVal=1;uniFocusZoom=1;if(!keep){uniFocus=null;uniFocusT=0;uniDefaultInfo();}}
 function uniZoom(f){if(uniFocus){uniFocusZoom=Math.min(3.2,Math.max(0.55,uniFocusZoom*f));}else uniZoomVal=Math.min(14,Math.max(0.3,uniZoomVal*f));}
 function openUniverse(){$('chatMenu').hidden=true;const pp=$('profilePanel');if(pp)pp.hidden=true;
- $('universePage').hidden=false;uniDefaultInfo();uniBind();uniLastT=performance.now();
+ $('universePage').hidden=false;uniSimDays=0;uniSpeed=0;uniFocus=null;uniFocusT=0;uniDefaultInfo();uniBind();uniLastT=performance.now();
  cancelAnimationFrame(uniRAF);uniRAF=requestAnimationFrame(uniFrame);
  clearInterval(uniSyncTimer);uniLoadSync(true);uniSyncTimer=setInterval(()=>{if(!$('universePage').hidden)uniLoadSync();},2500);}
 function closeUniverse(){$('universePage').hidden=true;cancelAnimationFrame(uniRAF);uniRAF=null;clearInterval(uniSyncTimer);uniSyncTimer=null;}
