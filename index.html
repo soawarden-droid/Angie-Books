@@ -809,6 +809,11 @@ body.chat-open{background:#180d14}
 .ml-pin{font-size:30px;line-height:1;cursor:pointer;filter:drop-shadow(0 5px 10px rgba(0,0,0,.55));transform:translateY(-6px)}
 .ml-heart{font-size:15px;line-height:1;position:absolute;top:-17px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 2px 5px rgba(0,0,0,.6))}
 @media(prefers-reduced-motion:reduce){.ml-dot.pulse::before{animation:none}}
+/* --- v91: information hidden by default — whole screen is sky/map, small i shows it --- */
+#universePage.infohidden #uniInfo{display:none!important}
+#uniInfo{max-height:38%}
+.unitools button.on{background:linear-gradient(135deg,#ff5f8f,#8b5cf6);border-color:transparent;box-shadow:0 8px 24px rgba(190,80,220,.45)}
+#uniInfoBtn,#earthInfoBtn{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:900;font-size:21px;line-height:1}
 </style></head><body>
 <div id="aiWrap" hidden><div id="aiBackdrop" onclick="closeAI()"></div><aside id="aiSide" aria-label="Angi AI">
 <div class="aihead"><div class="aispark">✨</div><div><b>Angi AI</b><small id="aiSub">free model · auto</small></div><div class="sp"></div><button onclick="clearAI()" aria-label="Clear AI chat" title="Clear">🗑</button><button onclick="closeAI()" aria-label="Close AI">✕</button></div>
@@ -936,7 +941,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v90</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v91</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -983,15 +988,15 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="skyfoot"><div class="hint">Tap a star ✨ <span id="skyHintWho">she</span> will see it shine</div><div class="last" id="skyLast">One sky for both of you, wherever you are ✿</div>
 <div class="row"><button class="feel" onclick="skyRandom()">🌠 Make a star shine</button><button class="feel" onclick="closeSky();toggleMood()">🌈 Change my mood</button></div></div></div>
 
-<div id="universePage" hidden>
+<div id="universePage" class="infohidden" hidden>
 <canvas id="uniCanvas" aria-label="Sirin Universe 3D explorer"></canvas>
 <div class="unihead"><button class="artbtn" onclick="closeUniverse()" aria-label="Close">✕</button><b>Sirin Universe 🌌<small>real sky · real math · two hearts</small></b></div>
 <div class="unichips"><button id="uniModeSolar" class="on" onclick="uniSetMode('solar')">☀️ Solar System</button><button id="uniModeGalaxy" onclick="uniSetMode('galaxy')">🌌 Milky Way</button><button id="uniModeStars" onclick="uniSetMode('stars')">✨ Near Stars</button><button onclick="openEarth('globe')">🌍 Earth — zoom to streets</button><button onclick="openEarth('moon')">🌙 Moon close</button><button onclick="uniFlySaturn()">🪐 Saturn close</button><button onclick="uniFlyBlackHole()">🕳️ Black Hole</button><button onclick="uniFlySun()">☀️ Sun close</button></div>
 <div id="uniSync"></div><div id="uniScale">Stage 3 · real Earth, Moon & Saturn · tap a world ✿</div>
-<div class="unitools"><button onclick="uniZoom(1.25)" aria-label="Zoom in">+</button><button onclick="uniZoom(.8)" aria-label="Zoom out">−</button><button onclick="uniReset()" aria-label="Reset view">⌂</button></div>
+<div class="unitools"><button id="uniInfoBtn" onclick="uniInfoToggle()" aria-label="Information" aria-pressed="false" title="Information">i</button><button onclick="uniZoom(1.25)" aria-label="Zoom in">+</button><button onclick="uniZoom(.8)" aria-label="Zoom out">−</button><button onclick="uniReset()" aria-label="Reset view">⌂</button></div>
 <div id="uniInfo"></div>
 </div>
-<div id="earthPage" hidden>
+<div id="earthPage" class="infohidden" hidden>
 <div id="sirinMap" hidden aria-label="Live Earth map"></div>
 <canvas id="glCanvas" aria-label="Real Earth and Moon globe"></canvas>
 <canvas id="earthCanvas" aria-label="Real Earth map — drag and zoom to streets"></canvas>
@@ -1015,6 +1020,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <button id="liveRainBtn" onclick="earthToggleLive('rain')">🌧️ Rain live</button>
 </div>
 <div class="earthtools">
+<button id="earthInfoBtn" onclick="earthInfoToggle()" aria-label="Information" aria-pressed="false" title="Information">i</button>
 <button onclick="earthZoomBtn(1.35)" aria-label="Zoom in">+</button>
 <button onclick="earthZoomBtn(.74)" aria-label="Zoom out">−</button>
 <button id="gpsToolBtn" onclick="gpsToolTap()" aria-label="Apple or Orange">📍</button>
@@ -1783,7 +1789,16 @@ function uniBuildGalaxy(){if(uniGalaxy)return uniGalaxy;const rnd=skySeedRand(26
 function uniBuildBelt(){if(uniBelt)return uniBelt;const rnd=skySeedRand(3200);const pts=[];
  for(let i=0;i<900;i++){const a=rnd()*Math.PI*2,R=2.2+rnd()*1.0;pts.push({x:Math.cos(a)*R,y:Math.sin(a)*R,z:(rnd()-0.5)*0.08});}
  uniBelt=pts;return pts;}
-function uniInfo(html){const el=$('uniInfo');if(el)el.innerHTML=html;}
+let uniInfoOpen=false;
+function uniInfoSync(){const pg=$('universePage');if(pg)pg.classList.toggle('infohidden',!uniInfoOpen);
+ const b=$('uniInfoBtn');if(b){b.classList.toggle('on',uniInfoOpen);b.setAttribute('aria-pressed',uniInfoOpen?'true':'false');}}
+function uniInfoShow(){uniInfoOpen=true;uniInfoSync();}
+function uniInfoHide(){uniInfoOpen=false;uniInfoSync();}
+function uniInfoToggle(){uniInfoOpen=!uniInfoOpen;uniInfoSync();}
+function uniInfo(html,show){const el=$('uniInfo');
+ if(el)el.innerHTML='<button class="earthinfox" onclick="uniInfoHide()" aria-label="Hide information">✕</button>'+html;
+ if(show)uniInfoShow();}
+function uniCenterY(H){return H*(uniInfoOpen?0.42:0.53);}
 function uniDefaultInfo(){if(uniMode==='solar')uniInfo('<h3>☀️ Solar System — today, real positions</h3><p>Drag to fly around. Pinch to zoom. <b>Tap the Sun, a planet or a star to fly close</b> — '+esc(otherWho())+' sees it shine too ✿</p><div class="facts"><span>📅 '+uniDateStr()+(uniSpeed?' · time flowing':' · today, paused')+'</span><span>Math: NASA/JPL Kepler elements</span><span>1 AU = 149.6M km</span></div>'+uniTimeHtml());
  else if(uniMode==='galaxy')uniInfo('<h3>🌌 Milky Way — our galaxy</h3><p>About 100,000 light-years across, 100–400 billion stars. We live in the Orion arm, ~26,000 light-years from the centre, where Sagittarius A* — a black hole of ~4 million Suns — sleeps. Drag to turn the galaxy.</p><div class="facts"><span>☀️ = our Sun</span><span>Barred spiral</span><span>One galactic year ≈ 230M years</span></div>');
  else uniInfo('<h3>✨ Near Stars — real neighbours</h3><p>True directions and distances from the Sun. Tap a star to learn it — and to make it shine on '+esc(otherWho())+'’s phone.</p><div class="facts"><span>Nearest: Alpha Centauri 4.37 ly</span><span>Light-year = 9.46 trillion km</span></div>');}
@@ -1794,13 +1809,13 @@ function uniSetSpeed(v){uniSpeed=v;if(uniSel&&uniSel.kind==='planet')uniShowPlan
 function uniToday(){uniSimDays=0;uniSpeed=0;uniDefaultInfo();}
 function uniShowPlanet(p){const ms=Date.now()+uniSimDays*86400000;const pos=uniPlanetPos(p,ms);
  uniInfo('<h3><span style="color:'+p.c+'">●</span> '+p.name+'</h3><p>'+p.fact+'</p><div class="facts"><span>☀️ '+pos.r.toFixed(3)+' AU now</span><span>⌀ '+p.d.toLocaleString()+' km</span><span>Year '+p.period.toLocaleString()+' days</span><span>Moons '+p.moons+'</span><span>'+p.temp+'</span></div>'+uniTimeHtml());}
-function uniSetMode(m){uniMode=m;uniSel=null;uniFocus=null;uniFocusT=0;uniReset(true);
+function uniSetMode(m){uniMode=m;uniSel=null;uniFocus=null;uniFocusT=0;uniInfoHide();uniReset(true);
  ['Solar','Galaxy','Stars'].forEach(k=>{const b=$('uniMode'+k);if(b)b.classList.toggle('on',k.toLowerCase()===m||(m==='solar'&&k==='Solar'));});
  uniDefaultInfo();}
-function uniReset(keep){uniYaw=uniMode==='galaxy'?-0.4:-0.6;uniPitch=uniMode==='galaxy'?1.05:0.85;uniZoomVal=1;uniFocusZoom=1;if(!keep){uniFocus=null;uniFocusT=0;uniDefaultInfo();}}
+function uniReset(keep){uniYaw=uniMode==='galaxy'?-0.4:-0.6;uniPitch=uniMode==='galaxy'?1.05:0.85;uniZoomVal=1;uniFocusZoom=1;if(!keep){uniFocus=null;uniFocusT=0;uniInfoHide();uniDefaultInfo();}}
 function uniZoom(f){if(uniFocus){uniFocusZoom=Math.min(3.2,Math.max(0.55,uniFocusZoom*f));}else uniZoomVal=Math.min(14,Math.max(0.3,uniZoomVal*f));}
 function openUniverse(){$('chatMenu').hidden=true;const pp=$('profilePanel');if(pp)pp.hidden=true;
- $('universePage').hidden=false;uniSimDays=0;uniSpeed=0;uniFocus=null;uniFocusT=0;uniDefaultInfo();uniBind();uniLastT=performance.now();
+ $('universePage').hidden=false;uniSimDays=0;uniSpeed=0;uniFocus=null;uniFocusT=0;uniInfoHide();uniDefaultInfo();uniBind();uniLastT=performance.now();
  cancelAnimationFrame(uniRAF);uniRAF=requestAnimationFrame(uniFrame);
  clearInterval(uniSyncTimer);uniLoadSync(true);uniSyncTimer=setInterval(()=>{if(!$('universePage').hidden)uniLoadSync();},2500);if(typeof gpsMaybeResume==='function'){gpsMaybeResume();gpsPoll();}}
 function uniFlySaturn(){const p=UNI_PLANETS.find(x=>x.name==='Saturn');if(p){uniMode='solar';uniFlyTo({kind:'planet',name:'Saturn',p:p});}}
@@ -1818,20 +1833,21 @@ function uniBind(){const cv=$('uniCanvas');if(!cv||cv.__uniBound)return;cv.__uni
   if(wasTap)uniTap(e.clientX,e.clientY);};
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>uniPointers.delete(e.pointerId));
  cv.addEventListener('wheel',e=>{e.preventDefault();uniZoom(e.deltaY<0?1.12:0.89);},{passive:false});}
-function uniTap(cx,cy){if(uniFocus)return;let best=null,bd=1e9;for(const h of uniHits){const d=Math.hypot(h.x-cx,h.y-cy);if(d<bd){bd=d;best=h;}}
- if(!best||bd>52)return;uniFlyTo(best);}
+function uniTap(cx,cy){if(uniFocus){uniInfoHide();return;}
+ let best=null,bd=1e9;for(const h of uniHits){const d=Math.hypot(h.x-cx,h.y-cy);if(d<bd){bd=d;best=h;}}
+ if(!best||bd>52){uniInfoHide();return;}uniFlyTo(best);}
 function uniFlySun(){uniMode='solar';uniFlyTo({kind:'sun',name:'Sun',fact:'Our star.'});}
 function uniFlyBlackHole(){uniMode='galaxy';uniFlyTo({kind:'blackhole',name:'Sagittarius A*',fact:'The black hole at the heart of the Milky Way.'});}
 function uniFlyTo(best){uniSel=best;uniFocus=best;uniFocusT=0;uniFocusZoom=1;uniHighlight={name:best.name,until:Date.now()+5000};
  uniShowFocusInfo(best);uniSendSync(best.name);}
-function uniUnfocus(){uniFocus=null;uniFocusT=0;uniFocusZoom=1;uniDefaultInfo();}
+function uniUnfocus(){uniFocus=null;uniFocusT=0;uniFocusZoom=1;uniInfoHide();uniDefaultInfo();}
 function uniTheory(title,body){return '<div class="theory"><b>🔭 Theory · '+title+'</b><p>'+body+'</p></div>';}
 function uniBackBtn(){return '<div class="uniactions"><button class="ghost" onclick="uniUnfocus()">← Fly back out</button><button onclick="uniZoom(1.35)">🔍 Closer</button><button class="ghost" onclick="uniZoom(.74)">Farther</button></div>';}
 const UNI_STAR_DATA={'Alpha Centauri':['G2V + K1V + red dwarf','~5,790 K','1.1 R☉','Hydrogen fusion, like the Sun'],'Sirius':['A1V white star','9,940 K','1.71 R☉','25× brighter than the Sun'],'Procyon':['F5IV-V','6,530 K','2.05 R☉','Beginning to swell toward giant'],'Vega':['A0V blue-white','9,600 K','2.36 R☉','Spins in ~12.5 hours; poles hotter than equator'],'Arcturus':['K1.5III orange giant','4,286 K','25 R☉','An old star, ~7 billion years'],'Capella':['Two G giants','~5,700 K','~12 R☉ each','Two giants orbiting every 104 days'],'Aldebaran':['K5III orange giant','3,900 K','45 R☉','~44× wider than the Sun'],'Altair':['A7V','7,550 K','1.79 R☉','Spins so fast it is egg-shaped'],'Canopus':['F0 supergiant','7,350 K','71 R☉','~10,000× brighter than the Sun'],'Betelgeuse':['M1-M2 red supergiant','~3,600 K','~700–900 R☉','Would swallow Mars’ orbit; future supernova'],'Rigel':['B8 blue supergiant','12,100 K','~79 R☉','~120,000× brighter than the Sun'],'Polaris':['F7 supergiant Cepheid','6,015 K','~37 R☉','Pulses — brightness breathes every ~4 days']};
 const UNI_PLANET_THEORY={Mercury:'Gravity 3.7 m/s². No real atmosphere, so day and night differ by ~600°C. Its huge iron core is ~85% of its radius.',Venus:'Gravity 8.9 m/s². Runaway greenhouse: CO₂ + sulphuric-acid clouds. Surface pressure ~92× Earth — like 900 m under our ocean.',Earth:'Gravity 9.8 m/s², escape velocity 11.2 km/s. Liquid water + oxygen + magnetic field shield make life possible.',Mars:'Gravity 3.7 m/s². Thin CO₂ air, ancient river beds, polar ice. Olympus Mons is ~2.5× Everest height.',Jupiter:'Gravity 24.8 m/s². Mostly hydrogen/helium; deep inside, hydrogen becomes metallic and makes a huge magnetic field.',Saturn:'Gravity 10.4 m/s². Average density lower than water. Rings span ~280,000 km yet are often only ~10 m thick.',Uranus:'Gravity 8.9 m/s². Methane gives the cyan colour. Tilted 98°, probably by an ancient giant collision.',Neptune:'Gravity 11.2 m/s². Internal heat drives supersonic winds; it radiates ~2.6× the heat it receives from the Sun.'};
 function uniShowFocusInfo(best){
- if(best.kind==='sun'){uniInfo('<h3>☀️ The Sun — real star, close</h3><p>A G2V yellow dwarf, 4.6 billion years old. The boiling surface you see is the <b>photosphere</b> at 5,772 K; above it the corona reaches 1–3 million K — hotter farther out, still a deep mystery of solar physics.</p><div class="facts"><span>⌀ 1,391,400 km · 109 Earths wide</span><span>Mass 333,000 Earths</span><span>Core ~15.7M K</span><span>Light to Earth 8m 20s</span></div>'+uniTheory('Fusion','In the core, 4 hydrogen nuclei fuse into helium (proton–proton chain). ~600 million tonnes of hydrogen fuse every second; the lost mass becomes light by E = mc². That energy takes ~170,000 years to fight outward, then 8 minutes to reach us.')+uniBackBtn());}
- else if(best.kind==='blackhole'||best.name==='Sagittarius A*'){uniInfo('<h3>🕳️ Sagittarius A* — our black hole</h3><p>4.297 million Suns of mass, ~27,000 light-years away. The black disc is the <b>shadow</b>; the bright ring is hot gas orbiting near light-speed, bent by gravity. First imaged by the Event Horizon Telescope in 2022.</p><div class="facts"><span>Event horizon ⌀ ~25M km</span><span>Schwarzschild radius ~12M km</span><span>Ring seen: 51.8 µas</span><span>Star S2 orbits in ~16 years</span></div>'+uniTheory('General relativity','Rs = 2GM/c². Inside the event horizon every path leads inward — not even light escapes. The side of the disk spinning toward us looks brighter (relativistic beaming); gravity bends the far side of the disk above and below the shadow, so we see it wrapped around.')+uniBackBtn());}
+ if(best.kind==='sun'){uniInfo('<h3>☀️ The Sun — real star, close</h3><p>A G2V yellow dwarf, 4.6 billion years old. The boiling surface you see is the <b>photosphere</b> at 5,772 K; above it the corona reaches 1–3 million K — hotter farther out, still a deep mystery of solar physics.</p><div class="facts"><span>⌀ 1,391,400 km · 109 Earths wide</span><span>Mass 333,000 Earths</span><span>Core ~15.7M K</span><span>Light to Earth 8m 20s</span></div>'+uniTheory('Fusion','In the core, 4 hydrogen nuclei fuse into helium (proton–proton chain). ~600 million tonnes of hydrogen fuse every second; the lost mass becomes light by E = mc². That energy takes ~170,000 years to fight outward, then 8 minutes to reach us.')+uniBackBtn(),true);}
+ else if(best.kind==='blackhole'||best.name==='Sagittarius A*'){uniInfo('<h3>🕳️ Sagittarius A* — our black hole</h3><p>4.297 million Suns of mass, ~27,000 light-years away. The black disc is the <b>shadow</b>; the bright ring is hot gas orbiting near light-speed, bent by gravity. First imaged by the Event Horizon Telescope in 2022.</p><div class="facts"><span>Event horizon ⌀ ~25M km</span><span>Schwarzschild radius ~12M km</span><span>Ring seen: 51.8 µas</span><span>Star S2 orbits in ~16 years</span></div>'+uniTheory('General relativity','Rs = 2GM/c². Inside the event horizon every path leads inward — not even light escapes. The side of the disk spinning toward us looks brighter (relativistic beaming); gravity bends the far side of the disk above and below the shadow, so we see it wrapped around.')+uniBackBtn(),true);}
  else if(best.kind==='planet'){const p=best.p;const ms=Date.now()+uniSimDays*86400000;const pos=uniPlanetPos(p,ms);
   const doors=p.name==='Earth'
    ?'<div class="uniactions"><button onclick="openEarth(\'globe\')">🌍 Open real Earth — zoom to streets</button><button class="ghost" onclick="openEarth(\'moon\')">🌙 Moon close</button></div>'
@@ -1842,10 +1858,10 @@ function uniShowFocusInfo(best){
    ?'<div class="theory"><b>🪐 Rings & moons</b><p>The rings are almost pure water ice — pieces from dust to house-size. The dark gap is the <b>Cassini Division</b>. Saturn has <b>293 known moons</b>. Titan has lakes of liquid methane. Enceladus sprays water from a hidden ocean. NASA’s Cassini ship studied Saturn from 2004 to 2017.</p></div>'
    :'';
   uniInfo('<h3><span style="color:'+p.c+'">●</span> '+p.name+' — close</h3><p>'+p.fact+'</p><div class="facts"><span>☀️ '+pos.r.toFixed(3)+' AU now</span><span>⌀ '+p.d.toLocaleString()+' km</span><span>Year '+p.period.toLocaleString()+' days</span><span>Moons '+p.moons+'</span><span>'+p.temp+'</span></div>'+doors+extra+uniTheory('Physics',UNI_PLANET_THEORY[p.name]||'')
-   +'<p style="font-size:11px;color:#bda8dd">Real picture map: Solar System Scope (CC BY 4.0), made from NASA photos. Facts: NASA Planetary Fact Sheet. Drag to turn it.</p>'+uniBackBtn());}
+   +'<p style="font-size:11px;color:#bda8dd">Real picture map: Solar System Scope (CC BY 4.0), made from NASA photos. Facts: NASA Planetary Fact Sheet. Drag to turn it.</p>'+uniBackBtn(),true);}
  else if(best.kind==='star'){const d=UNI_STAR_DATA[best.name]||['Star','—','—','Hydrogen fusion'];
-  uniInfo('<h3>✨ '+esc(best.name)+' — real star, close</h3><p>'+esc(best.fact)+'</p><div class="facts"><span>'+best.dist+' light-years away</span><span>Type '+d[0]+'</span><span>Surface '+d[1]+'</span><span>Size '+d[2]+'</span></div>'+uniTheory('Star physics',d[3]+'. Colour is temperature: blue = hottest, white, yellow, orange, red = coolest surface. Its light left '+Math.round(best.dist)+' years ago — you see its past.')+uniBackBtn());}
- else{uniInfo('<h3>'+esc(best.name)+'</h3><p>'+esc(best.fact||'')+'</p>'+uniTheory('Scale','The Milky Way is a barred spiral ~100,000 light-years across. Nobody has photographed it from outside — this is a scientific reconstruction from star positions, gas maps and infrared surveys.')+uniBackBtn());}
+  uniInfo('<h3>✨ '+esc(best.name)+' — real star, close</h3><p>'+esc(best.fact)+'</p><div class="facts"><span>'+best.dist+' light-years away</span><span>Type '+d[0]+'</span><span>Surface '+d[1]+'</span><span>Size '+d[2]+'</span></div>'+uniTheory('Star physics',d[3]+'. Colour is temperature: blue = hottest, white, yellow, orange, red = coolest surface. Its light left '+Math.round(best.dist)+' years ago — you see its past.')+uniBackBtn(),true);}
+ else{uniInfo('<h3>'+esc(best.name)+'</h3><p>'+esc(best.fact||'')+'</p>'+uniTheory('Scale','The Milky Way is a barred spiral ~100,000 light-years across. Nobody has photographed it from outside — this is a scientific reconstruction from star positions, gas maps and infrared surveys.')+uniBackBtn(),true);}
  const sc=$('uniScale');if(sc)sc.textContent='🔍 Close: '+best.name+' · pinch / drag to explore';}
 async function uniSendSync(name){try{const d=await chatFetch('POST',{sender:chatWho,action:'skyShine',x:0.5,y:0.5,obj:name},null,8000);
   if(d&&d.id){uniSyncSeen.add(String(d.id));uniLastSyncId=Math.max(uniLastSyncId,parseInt(d.id)||0);}
@@ -1877,7 +1893,7 @@ function uniDraw(){const cv=$('uniCanvas');if(!cv)return;const dpr=Math.min(2,wi
  else if(uniMode==='solar')uniDrawSolar(ctx,W,H);
  else if(uniMode==='galaxy')uniDrawGalaxy(ctx,W,H);
  else uniDrawStars(ctx,W,H);
- const sc=$('uniScale');if(sc&&!uniFocus)sc.textContent=uniMode==='solar'?'☀️ Real positions today · tap Sun / planet to fly close':uniMode==='galaxy'?'🌌 100,000 ly across · tap centre for the black hole':'✨ Real stars · tap one to fly close';}
+ const sc=$('uniScale');if(sc&&!uniFocus)sc.textContent=uniMode==='solar'?'☀️ Real positions today · tap a world · i = information':uniMode==='galaxy'?'🌌 100,000 ly across · tap centre · i = information':'✨ Real stars · tap one · i = information';}
 function uniGlow(ctx,x,y,r,color){const g=ctx.createRadialGradient(x,y,0,x,y,r*3.2);
  g.addColorStop(0,color);g.addColorStop(0.35,color+'55');g.addColorStop(1,'transparent');
  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*3.2,0,7);ctx.fill();}
@@ -1886,7 +1902,7 @@ function uniLabel(ctx,x,y,text,color){ctx.font='700 12px system-ui';ctx.textAlig
  ctx.beginPath();ctx.roundRect(x-w/2,y-10,w,19,9);ctx.fill();ctx.fillStyle=color||'#fff';ctx.fillText(text,x,y+4);}
 function uniRing(ctx,x,y,r){ctx.strokeStyle='rgba(255,215,106,.95)';ctx.lineWidth=2;
  ctx.beginPath();ctx.arc(x,y,r+7+Math.sin(Date.now()/240)*2,0,7);ctx.stroke();}
-function uniDrawSolar(ctx,W,H){const cx=W/2,cy=H*0.46;const scale=(Math.min(W,H)/330)*uniZoomVal;
+function uniDrawSolar(ctx,W,H){const cx=W/2,cy=uniCenterY(H);const scale=(Math.min(W,H)/330)*uniZoomVal;
  const ms=Date.now()+uniSimDays*86400000;
  // asteroid belt
  ctx.fillStyle='rgba(210,190,170,.55)';
@@ -1927,7 +1943,7 @@ function uniDrawSolar(ctx,W,H){const cx=W/2,cy=H*0.46;const scale=(Math.min(W,H)
   uniHits.push({kind:'planet',name:d.p.name,p:d.p,x:d.sx,y:d.sy});}
  const date=new Date(ms);ctx.font='700 12.5px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(230,220,255,.9)';
  ctx.fillText('📅 '+date.toISOString().slice(0,10)+(uniSpeed?' · time ×'+uniSpeed+' day/s':' · real time'),cx,118);}
-function uniDrawGalaxy(ctx,W,H){const cx=W/2,cy=H*0.47;const scale=(Math.min(W,H)/118)*uniZoomVal;
+function uniDrawGalaxy(ctx,W,H){const cx=W/2,cy=uniCenterY(H);const scale=(Math.min(W,H)/118)*uniZoomVal;
  const pts=uniBuildGalaxy().map(pt=>{const[sx,sy,depth]=uniProject(pt.x,pt.y,pt.z,cx,cy,scale);return{...pt,sx,sy,depth};});
  pts.sort((a,b)=>b.depth-a.depth);
  for(const pt of pts){ctx.globalAlpha=0.55;ctx.fillStyle=pt.c;ctx.beginPath();ctx.arc(pt.sx,pt.sy,pt.s,0,7);ctx.fill();}
@@ -1943,7 +1959,7 @@ function uniDrawGalaxy(ctx,W,H){const cx=W/2,cy=H*0.47;const scale=(Math.min(W,H
  uniHits.push({kind:'galaxy',name:'Milky Way',x:sunX,y:sunY,fact:'Our home in the Orion arm, ~26,000 light-years from the galactic centre. The Sun orbits it once every ~230 million years.'});
  ctx.font='700 12.5px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(230,220,255,.9)';
  ctx.fillText('🌌 ~100,000 light-years across · 100–400 billion stars',cx,118);}
-function uniDrawStars(ctx,W,H){const cx=W/2,cy=H*0.47;const scale=(Math.min(W,H)/2.6)*uniZoomVal;
+function uniDrawStars(ctx,W,H){const cx=W/2,cy=uniCenterY(H);const scale=(Math.min(W,H)/2.6)*uniZoomVal;
  uniGlow(ctx,cx,cy,9,'#ffd76a');ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill();
  uniLabel(ctx,cx,cy-19,'☀️ Sun','#ffe9a8');
  for(const[name,ra,dec,dist,color,fact]of UNI_STARS){
@@ -1982,7 +1998,7 @@ function uniCorona(ctx,cx,cy,R,color,t){ctx.save();ctx.globalCompositeOperation=
   const mx=cx+Math.cos(a+.21)*R*(1+h+Math.sin(t*1.8+i)*.035),my=cy+Math.sin(a+.21)*R*(1+h+Math.sin(t*1.8+i)*.035);
   ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(mx,my,x2,y2);ctx.stroke();});
  ctx.restore();}
-function uniDrawStarClose(ctx,W,H,name,color,seed){const t=Date.now()/1000;const cx=W/2,cy=H*.42;
+function uniDrawStarClose(ctx,W,H,name,color,seed){const t=Date.now()/1000;const cx=W/2,cy=uniCenterY(H);
  const R=Math.min(W,H)*.34*uniEase(uniFocusT)*uniFocusZoom;
  uniGlow(ctx,cx,cy,R*1.25,color);uniCorona(ctx,cx,cy,R,color,t);
  const cool=name==='Sun'?'#ff9a1f':color;uniGranules(ctx,cx,cy,R,seed,'#fffbe8',cool,t);
@@ -1990,7 +2006,7 @@ function uniDrawStarClose(ctx,W,H,name,color,seed){const t=Date.now()/1000;const
  if(name!=='Sun'){ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=color;ctx.globalAlpha=.5;ctx.lineWidth=2;
   [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const gr=ctx.createLinearGradient(cx,cy,cx+dx*R*2.5,cy+dy*R*2.5);gr.addColorStop(0,'#fff');gr.addColorStop(1,'transparent');ctx.strokeStyle=gr;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+dx*R*2.5,cy+dy*R*2.5);ctx.stroke();});ctx.restore();}
  uniLabel(ctx,cx,cy-R-30,(name==='Sun'?'☀️ ':'✨ ')+name,'#ffe9a8');}
-function uniDrawBlackHole(ctx,W,H){const t=Date.now()/1000;const cx=W/2,cy=H*.42;
+function uniDrawBlackHole(ctx,W,H){const t=Date.now()/1000;const cx=W/2,cy=uniCenterY(H);
  const R=Math.min(W,H)*.20*uniEase(uniFocusT)*uniFocusZoom; // shadow radius
  // faint jets
  ctx.save();ctx.globalCompositeOperation='lighter';
@@ -2050,7 +2066,7 @@ function uniDrawSaturnRings(ctx,cx,cy,R,front){
  }
  ctx.restore();
 }
-function uniDrawPlanetClose(ctx,W,H,p){const t=Date.now()/1000;const cx=W/2,cy=H*.42;
+function uniDrawPlanetClose(ctx,W,H,p){const t=Date.now()/1000;const cx=W/2,cy=uniCenterY(H);
  const R=Math.min(W,H)*.32*uniEase(uniFocusT)*uniFocusZoom;
  uniGlow(ctx,cx,cy,R*1.05,p.c);
  const tex=uniTexture(p.name);
@@ -2335,7 +2351,7 @@ function drawGlobeGL(W,H){
  const isMoon=earthMode==='moon';
  const cLat=isMoon?moonLat:globeLat,cLon=isMoon?moonLon:globeLon;
  const zoom=isMoon?moonZoom:globeZoom;
- const R=Math.min(W,H)*0.36*zoom,cx=W/2,cy=H*0.44;
+ const R=Math.min(W,H)*0.36*zoom,cx=W/2,cy=earthCenterY(H);
  const u=n=>gl.getUniformLocation(glProg,n);
  gl.uniformMatrix3fv(u('rot'),false,rotMatrix(cLat,cLon));
  gl.uniform2f(u('scale'),2*R/W,2*R/H);gl.uniform2f(u('off'),0,2*(0.5-cy/H));
@@ -2378,7 +2394,7 @@ function tileImg(layer,li,z,x,y){
  return t;
 }
 let earthUiHidden=false;
-function mapCenterY(H){return earthUiHidden?H/2:H*0.46;}
+function mapCenterY(H){return earthUiHidden?H/2:(typeof earthInfoOpen!=='undefined'&&earthInfoOpen?H*0.46:H*0.53);}
 function mapProject(lat,lon,W,H){
  const cx=mercX(mapLon,mapZoom),cy=mercY(mapLat,mapZoom);
  let dx=mercX(lon,mapZoom)-cx;
@@ -2396,8 +2412,13 @@ function earthToggleUi(force){
  const pg=$('earthPage');if(pg)pg.classList.toggle('uihidden',earthUiHidden);
  const b=$('earthUiBtn');if(b)b.textContent=earthUiHidden?'👁':'⛶';
 }
-function earthInfoShow(){const pg=$('earthPage');if(pg)pg.classList.remove('infohidden');}
-function earthInfoHide(){const pg=$('earthPage');if(pg)pg.classList.add('infohidden');}
+let earthInfoOpen=false;
+function earthInfoSync(){const pg=$('earthPage');if(pg)pg.classList.toggle('infohidden',!earthInfoOpen);
+ const b=$('earthInfoBtn');if(b){b.classList.toggle('on',earthInfoOpen);b.setAttribute('aria-pressed',earthInfoOpen?'true':'false');}}
+function earthInfoShow(){earthInfoOpen=true;earthInfoSync();}
+function earthInfoHide(){earthInfoOpen=false;earthInfoSync();}
+function earthInfoToggle(){earthInfoOpen=!earthInfoOpen;earthInfoSync();}
+function earthCenterY(H){return H*(earthInfoOpen?0.44:0.53);}
 let earthInfoKeepHidden=false;
 function earthInfoSet(html){if(!earthInfoKeepHidden)earthInfoShow();earthInfoKeepHidden=false;$('earthInfo').innerHTML='<button class="earthinfox" onclick="earthInfoHide()" aria-label="Hide">✕</button>'+html;}
 function drawMap(ctx,W,H){
@@ -2565,8 +2586,8 @@ function earthFlyMap(lat,lon,zoom){
 }
 function earthSetMode(m){
  earthMode=m;
- const pg=$('earthPage');if(pg){pg.classList.toggle('mapmode',m==='map');
-  if(m==='map')pg.classList.add('infohidden');}
+ const pg=$('earthPage');if(pg)pg.classList.toggle('mapmode',m==='map');
+ earthInfoHide();
  ['Globe','Map','Moon'].forEach(k=>{const b=$('echip'+k);
   if(b)b.classList.toggle('on',k.toLowerCase()===m);});
  $('earthLayers').hidden=m!=='map';
@@ -2608,8 +2629,8 @@ function earthZoomBtn(f){
 function earthHome(){
  if(earthMode==='map'&&mlReady){mlMap.flyTo({center:[58,30],zoom:2.4,pitch:0,bearing:0,duration:1300,essential:true});}
  else if(earthMode==='map'){earthFlyMap(30,58,3.4);}
- else if(earthMode==='moon'){moonLat=0;moonLon=0;moonZoom=1;moonInfo();}
- else{globeLat=26;globeLon=58;globeZoom=1;earthInfoDefault();}
+ else if(earthMode==='moon'){moonLat=0;moonLon=0;moonZoom=1;earthInfoHide();moonInfo();}
+ else{globeLat=26;globeLon=58;globeZoom=1;earthInfoHide();earthInfoDefault();}
 }
 function earthGoSaturn(){
  closeEarth();
@@ -2710,14 +2731,16 @@ function earthTap(px,py){
   else if(best.kind==='me')gpsMeInfo();
   return;
  }
+ if(earthInfoOpen){earthInfoHide();return;}
+ if(earthMode==='moon'){return;}
  if(earthMode==='map'){
   const c=mapUnproject(px,py,W,H);
   earthPin={lat:c.lat,lon:c.lon,name:''};earthPlaceTz=null;
   placeInfo(c.lat,c.lon,null);
  }else if(earthMode==='globe'){
-  const R=Math.min(W,H)*.36*globeZoom,cx=W/2,cy=H*.44;
+  const R=Math.min(W,H)*.36*globeZoom,cx=W/2,cy=earthCenterY(H);
   const dx=(px-cx)/R,dy=(cy-py)/R;
-  if(dx*dx+dy*dy>1)return;
+  if(dx*dx+dy*dy>1){earthInfoHide();return;}
   // unproject orthographic -> lat/lon
   const rho=Math.hypot(dx,dy),cAng=Math.asin(Math.min(1,rho));
   const lat0=earthRad(globeLat);
@@ -2868,6 +2891,7 @@ function mlInit(style){
    quakeInfo({mag:+pr.mag,place:pr.place,time:+pr.time,depth:+pr.depth,
     lat:qf[0].geometry.coordinates[1],lon:qf[0].geometry.coordinates[0]});
    return;}
+  if(earthInfoOpen){earthInfoHide();return;}
   const lat=e.lngLat.lat,lon=earthNormLon(e.lngLat.lng);
   let name='';
   try{
@@ -3225,6 +3249,7 @@ function quakeInfo(q){
 
 // ---------- info panels (simple words, source + date) ----------
 function earthInfoDefault(){
+ earthInfoKeepHidden=true;
  const sp=sunSubPoint(new Date());
  const now=new Date();
  const utc=now.toUTCString().slice(17,25);
@@ -3265,6 +3290,7 @@ function mapInfo(){
   +'</p>'+gpsPanelHtml());
 }
 function moonInfo(){
+ earthInfoKeepHidden=true;
  const ph=moonPhase(new Date());
  earthInfoSet('<h3>🌙 The Moon — real NASA pictures</h3>'
   +'<p>Tonight the Moon is <b>'+ph.name+'</b> — '+Math.round(ph.illum*100)+'% lit, '

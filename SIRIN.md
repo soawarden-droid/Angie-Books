@@ -125,3 +125,9 @@ Dropped after checking (never faked):
   tapping Apple asks GPS at once (permission + first dot), flies to the live
   dot on the streets map, Orange stops and deletes. Labels stay only
   🍎 Apple / 🍊 Orange.
+- **v91 fix (2026-12-20)** — Information panel took half the screen: now
+  hidden by default in Solar System / Milky Way / Near Stars / Earth globe /
+  Map / Moon, so the whole screen is sky or map with zoom. Small **i**
+  button in the side tools shows it, tap i again (or ✕, or tap empty
+  sky/map) hides it. Tapping a planet/star/place still shows its
+  information. View recentres to true screen centre when info is hidden.
