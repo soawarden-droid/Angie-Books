@@ -117,3 +117,11 @@ Dropped after checking (never faked):
   little stronger than true colour.
 - GPS: only while Angi is open, only after that phone's own tap + permission,
   latest dot only, deleted on Stop / after 5 silent minutes.
+
+- **v90 fix (2026-12-20)** — Apple/Orange pill could not be found / did not
+  start: pill no longer hides in full-screen, sits big at bottom-left clear
+  of the info card (map + globe); Apple shows only when really asking/live
+  (a saved wish alone shows Orange, so a tap starts instead of stopping);
+  tapping Apple asks GPS at once (permission + first dot), flies to the live
+  dot on the streets map, Orange stops and deletes. Labels stay only
+  🍎 Apple / 🍊 Orange.
