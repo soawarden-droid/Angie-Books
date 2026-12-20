@@ -142,3 +142,13 @@ Dropped after checking (never faked):
   note: the Sun runs toward its appointed term. Sun-close panel links here.
   Proof: Node harness on real code 12/12 (flat/trail draw, helix segments,
   Vega label, toggle/mode behaviour, speed math), inline scripts parse.
+- **v93 Qur'an parallels (2026-12-20, Zain's permission)** — science + Qur'an
+  side by side wherever related in Sirin, respectful, Saheeh International
+  translation of the meaning, honest where scholars differ: Solar 21:33
+  (orbits swimming), Galaxy 51:47 (expanding heaven + Hubble), Stars/Map
+  16:16 (landmarks + star guidance), Sun journey 36:38 + 36:40, Sun close
+  10:5 (diya shining vs nur derived light), Moon 36:39 (phases, old date
+  stalk) + 10:5, Earth 21:30 (water every living thing), planets 21:33,
+  Sirius 53:49 (named in Qur'an), Black hole 81:15–16 with honest note
+  (classical tafsir: stars/planets that run and disappear; black-hole
+  reading not claimed as definite). Proof: harness 11/11 panels.
