@@ -3043,7 +3043,7 @@ async function shareViewer(){try{const r=await fetch(pvData);const b=await r.blo
 const DRAW_COLORS=['#ff8fb8','#ff5f8f','#e63946','#ff7b54','#ffb703','#ffd166','#f9f871','#8fe3c0','#2ec4b6','#06d6a0','#8fc7ff','#4cc9f0','#4361ee','#7209b7','#c39bff','#f72585','#ffffff','#e0e0e0','#9d9d9d','#5a4a5a','#8a5a2b','#ffe5d9','#caffbf','#bdb2ff'];
 const DRAW_STAMPS=[['earth','🌍'],['moon','🌙'],['jupiter','🪐'],['saturn','💫'],['sun','☀️'],['star','⭐'],['heart','💗'],['rocket','🚀']];
 const HAND_COLORS=['#4a2c3a','#c24d74','#7a4a9a','#2b4a8a','#1a1a1a','#b8862f'];
-let drawColor=DRAW_COLORS[0],drawBrush=0.012,drawStrokes=[],drawLastId=0,drawTimer=null,drawSeen=new Set(),drawQueue=Promise.resolve(),drawPending=[],drawOverlapOnly=false,drawDrawing=false,drawLastPt=null,drawFlushAt=0,drawFails=0,drawClearSeen=0,drawGid=null,drawRedoStack=[],drawUndoBusy=false,drawEpoch=0,drawPointerId=null,drawStyle=null,drawFlushTimer=null,drawLastActivity=0,drawReady=false,drawBase=0,drawStartedAt=0,drawTool='pen',drawStamp='earth',drawCurrent=null,drawSynced=false,drawClearAt=0;
+let drawColor=DRAW_COLORS[0],drawBrush=0.012,drawStrokes=[],drawLastId=0,drawTimer=null,drawSeen=new Set(),drawQueue=Promise.resolve(),drawPending=[],drawOverlapOnly=false,drawDrawing=false,drawLastPt=null,drawFlushAt=0,drawFails=0,drawClearSeen=0,drawGid=null,drawRedoStack=[],drawUndoBusy=false,drawEpoch=0,drawPointerId=null,drawStyle=null,drawFlushTimer=null,drawLastActivity=0,drawReady=false,drawBase=0,drawStartedAt=0,drawTool='pen',drawStamp='earth',drawCurrent=null,drawSynced=false,drawClearAt=0,drawNeedsPaint=true,drawResync=false;
 function newGid(){return 'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
 let handColor=HAND_COLORS[0],handBrush=0.012,handStrokes=[],handCurrent=null,handPointerId=null,handLastActivity=0;
 function artTools(el,colors,getColor,setColor,getBrush,setBrush,extra){
@@ -3172,7 +3172,28 @@ function paintStroke(ctx,st,w,h,glow){
   ctx.beginPath();ctx.arc(p0[0]*w,p0[1]*h,lw/2,0,7);ctx.fill();ctx.restore();return;}
  strokePath(ctx,st.pts,w,h);ctx.restore();
 }
-function redrawDraw(){try{const cv=$('drawCanvas');if(!cv||$('drawPage').hidden)return;const{w,h,dpr}=fitCanvas(cv);if(!w)return;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const glow=drawStrokes.length<=160;for(const st of drawStrokes){try{paintStroke(ctx,st,w,h,glow);}catch(e){}}}catch(e){}}
+// v110 (Zain: close + open again = blank board, again): repaint must
+// SELF-HEAL. Old code painted only at open+rAF+120+360ms; if the board
+// had no size yet then (layout/keyboard/animation) or the canvas context
+// was lost while hidden, every later poll saw "nothing changed" and never
+// repainted — data present, board blank forever. Now a failed paint sets
+// drawNeedsPaint, poll/open/ResizeObserver retry until a paint succeeds,
+// and a lost context gets a FRESH canvas element (same id, rebound).
+function redrawDraw(){try{const cv=$('drawCanvas');if(!cv||$('drawPage').hidden)return false;
+ const ctx0=cv.getContext('2d');
+ if(ctx0&&ctx0.isContextLost&&ctx0.isContextLost()){
+  const fresh=document.createElement('canvas');fresh.id='drawCanvas';
+  cv.replaceWith(fresh);if(typeof bindDrawCanvas==='function')bindDrawCanvas(fresh);
+  drawNeedsPaint=true;return redrawDraw();}
+ const{w,h,dpr}=fitCanvas(cv);if(!w){drawNeedsPaint=true;return false;}
+ const ctx=cv.getContext('2d');if(!ctx){drawNeedsPaint=true;return false;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const glow=drawStrokes.length<=160;
+ for(const st of drawStrokes){try{paintStroke(ctx,st,w,h,glow);}catch(e){}}
+ drawNeedsPaint=false;return true;}catch(e){drawNeedsPaint=true;return false;}}
+function scheduleDrawPaint(){redrawDraw();requestAnimationFrame(()=>{redrawDraw();
+ setTimeout(redrawDraw,120);setTimeout(redrawDraw,360);
+ [700,1400,2400].forEach(ms=>setTimeout(()=>{if(drawNeedsPaint&&!$('drawPage').hidden)redrawDraw();},ms));});}
 function setDrawLive(ok){const dot=$('drawDot'),tx=$('drawLiveText');if(dot)dot.classList.toggle('off',!ok);if(tx)tx.textContent=ok?'live — you both see every stroke':'connection weak — trying again…';}
 // v101: sanitize a wire stroke on THIS phone too — one corrupt row must
 // never break the whole board on every reopen.
@@ -3210,15 +3231,22 @@ function chunkDrawPts(pts,size){const out=[];if(!pts||!pts.length)return out;
 // clear/undo done while closed arrive as rows and are applied by pollDraw.
 function openDraw(){$('chatMenu').hidden=true;const _pp=$('profilePanel');if(_pp)_pp.hidden=true;$('drawPage').hidden=false;
  drawDrawing=false;drawPointerId=null;drawCurrent=null;drawFails=0;
+ // v110: an EMPTY board on reopen full-resyncs from the server. If a bad
+ // clear-filter/clock race ever emptied the list, drawLastId+drawSeen had
+ // already advanced past the real strokes, so incremental polls returned
+ // nothing and every reopen stayed blank until a page reload. Resetting
+ // the cursor when empty reloads the post-clear board; a truly cleared
+ // board simply reloads empty. Only on open, never mid-drawing.
+ if(!drawStrokes.length&&drawSynced){drawLastId=0;drawSeen=new Set();drawClearSeen=0;drawClearAt=0;drawBase=0;drawReady=false;drawResync=true;}
  angiSafe(drawToolsRender);
  if(!drawSynced){const tx=$('drawLiveText');if(tx)tx.textContent='connecting…';}
  else setDrawLive(true);
- redrawDraw();requestAnimationFrame(()=>{redrawDraw();setTimeout(redrawDraw,120);setTimeout(redrawDraw,360);});
+ drawNeedsPaint=true;scheduleDrawPaint();
  clearInterval(drawTimer);drawTimer=setInterval(pollDraw,700);
  pollDraw();}
-function closeDraw(){try{flushDraw(true);}catch(e){}drawDrawing=false;drawPointerId=null;drawCurrent=null;toggleMorse(false);$('drawPage').hidden=true;clearInterval(drawTimer);drawTimer=null;clearTimeout(drawFlushTimer);
+function closeDraw(){try{flushDraw(true);}catch(e){}drawDrawing=false;drawPointerId=null;drawCurrent=null;drawPending=[];drawOverlapOnly=false;drawStyle=null;toggleMorse(false);$('drawPage').hidden=true;clearInterval(drawTimer);drawTimer=null;clearTimeout(drawFlushTimer);
  if(window.__angiUpdatePending){window.__angiUpdatePending=false;setTimeout(angiUpdateReload,60);}}
-function resetDrawState(){drawEpoch++;drawStrokes=[];drawSeen=new Set();drawLastId=0;drawClearSeen=0;drawBase=0;drawRedoStack=[];drawPending=[];drawCurrent=null;drawDrawing=false;drawPointerId=null;drawReady=false;drawSynced=false;drawClearAt=0;}
+function resetDrawState(){drawEpoch++;drawStrokes=[];drawSeen=new Set();drawLastId=0;drawClearSeen=0;drawBase=0;drawRedoStack=[];drawPending=[];drawCurrent=null;drawDrawing=false;drawPointerId=null;drawReady=false;drawSynced=false;drawClearAt=0;drawNeedsPaint=true;drawResync=false;}
 let drawPollBusy=false,drawPollQueued=false,drawSyncWaiters=[];
 function drawWaitSync(){if(!drawPollBusy&&!drawPollQueued)return Promise.resolve();
  return new Promise(r=>{drawSyncWaiters.push(r);setTimeout(r,4000);});}
@@ -3228,7 +3256,7 @@ async function pollDraw(){if($('drawPage').hidden)return;
  drawPollBusy=true;let again=false;
  try{const d=await chatFetch('GET',null,'draw=1&drawAfter='+drawLastId,8000);drawFails=0;drawReady=true;drawSynced=true;setDrawLive(true);
   const clearId=parseInt(d.clearId||'0')||0;let changed=false;
-  if(clearId>drawClearSeen){const firstSync=drawLastId===0&&!drawStrokes.length;
+  if(clearId>drawClearSeen){const firstSync=drawResync||(drawLastId===0&&!drawStrokes.length);
    drawClearSeen=clearId;if(d.clearAt)drawClearAt=d.clearAt;
    if(!firstSync){ // a clear happened: drop everything from before it,
     // including my unsent pre-clear stroke, keep only post-clear rows.
@@ -3236,8 +3264,14 @@ async function pollDraw(){if($('drawPage').hidden)return;
     if(drawDrawing&&drawBase<clearId){drawDrawing=false;drawPointerId=null;drawPending=[];drawCurrent=null;drawEpoch++;}
     drawRedoStack=[];changed=true;}}
   (Array.isArray(d.draw)?d.draw:[]).forEach(row=>{try{const rid=parseInt(row.id);if(!isFinite(rid))return;drawLastId=Math.max(drawLastId,rid);
-   if(rid<=drawClearSeen||drawSeen.has(String(row.id)))return;drawSeen.add(String(row.id));
-   let st;try{st=JSON.parse(row.stroke);}catch(e){return;}
+   if(rid<=drawClearSeen)return;
+   let st;try{st=JSON.parse(row.stroke);}catch(e){drawSeen.add(String(row.id));return;}
+   // v110 un-poison: "seen" must not skip a stroke that is NOT on the
+   // board (a clear-filter/clock race removed it after its POST marked it
+   // seen). Tombstones are idempotent, so apply them even if seen; a real
+   // stroke already present is skipped, a missing one is merged back.
+   const seenBefore=drawSeen.has(String(row.id));drawSeen.add(String(row.id));
+   if(seenBefore&&!st.clear&&!st.undo&&!st.undoId&&drawStrokes.some(x=>String(x._id)===String(row.id)||(st.gid&&x.gid===st.gid&&x._sender===row.sender)))return;
    if(st.clear){drawStrokes=drawStrokes.filter(x=>(x._id&&parseInt(x._id)>rid)||(x._at&&drawClearAt&&x._at>drawClearAt));drawRedoStack=[];changed=true;return;}
    if(st.undo){drawStrokes=drawStrokes.filter(x=>x.gid!==st.undo);changed=true;return;}
    if(st.undoId){drawStrokes=drawStrokes.filter(x=>String(x._id)!==String(st.undoId));changed=true;return;}
@@ -3248,13 +3282,22 @@ async function pollDraw(){if($('drawPage').hidden)return;
   }catch(e){}}); // one bad row never kills the sync
   if(clearId>drawLastId)drawLastId=clearId;
   if(!drawDrawing)drawBase=drawClearSeen;
-  if(changed)redrawDraw();
+  drawResync=false;
+  if(changed||drawNeedsPaint)redrawDraw();
   if((d.draw||[]).length>=1000)again=true;
  }catch(e){drawFails++;if(drawFails>=3)setDrawLive(false);}
  finally{drawPollBusy=false;
   const queued=drawPollQueued;drawPollQueued=false;
   if((again||queued)&&!$('drawPage').hidden){pollDraw().then(()=>{const w=drawSyncWaiters;drawSyncWaiters=[];w.forEach(r=>r());});}
   else{const w=drawSyncWaiters;drawSyncWaiters=[];w.forEach(r=>r());}}}
+// v110: an own stroke MUST carry its server id. Before, POST only marked
+// the id "seen" and never set _id, so the clear filter judged own strokes
+// by phone-clock _at vs server clearAt — a phone clock behind the server
+// deleted post-clear strokes, and "seen" stopped them ever coming back.
+function drawMarkPosted(st,id){if(!id)return;drawSeen.add(String(id));
+ const ex=drawStrokes.find(x=>x.gid===st.gid);
+ if(ex){if(!ex._id)ex._id=id;}
+ else{mergeDrawStroke(drawStrokes,{...st,pts:st.pts?st.pts.slice():[]},chatWho,id);redrawDraw();}}
 function postDrawStroke(st,epoch,startedAt){
  drawQueue=drawQueue.then(async()=>{if(epoch!==drawEpoch)return;
   await drawWaitSync();if(epoch!==drawEpoch)return;
@@ -3266,10 +3309,10 @@ function postDrawStroke(st,epoch,startedAt){
      // fresh stroke that only raced the clear news: repost in new epoch
      drawClearSeen=Math.max(drawClearSeen,parseInt(d.clearId||'0')||0);drawBase=drawClearSeen;
      const d2=await chatFetch('POST',{sender:chatWho,action:'draw',stroke:JSON.stringify(st),base:drawBase,ready:1},null,8000);
-     if(d2&&d2.id&&drawStrokes.some(x=>x.gid===st.gid))drawSeen.add(String(d2.id));}
+     if(d2&&d2.id)drawMarkPosted(st,d2.id);}
     else{drawStrokes=drawStrokes.filter(x=>x.gid!==st.gid);redrawDraw();}
     pollDraw();return;}
-   if(d&&d.id&&drawStrokes.some(x=>x.gid===st.gid))drawSeen.add(String(d.id));setDrawLive(true);return;
+   if(d&&d.id)drawMarkPosted(st,d.id);setDrawLive(true);return;
   }catch(e){await new Promise(r=>setTimeout(r,500*(i+1)));}}
   setDrawLive(false);toast('Drawing connection weak — a stroke may not reach.');});}
 function flushDraw(force){if(!drawPending.length||(drawPending.length<2&&drawOverlapOnly))return;
@@ -3335,7 +3378,7 @@ function bindArtInput(cv,down,move,up){
  }
  cv.addEventListener('gesturestart',e=>e.preventDefault());
 }
-(function(){const cv=$('drawCanvas');
+function bindDrawCanvas(cv){
  bindArtInput(cv,
   e=>{if(drawDrawing&&drawPointerId!==null&&e.pointerId!==undefined&&e.pointerId!==drawPointerId){if(Date.now()-drawLastActivity<1500)return;flushDraw(true);}
    drawLastActivity=Date.now();drawStartedAt=Date.now();drawBase=drawClearSeen;
@@ -3359,13 +3402,15 @@ function bindArtInput(cv,down,move,up){
    drawDrawing=false;drawPointerId=null;flushDraw(true);drawCurrent=null;redrawDraw();});
  // Board resize (zoom, URL bar, rotation, tools wrapping) must repaint from
  // normalized points, never leave a CSS-stretched bitmap behind.
- cv.addEventListener('contextlost',e=>{try{e.preventDefault();}catch(_){}});
+ cv.addEventListener('contextlost',e=>{try{e.preventDefault();}catch(_){}drawNeedsPaint=true;
+  setTimeout(()=>{if(!$('drawPage').hidden)redrawDraw();},60);});
  cv.addEventListener('contextrestored',()=>{if(!$('drawPage').hidden)redrawDraw();});
  if(window.ResizeObserver){let lastW=0,lastH=0,rt=null;
   new ResizeObserver(()=>{const r=cv.parentElement.getBoundingClientRect();
-   if(Math.abs(r.width-lastW)<2&&Math.abs(r.height-lastH)<2)return;lastW=r.width;lastH=r.height;
+   if(Math.abs(r.width-lastW)<2&&Math.abs(r.height-lastH)<2&&!drawNeedsPaint)return;lastW=r.width;lastH=r.height;
    clearTimeout(rt);rt=setTimeout(()=>{if(!$('drawPage').hidden)redrawDraw();},40);}).observe(cv.parentElement);}
-})();
+}
+bindDrawCanvas($('drawCanvas'));
 
 // --- handwriting ---
 function handPaper(ctx,w,h){const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#fffaf2');g.addColorStop(1,'#fdf1e3');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
