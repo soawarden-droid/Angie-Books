@@ -56,6 +56,14 @@ A stage is done only when the exact tap is proven at phone size.
   removed on close, Apple/Orange panel) 29/29, MapLibre style-spec
   validation clean, syntax clean. No headless browser in the build VM
   (Chrome policy-blocked), so phone screenshots are Zain's tap.
+- **v96 mutual-dot fix** — Apple heartbeats the newest encrypted dot every
+  20 seconds while Angi is open in front, even when the phone is perfectly
+  still (a still phone may send no new GPS tick, and the dot used to expire
+  after 5 minutes while Apple still showed). A failed send retries on the
+  next heartbeat instead of waiting out the throttle. The other phone's dot
+  is also polled in Solar/Galaxy view, not Earth view only. Privacy rules
+  unchanged: latest dot only, no history, Orange/background deletes it,
+  each phone must tap Apple and allow itself.
 - **Stage 4 (next)** — Real stars deep: spectra and HR diagram in simple
   words, star sizes compared honestly, exoplanets from the NASA Exoplanet
   Archive (real list, real distances), Mars close with NASA Mars Trek tiles

@@ -955,7 +955,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v95</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v96</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -1844,7 +1844,7 @@ function uniZoom(f){if(uniFocus){uniFocusZoom=Math.min(3.2,Math.max(0.55,uniFocu
 function openUniverse(){$('chatMenu').hidden=true;const pp=$('profilePanel');if(pp)pp.hidden=true;
  $('universePage').hidden=false;uniSimDays=0;uniSpeed=0;uniFocus=null;uniFocusT=0;uniInfoHide();uniDefaultInfo();uniBind();uniLastT=performance.now();
  cancelAnimationFrame(uniRAF);uniRAF=requestAnimationFrame(uniFrame);
- gpsPillSync();clearInterval(uniSyncTimer);uniLoadSync(true);uniSyncTimer=setInterval(()=>{if(!$('universePage').hidden)uniLoadSync();},2500);if(typeof gpsMaybeResume==='function'){gpsMaybeResume();gpsPoll();}}
+ gpsPillSync();clearInterval(uniSyncTimer);uniLoadSync(true);uniSyncTimer=setInterval(()=>{if(!$('universePage').hidden)uniLoadSync();},2500);if(typeof gpsMaybeResume==='function'){gpsEnsureTimers();gpsMaybeResume();gpsPoll();}}
 function uniFlySaturn(){const p=UNI_PLANETS.find(x=>x.name==='Saturn');if(p){uniMode='solar';uniFlyTo({kind:'planet',name:'Saturn',p:p});}}
 function closeUniverse(){if(typeof closeEarth==='function'&&!$('earthPage').hidden)closeEarth();$('universePage').hidden=true;if(typeof gpsPillSync==='function')gpsPillSync();cancelAnimationFrame(uniRAF);uniRAF=null;clearInterval(uniSyncTimer);uniSyncTimer=null;}
 function uniBind(){const cv=$('uniCanvas');if(!cv||cv.__uniBound)return;cv.__uniBound=true;
@@ -3480,7 +3480,7 @@ function moonInfo(){
 }
 
 // ---------- secret GPS dots (encrypted on the phone) ----------
-let gpsSharing=false,gpsWatchId=null,gpsMe=null,gpsOther=null,gpsLastPost=0,gpsKeyPromise=null,gpsDenied=false;
+let gpsSharing=false,gpsWatchId=null,gpsMe=null,gpsOther=null,gpsLastPost=0,gpsKeyPromise=null,gpsDenied=false,gpsTimer=null;
 let gpsWantFly=false,gpsWaiting=false,gpsRetried=false;
 function gpsWish(){try{return localStorage.getItem('angi-gps-share')==='1';}catch(e){return false;}}
 function gpsSetWish(on){try{on?localStorage.setItem('angi-gps-share','1'):localStorage.removeItem('angi-gps-share');}catch(e){}}
@@ -3555,13 +3555,25 @@ function gpsRefreshPanel(){
  const tb=$('gpsToolBtn');if(tb)tb.classList.toggle('on',gpsSharing);
  mlSyncOverlays();
 }
-async function gpsPost(){
+// v96 mutual dots: a still phone may send no new GPS tick for minutes, so
+// Apple must heartbeat its newest dot or the other phone loses it after 5
+// minutes. Same timer polls the other dot in Solar/Galaxy too, not Earth only.
+function gpsEnsureTimers(){
+ if(gpsTimer)return;
+ gpsTimer=setInterval(()=>{
+  if(document.hidden)return;
+  if(gpsSharing&&gpsMe)gpsPost();
+  const sirinOpen=(($('universePage')&&!$('universePage').hidden)||($('earthPage')&&!$('earthPage').hidden));
+  if(sirinOpen)gpsPoll();
+ },20000);
+}
+async function gpsPost(force){
  if(!gpsSharing||!gpsMe)return;
- if(Date.now()-gpsLastPost<7000)return;
+ if(!force&&Date.now()-gpsLastPost<7000)return;
  gpsLastPost=Date.now();
  try{const sealed=await gpsEncrypt({lat:gpsMe.lat,lon:gpsMe.lon,acc:gpsMe.acc,alt:gpsMe.alt,ts:Date.now()});
   await chatFetch('POST',{sender:chatWho,action:'gpsShare',iv:sealed.iv,ct:sealed.ct},null,8000);
- }catch(e){/* weak signal: next tick tries again, quietly */}
+ }catch(e){gpsLastPost=0;/* weak signal: heartbeat/next tick retries at once, quietly */}
 }
 async function gpsPoll(){
  if(!chatWho)return;
@@ -3598,9 +3610,9 @@ function gpsOnErr(err){
 function gpsStart(fromTap){
  if(!navigator.geolocation){gpsDenied=true;gpsRefreshPanel();
   if(!$('earthPage').hidden)earthInfoSet('<h3>🍊 Orange</h3>'+gpsPanelHtml());return;}
- gpsSetWish(true);gpsSharing=true;gpsDenied=false;gpsRetried=false;
+ gpsSetWish(true);gpsSharing=true;gpsDenied=false;gpsRetried=false;gpsEnsureTimers();
  if(fromTap)gpsWantFly=true;
- if(gpsMe){gpsWaiting=false;gpsRefreshPanel();
+ if(gpsMe){gpsWaiting=false;gpsPost(true);gpsRefreshPanel();
   if(gpsWantFly){gpsWantFly=false;gpsFlyToMe();gpsMeInfo();}
   return;}
  gpsWaiting=true;gpsRefreshPanel();
