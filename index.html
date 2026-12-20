@@ -881,6 +881,24 @@ body.chat-open{background:#180d14}
 .stampbtn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,170,200,.35);background:rgba(255,255,255,.08);font-size:20px;flex:0 0 auto;padding:0}
 .stampbtn.on{background:rgba(255,170,200,.32);border-color:#fff;box-shadow:0 0 0 3px rgba(255,170,200,.5)}
 @media (max-height:700px){#drawPage .artboard{width:min(100%,calc((100svh - 272px)*0.75))}}
+
+/* --- v105: Morse helper in Draw together (they wrote MEET IN / ZAIN
+   in dots and dashes by hand; now tap a letter, see its guide) --- */
+#morsePanel{position:absolute;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;max-height:52svh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:linear-gradient(165deg,rgba(58,29,48,.97),rgba(30,16,34,.97));border:1px solid rgba(255,170,200,.4);border-radius:22px;padding:12px 12px 14px;box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(10px)}
+#morsePanel[hidden]{display:none!important}
+#morsePanel .mhead{display:flex;align-items:center;gap:8px}
+#morsePanel .mhead b{font-size:16px;flex:1}
+#morsePanel .mhead b small{display:block;font-size:11.5px;font-weight:400;opacity:.75;margin-top:1px}
+#morseWord{min-height:30px;margin:10px 2px 2px;font-size:21px;font-weight:800;letter-spacing:.14em;color:#ffe3ee;word-break:break-all}
+#morseWord:empty::before{content:'tap letters…';font-size:14px;font-weight:400;letter-spacing:0;opacity:.55}
+#morseGuide{min-height:24px;margin:2px 2px 10px;font-size:16px;color:#8fe3c0;letter-spacing:.08em;word-break:break-all}
+#morseGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.morsekey{border:1px solid rgba(255,170,200,.3);background:rgba(255,255,255,.07);color:#ffeef5;border-radius:13px;padding:6px 0 5px;font-size:15px;font-weight:700;line-height:1.15}
+.morsekey small{display:block;font-size:10px;font-weight:400;color:#8fe3c0;letter-spacing:.12em}
+.morsekey:active{background:rgba(255,143,184,.4);transform:scale(.95)}
+#morsePanel .mrow{display:flex;gap:8px;margin-top:10px}
+#morsePanel .mrow .artbtn{flex:1}
+#morseDrawBtn{background:linear-gradient(135deg,#ff5f8f,#c24d74);color:#fff;border-color:transparent;font-weight:800}
 </style></head><body>
 
 <div id="yalda" role="dialog" aria-label="Happy Yalda, Angi">
@@ -1019,7 +1037,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v104</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v105</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -1029,6 +1047,11 @@ If a book touches you, share it with someone you love. Good words travel far. �
 
 <div id="drawPage" hidden><div class="arthead"><button class="artbtn" onclick="closeDraw()" aria-label="Close">✕</button><b>Draw together ✿<small><span class="livedot" id="drawDot"></span> <span id="drawLiveText">live — you both see every stroke</span></small></b><button class="artbtn wide" onclick="clearDraw()">Clear</button></div>
 <div class="artwrap"><div class="artboard" id="drawBoard"><canvas id="drawCanvas"></canvas></div></div>
+<div id="morsePanel" hidden><div class="mhead"><b>•− Morse helper ✿<small>tap letters — dot is a tap, dash is a short line</small></b><button class="artbtn" onclick="toggleMorse(false)" aria-label="Close Morse helper">✕</button></div>
+<div id="morseWord"></div><div id="morseGuide"></div>
+<div id="morseGrid"></div>
+<div class="mrow"><button class="artbtn wide" onclick="morseSpace()">␣ space</button><button class="artbtn wide" onclick="morseBack()">⌫</button><button class="artbtn wide" onclick="morseClearWord()">Clear word</button></div>
+<div class="mrow"><button class="artbtn wide" id="morseDrawBtn" onclick="morseDrawWord()">✿ Put it on the board</button></div></div>
 <div class="arttools" id="drawTools"></div></div>
 <div id="handPage" hidden><div class="arthead"><button class="artbtn" onclick="closeHand()" aria-label="Close">✕</button><b>Handwriting ✿<small>write with your finger, send as a note</small></b><button class="artbtn wide primary" id="handSendBtn" onclick="sendHand()">Send ✿</button></div>
 <div class="artwrap"><div class="artboard" id="handBoard"><canvas id="handCanvas"></canvas></div></div>
@@ -4203,13 +4226,71 @@ function drawToolsRender(){
  +DRAW_STAMPS.map(s=>'<button class="stampbtn'+(drawTool==='stamp'&&drawStamp===s[0]?' on':'')+'" data-stamp="'+s[0]+'" aria-label="'+s[0]+' stamp">'+s[1]+'</button>').join('')
  +'<span class="sep"></span>'
  +[0.006,0.012,0.024,0.04].map(w=>'<button class="brush'+(w===drawBrush?' on':'')+'" data-w="'+w+'" aria-label="brush size"><i style="width:'+Math.max(4,Math.min(20,w*700))+'px;height:'+Math.max(4,Math.min(20,w*700))+'px"></i></button>').join('')
- +'<span class="sep"></span><button class="artbtn wide" id="drawUndoBtn">↩ Undo</button><button class="artbtn wide" id="drawRedoBtn">↪ Redo</button><button class="artbtn wide" id="drawSaveBtn" aria-label="Save drawing">⬇</button></div>';
+ +'<span class="sep"></span><button class="artbtn wide" id="drawMorseBtn">•− Morse</button><button class="artbtn wide" id="drawUndoBtn">↩ Undo</button><button class="artbtn wide" id="drawRedoBtn">↪ Redo</button><button class="artbtn wide" id="drawSaveBtn" aria-label="Save drawing">⬇</button></div>';
  el.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{drawColor=b.dataset.c;drawTool='pen';drawToolsRender();});
  el.querySelectorAll('.stampbtn').forEach(b=>b.onclick=()=>{drawStamp=b.dataset.stamp;drawTool='stamp';drawToolsRender();toast('Tap the board to place it ✿');});
  el.querySelectorAll('.brush').forEach(b=>b.onclick=()=>{drawBrush=parseFloat(b.dataset.w);drawToolsRender();});
  const u=$('drawUndoBtn');if(u)u.onclick=drawUndo;
  const r=$('drawRedoBtn');if(r)r.onclick=drawRedo;
  const s=$('drawSaveBtn');if(s)s.onclick=saveDraw;
+ const mb=$('drawMorseBtn');if(mb)mb.onclick=()=>toggleMorse();
+}
+// ===== v105: Morse helper — tap letters, dots/dashes guide, then put
+// the word on the board as real synced strokes in the chosen colour =====
+const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.','0':'-----'};
+let morseWord='',morsePlace=0;
+function morsePretty(code){return code.replace(/\./g,'•').replace(/-/g,'−');}
+function morseGuideText(word){return [...word].map(ch=>ch===' '?'/':morsePretty(MORSE[ch]||'')).join('  ');}
+function morseRender(){
+ const w=$('morseWord'),g=$('morseGuide');if(!w||!g)return;
+ w.textContent=morseWord;g.textContent=morseGuideText(morseWord);
+}
+function morseBuildGrid(){
+ const grid=$('morseGrid');if(!grid||grid.children.length)return;
+ grid.innerHTML=Object.keys(MORSE).map(ch=>'<button class="morsekey" data-morse="'+ch+'">'+ch+'<small>'+morsePretty(MORSE[ch])+'</small></button>').join('');
+ grid.querySelectorAll('.morsekey').forEach(b=>b.onclick=()=>{
+  if(morseWord.replace(/ /g,'').length>=14){toast('That is a long word already ✿');return;}
+  morseWord+=b.dataset.morse;morseRender();});
+}
+function toggleMorse(force){
+ const p=$('morsePanel');if(!p)return;
+ const show=force!==undefined?force:p.hidden;
+ if(show)morseBuildGrid();
+ p.hidden=!show;if(show)morseRender();
+}
+function morseSpace(){if(morseWord&&!morseWord.endsWith(' ')){morseWord+=' ';morseRender();}}
+function morseBack(){morseWord=morseWord.slice(0,-1);morseRender();}
+function morseClearWord(){morseWord='';morseRender();}
+// Pure layout (harness-tested): symbols for a word, wrapped to board rows.
+// Returns [{dot:bool,x,y,len}] in normalized board coordinates.
+function morseLayout(word,startY){
+ const out=[];let x=0.08,y=startY;
+ const dotW=0.035,dashW=0.095,gap=0.028,letterGap=0.055,rowH=0.13;
+ for(const ch of word){
+  if(ch===' '){x+=0.07;continue;}
+  const code=MORSE[ch];if(!code)continue;
+  const letterW=[...code].reduce((a,s)=>a+(s==='-'?dashW:dotW)+gap,0)-gap;
+  if(x+letterW>0.94&&x>0.09){x=0.08;y+=rowH;}
+  if(y>0.93)y=0.10;
+  for(const s of code){
+   out.push({dot:s==='.',x,y,len:s==='-'?dashW:0});
+   x+=(s==='-'?dashW:dotW)+gap;}
+  x+=letterGap-gap;}
+ return out;
+}
+function morseDrawWord(){
+ const word=morseWord.trim();
+ if(!word){toast('Tap some letters first ✿');return;}
+ drawTool='pen';drawRedoStack=[];drawBase=drawClearSeen;
+ const startY=0.12+(morsePlace%4)*0.19;morsePlace++;
+ const brush=Math.max(drawBrush,0.014);
+ for(const sym of morseLayout(word,startY)){
+  const gid=newGid();
+  const pts=sym.dot?[[sym.x,sym.y]]:[[sym.x,sym.y],[sym.x+sym.len,sym.y]];
+  drawStrokes.push({c:drawColor,w:brush,pts,gid,_sender:chatWho,_at:Date.now()});
+  postDrawStroke({c:drawColor,w:brush,pts,gid},drawEpoch,Date.now());}
+ redrawDraw();toggleMorse(false);
+ toast('“'+word+'” is on the board •− ✿');
 }
 function fitCanvas(cv){const pe=cv.parentElement;const r={width:pe.offsetWidth||pe.getBoundingClientRect().width,height:pe.offsetHeight||pe.getBoundingClientRect().height};if(r.width<40||r.height<40)return{w:0,h:0,dpr:1};const dpr=Math.min(2,window.devicePixelRatio||1);const W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}return{w:r.width,h:r.height,dpr};}
 function strokePath(ctx,pts,w,h){if(!pts.length)return;ctx.beginPath();ctx.moveTo(pts[0][0]*w,pts[0][1]*h);if(pts.length===1)ctx.lineTo(pts[0][0]*w+0.01,pts[0][1]*h+0.01);else for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0]*w,pts[i][1]*h);ctx.stroke();}
@@ -4297,7 +4378,7 @@ function openDraw(){$('chatMenu').hidden=true;const _pp=$('profilePanel');if(_pp
  redrawDraw();requestAnimationFrame(()=>{redrawDraw();setTimeout(redrawDraw,120);setTimeout(redrawDraw,360);});
  clearInterval(drawTimer);drawTimer=setInterval(pollDraw,700);
  pollDraw();}
-function closeDraw(){try{flushDraw(true);}catch(e){}drawDrawing=false;drawPointerId=null;drawCurrent=null;$('drawPage').hidden=true;clearInterval(drawTimer);drawTimer=null;clearTimeout(drawFlushTimer);
+function closeDraw(){try{flushDraw(true);}catch(e){}drawDrawing=false;drawPointerId=null;drawCurrent=null;toggleMorse(false);$('drawPage').hidden=true;clearInterval(drawTimer);drawTimer=null;clearTimeout(drawFlushTimer);
  if(window.__angiUpdatePending){window.__angiUpdatePending=false;setTimeout(angiUpdateReload,60);}}
 function resetDrawState(){drawEpoch++;drawStrokes=[];drawSeen=new Set();drawLastId=0;drawClearSeen=0;drawBase=0;drawRedoStack=[];drawPending=[];drawCurrent=null;drawDrawing=false;drawPointerId=null;drawReady=false;drawSynced=false;drawClearAt=0;}
 let drawPollBusy=false,drawPollQueued=false,drawSyncWaiters=[];
