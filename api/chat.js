@@ -14,9 +14,10 @@ async function sql(url,query,params){
  if(!r.ok)throw new Error('db '+r.status);
  return r.json();
 }
-let drawReady=false,capsuleReady=false;
+let drawReady=false,capsuleReady=false,journalReady=false;
 async function ensureCapsule(url){if(capsuleReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_capsule(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,text TEXT NOT NULL,open_at TIMESTAMPTZ NOT NULL,opened BOOLEAN DEFAULT false,created_at TIMESTAMPTZ DEFAULT now())',[]);capsuleReady=true;}
 async function ensureDraw(url){if(drawReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_draw(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,stroke TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);drawReady=true;}
+async function ensureJournal(url){if(journalReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_journal(id BIGSERIAL PRIMARY KEY,kind TEXT NOT NULL,sender TEXT NOT NULL,title TEXT DEFAULT \'\',text TEXT NOT NULL,mood TEXT DEFAULT \'\',created_at TIMESTAMPTZ DEFAULT now())',[]);journalReady=true;}
 function stripHeavy(row){try{const p=JSON.parse(row.body);if((p.t==='photo'||p.t==='voice')&&p.d){delete p.d;return{...row,body:JSON.stringify(p)};}}catch(e){}return row;}
 module.exports=async(req,res)=>{
  try{
@@ -29,6 +30,10 @@ module.exports=async(req,res)=>{
     const od=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id=$1',[oid]);
     if(!od.rows.length)return res.status(404).json({error:'gone'});
     return res.json({message:od.rows[0]});}
+   if(req.query&&req.query.journal){await ensureJournal(url);
+    const jd=await sql(url,"SELECT id,kind,sender,title,text,mood,created_at FROM angi_journal WHERE kind='dream' ORDER BY id DESC LIMIT 200",[]);
+    const jg=await sql(url,"SELECT id,kind,sender,title,text,mood,created_at FROM angi_journal WHERE kind='grat' ORDER BY id ASC LIMIT 500",[]);
+    return res.json({dreams:jd.rows,grat:jg.rows});}
    if(req.query&&req.query.draw){await ensureDraw(url);
     const da=parseInt(req.query.drawAfter||'0',10)||0;
     const clr=await sql(url,'SELECT COALESCE(MAX(id),0) AS id FROM angi_draw WHERE stroke=$1',['{"clear":true}']);
@@ -160,6 +165,23 @@ module.exports=async(req,res)=>{
     const bio=String(req.body.bio||'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,80);
     await sql(url,'INSERT INTO angi_chat_state(sender,status) VALUES($1,$2) ON CONFLICT(sender) DO UPDATE SET status=$2',['__bio__'+sender,bio]);
     return res.json({ok:true,bio});
+   }
+   if(action==='journalAdd'){
+    const kind=req.body.kind==='grat'?'grat':req.body.kind==='dream'?'dream':null;
+    const text=String(req.body.text||'').trim().slice(0,kind==='grat'?280:1000);
+    const title=String(req.body.title||'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,80);
+    const mood=['☀️','💗','🌧️','😱','🌀'].includes(req.body.mood)?req.body.mood:'';
+    if(!kind||!text)return res.status(400).json({error:'bad entry'});
+    await ensureJournal(url);
+    const d=await sql(url,'INSERT INTO angi_journal(kind,sender,title,text,mood) VALUES($1,$2,$3,$4,$5) RETURNING id,kind,sender,title,text,mood,created_at',[kind,sender,kind==='dream'?title:'',text,kind==='dream'?mood:'']);
+    return res.json({ok:true,entry:d.rows[0]});
+   }
+   if(action==='journalDelete'){
+    const mid=parseInt(req.body.id,10);
+    await ensureJournal(url);
+    const d=await sql(url,'DELETE FROM angi_journal WHERE id=$1 AND sender=$2 RETURNING id',[mid,sender]);
+    if(!d.rows.length)return res.status(403).json({error:'not yours'});
+    return res.json({ok:true});
    }
    if(action==='capsule'){
     const text=String(req.body.text||'').trim().slice(0,500);

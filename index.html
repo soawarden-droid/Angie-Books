@@ -598,6 +598,61 @@ body.chat-open{background:#180d14}
 #chatMsgs .msg audio{display:block;width:230px;max-width:100%}
 .voicefail{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.08);border:1px dashed rgba(255,190,215,.5);border-radius:14px;padding:10px 12px;font-size:13.5px}
 .voicefail button{border:0;border-radius:999px;padding:7px 12px;background:rgba(255,140,185,.35);color:#fff;font-weight:700;cursor:pointer}
+
+/* --- v82: Dream Journal + Gratitude Jar (real glass jar) --- */
+#dreamPage{position:fixed;inset:0;top:var(--vvt,0px);bottom:auto;height:100vh;height:100svh;height:var(--vvh,100svh);z-index:1600;background:radial-gradient(130% 80% at 50% -10%,#3d2040,#1d0f1e 55%,#120812);color:#ffeef5;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));overscroll-behavior:none}
+#dreamPage[hidden]{display:none!important}
+#dreamPage:not([hidden]){animation:chatIn .3s cubic-bezier(.22,1,.36,1)}
+.jtabs{display:flex;gap:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,170,200,.26);border-radius:999px;padding:4px;margin:0 auto 10px;width:min(100%,420px);flex:0 0 auto}
+.jtabs button{flex:1;border:0;background:transparent;color:#e5b9cb;border-radius:999px;padding:10px 6px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .25s ease}
+.jtabs button.on{background:linear-gradient(135deg,#e06a9a,#8a5cf6);color:#fff;box-shadow:0 6px 18px rgba(154,92,246,.45)}
+.jtabs button:active{transform:scale(.96)}
+#dreamScroll{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;width:min(100%,560px);margin:0 auto;padding:2px 2px 24px}
+.jcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,170,200,.26);border-radius:22px;padding:14px;margin:0 0 12px;box-shadow:0 12px 30px rgba(0,0,0,.32)}
+.jcard input[type=text],.jcard textarea{width:100%;box-sizing:border-box;background:rgba(0,0,0,.26);border:1px solid rgba(255,170,200,.30);border-radius:16px;color:#ffeef5;padding:11px 14px;font-size:15px;font-family:inherit;resize:none;margin:0 0 8px}
+.jcard input[type=text]{border-radius:999px}
+.jcard textarea:focus,.jcard input:focus{outline:none;border-color:rgba(255,190,215,.75);box-shadow:0 0 0 3px rgba(224,106,154,.22)}
+.jmoods{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
+.jmoods button{border:1px solid rgba(255,170,200,.32);background:rgba(255,255,255,.08);color:#ffeef5;border-radius:999px;padding:7px 12px;font-size:13px;font-family:inherit;cursor:pointer}
+.jmoods button.on{background:linear-gradient(135deg,#e06a9a,#9a4a8a);border-color:transparent;color:#fff;font-weight:700}
+.jbig{width:100%;border:0;border-radius:999px;padding:13px;background:linear-gradient(135deg,#e06a9a,#8a5cf6);color:#fff;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 8px 22px rgba(154,92,246,.42)}
+.jbig:active{transform:scale(.97)}.jbig:disabled{opacity:.55}
+.jentry{position:relative;background:linear-gradient(160deg,rgba(74,40,78,.88),rgba(38,20,44,.92));border:1px solid rgba(255,190,215,.34);border-radius:22px;padding:14px 16px;margin:0 0 10px;box-shadow:0 12px 30px rgba(0,0,0,.34);animation:panelIn .3s cubic-bezier(.22,1,.36,1)}
+.jentry .jmoon{font-size:22px;float:left;margin:0 10px 4px 0}
+.jentry b{font-size:15.5px;display:block;overflow-wrap:anywhere}
+.jentry small{color:#e5b9cb;font-size:12px}
+.jentry p{margin:7px 0 0;font-size:15px;line-height:1.62;overflow-wrap:anywhere;white-space:pre-wrap;clear:both}
+.jdel{position:absolute;top:10px;right:10px;border:0;background:rgba(255,255,255,.10);color:#ffd7e8;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:13px}
+.jempty{text-align:center;color:#e5b9cb;padding:26px 16px;line-height:1.7;font-size:14.5px}
+.jempty .big{font-size:38px}
+/* the real jar */
+.jarstage{text-align:center;padding:6px 0 2px}
+.jarwrap{position:relative;width:228px;height:318px;margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.jarwrap.shake{animation:jarShake .55s ease}
+@keyframes jarShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-2.4deg)}45%{transform:rotate(2.2deg)}70%{transform:rotate(-1.4deg)}88%{transform:rotate(.8deg)}}
+.jarlid{position:absolute;top:0;left:50%;transform:translateX(-50%);width:128px;height:30px;border-radius:12px 12px 8px 8px;background:linear-gradient(180deg,#c98d5a,#9c683c 60%,#7d522e);box-shadow:inset 0 3px 5px rgba(255,235,200,.55),inset 0 -6px 9px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.35);z-index:5}
+.jarlid::after{content:"";position:absolute;left:10px;right:10px;top:7px;height:3px;border-radius:99px;background:rgba(90,55,25,.45);box-shadow:0 7px 0 rgba(90,55,25,.35)}
+.jarneck{position:absolute;top:27px;left:50%;transform:translateX(-50%);width:118px;height:26px;background:linear-gradient(90deg,rgba(210,235,255,.20),rgba(255,255,255,.38) 32%,rgba(190,220,245,.14) 62%,rgba(255,255,255,.30));border:2px solid rgba(220,240,255,.55);border-bottom:0;border-radius:6px 6px 0 0;z-index:4}
+.jarbody{position:absolute;top:48px;left:50%;transform:translateX(-50%);width:212px;height:252px;border-radius:34px 34px 46px 46px/26px 26px 54px 54px;background:linear-gradient(100deg,rgba(200,230,255,.16),rgba(255,255,255,.05) 34%,rgba(170,210,240,.10) 68%,rgba(255,255,255,.16));border:2.5px solid rgba(220,240,255,.62);box-shadow:inset 0 0 34px rgba(190,225,255,.18),inset -18px 0 30px rgba(140,190,230,.14),0 22px 38px rgba(0,0,0,.45);overflow:hidden;z-index:2}
+.jarnotes{position:absolute;inset:0;z-index:1}
+.jarnote{position:absolute;width:66px;height:38px;border-radius:7px 9px 8px 10px;box-shadow:0 3px 7px rgba(0,0,0,.30),inset 0 0 0 1px rgba(120,70,90,.18);display:flex;align-items:center;justify-content:center;font-size:15px}
+.jarnote::after{content:"";position:absolute;left:7px;right:7px;top:50%;height:2px;border-radius:99px;background:rgba(120,70,90,.30);box-shadow:0 -7px 0 rgba(120,70,90,.18),0 7px 0 rgba(120,70,90,.18)}
+.jarnote.drop{animation:noteDrop .85s cubic-bezier(.3,1.25,.45,1)}
+@keyframes noteDrop{0%{transform:translateY(-230px) rotate(-16deg);opacity:0}35%{opacity:1}72%{transform:translateY(7px) rotate(var(--jr,0deg))}100%{transform:translateY(0) rotate(var(--jr,0deg))}}
+.jarglass{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 18%,rgba(255,255,255,.20) 30%,rgba(255,255,255,.04) 42%,transparent 58%),linear-gradient(260deg,transparent 72%,rgba(255,255,255,.13) 88%,transparent 96%)}
+.jarshine{position:absolute;top:22px;left:20px;width:26px;height:150px;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.05));filter:blur(3px);z-index:3;pointer-events:none}
+.jarspark{position:absolute;z-index:4;pointer-events:none;color:#ffe9a8;text-shadow:0 0 9px #ffd76a;animation:starTwinkle 2.8s ease-in-out infinite alternate;font-size:14px}
+.jarshadow{width:196px;height:22px;margin:-4px auto 0;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 70%)}
+.jarcount{font-size:16px;font-weight:800;margin-top:8px}
+.jarsub{color:#e5b9cb;font-size:13px;margin:3px 0 12px;line-height:1.55}
+.jpick{background:linear-gradient(160deg,#fff7e8,#ffe9f0);color:#5a3049;border-radius:18px;padding:15px 17px;margin:0 0 12px;box-shadow:0 14px 32px rgba(0,0,0,.38);animation:capReveal .6s cubic-bezier(.22,1.4,.36,1);text-align:left}
+.jpick small{color:#a06a85}.jpick p{margin:6px 0 0;font-size:16px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+.jnote-row{display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,170,200,.24);border-radius:18px;padding:11px 13px;margin:0 0 8px;animation:panelIn .3s ease}
+.jnote-row .dot{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 3px 7px rgba(0,0,0,.28)}
+.jnote-row p{margin:0;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap;flex:1;min-width:0}
+.jnote-row small{color:#e5b9cb;font-size:11.5px;display:block;margin-top:3px}
+.jnote-row .jdel{position:static;flex:0 0 auto}
+@media (prefers-reduced-motion:reduce){#dreamPage,.jentry,.jnote-row,.jpick{animation:none}.jarwrap.shake,.jarnote.drop{animation:none}.jarspark{animation:none}}
 </style></head><body>
 <div id="aiWrap" hidden><div id="aiBackdrop" onclick="closeAI()"></div><aside id="aiSide" aria-label="Angi AI">
 <div class="aihead"><div class="aispark">✨</div><div><b>Angi AI</b><small id="aiSub">free model · auto</small></div><div class="sp"></div><button onclick="clearAI()" aria-label="Clear AI chat" title="Clear">🗑</button><button onclick="closeAI()" aria-label="Close AI">✕</button></div>
@@ -663,6 +718,8 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <button class="feel" onclick="sendHug()">🤗 Send hug</button>
 <button class="feel" onclick="openProfile()">🌸 Profile &amp; bio</button>
 <button class="feel" onclick="toggleCapsule()">🕰️ Time capsule</button>
+<button class="feel" onclick="openJournal('dream')">🌙 Dream journal</button>
+<button class="feel" onclick="openJournal('jar')">🫙 Gratitude jar</button>
 <button class="feel" onclick="toggleSummary()">✨ Today summary</button>
 <button class="feel" onclick="toggleFont()">Aa Font</button>
 <button class="feel" onclick="toggleLowData()">📉 Low data: <span id="lowDataLabel">off</span></button>
@@ -721,7 +778,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v81</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v82</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -735,6 +792,33 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="handPage" hidden><div class="arthead"><button class="artbtn" onclick="closeHand()" aria-label="Close">✕</button><b>Handwriting ✿<small>write with your finger, send as a note</small></b><button class="artbtn wide primary" id="handSendBtn" onclick="sendHand()">Send ✿</button></div>
 <div class="artwrap"><div class="artboard" id="handBoard"><canvas id="handCanvas"></canvas></div></div>
 <div class="arttools" id="handTools"></div></div>
+
+<div id="dreamPage" hidden><div class="arthead"><button class="artbtn" onclick="closeJournal()" aria-label="Close">✕</button><b id="dreamTitle">Dream journal 🌙<small id="dreamSub">your dreams, kept together ✿</small></b></div>
+<div class="jtabs"><button id="jtabDream" class="on" onclick="journalTab('dream')">🌙 Dreams</button><button id="jtabJar" onclick="journalTab('jar')">🫙 Thankful jar</button></div>
+<div id="dreamScroll">
+<div id="dreamPane">
+<div class="jcard"><input type="text" id="dreamName" maxlength="80" placeholder="Dream name… (optional)" autocomplete="off">
+<textarea id="dreamText" rows="4" maxlength="1000" placeholder="Last night I dreamed…"></textarea>
+<div class="jmoods" id="dreamMoods"></div>
+<button class="jbig" id="dreamSave" onclick="saveDream()">🌙 Keep this dream</button></div>
+<div id="dreamList"></div>
+</div>
+<div id="jarPane" hidden>
+<div class="jarstage">
+<div class="jarwrap" id="jarWrap" onclick="pickJarNote()" title="Tap the jar">
+<div class="jarlid"></div><div class="jarneck"></div>
+<div class="jarbody"><div class="jarnotes" id="jarNotes"></div><div class="jarglass"></div><div class="jarshine"></div></div>
+<span class="jarspark" style="top:64px;left:6px">✦</span><span class="jarspark" style="top:120px;right:2px;animation-delay:.9s">✦</span><span class="jarspark" style="top:210px;left:-4px;animation-delay:1.7s">✿</span>
+</div><div class="jarshadow"></div>
+<div class="jarcount" id="jarCount">Your thankful jar ✿</div>
+<div class="jarsub" id="jarSub">Tap the jar to take one note out.</div>
+</div>
+<div id="jarPick"></div>
+<div class="jcard"><textarea id="jarText" rows="2" maxlength="280" placeholder="Today I am thankful for…"></textarea>
+<button class="jbig" id="jarSave" onclick="saveJarNote()">🫙 Put it in the jar</button></div>
+<div id="jarList"></div>
+</div>
+</div></div>
 <div id="photoViewer" onclick="if(event.target===this)closeViewer()"><img id="pvImg" alt=""><div class="pvbar"><button class="primary" onclick="saveViewer()">⬇ Save to gallery</button><button onclick="shareViewer()">Share</button><button onclick="closeViewer()">Close</button></div></div>
 <div class="installbar" id="installBar"><img src="/assets/icon-192.png" alt=""><div><b>Install Angi</b><span id="installText">Add Angi to your home screen, like a real app.</span></div><button class="act" id="installBtn">Install</button><button class="x" onclick="dismissInstall()">✕</button></div>
 
@@ -871,7 +955,7 @@ const _show=show;show=function(it){_show(it);markRead(it);const w=(it.body||[]).
 function toggleDoor(which){const rows=$(which==='lib'?'libRows':'verseRows');const arrow=$(which==='lib'?'libArrow':'verseArrow');const open=rows.hidden;rows.hidden=!open;if(which==='lib'){$('libHead').hidden=!open;if(open){if(!library.length)loadArchive(false);angiSafe(render);}}arrow.textContent=open?'‹':'›';if(open){history.pushState({door:which},'','#'+which);rows.scrollIntoView({behavior:'smooth',block:'start'});}}
 function closeDoors(){$('libRows').hidden=true;$('libHead').hidden=true;$('verseRows').hidden=true;$('libArrow').textContent='›';$('verseArrow').textContent='›';}
 
-window.addEventListener('popstate',()=>{if(typeof aiIsOpen==='function'&&aiIsOpen()){closeAI();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('drawPage').hidden){closeDraw();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('handPage').hidden){closeHand();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(document.body.classList.contains('chat-open'))closeChatPage();else if($('reader').style.display==='block')hideReader();else closeDoors();});
+window.addEventListener('popstate',()=>{if(typeof aiIsOpen==='function'&&aiIsOpen()){closeAI();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('drawPage').hidden){closeDraw();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('dreamPage').hidden){closeJournal();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('handPage').hidden){closeHand();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(document.body.classList.contains('chat-open'))closeChatPage();else if($('reader').style.display==='block')hideReader();else closeDoors();});
 async function refreshAll(){const b=$('refreshBtn');if(b.disabled)return;b.disabled=true;b.textContent='↻ …';try{showVerse(true);loadWeather();await load(true);renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
 async function showVerse(force){const el=document.getElementById('dailyVerse');try{const d=await(await fetch('data/verses.json'+(force?'?t='+Date.now():''))).json();const v=d.items[0];el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean"><b>Deep meaning, in simple words</b><br>${v.meaning}</div>`;renderVerses(d.items);}catch(_){}}
 function renderVerses(items){const box=document.getElementById('verseRows');if(!box)return;box.innerHTML=items.map(v=>`<div class="vrow"><div class="vdate">${v.date}</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean">${v.meaning}</div></div>`).join('');}
@@ -902,6 +986,7 @@ function resetChatUI(){
  const ab=$('askBox');if(ab)ab.hidden=true;if(askResolve){const r=askResolve;askResolve=null;r(false);}
  const dp=$('drawPage');if(dp&&!dp.hidden)closeDraw();
  const hp=$('handPage');if(hp&&!hp.hidden)closeHand();
+ const jp=$('dreamPage');if(jp&&!jp.hidden)closeJournal();
  selectMode=false;selected.clear();
  document.querySelectorAll('#chatMsgs .msg.selected').forEach(el=>el.classList.remove('selected'));
  replyTo=null;editId=null;const sb=$('sendBtn');if(sb)sb.textContent='Send';
@@ -914,7 +999,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v81';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v82';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -1053,7 +1138,7 @@ function refreshMsg(m){m=normalizeMsg(m);msgStore[m.id]=m;const el=msgEls[m.id];
 // and only when chat/draw/hand are closed; otherwise reload on chat close.
 function angiReloadAllowed(){try{const last=parseInt(sessionStorage.getItem('angi-update-reload')||'0');if(Date.now()-last<60000)return false;sessionStorage.setItem('angi-update-reload',String(Date.now()));return true;}catch(e){return true;}}
 function angiUpdateReload(){if(angiReloadAllowed())location.reload();}
-if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;if(!$('chatMain').hidden||!$('drawPage').hidden||!$('handPage').hidden){window.__angiUpdatePending=true;return;}reloaded=true;angiUpdateReload();});}
+if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;if(!$('chatMain').hidden||!$('drawPage').hidden||!$('handPage').hidden||!$('dreamPage').hidden){window.__angiUpdatePending=true;return;}reloaded=true;angiUpdateReload();});}
 // v69: fit chat to the VISUAL viewport (Android URL bar / keyboard / nav bar)
 function angiFitViewport(){try{const vv=window.visualViewport;const h=vv?vv.height:window.innerHeight;const t=vv?(vv.offsetTop||0):0;if(h>0){document.documentElement.style.setProperty('--vvh',Math.round(h)+'px');document.documentElement.style.setProperty('--vvt',Math.round(t)+'px');}}catch(e){}}
 angiFitViewport();
@@ -1272,6 +1357,94 @@ function updateCapsuleCountdowns(){let due=false;
   if(new Date(el.dataset.open).getTime()<=Date.now())due=true;});
  if(due&&!$('chatMain').hidden)pollChat();}
 setInterval(()=>angiSafe(updateCapsuleCountdowns),30000);
+
+// --- v82: Dream Journal + Gratitude Jar (shared, both can add) ---
+let journalData={dream:[],grat:[]},journalTabName='dream',journalTimer=null,journalBusy=false,dreamMood='',jarLastAdded=null;
+const DREAM_MOODS=[['','✿ just a dream'],['☀️','☀️ happy'],['💗','💗 love'],['🌧️','🌧️ sad'],['😱','😱 scary'],['🌀','🌀 strange']];
+const NOTE_COLORS=['#ffd7e8','#fff3c9','#d9f2e2','#d7e9ff','#e9dcff','#ffe3d3','#ffd9d9','#e2f5f0'];
+function noteColor(id){return NOTE_COLORS[Math.abs(parseInt(id)||0)%NOTE_COLORS.length];}
+function jDate(ts){const d=new Date(ts);return msgDayLabel(ts)+' · '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
+function openJournal(tab){$('chatMenu').hidden=true;const pp=$('profilePanel');if(pp)pp.hidden=true;
+ $('dreamPage').hidden=false;journalTab(tab||'dream');loadJournal();
+ clearInterval(journalTimer);journalTimer=setInterval(()=>{if(!$('dreamPage').hidden)loadJournal(true);},9000);}
+function closeJournal(){$('dreamPage').hidden=true;clearInterval(journalTimer);journalTimer=null;}
+function journalTab(tab){journalTabName=tab;
+ $('jtabDream').classList.toggle('on',tab==='dream');$('jtabJar').classList.toggle('on',tab==='jar');
+ $('dreamPane').hidden=tab!=='dream';$('jarPane').hidden=tab!=='jar';
+ $('dreamTitle').firstChild.textContent=tab==='dream'?'Dream journal 🌙':'Thankful jar 🫙';
+ $('dreamSub').textContent=tab==='dream'?'your dreams, kept together ✿':'small thankful notes, one real jar ✿';
+ const sc=$('dreamScroll');if(sc)sc.scrollTop=0;renderJournal();}
+async function loadJournal(quiet){if(journalBusy)return;journalBusy=true;
+ try{const d=await chatFetch('GET',null,'journal=1',15000);
+  journalData={dream:d.dreams||[],grat:d.grat||[]};renderJournal();}
+ catch(e){if(!quiet)toast('Journal did not load. Check internet.','Retry',()=>loadJournal());}
+ finally{journalBusy=false;}}
+function renderJournal(){renderDreams();renderJar();}
+function renderDreams(){const box=$('dreamList');if(!box)return;
+ const mg=$('dreamMoods');
+ if(mg&&!mg.children.length)mg.innerHTML=DREAM_MOODS.map(m=>'<button data-mood="'+m[0]+'" class="'+(m[0]===dreamMood?'on':'')+'" onclick="pickDreamMood(this)">'+m[1]+'</button>').join('');
+ const list=journalData.dream||[];
+ if(!list.length){box.innerHTML='<div class="jempty"><div class="big">🌙</div>No dreams yet.<br>Write the first one — even a small piece of it ✿</div>';return;}
+ box.innerHTML=list.map(e=>'<div class="jentry"><span class="jmoon">'+(e.mood||'🌙')+'</span>'
+  +(e.sender===chatWho?'<button class="jdel" aria-label="Delete dream" onclick="deleteJournal('+e.id+')">🗑</button>':'')
+  +'<b dir="auto">'+esc(e.title||'A dream')+'</b><small>'+esc(e.sender)+' · '+jDate(e.created_at)+'</small>'
+  +'<p dir="auto">'+esc(e.text)+'</p></div>').join('');}
+function pickDreamMood(btn){dreamMood=btn.dataset.mood||'';
+ document.querySelectorAll('#dreamMoods button').forEach(b=>b.classList.toggle('on',b===btn));}
+async function saveDream(){const ta=$('dreamText'),ti=$('dreamName');
+ const text=(ta?ta.value:'').trim();if(!text){toast('Write the dream first 🌙');return;}
+ const btn=$('dreamSave');btn.disabled=true;
+ try{const d=await chatFetch('POST',{sender:chatWho,action:'journalAdd',kind:'dream',title:(ti?ti.value:'').trim().slice(0,80),text:text.slice(0,1000),mood:dreamMood});
+  if(ta)ta.value='';if(ti)ti.value='';dreamMood='';
+  document.querySelectorAll('#dreamMoods button').forEach(b=>b.classList.toggle('on',!b.dataset.mood));
+  if(d.entry)journalData.dream.unshift(d.entry);renderDreams();
+  toast('🌙 Dream kept, for both of you ✿');}
+ catch(e){toast('Dream did not save. Check internet.','Retry',saveDream);}
+ finally{btn.disabled=false;}}
+function jarNoteStyle(e,i,total){
+ // deterministic pile: notes stack in layers from the jar floor up
+ const seed=(parseInt(e.id)||i+1)*2654435761%1000/1000;
+ const layer=Math.floor(i/3),col=i%3;
+ const left=8+col*62+(seed*14-7),bottom=8+layer*21+(seed*6);
+ const rot=Math.round(seed*36-18);
+ return 'left:'+left+'px;bottom:'+Math.min(bottom,196)+'px;transform:rotate('+rot+'deg);--jr:'+rot+'deg;background:linear-gradient(160deg,'+noteColor(e.id)+',#fff8ee);z-index:'+(i+1);}
+function renderJar(){const list=journalData.grat||[];const n=list.length;
+ const notes=$('jarNotes'),count=$('jarCount'),sub=$('jarSub'),box=$('jarList');
+ if(notes){const shown=list.slice(-42);
+  notes.innerHTML=shown.map((e,i)=>'<div class="jarnote'+(String(e.id)===String(jarLastAdded)?' drop':'')+'" style="'+jarNoteStyle(e,i,shown.length)+'">'+(i%5===4?'✿':'')+'</div>').join('');}
+ if(count)count.textContent=n===0?'Your thankful jar ✿':n+(n===1?' thankful note ✿':' thankful notes ✿');
+ if(sub)sub.textContent=n===0?'The jar is waiting for the first thankful note.':
+  n<6?'The jar is beginning to fill. Tap it to take one note out.':
+  n<18?'Look — your jar is filling with good days. Tap it ✿':
+  'So full of thankful days. Tap the jar to take one note out ✿';
+ if(box){if(!n){box.innerHTML='<div class="jempty"><div class="big">🫙</div>No notes yet.<br>One small thankful thing is enough ✿</div>';}
+  else box.innerHTML=[...list].reverse().map(e=>'<div class="jnote-row"><span class="dot" style="background:'+noteColor(e.id)+'">✿</span><p dir="auto">'+esc(e.text)+'<small>'+esc(e.sender)+' · '+jDate(e.created_at)+'</small></p>'
+   +(e.sender===chatWho?'<button class="jdel" aria-label="Delete note" onclick="deleteJournal('+e.id+')">🗑</button>':'')+'</div>').join('');}}
+async function saveJarNote(){const ta=$('jarText');const text=(ta?ta.value:'').trim();
+ if(!text){toast('Write one thankful thing first 🫙');return;}
+ const btn=$('jarSave');btn.disabled=true;
+ try{const d=await chatFetch('POST',{sender:chatWho,action:'journalAdd',kind:'grat',text:text.slice(0,280)});
+  if(ta)ta.value='';
+  if(d.entry){journalData.grat.push(d.entry);jarLastAdded=d.entry.id;}
+  renderJar();toast('🫙 In the jar it goes ✿');
+  setTimeout(()=>{jarLastAdded=null;},1200);}
+ catch(e){toast('Note did not save. Check internet.','Retry',saveJarNote);}
+ finally{btn.disabled=false;}}
+function pickJarNote(){const list=journalData.grat||[];const wrap=$('jarWrap');
+ if(wrap){wrap.classList.remove('shake');void wrap.offsetWidth;wrap.classList.add('shake');}
+ const box=$('jarPick');if(!box)return;
+ if(!list.length){box.innerHTML='';toast('The jar is empty — put the first note in 🫙');return;}
+ const e=list[Math.floor(Math.random()*list.length)];
+ box.innerHTML='<div class="jpick"><small>✿ a note from the jar · '+esc(e.sender)+' · '+jDate(e.created_at)+'</small><p dir="auto">'+esc(e.text)+'</p></div>';
+ box.scrollIntoView({behavior:'smooth',block:'nearest'});}
+async function deleteJournal(id){const isDream=journalData.dream.some(e=>String(e.id)===String(id));
+ if(!(await askBox(isDream?'Delete this dream for both of you?':'Take this note out of the jar for both of you?')))return;
+ try{await chatFetch('POST',{sender:chatWho,action:'journalDelete',id});
+  journalData.dream=journalData.dream.filter(e=>String(e.id)!==String(id));
+  journalData.grat=journalData.grat.filter(e=>String(e.id)!==String(id));
+  const pk=$('jarPick');if(pk)pk.innerHTML='';renderJournal();toast('Removed ✿');}
+ catch(e){toast('Did not delete. Check internet.');}}
+
 
 
 // --- v72: hug + heart rain, fonts, today summary (on-phone only),
