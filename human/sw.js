@@ -1,0 +1,1 @@
+const C='ahu-v1';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','css/angi-human.css?v=1','js/data.js?v=1','js/app.js?v=1','manifest.webmanifest']))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));
