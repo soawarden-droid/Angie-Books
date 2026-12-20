@@ -828,7 +828,40 @@ body.chat-open{background:#180d14}
 #uniInfo{max-height:38%}
 .unitools button.on{background:linear-gradient(135deg,#ff5f8f,#8b5cf6);border-color:transparent;box-shadow:0 8px 24px rgba(190,80,220,.45)}
 #uniInfoBtn,#earthInfoBtn{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:900;font-size:21px;line-height:1}
+
+/* --- v97: Yalda night for Shirin --- */
+#yalda{position:fixed;inset:0;z-index:3000;display:none;overflow:hidden;background:#040914 url(/assets/yalda-night.jpg) center/cover no-repeat;color:#fff7ea;font-family:Inter,system-ui,sans-serif}
+#yalda.on{display:block;animation:yaldaIn 1.6s ease both}
+@keyframes yaldaIn{from{opacity:0}to{opacity:1}}
+#yalda .yveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,18,.62),transparent 34%,transparent 62%,rgba(2,6,18,.55));pointer-events:none}
+#yaldaStars{position:absolute;inset:0;width:100%;height:100%}
+#yalda .yglow{position:absolute;right:4%;top:49%;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,70,.55),rgba(255,120,40,.18) 45%,transparent 70%);filter:blur(6px);animation:yflicker 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes yflicker{0%,100%{transform:scale(1);opacity:.85}30%{transform:scale(1.09);opacity:1}55%{transform:scale(.96);opacity:.75}75%{transform:scale(1.05);opacity:.95}}
+#yalda .ytop{position:absolute;top:0;left:0;right:0;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 34px) 22px 0;pointer-events:none}
+#yalda .ykick{letter-spacing:.42em;font-size:11px;font-weight:700;color:#f2c98a;text-transform:uppercase;animation:yRise 1.4s .3s ease both}
+#yalda .yname{font-size:clamp(46px,13vw,76px);line-height:1.35;font-weight:700;text-shadow:0 4px 34px rgba(0,0,0,.75),0 0 44px rgba(255,180,90,.35);animation:yRise 1.6s .55s ease both}
+#yalda .yline{width:74px;height:2px;margin:6px auto 0;background:linear-gradient(90deg,transparent,#e5484d,#f2c98a,transparent);animation:yRise 1.6s .8s ease both}
+@keyframes yRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#yalda .ybot{position:absolute;left:0;right:0;bottom:0;text-align:center;padding:0 26px calc(env(safe-area-inset-bottom,0px) + 30px)}
+#yalda .ywish{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(16px,4.4vw,20px);line-height:1.65;text-shadow:0 2px 18px rgba(0,0,0,.9);max-width:430px;margin:0 auto 18px;animation:yRise 1.6s 1s ease both}
+#yalda .ybtn{border:1px solid rgba(242,201,138,.65);background:linear-gradient(135deg,rgba(164,22,44,.88),rgba(90,10,32,.9));color:#fff3df;border-radius:999px;padding:15px 34px;font-size:16px;font-weight:700;letter-spacing:.02em;box-shadow:0 14px 44px rgba(164,22,44,.55),inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(8px);animation:yRise 1.6s 1.2s ease both}
+#yalda .ybtn:active{transform:scale(.97)}
+#yalda .yhint{margin-top:12px;font-size:12px;color:rgba(255,240,220,.75);text-shadow:0 1px 10px #000;animation:yRise 1.6s 1.35s ease both}
+#yalda .yseed{position:absolute;width:9px;height:12px;border-radius:60% 60% 60% 60%/75% 75% 45% 45%;background:radial-gradient(circle at 35% 30%,#ff8fa3,#c9183c 55%,#6d0a24);box-shadow:0 0 14px rgba(255,60,90,.8);pointer-events:none;animation:yseedFly 1.5s ease-out both}
+@keyframes yseedFly{from{opacity:1;transform:translate(0,0) scale(1) rotate(0)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4) rotate(var(--rr))}}
+#yaldaPill{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);z-index:60;display:none;border:1px solid rgba(242,201,138,.7);background:linear-gradient(135deg,rgba(20,16,38,.92),rgba(90,10,32,.92));color:#ffe9c9;border-radius:999px;padding:11px 18px;font-weight:700;font-size:14px;box-shadow:0 12px 34px rgba(0,0,0,.4)}
+#yaldaPill.on{display:block}
+@media(prefers-reduced-motion:reduce){#yalda.on,#yalda .ykick,#yalda .yname,#yalda .yline,#yalda .ywish,#yalda .ybtn,#yalda .yhint,#yalda .yglow{animation:none}}
 </style></head><body>
+
+<div id="yalda" role="dialog" aria-label="Shab-e Yalda">
+<div class="yveil"></div><canvas id="yaldaStars"></canvas><div class="yglow"></div>
+<div class="ytop"><div class="ykick">✿ The longest night ✿</div><div class="yname" dir="rtl" lang="fa">شیرین جان</div><div class="yline"></div></div>
+<div class="ybot"><p class="ywish">For you, on the longest night —<br>may your heart stay warm, and your wishes<br>ripen like pomegranate seeds. ✿</p>
+<button class="ybtn" onclick="closeYalda(event)">🕯️ Open your night</button>
+<div class="yhint">tap the night, seeds will fly ✿</div></div>
+</div>
+<button id="yaldaPill" onclick="openYalda()">🕯️ Yalda</button>
 <div id="aiWrap" hidden><div id="aiBackdrop" onclick="closeAI()"></div><aside id="aiSide" aria-label="Angi AI">
 <div class="aihead"><div class="aispark">✨</div><div><b>Angi AI</b><small id="aiSub">free model · auto</small></div><div class="sp"></div><button onclick="clearAI()" aria-label="Clear AI chat" title="Clear">🗑</button><button onclick="closeAI()" aria-label="Close AI">✕</button></div>
 <div id="aiSetup" hidden><b>🔑 Your AI key</b><p>Paste a Gemini, Groq, OpenRouter or OpenAI key — or paste the whole message that holds it, Angi finds the key on this phone. Free model is chosen for you. Key stays only on this phone.</p><input id="aiKeyInput" type="password" placeholder="Paste key, or whole message…" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="aiKeyTyped()" onpaste="aiKeyPaste(event)"><div id="aiDetect"></div><div id="aiPicker" hidden><p style="margin:9px 0 7px">Which company is this key from?</p><div class="row" style="margin-top:0"><button class="feel" onclick="aiPickProvider('gemini')">Gemini</button><button class="feel" onclick="aiPickProvider('groq')">Groq</button><button class="feel" onclick="aiPickProvider('openrouter')">OpenRouter</button><button class="feel" onclick="aiPickProvider('openai')">OpenAI</button></div></div><div class="row"><button class="feel main" id="aiKeyTest" onclick="testSaveKey()">Test &amp; save key</button><button class="feel" id="aiKeyRemove" onclick="removeKey()" hidden>Remove key</button></div><div id="aiKeyState"></div></div>
@@ -955,7 +988,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v96</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v97</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -4387,4 +4420,61 @@ async function aiSummarizeToday(){
   '✨ Summarize today');}
 function askAIAbout(id){closeActions();const m=msgStore[id];if(!m)return;
  openAI('Explain this message in simple words, and translate it if it is Dari: "'+msgText(m).slice(0,500)+'"');}
-</script></body></html>
+</script>
+<script>
+// v97 Yalda surprise: Dec 20-22 local, first open each day + pill to reopen. ?yalda=1 previews.
+(function(){
+ var now=new Date(), inWindow=(now.getMonth()===11&&now.getDate()>=20&&now.getDate()<=22)||location.search.includes('yalda');
+ if(!inWindow)return;
+ var raf=null,parts=[];
+ function stars(){
+  var c=document.getElementById('yaldaStars');if(!c)return;
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  c.width=innerWidth*dpr;c.height=innerHeight*dpr;
+  var x=c.getContext('2d');x.scale(dpr,dpr);
+  var pts=[];for(var i=0;i<150;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight*.72,r:Math.random()*1.5+.4,p:Math.random()*6.28,s:.6+Math.random()*1.4});
+  var embers=[];for(var j=0;j<26;j++)embers.push({x:Math.random()*innerWidth,y:innerHeight*(.45+Math.random()*.55),r:Math.random()*2.2+.8,v:.18+Math.random()*.4,sw:Math.random()*6.28});
+  var t0=performance.now();
+  (function frame(t){
+   if(!document.getElementById('yalda').classList.contains('on'))return;
+   var tt=(t-t0)/1000;x.clearRect(0,0,innerWidth,innerHeight);
+   pts.forEach(function(p){var a=.35+.65*Math.abs(Math.sin(tt*p.s+p.p));x.globalAlpha=a;x.fillStyle='#fff3d6';x.beginPath();x.arc(p.x,p.y,p.r,0,6.29);x.fill();});
+   embers.forEach(function(e){e.y-=e.v;e.x+=Math.sin(tt+e.sw)*.25;if(e.y<innerHeight*.3){e.y=innerHeight*.98;e.x=Math.random()*innerWidth;}
+    x.globalAlpha=.5+.4*Math.sin(tt*2+e.sw);x.fillStyle='#ffb35c';x.shadowColor='#ff8c3a';x.shadowBlur=12;
+    x.beginPath();x.arc(e.x,e.y,e.r,0,6.29);x.fill();x.shadowBlur=0;});
+   x.globalAlpha=1;raf=requestAnimationFrame(frame);
+  })(t0);
+ }
+ window.openYalda=function(){
+  document.getElementById('yalda').classList.add('on');
+  document.getElementById('yaldaPill').classList.remove('on');
+  document.body.style.overflow='hidden';stars();
+ };
+ window.closeYalda=function(ev){
+  if(ev)ev.stopPropagation();
+  try{localStorage.setItem('angi-yalda-2026',String(now.getDate()));}catch(e){}
+  document.getElementById('yalda').classList.remove('on');
+  document.getElementById('yaldaPill').classList.add('on');
+  document.body.style.overflow='';if(raf)cancelAnimationFrame(raf);
+ };
+ document.getElementById('yalda').addEventListener('click',function(ev){
+  var box=this;
+  for(var i=0;i<14;i++){
+   var sd=document.createElement('div');sd.className='yseed';
+   sd.style.left=ev.clientX+'px';sd.style.top=ev.clientY+'px';
+   var ang=Math.random()*6.28,dist=60+Math.random()*150;
+   sd.style.setProperty('--dx',(Math.cos(ang)*dist)+'px');
+   sd.style.setProperty('--dy',(Math.sin(ang)*dist-70)+'px');
+   sd.style.setProperty('--rr',(Math.random()*360-180)+'deg');
+   box.appendChild(sd);setTimeout(function(el){return function(){el.remove();};}(sd),1600);
+  }
+ });
+ var seen=null;try{seen=localStorage.getItem('angi-yalda-2026');}catch(e){}
+ if(location.search.includes('yalda')||seen!==String(now.getDate())){
+  setTimeout(window.openYalda,650);
+ }else{
+  document.getElementById('yaldaPill').classList.add('on');
+ }
+})();
+</script>
+</body></html>
