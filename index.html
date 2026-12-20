@@ -715,6 +715,57 @@ body.chat-open{background:#180d14}
 .uniactions button.ghost{background:rgba(255,255,255,.14);box-shadow:none}
 #uniScale{position:absolute;left:12px;top:calc(112px + env(safe-area-inset-top));z-index:8;font-size:11.5px;font-weight:800;color:#e9dcff;background:rgba(12,10,34,.62);border:1px solid rgba(255,255,255,.18);padding:6px 10px;border-radius:999px;backdrop-filter:blur(8px)}
 @media(prefers-reduced-motion:reduce){#universePage{animation:none}}
+
+/* --- v87 Sirin Stage 3: Earth deep zoom / Moon / GPS secret dots --- */
+.unichips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.unichips::-webkit-scrollbar{display:none}.unichips button{flex:0 0 auto}
+#earthPage{position:fixed;inset:0;top:var(--vvt,0px);bottom:auto;height:100vh;height:100svh;height:var(--vvh,100svh);z-index:1660;color:#fff7fb;background:#02030a;overscroll-behavior:none;overflow:hidden}
+#earthPage[hidden]{display:none!important}
+#glCanvas,#earthCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#earthCanvas{cursor:grab}
+.earthhead{position:absolute;top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;z-index:12;display:flex;align-items:center;gap:8px;pointer-events:none}
+.earthhead>*{pointer-events:auto}.earthhead b{font-size:18px;text-shadow:0 2px 14px #000;flex:1;min-width:0}
+.earthhead small{display:block;font-size:11.5px;color:#d9c8ff;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.earthchips{position:absolute;top:calc(62px + env(safe-area-inset-top));left:0;right:0;z-index:12;display:flex;gap:7px;padding:2px 10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.earthchips::-webkit-scrollbar{display:none}
+.earthchips button{flex:0 0 auto;border:1px solid rgba(255,255,255,.28);background:rgba(18,14,42,.72);color:#fff;border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px;backdrop-filter:blur(10px)}
+.earthchips button.on{background:linear-gradient(135deg,#ff5f8f,#8b5cf6);border-color:transparent;box-shadow:0 8px 24px rgba(190,80,220,.45)}
+.earthsearch{position:absolute;top:calc(106px + env(safe-area-inset-top));left:10px;right:10px;z-index:12;display:flex;gap:7px}
+.earthsearch input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.3);background:rgba(14,12,38,.78);color:#fff;border-radius:999px;padding:11px 16px;font-size:16px;outline:none;backdrop-filter:blur(12px)}
+.earthsearch input::placeholder{color:#cbb8e8}
+.earthsearch button{border:0;border-radius:999px;padding:11px 18px;font-weight:900;color:#fff;background:linear-gradient(135deg,#ff5f8f,#8b5cf6);box-shadow:0 8px 22px rgba(190,80,220,.35)}
+#earthResults{position:absolute;top:calc(156px + env(safe-area-inset-top));left:10px;right:10px;z-index:13;background:rgba(14,12,38,.92);border:1px solid rgba(255,255,255,.22);border-radius:20px;overflow:hidden;backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+#earthResults[hidden]{display:none}
+#earthResults button{display:block;width:100%;text-align:left;border:0;background:none;color:#fff;padding:12px 16px;font-size:14.5px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.08)}
+#earthResults button:last-child{border-bottom:0}#earthResults small{display:block;color:#cbb8e8;font-weight:600;margin-top:2px}
+.earthlayers{position:absolute;left:10px;top:calc(156px + env(safe-area-inset-top));z-index:11;display:flex;gap:5px;background:rgba(14,12,38,.72);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px;backdrop-filter:blur(12px)}
+.earthlayers button{border:0;background:none;color:#e9dcff;border-radius:999px;padding:7px 11px;font-weight:800;font-size:12.5px}
+.earthlayers button.on{background:linear-gradient(135deg,#ff5f8f,#8b5cf6);color:#fff}
+.earthlive{position:absolute;left:10px;top:calc(202px + env(safe-area-inset-top));z-index:11;display:flex;gap:6px}
+.earthlive button{border:1px solid rgba(255,255,255,.28);background:rgba(18,14,42,.72);color:#fff;border-radius:999px;padding:7px 11px;font-weight:800;font-size:12.5px;backdrop-filter:blur(10px)}
+.earthlive button.on{background:#ffd76a;color:#3a2400;border-color:transparent}
+.earthtools{position:absolute;right:10px;top:calc(156px + env(safe-area-inset-top));z-index:11;display:flex;flex-direction:column;gap:7px}
+.earthtools button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(18,14,42,.78);color:#fff;font-size:18px;font-weight:900;backdrop-filter:blur(10px)}
+.earthtools button.on{background:linear-gradient(135deg,#ff5f8f,#8b5cf6);border-color:transparent}
+#earthAttrib{position:absolute;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:10;font-size:10px;line-height:1.35;color:rgba(255,255,255,.92);background:rgba(8,8,26,.62);border-radius:10px;padding:4px 8px;max-width:94%;text-align:right;backdrop-filter:blur(6px)}
+#earthInfo{position:absolute;left:10px;right:10px;bottom:calc(56px + env(safe-area-inset-bottom));z-index:12;background:rgba(12,10,34,.84);border:1px solid rgba(255,255,255,.22);border-radius:24px;padding:13px 15px;backdrop-filter:blur(16px);box-shadow:0 18px 44px rgba(0,0,0,.55);max-height:42%;overflow:auto;-webkit-overflow-scrolling:touch}
+#earthInfo h3{margin:0 0 4px;font-size:18px}#earthInfo p{margin:4px 0;font-size:13.5px;line-height:1.55;color:#efe6ff}
+#earthInfo .facts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#earthInfo .facts span{background:rgba(255,255,255,.10);border-radius:999px;padding:5px 9px;font-size:12px;font-weight:700}
+#earthInfo .src{font-size:11px;color:#bda8dd;margin-top:8px;line-height:1.45}
+#earthInfo .theory{margin-top:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px}
+#earthInfo .theory b{color:#ffd76a;font-size:12px;letter-spacing:.08em;text-transform:uppercase}#earthInfo .theory p{font-size:13px}
+.gpsbox{margin-top:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,180,220,.35);border-radius:18px;padding:11px 12px}
+.gpsbox .grow{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin:3px 0}
+.gpsdot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;background:#8a7f9e;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.gpsdot.live{background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25),0 0 12px rgba(74,222,128,.8)}
+.gpsdot.wait{background:#ffd76a}
+.gpsbig{width:100%;border:0;border-radius:999px;padding:13px 16px;margin-top:9px;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(135deg,#ff5f8f,#8b5cf6);box-shadow:0 10px 26px rgba(190,80,220,.4)}
+.gpsbig.stop{background:rgba(255,255,255,.16);box-shadow:none;border:1px solid rgba(255,255,255,.35)}
+.gpsnote{font-size:11.5px;color:#cbb8e8;line-height:1.5;margin-top:8px}
+#earthLoading{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:9;background:rgba(14,12,38,.8);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:10px 18px;font-weight:800;font-size:13.5px;backdrop-filter:blur(10px)}
+#earthLoading[hidden]{display:none}
+@media(max-width:640px){.earthlayers{top:auto;bottom:calc(38% + 46px + env(safe-area-inset-bottom))}.earthlive{top:auto;bottom:calc(38% + 92px + env(safe-area-inset-bottom))}}
+@media(max-width:640px){.earthlayers{top:calc(156px + env(safe-area-inset-top));bottom:auto}.earthlive{top:calc(202px + env(safe-area-inset-top));bottom:auto}}
 </style></head><body>
 <div id="aiWrap" hidden><div id="aiBackdrop" onclick="closeAI()"></div><aside id="aiSide" aria-label="Angi AI">
 <div class="aihead"><div class="aispark">✨</div><div><b>Angi AI</b><small id="aiSub">free model · auto</small></div><div class="sp"></div><button onclick="clearAI()" aria-label="Clear AI chat" title="Clear">🗑</button><button onclick="closeAI()" aria-label="Close AI">✕</button></div>
@@ -842,7 +893,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v86</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v87</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -892,10 +943,41 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="universePage" hidden>
 <canvas id="uniCanvas" aria-label="Sirin Universe 3D explorer"></canvas>
 <div class="unihead"><button class="artbtn" onclick="closeUniverse()" aria-label="Close">✕</button><b>Sirin Universe 🌌<small>real sky · real math · two hearts</small></b></div>
-<div class="unichips"><button id="uniModeSolar" class="on" onclick="uniSetMode('solar')">☀️ Solar System</button><button id="uniModeGalaxy" onclick="uniSetMode('galaxy')">🌌 Milky Way</button><button id="uniModeStars" onclick="uniSetMode('stars')">✨ Near Stars</button><button onclick="uniFlyBlackHole()">🕳️ Black Hole</button><button onclick="uniFlySun()">☀️ Sun close</button></div>
-<div id="uniSync"></div><div id="uniScale">Stage 2 · tap any world to fly close ✿</div>
+<div class="unichips"><button id="uniModeSolar" class="on" onclick="uniSetMode('solar')">☀️ Solar System</button><button id="uniModeGalaxy" onclick="uniSetMode('galaxy')">🌌 Milky Way</button><button id="uniModeStars" onclick="uniSetMode('stars')">✨ Near Stars</button><button onclick="openEarth('globe')">🌍 Earth — zoom to streets</button><button onclick="openEarth('moon')">🌙 Moon close</button><button onclick="uniFlySaturn()">🪐 Saturn close</button><button onclick="uniFlyBlackHole()">🕳️ Black Hole</button><button onclick="uniFlySun()">☀️ Sun close</button></div>
+<div id="uniSync"></div><div id="uniScale">Stage 3 · real Earth, Moon & Saturn · tap a world ✿</div>
 <div class="unitools"><button onclick="uniZoom(1.25)" aria-label="Zoom in">+</button><button onclick="uniZoom(.8)" aria-label="Zoom out">−</button><button onclick="uniReset()" aria-label="Reset view">⌂</button></div>
 <div id="uniInfo"></div>
+</div>
+<div id="earthPage" hidden>
+<canvas id="glCanvas" aria-label="Real Earth and Moon globe"></canvas>
+<canvas id="earthCanvas" aria-label="Real Earth map — drag and zoom to streets"></canvas>
+<div class="earthhead"><button class="artbtn" onclick="closeEarth()" aria-label="Back to Sirin Universe">←</button><b><span id="earthTitle">Earth 🌍</span><small id="earthSub">real NASA pictures · real night · zoom to streets</small></b><button class="artbtn" onclick="closeEarth();closeUniverse()" aria-label="Close">✕</button></div>
+<div class="earthchips">
+<button id="echipGlobe" class="on" onclick="earthSetMode('globe')">🌍 Earth globe</button>
+<button id="echipMap" onclick="earthSetMode('map')">🗺️ Map — streets</button>
+<button id="echipMoon" onclick="earthSetMode('moon')">🌙 Moon close</button>
+<button onclick="earthGoSaturn()">🪐 Saturn close</button>
+</div>
+<div class="earthsearch" id="earthSearchRow"><input id="earthSearch" placeholder="Search a city or place…" autocomplete="off" enterkeyhint="search" onkeydown="if(event.key==='Enter')earthDoSearch()"><button onclick="earthDoSearch()">Search</button></div>
+<div id="earthResults" hidden></div>
+<div class="earthlayers" id="earthLayers" hidden>
+<button data-layer="sat" class="on" onclick="earthSetLayer('sat')">🛰️ Satellite</button>
+<button data-layer="streets" onclick="earthSetLayer('streets')">🛣️ Streets</button>
+<button data-layer="night" onclick="earthSetLayer('night')">🌃 Night</button>
+</div>
+<div class="earthlive" id="earthLive">
+<button id="liveIssBtn" onclick="earthToggleLive('iss')">🛰️ Space station</button>
+<button id="liveQuakeBtn" onclick="earthToggleLive('quake')">🌋 Earthquakes</button>
+</div>
+<div class="earthtools">
+<button onclick="earthZoomBtn(1.35)" aria-label="Zoom in">+</button>
+<button onclick="earthZoomBtn(.74)" aria-label="Zoom out">−</button>
+<button id="gpsToolBtn" onclick="gpsToolTap()" aria-label="My place">📍</button>
+<button onclick="earthHome()" aria-label="Reset view">⌂</button>
+</div>
+<div id="earthLoading" hidden>Loading real pictures… ✿</div>
+<div id="earthInfo"></div>
+<div id="earthAttrib"></div>
 </div>
 <div id="photoViewer" onclick="if(event.target===this)closeViewer()"><img id="pvImg" alt=""><div class="pvbar"><button class="primary" onclick="saveViewer()">⬇ Save to gallery</button><button onclick="shareViewer()">Share</button><button onclick="closeViewer()">Close</button></div></div>
 <div class="installbar" id="installBar"><img src="/assets/icon-192.png" alt=""><div><b>Install Angi</b><span id="installText">Add Angi to your home screen, like a real app.</span></div><button class="act" id="installBtn">Install</button><button class="x" onclick="dismissInstall()">✕</button></div>
@@ -1033,7 +1115,7 @@ const _show=show;show=function(it){_show(it);markRead(it);const w=(it.body||[]).
 function toggleDoor(which){const rows=$(which==='lib'?'libRows':'verseRows');const arrow=$(which==='lib'?'libArrow':'verseArrow');const open=rows.hidden;rows.hidden=!open;if(which==='lib'){$('libHead').hidden=!open;if(open){if(!library.length)loadArchive(false);angiSafe(render);}}arrow.textContent=open?'‹':'›';if(open){history.pushState({door:which},'','#'+which);rows.scrollIntoView({behavior:'smooth',block:'start'});}}
 function closeDoors(){$('libRows').hidden=true;$('libHead').hidden=true;$('verseRows').hidden=true;$('libArrow').textContent='›';$('verseArrow').textContent='›';}
 
-window.addEventListener('popstate',()=>{if(typeof aiIsOpen==='function'&&aiIsOpen()){closeAI();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('drawPage').hidden){closeDraw();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('universePage').hidden){closeUniverse();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('skyPage').hidden){closeSky();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('dreamPage').hidden){closeJournal();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('handPage').hidden){closeHand();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(document.body.classList.contains('chat-open'))closeChatPage();else if($('reader').style.display==='block')hideReader();else closeDoors();});
+window.addEventListener('popstate',()=>{if(typeof aiIsOpen==='function'&&aiIsOpen()){closeAI();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('drawPage').hidden){closeDraw();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('earthPage').hidden){closeEarth();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('universePage').hidden){closeUniverse();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('skyPage').hidden){closeSky();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('dreamPage').hidden){closeJournal();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('handPage').hidden){closeHand();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(document.body.classList.contains('chat-open'))closeChatPage();else if($('reader').style.display==='block')hideReader();else closeDoors();});
 async function refreshAll(){const b=$('refreshBtn');if(b.disabled)return;b.disabled=true;b.textContent='↻ …';try{showVerse(true);loadWeather();await load(true);renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
 async function showVerse(force){const el=document.getElementById('dailyVerse');try{const d=await(await fetch('data/verses.json'+(force?'?t='+Date.now():''))).json();const v=d.items[0];el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean"><b>Deep meaning, in simple words</b><br>${v.meaning}</div>`;renderVerses(d.items);}catch(_){}}
 function renderVerses(items){const box=document.getElementById('verseRows');if(!box)return;box.innerHTML=items.map(v=>`<div class="vrow"><div class="vdate">${v.date}</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean">${v.meaning}</div></div>`).join('');}
@@ -1671,8 +1753,9 @@ function uniZoom(f){if(uniFocus){uniFocusZoom=Math.min(3.2,Math.max(0.55,uniFocu
 function openUniverse(){$('chatMenu').hidden=true;const pp=$('profilePanel');if(pp)pp.hidden=true;
  $('universePage').hidden=false;uniSimDays=0;uniSpeed=0;uniFocus=null;uniFocusT=0;uniDefaultInfo();uniBind();uniLastT=performance.now();
  cancelAnimationFrame(uniRAF);uniRAF=requestAnimationFrame(uniFrame);
- clearInterval(uniSyncTimer);uniLoadSync(true);uniSyncTimer=setInterval(()=>{if(!$('universePage').hidden)uniLoadSync();},2500);}
-function closeUniverse(){$('universePage').hidden=true;cancelAnimationFrame(uniRAF);uniRAF=null;clearInterval(uniSyncTimer);uniSyncTimer=null;}
+ clearInterval(uniSyncTimer);uniLoadSync(true);uniSyncTimer=setInterval(()=>{if(!$('universePage').hidden)uniLoadSync();},2500);if(typeof gpsMaybeResume==='function'){gpsMaybeResume();gpsPoll();}}
+function uniFlySaturn(){const p=UNI_PLANETS.find(x=>x.name==='Saturn');if(p){uniMode='solar';uniFlyTo({kind:'planet',name:'Saturn',p:p});}}
+function closeUniverse(){if(typeof closeEarth==='function'&&!$('earthPage').hidden)closeEarth();$('universePage').hidden=true;cancelAnimationFrame(uniRAF);uniRAF=null;clearInterval(uniSyncTimer);uniSyncTimer=null;}
 function uniBind(){const cv=$('uniCanvas');if(!cv||cv.__uniBound)return;cv.__uniBound=true;
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);uniPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});uniMoved=0;
   if(uniPointers.size===2){const a=[...uniPointers.values()];uniPinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}});
@@ -1701,7 +1784,16 @@ function uniShowFocusInfo(best){
  if(best.kind==='sun'){uniInfo('<h3>☀️ The Sun — real star, close</h3><p>A G2V yellow dwarf, 4.6 billion years old. The boiling surface you see is the <b>photosphere</b> at 5,772 K; above it the corona reaches 1–3 million K — hotter farther out, still a deep mystery of solar physics.</p><div class="facts"><span>⌀ 1,391,400 km · 109 Earths wide</span><span>Mass 333,000 Earths</span><span>Core ~15.7M K</span><span>Light to Earth 8m 20s</span></div>'+uniTheory('Fusion','In the core, 4 hydrogen nuclei fuse into helium (proton–proton chain). ~600 million tonnes of hydrogen fuse every second; the lost mass becomes light by E = mc². That energy takes ~170,000 years to fight outward, then 8 minutes to reach us.')+uniBackBtn());}
  else if(best.kind==='blackhole'||best.name==='Sagittarius A*'){uniInfo('<h3>🕳️ Sagittarius A* — our black hole</h3><p>4.297 million Suns of mass, ~27,000 light-years away. The black disc is the <b>shadow</b>; the bright ring is hot gas orbiting near light-speed, bent by gravity. First imaged by the Event Horizon Telescope in 2022.</p><div class="facts"><span>Event horizon ⌀ ~25M km</span><span>Schwarzschild radius ~12M km</span><span>Ring seen: 51.8 µas</span><span>Star S2 orbits in ~16 years</span></div>'+uniTheory('General relativity','Rs = 2GM/c². Inside the event horizon every path leads inward — not even light escapes. The side of the disk spinning toward us looks brighter (relativistic beaming); gravity bends the far side of the disk above and below the shadow, so we see it wrapped around.')+uniBackBtn());}
  else if(best.kind==='planet'){const p=best.p;const ms=Date.now()+uniSimDays*86400000;const pos=uniPlanetPos(p,ms);
-  uniInfo('<h3><span style="color:'+p.c+'">●</span> '+p.name+' — close</h3><p>'+p.fact+'</p><div class="facts"><span>☀️ '+pos.r.toFixed(3)+' AU now</span><span>⌀ '+p.d.toLocaleString()+' km</span><span>Year '+p.period.toLocaleString()+' days</span><span>Moons '+p.moons+'</span><span>'+p.temp+'</span></div>'+uniTheory('Physics',UNI_PLANET_THEORY[p.name]||'')+uniBackBtn());}
+  const doors=p.name==='Earth'
+   ?'<div class="uniactions"><button onclick="openEarth(\'globe\')">🌍 Open real Earth — zoom to streets</button><button class="ghost" onclick="openEarth(\'moon\')">🌙 Moon close</button></div>'
+   :p.name==='Saturn'
+   ?'<div class="uniactions"><button onclick="openEarth(\'globe\')">🌍 Real Earth</button><button class="ghost" onclick="openEarth(\'moon\')">🌙 Moon close</button></div>'
+   :'';
+  const extra=p.name==='Saturn'
+   ?'<div class="theory"><b>🪐 Rings & moons</b><p>The rings are almost pure water ice — pieces from dust to house-size. The dark gap is the <b>Cassini Division</b>. Saturn has <b>293 known moons</b>. Titan has lakes of liquid methane. Enceladus sprays water from a hidden ocean. NASA’s Cassini ship studied Saturn from 2004 to 2017.</p></div>'
+   :'';
+  uniInfo('<h3><span style="color:'+p.c+'">●</span> '+p.name+' — close</h3><p>'+p.fact+'</p><div class="facts"><span>☀️ '+pos.r.toFixed(3)+' AU now</span><span>⌀ '+p.d.toLocaleString()+' km</span><span>Year '+p.period.toLocaleString()+' days</span><span>Moons '+p.moons+'</span><span>'+p.temp+'</span></div>'+doors+extra+uniTheory('Physics',UNI_PLANET_THEORY[p.name]||'')
+   +'<p style="font-size:11px;color:#bda8dd">Real picture map: Solar System Scope (CC BY 4.0), made from NASA photos. Facts: NASA Planetary Fact Sheet. Drag to turn it.</p>'+uniBackBtn());}
  else if(best.kind==='star'){const d=UNI_STAR_DATA[best.name]||['Star','—','—','Hydrogen fusion'];
   uniInfo('<h3>✨ '+esc(best.name)+' — real star, close</h3><p>'+esc(best.fact)+'</p><div class="facts"><span>'+best.dist+' light-years away</span><span>Type '+d[0]+'</span><span>Surface '+d[1]+'</span><span>Size '+d[2]+'</span></div>'+uniTheory('Star physics',d[3]+'. Colour is temperature: blue = hottest, white, yellow, orange, red = coolest surface. Its light left '+Math.round(best.dist)+' years ago — you see its past.')+uniBackBtn());}
  else{uniInfo('<h3>'+esc(best.name)+'</h3><p>'+esc(best.fact||'')+'</p>'+uniTheory('Scale','The Milky Way is a barred spiral ~100,000 light-years across. Nobody has photographed it from outside — this is a scientific reconstruction from star positions, gas maps and infrared surveys.')+uniBackBtn());}
@@ -1881,30 +1973,77 @@ function uniDrawBlackHole(ctx,W,H){const t=Date.now()/1000;const cx=W/2,cy=H*.42
  uniLabel(ctx,cx,cy-R*2.15,'🕳️ Sagittarius A* · shadow + photon ring','#ffd9a8');
  ctx.font='700 11.5px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(255,220,180,.85)';
  ctx.fillText('◀ approaching gas: brighter (relativistic beaming)',cx,cy+R*1.85);}
+function uniDrawSaturnRings(ctx,cx,cy,R,front){
+ uniRingTexture();
+ const tilt=-0.24,inner=1.24,outer=2.27,steps=64;
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(tilt);
+ for(let i=0;i<steps;i++){
+  const f=i/steps,rr=R*(inner+(outer-inner)*f);
+  let col='rgba(226,204,160,.75)';
+  if(ringColors&&ringColors.length){
+   const c=ringColors[Math.min(ringColors.length-1,Math.floor(f*ringColors.length))];
+   if(c[3]<0.03)continue;
+   col='rgba('+c[0]+','+c[1]+','+c[2]+','+(c[3]*0.96)+')';
+  }
+  ctx.strokeStyle=col;
+  ctx.lineWidth=R*(outer-inner)/steps+1.2;
+  ctx.beginPath();
+  // front half = lower half of ellipse (toward viewer), back = upper
+  if(front)ctx.ellipse(0,0,rr,rr*0.30,0,0.06*Math.PI,0.94*Math.PI);
+  else ctx.ellipse(0,0,rr,rr*0.30,0,1.06*Math.PI,1.94*Math.PI);
+  ctx.stroke();
+ }
+ if(!front){
+  // planet shadow falling on the rings behind
+  ctx.save();ctx.globalAlpha=.42;ctx.fillStyle='#05030e';
+  ctx.beginPath();ctx.ellipse(R*0.55,-R*0.16,R*1.05,R*0.30,0,Math.PI*1.02,Math.PI*1.98);
+  ctx.lineTo(R*1.6,-R*0.16);ctx.closePath();ctx.fill();ctx.restore();
+ }
+ ctx.restore();
+}
 function uniDrawPlanetClose(ctx,W,H,p){const t=Date.now()/1000;const cx=W/2,cy=H*.42;
  const R=Math.min(W,H)*.32*uniEase(uniFocusT)*uniFocusZoom;
  uniGlow(ctx,cx,cy,R*1.05,p.c);
- ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();
- const g=ctx.createRadialGradient(cx-R*.42,cy-R*.42,R*.08,cx,cy,R);g.addColorStop(0,'#ffffff');g.addColorStop(.38,p.c);g.addColorStop(1,'#0a0a20');
- ctx.fillStyle=g;ctx.fillRect(cx-R,cy-R,R*2,R*2);
- const rnd=skySeedRand(p.d);const rot=(uniYaw+t*.03)%(Math.PI*2);
- if(['Jupiter','Saturn','Uranus','Neptune'].includes(p.name)){ // bands
-  for(let i=0;i<15;i++){const y=cy-R+(i+.5)/15*R*2;ctx.globalAlpha=.13+((i*29)%10)/55;
-   ctx.fillStyle=i%2?'#ffffff':'#3a2415';ctx.beginPath();ctx.ellipse(cx+Math.sin(rot+i)*R*.12,y,R*1.05,R*.075,0,0,7);ctx.fill();}
-  if(p.name==='Jupiter'){ctx.globalAlpha=.9;ctx.fillStyle='#d94f30';ctx.beginPath();ctx.ellipse(cx+R*.34,cy+R*.24,R*.24,R*.13,-.08,0,7);ctx.fill();
-   ctx.fillStyle='#ff9a70';ctx.beginPath();ctx.ellipse(cx+R*.34,cy+R*.24,R*.15,R*.075,-.08,0,7);ctx.fill();}
- }else{for(let i=0;i<130;i++){const a=rnd()*Math.PI*2,rr=Math.sqrt(rnd())*R*.96;
-   ctx.globalAlpha=.08+rnd()*.22;ctx.fillStyle=p.name==='Earth'?(rnd()<.45?'#3fae6a':'#ffffff'):rnd()<.5?'#000000':'#ffffff';
-   ctx.beginPath();ctx.ellipse(cx+Math.cos(a+rot*.2)*rr,cy+Math.sin(a)*rr,(4+rnd()*22)*(R/180),(3+rnd()*12)*(R/180),rnd()*3,0,7);ctx.fill();}}
- // terminator night side + atmosphere rim
- const night=ctx.createLinearGradient(cx-R,cy,cx+R,cy);night.addColorStop(0,'rgba(0,0,20,0)');night.addColorStop(.72,'rgba(0,0,24,.18)');night.addColorStop(1,'rgba(0,0,18,.78)');
- ctx.globalAlpha=1;ctx.fillStyle=night;ctx.fillRect(cx-R,cy-R,R*2,R*2);ctx.restore();
- ctx.save();ctx.strokeStyle=p.c;ctx.globalAlpha=.75;ctx.lineWidth=2;ctx.shadowColor=p.c;ctx.shadowBlur=18;
+ const tex=uniTexture(p.name);
+ const texReady=tex&&tex.complete&&tex.naturalWidth>0;
+ const rotLon=((uniYaw*57.3+t*2.2)%360+360)%360-180;
+ if(p.name==='Saturn')uniDrawSaturnRings(ctx,cx,cy,R,false);
+ if(texReady){
+  drawTexDisc(ctx,tex,cx,cy,R,rotLon,p.name==='Uranus'?18:6);
+  if(p.name==='Saturn'){
+   // ring shadow across the planet
+   ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();
+   ctx.translate(cx,cy);ctx.rotate(-0.24);
+   ctx.fillStyle='rgba(20,12,4,.34)';
+   ctx.beginPath();ctx.ellipse(0,R*0.10,R*1.02,R*0.13,0,0,7);ctx.fill();
+   ctx.fillStyle='rgba(20,12,4,.20)';
+   ctx.beginPath();ctx.ellipse(0,R*0.24,R*1.02,R*0.09,0,0,7);ctx.fill();
+   ctx.restore();
+  }
+ }else{
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();
+  const g=ctx.createRadialGradient(cx-R*.42,cy-R*.42,R*.08,cx,cy,R);g.addColorStop(0,'#ffffff');g.addColorStop(.38,p.c);g.addColorStop(1,'#0a0a20');
+  ctx.fillStyle=g;ctx.fillRect(cx-R,cy-R,R*2,R*2);
+  const rnd=skySeedRand(p.d);const rot=(uniYaw+t*.03)%(Math.PI*2);
+  if(['Jupiter','Saturn','Uranus','Neptune'].includes(p.name)){
+   for(let i=0;i<15;i++){const y=cy-R+(i+.5)/15*R*2;ctx.globalAlpha=.13+((i*29)%10)/55;
+    ctx.fillStyle=i%2?'#ffffff':'#3a2415';ctx.beginPath();ctx.ellipse(cx+Math.sin(rot+i)*R*.12,y,R*1.05,R*.075,0,0,7);ctx.fill();}
+   if(p.name==='Jupiter'){ctx.globalAlpha=.9;ctx.fillStyle='#d94f30';ctx.beginPath();ctx.ellipse(cx+R*.34,cy+R*.24,R*.24,R*.13,-.08,0,7);ctx.fill();
+    ctx.fillStyle='#ff9a70';ctx.beginPath();ctx.ellipse(cx+R*.34,cy+R*.24,R*.15,R*.075,-.08,0,7);ctx.fill();}
+  }else{for(let i=0;i<130;i++){const a=rnd()*Math.PI*2,rr=Math.sqrt(rnd())*R*.96;
+    ctx.globalAlpha=.08+rnd()*.22;ctx.fillStyle=p.name==='Earth'?(rnd()<.45?'#3fae6a':'#ffffff'):rnd()<.5?'#000000':'#ffffff';
+    ctx.beginPath();ctx.ellipse(cx+Math.cos(a+rot*.2)*rr,cy+Math.sin(a)*rr,(4+rnd()*22)*(R/180),(3+rnd()*12)*(R/180),rnd()*3,0,7);ctx.fill();}}
+  const night=ctx.createLinearGradient(cx-R,cy,cx+R,cy);night.addColorStop(0,'rgba(0,0,20,0)');night.addColorStop(.72,'rgba(0,0,24,.18)');night.addColorStop(1,'rgba(0,0,18,.78)');
+  ctx.globalAlpha=1;ctx.fillStyle=night;ctx.fillRect(cx-R,cy-R,R*2,R*2);ctx.restore();
+ }
+ ctx.save();ctx.strokeStyle=p.c;ctx.globalAlpha=.65;ctx.lineWidth=2;ctx.shadowColor=p.c;ctx.shadowBlur=18;
  ctx.beginPath();ctx.arc(cx,cy,R,Math.PI*.75,Math.PI*1.75);ctx.stroke();ctx.restore();
- if(p.name==='Saturn'){ctx.save();for(let k=0;k<7;k++){ctx.strokeStyle='rgba(244,215,154,'+(.92-k*.11)+')';ctx.lineWidth=3.2-k*.25;
-   ctx.beginPath();ctx.ellipse(cx,cy,R*(1.45+k*.17),R*(.42+k*.05),-.24,0,7);ctx.stroke();}ctx.restore();}
+ if(p.name==='Saturn')uniDrawSaturnRings(ctx,cx,cy,R,true);
  if(p.name==='Earth'){const mx=cx+R*1.55,my=cy-R*1.05;uniGlow(ctx,mx,my,10,'#cfe4ff');
-  ctx.fillStyle='#e8eef8';ctx.beginPath();ctx.arc(mx,my,R*.11,0,7);ctx.fill();uniLabel(ctx,mx,my-R*.11-14,'Moon','#cfe4ff');}
+  const mt=uniTexCache['Moon']||(uniTexCache['Moon']=(()=>{const i=new Image();i.src='/assets/sirin-moon.jpg';return i;})());
+  if(mt.complete&&mt.naturalWidth)drawTexDisc(ctx,mt,mx,my,R*.13,0,0);
+  else{ctx.fillStyle='#e8eef8';ctx.beginPath();ctx.arc(mx,my,R*.11,0,7);ctx.fill();}
+  uniLabel(ctx,mx,my-R*.13-14,'Moon — tap Earth button below','#cfe4ff');}
  uniLabel(ctx,cx,cy-R-30,'● '+p.name,p.c);}
 function uniDrawFocus(ctx,W,H){const f=uniFocus;if(!f)return;
  if(f.kind==='sun')uniDrawStarClose(ctx,W,H,'Sun','#ffb03a',5772);
@@ -1913,6 +2052,1020 @@ function uniDrawFocus(ctx,W,H){const f=uniFocus;if(!f)return;
  else if(f.kind==='star'){const row=UNI_STARS.find(r=>r[0]===f.name);uniDrawStarClose(ctx,W,H,f.name,row?row[4]:'#ffe9b8',f.name.length*137);}
  else uniDrawGalaxy(ctx,W,H);
  const sc=$('uniScale');if(sc)sc.textContent='🔍 Close: '+f.name+' · drag to turn · pinch to zoom';}
+
+
+// --- v87 Sirin Stage 3: Earth deep zoom + real Moon/Saturn + secret GPS ---
+// Real pictures first, simple words, source + date on every claim.
+// Earth globe: NASA GIBS Blue Marble (day) + NASA VIIRS City Lights 2012
+// (night), blended by the real Sun position for this minute (terminator).
+// Map: Esri World Imagery / boundaries / transportation, OpenStreetMap
+// streets, Esri dark night map. Satellite photos are NOT live: they are
+// usually a few years old. Moon: NASA LRO WAC mosaic tiles (Moon Trek).
+// Planets: Solar System Scope textures (CC BY 4.0, made from NASA photos),
+// kept in /assets so they load fast and only when a world is opened.
+// GPS dots: secret between the two phones only. Off by default. Each phone
+// must tap Share and allow GPS itself — nobody can turn it on hiddenly.
+// Coordinates are encrypted on the phone (AES-GCM, key made from the shared
+// secret code on that phone) — the server stores only locked text, the
+// latest dot only, deleted on Stop and after 5 minutes of silence.
+let earthMode='globe',earthLayer='sat',earthRAF=null,earthLastT=0;
+let globeLat=26,globeLon=58,globeZoom=1,moonLat=0,moonLon=0,moonZoom=1;
+let mapLat=30,mapLon=58,mapZoom=3.4,mapFly=null;
+let earthPointers=new Map(),earthPinch=0,earthMoved=0,earthDownAt=0;
+let earthPin=null,earthPlaceTz=null,liveIss=false,liveQuake=false;
+let issData=null,quakeData=null,earthTimers=[];
+const EARTH_ATTRIB={
+ globe:'Day: NASA Blue Marble · Night lights: NASA VIIRS (2012) · Sun line: real for this minute',
+ mapSat:'Satellite: Esri, Maxar, Earthstar Geographics · Names/roads: Esri · Photos are not live — usually a few years old',
+ mapStreets:'Map: © OpenStreetMap contributors · Streets and names from people who map the world',
+ mapNight:'Night map: Esri, HERE, Garmin, OpenStreetMap contributors',
+ moon:'Moon photo map: NASA Lunar Reconnaissance Orbiter (LRO) WAC mosaic · NASA Moon Trek'};
+function earthClampLat(v){return Math.max(-85,Math.min(85,v));}
+function earthNormLon(v){return ((v+540)%360)-180;}
+function earthRad(d){return d*Math.PI/180;}
+function earthDeg(r){return r*180/Math.PI;}
+// Real Sun position: where the Sun is straight overhead right now.
+function sunSubPoint(date){
+ const d=date||new Date();
+ const start=Date.UTC(d.getUTCFullYear(),0,0);
+ const doy=Math.floor((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-start)/86400000);
+ const frac=(d.getUTCHours()*3600+d.getUTCMinutes()*60+d.getUTCSeconds())/86400;
+ const gamma=2*Math.PI/365*(doy-1+frac);
+ const decl=0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)
+  -0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma)
+  -0.002697*Math.cos(3*gamma)+0.00148*Math.sin(3*gamma);
+ const eqtime=229.18*(0.000075+0.001868*Math.cos(gamma)-0.032077*Math.sin(gamma)
+  -0.014615*Math.cos(2*gamma)-0.040849*Math.sin(2*gamma)); // minutes
+ const utcMin=d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60;
+ let lon=180-(utcMin+eqtime)/4; lon=earthNormLon(lon);
+ return{lat:earthDeg(decl),lon:lon};
+}
+function moonPhase(date){
+ const synodic=29.53058867;
+ const known=Date.UTC(2000,0,6,18,14)/86400000;
+ const age=((date||new Date()).getTime()/86400000-known)%synodic;
+ const a=age<0?age+synodic:age;
+ const illum=(1-Math.cos(2*Math.PI*a/synodic))/2;
+ const names=[[1.8,'New Moon 🌑'],[5.5,'Young crescent 🌒'],[9.2,'Half Moon, growing 🌓'],
+  [12.9,'Almost full, growing 🌔'],[16.6,'Full Moon 🌕'],[20.3,'Almost full, shrinking 🌖'],
+  [24,'Half Moon, shrinking 🌗'],[27.7,'Old crescent 🌘'],[99,'New Moon 🌑']];
+ return{age:a,illum:illum,name:names.find(n=>a<n[0])[1],angle:2*Math.PI*a/synodic};
+}
+function haversineKm(a,b,c,d){
+ const R=6371,dLa=earthRad(c-a),dLo=earthRad(d-b);
+ const h=Math.sin(dLa/2)**2+Math.cos(earthRad(a))*Math.cos(earthRad(c))*Math.sin(dLo/2)**2;
+ return 2*R*Math.asin(Math.sqrt(h));
+}
+function fmtDist(km){if(km<1)return Math.round(km*1000)+' m';if(km<10)return km.toFixed(1)+' km';return Math.round(km).toLocaleString()+' km';}
+function agoStr(ts){const s=Math.max(0,Math.round((Date.now()-ts)/1000));
+ if(s<8)return'just now';if(s<60)return s+' seconds ago';
+ const m=Math.round(s/60);if(m<90)return m+(m===1?' minute ago':' minutes ago');
+ const h=Math.round(m/60);return h+(h===1?' hour ago':' hours ago');}
+// Web Mercator (the map math every street map uses)
+function mercX(lon,z){return (lon+180)/360*256*Math.pow(2,z);}
+function mercY(lat,z){const s=Math.sin(earthRad(earthClampLat(lat)));
+ return (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256*Math.pow(2,z);}
+function mercLon(x,z){return x/(256*Math.pow(2,z))*360-180;}
+function mercLat(y,z){const n=Math.PI-2*Math.PI*y/(256*Math.pow(2,z));
+ return earthDeg(Math.atan(Math.sinh(n)));}
+
+// ---------- texture stitching (NASA tiles -> one globe picture) ----------
+function loadImg(src,cors){return new Promise((res,rej)=>{const i=new Image();
+ if(cors)i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src;});}
+async function loadImgRetry(src,cors){
+ try{return await loadImg(src,cors);}
+ catch(e){await new Promise(r=>setTimeout(r,700));return loadImg(src,cors);}}
+// GIBS EPSG:4326 grid: zoom z, tile spans 360/2.5/2^(z-1) degrees at z>=1
+async function stitchGibs(layer,time,z){
+ const span=z===0?180:144/Math.pow(2,z-1);
+ const cols=Math.ceil(360/span),rows=Math.ceil(180/span);
+ const W=2048,H=1024,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ const ctx=cv.getContext('2d');ctx.fillStyle='#06121f';ctx.fillRect(0,0,W,H);
+ const jobs=[];let got=0;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+  const url='https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/'+layer+'/default/'+time+'/500m/'+z+'/'+r+'/'+c+'.jpg';
+  jobs.push(loadImgRetry(url,true).then(img=>{got++;
+   ctx.drawImage(img,c*span/360*W,r*span/180*H,span/360*W+1,span/180*H+1);
+  }).catch(()=>{}));}
+ await Promise.all(jobs);
+ if(got<cols*rows*0.6)throw new Error('tiles missing');
+ return cv;
+}
+async function stitchMoon(z){
+ const cols=Math.pow(2,z+1),rows=Math.pow(2,z);
+ const W=2048,H=1024,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ const ctx=cv.getContext('2d');ctx.fillStyle='#111';ctx.fillRect(0,0,W,H);
+ const jobs=[];let got=0;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+  const url='https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0//default/default028mm/'+z+'/'+r+'/'+c+'.jpg';
+  jobs.push(loadImgRetry(url,true).then(img=>{got++;
+   ctx.drawImage(img,c*W/cols,r*H/rows,W/cols+1,H/rows+1);
+  }).catch(()=>{}));}
+ await Promise.all(jobs);
+ if(got<cols*rows*0.6)throw new Error('tiles missing');
+ return cv;
+}
+let earthTex={day:null,night:null,moon:null,loading:false,moonLoading:false,src:'NASA'};
+async function earthLoadTextures(){
+ if(earthTex.day||earthTex.loading)return;earthTex.loading=true;
+ earthLoading(true,'Loading real NASA Earth pictures…');
+ const z=(typeof lowData!=='undefined'&&lowData)?1:2;
+ try{
+  const[day,night]=await Promise.all([
+   stitchGibs('BlueMarble_NextGeneration','default',z),
+   stitchGibs('VIIRS_CityLights_2012','2012-01-01',z)]);
+  earthTex.day=day;earthTex.night=night;earthTex.src='NASA GIBS';
+ }catch(e){
+  try{earthTex.day=await loadImg('/assets/sirin-earth-day.jpg');
+      earthTex.night=await loadImg('/assets/sirin-earth-night.jpg');
+      earthTex.src='Solar System Scope (CC BY 4.0)';}catch(_){}
+ }
+ earthTex.loading=false;earthLoading(false);glUploadTextures();
+}
+async function moonLoadTexture(){
+ if(earthTex.moon||earthTex.moonLoading)return;earthTex.moonLoading=true;
+ earthLoading(true,'Loading real NASA Moon pictures…');
+ try{earthTex.moon=await stitchMoon((typeof lowData!=='undefined'&&lowData)?1:2);}
+ catch(e){try{earthTex.moon=await loadImg('/assets/sirin-moon.jpg');}catch(_){}}
+ earthTex.moonLoading=false;earthLoading(false);glUploadTextures();
+}
+function earthLoading(on,text){const el=$('earthLoading');if(!el)return;
+ el.hidden=!on;if(text)el.textContent=text;}
+
+// ---------- WebGL globe (Earth day/night + Moon phase) ----------
+let gl=null,glProg=null,glTexDay=null,glTexNight=null,glTexMoon=null,glTexBlank=null,glBuf=null,glCount=0;
+function glInit(){
+ if(gl!==null)return !!gl;
+ try{
+  const cv=$('glCanvas');gl=cv.getContext('webgl',{alpha:true,antialias:true})||cv.getContext('experimental-webgl');
+  if(!gl){gl=false;return false;}
+  const vs='attribute vec3 p;attribute vec2 uv;varying vec2 vUv;varying vec3 vN;varying float vZ;'
+   +'uniform mat3 rot;uniform vec2 scale;uniform vec2 off;'
+   +'void main(){vec3 q=rot*p;vN=p;vUv=uv;vZ=q.z;'
+   +'gl_Position=vec4(q.x*scale.x+off.x,q.y*scale.y+off.y,-q.z*0.5,1.0);}';
+  const fs='precision mediump float;varying vec2 vUv;varying vec3 vN;varying float vZ;'
+   +'uniform sampler2D dayT;uniform sampler2D nightT;uniform vec3 sunDir;uniform float moonMode;'
+   +'void main(){vec3 day=texture2D(dayT,vUv).rgb;vec3 night=texture2D(nightT,vUv).rgb;'
+   +'float s=dot(normalize(vN),normalize(sunDir));'
+   +'float dayMix=smoothstep(-0.10,0.16,s);'
+   +'vec3 col=mix(night*1.35+vec3(0.012,0.02,0.05),day,dayMix);'
+   +'if(moonMode>0.5){col=mix(day*0.035+vec3(0.004,0.006,0.014),day,smoothstep(-0.06,0.10,s));}'
+   +'float sunset=exp(-abs(s)*7.0)*(1.0-moonMode);'
+   +'col+=vec3(0.55,0.22,0.05)*sunset*0.35;'
+   +'float rim=pow(1.0-max(vZ,0.0),2.6);'
+   +'col+=vec3(0.25,0.45,0.95)*rim*(0.25+0.75*dayMix)*(1.0-moonMode*0.85);'
+   +'gl_FragColor=vec4(col,1.0);}';
+  function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+  glProg=gl.createProgram();
+  gl.attachShader(glProg,sh(gl.VERTEX_SHADER,vs));
+  gl.attachShader(glProg,sh(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(glProg);gl.useProgram(glProg);
+  // sphere geometry: position from lat/lon, uv = equirect
+  const NLAT=56,NLON=84,pos=[],uvs=[],idx=[];
+  for(let i=0;i<=NLAT;i++){const lat=90-i/NLAT*180;
+   for(let j=0;j<=NLON;j++){const lon=-180+j/NLON*360;
+    const la=earthRad(lat),lo=earthRad(lon);
+    pos.push(Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo));
+    uvs.push(j/NLON,i/NLAT);}}
+  for(let i=0;i<NLAT;i++)for(let j=0;j<NLON;j++){
+   const a=i*(NLON+1)+j,b=a+NLON+1;idx.push(a,b,a+1,b,b+1,a+1);}
+  glCount=idx.length;
+  function buf(data,type){const b=gl.createBuffer();gl.bindBuffer(type,b);
+   gl.bufferData(type,data,gl.STATIC_DRAW);return b;}
+  glBuf={p:buf(new Float32Array(pos),gl.ARRAY_BUFFER),
+         uv:buf(new Float32Array(uvs),gl.ARRAY_BUFFER),
+         idx:buf(new Uint16Array(idx),gl.ELEMENT_ARRAY_BUFFER)};
+  const lp=gl.getAttribLocation(glProg,'p'),lu=gl.getAttribLocation(glProg,'uv');
+  gl.bindBuffer(gl.ARRAY_BUFFER,glBuf.p);gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,glBuf.uv);gl.enableVertexAttribArray(lu);gl.vertexAttribPointer(lu,2,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,glBuf.idx);
+  gl.enable(gl.DEPTH_TEST);
+  return true;
+ }catch(e){gl=false;return false;}
+}
+function glMakeTex(src){
+ const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ if(src)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);
+ else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([10,30,60]));
+ return t;
+}
+function glUploadTextures(){
+ if(!glInit())return;
+ if(earthTex.day)glTexDay=glMakeTex(earthTex.day);
+ if(earthTex.night)glTexNight=glMakeTex(earthTex.night);
+ if(earthTex.moon)glTexMoon=glMakeTex(earthTex.moon);
+}
+function rotMatrix(centerLat,centerLon){
+ // Ry(-lon) then Rx(lat), column-major mat3
+ const la=earthRad(centerLat),lo=earthRad(centerLon);
+ const cl=Math.cos(la),sl=Math.sin(la),co=Math.cos(lo),so=Math.sin(lo);
+ // Rx(la)*Ry(-lo): Ry(-lo)=[co,0,so; 0,1,0; -so,0,co] rows
+ // result rows: [co,0,so] [sl*so,cl,-sl*co] [-cl*so,sl,cl*co]
+ return new Float32Array([co,-sl*so,cl*so, 0,cl,sl, -so,-sl*co,cl*co]);
+}
+function projectGlobe(lat,lon,centerLat,centerLon,cx,cy,R){
+ const la=earthRad(lat),lo=earthRad(lon);
+ let x=Math.cos(la)*Math.sin(lo),y=Math.sin(la),z=Math.cos(la)*Math.cos(lo);
+ const clo=Math.cos(earthRad(centerLon)),slo=Math.sin(earthRad(centerLon));
+ let x1=x*clo-z*slo,z1=x*slo+z*clo,y1=y;
+ const cla=Math.cos(earthRad(centerLat)),sla=Math.sin(earthRad(centerLat));
+ let y2=y1*cla-z1*sla,z2=y1*sla+z1*cla;
+ return{x:cx+x1*R,y:cy-y2*R,z:z2};
+}
+function drawGlobeGL(W,H){
+ const cv=$('glCanvas');const dpr=Math.min(2,window.devicePixelRatio||1);
+ if(cv.width!==Math.round(W*dpr)){cv.width=W*dpr;cv.height=H*dpr;}
+ if(!glInit())return false;
+ gl.viewport(0,0,cv.width,cv.height);
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const isMoon=earthMode==='moon';
+ const cLat=isMoon?moonLat:globeLat,cLon=isMoon?moonLon:globeLon;
+ const zoom=isMoon?moonZoom:globeZoom;
+ const R=Math.min(W,H)*0.36*zoom,cx=W/2,cy=H*0.44;
+ const u=n=>gl.getUniformLocation(glProg,n);
+ gl.uniformMatrix3fv(u('rot'),false,rotMatrix(cLat,cLon));
+ gl.uniform2f(u('scale'),2*R/W,2*R/H);gl.uniform2f(u('off'),0,2*(0.5-cy/H));
+ let sun;
+ if(isMoon){const ph=moonPhase(new Date());
+  // Sun direction in Moon-fixed coords from phase angle (near side = lon 0)
+  const a=ph.angle;sun=[Math.sin(a),0.12,-Math.cos(a)];}
+ else{const sp=sunSubPoint(new Date());const la=earthRad(sp.lat),lo=earthRad(sp.lon);
+  sun=[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)];}
+ gl.uniform3f(u('sunDir'),sun[0],sun[1],sun[2]);
+ gl.uniform1f(u('moonMode'),isMoon?1:0);
+ gl.activeTexture(gl.TEXTURE0);
+ if(!glTexBlank)glTexBlank=glMakeTex(null);
+ gl.bindTexture(gl.TEXTURE_2D,isMoon?(glTexMoon||glTexBlank):(glTexDay||glTexBlank));
+ gl.uniform1i(u('dayT'),0);
+ gl.activeTexture(gl.TEXTURE1);
+ gl.bindTexture(gl.TEXTURE_2D,glTexNight||glTexBlank);
+ gl.uniform1i(u('nightT'),1);
+ gl.drawElements(gl.TRIANGLES,glCount,gl.UNSIGNED_SHORT,0);
+ return{cx:cx,cy:cy,R:R};
+}
+
+// ---------- street map (real tiles, zoom to buildings) ----------
+const TILE_LAYERS={
+ sat:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'],
+ streets:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+ night:['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+        'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}']};
+const TILE_MAXZ={sat:19,streets:19,night:16};
+const tileCache=new Map();
+function tileImg(layer,li,z,x,y){
+ const key=layer+li+'/'+z+'/'+x+'/'+y;
+ let t=tileCache.get(key);
+ if(t)return t;
+ t={img:new Image(),ok:false};t.img.crossOrigin='anonymous';
+ t.img.onload=()=>{t.ok=true;};t.img.onerror=()=>{t.ok=false;t.dead=true;};
+ t.img.src=TILE_LAYERS[layer][li].replace('{z}',z).replace('{x}',x).replace('{y}',y);
+ tileCache.set(key,t);
+ if(tileCache.size>260){const first=tileCache.keys().next().value;tileCache.delete(first);}
+ return t;
+}
+function mapProject(lat,lon,W,H){
+ const cx=mercX(mapLon,mapZoom),cy=mercY(mapLat,mapZoom);
+ let dx=mercX(lon,mapZoom)-cx;
+ const world=256*Math.pow(2,mapZoom);
+ if(dx>world/2)dx-=world;if(dx<-world/2)dx+=world;
+ return{x:W/2+dx,y:H*0.44+(mercY(lat,mapZoom)-cy)};
+}
+function mapUnproject(px,py,W,H){
+ const cx=mercX(mapLon,mapZoom)+(px-W/2);
+ const cy=mercY(mapLat,mapZoom)+(py-H*0.44);
+ return{lat:earthClampLat(mercLat(cy,mapZoom)),lon:earthNormLon(mercLon(cx,mapZoom))};
+}
+function drawMap(ctx,W,H){
+ const iz=Math.max(2,Math.min(TILE_MAXZ[earthLayer],Math.round(mapZoom)));
+ const scale=Math.pow(2,mapZoom-iz),ts=256*scale;
+ const cx=mercX(mapLon,iz),cy=mercY(mapLat,iz);
+ const x0=Math.floor((cx-W/2/scale)/256),x1=Math.floor((cx+W/2/scale)/256);
+ const y0=Math.floor((cy-H*0.44/scale)/256),y1=Math.floor((cy+(H-H*0.44)/scale)/256);
+ const n=Math.pow(2,iz);
+ ctx.fillStyle=earthLayer==='night'?'#0b0e1a':'#0a1a2a';ctx.fillRect(0,0,W,H);
+ for(let li=0;li<TILE_LAYERS[earthLayer].length;li++)
+  for(let ty=y0;ty<=y1;ty++){if(ty<0||ty>=n)continue;
+   for(let tx=x0;tx<=x1;tx++){
+    const wx=((tx%n)+n)%n;
+    const t=tileImg(earthLayer,li,iz,wx,ty);
+    const px=W/2+(tx*256-cx)*scale,py=H*0.44+(ty*256-cy)*scale;
+    if(t.ok)ctx.drawImage(t.img,px,py,ts+1,ts+1);
+    else if(li===0){ctx.fillStyle='rgba(255,255,255,.05)';ctx.fillRect(px,py,ts,ts);}
+   }}
+}
+function drawMarker(ctx,x,y,color,label,pulse){
+ const t=Date.now()/1000;
+ if(pulse){ctx.save();ctx.globalAlpha=.45;ctx.strokeStyle=color;ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(x,y,13+5*Math.sin(t*3.2),0,7);ctx.stroke();ctx.restore();}
+ ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=8;
+ ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();
+ ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill();
+ ctx.lineWidth=2.5;ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.stroke();ctx.restore();
+ if(label)uniLabel(ctx,x,y-20,label,'#ffffff');
+}
+const MOON_SPOTS=[
+ ['Ocean of Storms',18,-57],['Sea of Rains',32.8,-15.6],['Sea of Serenity',28,17.5],
+ ['Sea of Tranquility',8.5,31.4],['Sea of Clouds',-21,-17],['Tycho crater',-43.3,-11.2],
+ ['Kepler crater',8.1,-38],['Copernicus crater',9.6,-20]];
+let earthHitMarks=[];
+function earthDraw(){
+ const cv=$('earthCanvas');if(!cv||$('earthPage').hidden)return;
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ const W=cv.clientWidth,H=cv.clientHeight;
+ if(cv.width!==Math.round(W*dpr)){cv.width=W*dpr;cv.height=H*dpr;}
+ const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,W,H);
+ earthHitMarks=[];
+ if(earthMode==='map'){
+  $('glCanvas').style.display='none';
+  drawMap(ctx,W,H);
+  const P=(lat,lon)=>mapProject(lat,lon,W,H);
+  if(liveQuake&&quakeData)for(const q of quakeData){
+   const p=P(q.lat,q.lon);if(p.x<-30||p.x>W+30||p.y<-30||p.y>H+30)continue;
+   const r=4+q.mag*2.2;
+   ctx.save();ctx.globalAlpha=.75;ctx.fillStyle=q.mag>=6?'#ff3b30':q.mag>=5?'#ff9500':'#ffd60a';
+   ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();
+   ctx.globalAlpha=.9;ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.stroke();ctx.restore();
+   earthHitMarks.push({x:p.x,y:p.y,kind:'quake',q:q});}
+  if(earthPin){const p=P(earthPin.lat,earthPin.lon);
+   ctx.save();ctx.fillStyle='#ff5f8f';ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=8;
+   ctx.beginPath();ctx.arc(p.x,p.y-14,10,0,7);ctx.fill();
+   ctx.beginPath();ctx.moveTo(p.x-7,p.y-8);ctx.lineTo(p.x+7,p.y-8);ctx.lineTo(p.x,p.y+2);ctx.closePath();ctx.fill();
+   ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y-14,4,0,7);ctx.fill();ctx.restore();}
+  if(liveIss&&issData){const p=P(issData.lat,issData.lon);
+   drawMarker(ctx,p.x,p.y,'#38bdf8','🛰️ Space station',true);
+   earthHitMarks.push({x:p.x,y:p.y,kind:'iss'});}
+  // secret GPS dots (only here, only while this page is open)
+  if(gpsOther&&gpsFresh(gpsOther)){const p=P(gpsOther.lat,gpsOther.lon);
+   if(gpsOther.acc){const mpp=156543.03*Math.cos(earthRad(gpsOther.lat))/Math.pow(2,mapZoom);
+    ctx.save();ctx.globalAlpha=.16;ctx.fillStyle='#ff5f8f';
+    ctx.beginPath();ctx.arc(p.x,p.y,Math.min(220,gpsOther.acc/mpp),0,7);ctx.fill();ctx.restore();}
+   drawMarker(ctx,p.x,p.y,'#ff5f8f','💗 '+otherWho(),true);
+   earthHitMarks.push({x:p.x,y:p.y,kind:'other'});}
+  if(gpsMe){const p=P(gpsMe.lat,gpsMe.lon);
+   if(gpsMe.acc){const mpp=156543.03*Math.cos(earthRad(gpsMe.lat))/Math.pow(2,mapZoom);
+    ctx.save();ctx.globalAlpha=.16;ctx.fillStyle='#4ade80';
+    ctx.beginPath();ctx.arc(p.x,p.y,Math.min(220,gpsMe.acc/mpp),0,7);ctx.fill();ctx.restore();}
+   drawMarker(ctx,p.x,p.y,'#22c55e','You',gpsSharing);
+   earthHitMarks.push({x:p.x,y:p.y,kind:'me'});}
+ }else{
+  $('glCanvas').style.display='block';
+  // star background
+  const bg=ctx.createRadialGradient(W*.5,H*.42,40,W*.5,H*.5,Math.max(W,H)*.75);
+  bg.addColorStop(0,'rgba(10,16,48,0)');bg.addColorStop(1,'rgba(1,2,8,.88)');
+  const rnd=skySeedRand(777);ctx.fillStyle='#fff';
+  for(let i=0;i<180;i++){ctx.globalAlpha=.2+rnd()*.7;ctx.fillRect(rnd()*W,rnd()*H,rnd()<.06?1.8:1,1);}
+  ctx.globalAlpha=1;ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const g=drawGlobeGL(W,H);
+  if(g){
+   // atmosphere glow ring
+   ctx.save();ctx.strokeStyle=earthMode==='moon'?'rgba(200,210,255,.35)':'rgba(90,160,255,.55)';
+   ctx.lineWidth=2;ctx.shadowColor=earthMode==='moon'?'#aab':'#4d9fff';ctx.shadowBlur=26;
+   ctx.beginPath();ctx.arc(g.cx,g.cy,g.R,0,7);ctx.stroke();ctx.restore();
+   if(earthMode==='globe'){
+    if(liveIss&&issData){const p=projectGlobe(issData.lat,issData.lon,globeLat,globeLon,g.cx,g.cy,g.R*1.06);
+     if(p.z>0.02){drawMarker(ctx,p.x,p.y,'#38bdf8','🛰️',true);earthHitMarks.push({x:p.x,y:p.y,kind:'iss'});}}
+    if(gpsOther&&gpsFresh(gpsOther)){const p=projectGlobe(gpsOther.lat,gpsOther.lon,globeLat,globeLon,g.cx,g.cy,g.R);
+     if(p.z>0.02){drawMarker(ctx,p.x,p.y,'#ff5f8f','💗 '+otherWho(),true);earthHitMarks.push({x:p.x,y:p.y,kind:'other'});}}
+    if(gpsMe){const p=projectGlobe(gpsMe.lat,gpsMe.lon,globeLat,globeLon,g.cx,g.cy,g.R);
+     if(p.z>0.02){drawMarker(ctx,p.x,p.y,'#22c55e','You',gpsSharing);earthHitMarks.push({x:p.x,y:p.y,kind:'me'});}}
+    if(earthPin){const p=projectGlobe(earthPin.lat,earthPin.lon,globeLat,globeLon,g.cx,g.cy,g.R);
+     if(p.z>0.02)drawMarker(ctx,p.x,p.y,'#ffd76a',earthPin.name||'',false);}
+   }else{
+    ctx.font='700 11px system-ui';ctx.textAlign='center';
+    for(const[name,la,lo]of MOON_SPOTS){if(name==='Copernicus crater'&&W<520)continue;
+     const p=projectGlobe(la,lo,moonLat,moonLon,g.cx,g.cy,g.R);
+     if(p.z<0.25)continue;
+     ctx.fillStyle='rgba(255,215,106,.95)';ctx.beginPath();ctx.arc(p.x,p.y,2.6,0,7);ctx.fill();
+     ctx.fillStyle='rgba(0,0,10,.55)';const w=ctx.measureText(name).width+10;
+     ctx.beginPath();ctx.roundRect(p.x-w/2,p.y-24,w,16,8);ctx.fill();
+     ctx.fillStyle='#ffe9a8';ctx.fillText(name,p.x,p.y-12.5);}
+   }
+  }else{
+   // No WebGL: simple real-picture disc fallback
+   const img=earthMode==='moon'?earthTex.moon:earthTex.day;
+   const R=Math.min(W,H)*.36*(earthMode==='moon'?moonZoom:globeZoom);
+   if(img)drawTexDisc(ctx,img,W/2,H*.44,R,earthMode==='moon'?moonLon:globeLon,earthMode==='moon'?moonLat:globeLat);
+   else{ctx.fillStyle='#cbb8e8';ctx.font='700 15px system-ui';ctx.textAlign='center';
+    ctx.fillText('Pictures are loading…',W/2,H*.44);}
+  }
+ }
+}
+let earthLastDraw=0;
+function earthFrame(now){
+ if($('earthPage').hidden)return;
+ if(now-earthLastDraw<33&&!mapFly){earthRAF=requestAnimationFrame(earthFrame);return;}
+ earthLastDraw=now;
+ const dt=Math.min(.05,(now-earthLastT)/1000);earthLastT=now;
+ if(mapFly){
+  const t=Math.min(1,(now-mapFly.t0)/mapFly.dur),e=1-Math.pow(1-t,3);
+  mapLat=mapFly.la0+(mapFly.la1-mapFly.la0)*e;
+  let dLon=earthNormLon(mapFly.lo1-mapFly.lo0);
+  mapLon=earthNormLon(mapFly.lo0+dLon*e);
+  mapZoom=mapFly.z0+(mapFly.z1-mapFly.z0)*e;
+  if(t>=1)mapFly=null;
+ }
+ earthDraw();
+ earthRAF=requestAnimationFrame(earthFrame);
+}
+function earthFlyMap(lat,lon,zoom){
+ mapFly={la0:mapLat,lo0:mapLon,z0:mapZoom,la1:earthClampLat(lat),lo1:lon,
+  z1:Math.max(2,Math.min(TILE_MAXZ[earthLayer],zoom)),t0:performance.now(),dur:950};
+}
+function earthSetMode(m){
+ earthMode=m;
+ ['Globe','Map','Moon'].forEach(k=>{const b=$('echip'+k);
+  if(b)b.classList.toggle('on',k.toLowerCase()===m);});
+ $('earthLayers').hidden=m!=='map';
+ $('earthSearchRow').style.display=m==='moon'?'none':'flex';
+ $('earthLive').style.display=m==='moon'?'none':'flex';
+ $('earthTitle').textContent=m==='moon'?'Moon 🌙':m==='map'?'Earth map 🗺️':'Earth 🌍';
+ $('earthSub').textContent=m==='moon'?'real NASA Moon pictures · today’s phase'
+  :m==='map'?'zoom in — countries, seas, cities, streets, buildings'
+  :'real NASA pictures · real night side · pinch to zoom in';
+ $('earthAttrib').textContent=m==='moon'?EARTH_ATTRIB.moon
+  :m==='map'?EARTH_ATTRIB[earthLayer==='sat'?'mapSat':earthLayer==='streets'?'mapStreets':'mapNight']
+  :EARTH_ATTRIB.globe;
+ if(m==='moon'){moonLoadTexture();moonInfo();}
+ else if(m==='map'){mapInfo();}
+ else{earthLoadTextures();earthInfoDefault();}
+}
+function earthSetLayer(l){
+ earthLayer=l;
+ document.querySelectorAll('#earthLayers button').forEach(b=>b.classList.toggle('on',b.dataset.layer===l));
+ mapZoom=Math.min(mapZoom,TILE_MAXZ[l]);
+ $('earthAttrib').textContent=EARTH_ATTRIB[l==='sat'?'mapSat':l==='streets'?'mapStreets':'mapNight'];
+ mapInfo();
+}
+function earthZoomBtn(f){
+ if(earthMode==='map'){mapFly=null;mapZoom=Math.max(2,Math.min(TILE_MAXZ[earthLayer],mapZoom+Math.log2(f)));
+  if(mapZoom<=2.35&&f<1)earthSetMode('globe');}
+ else if(earthMode==='moon')moonZoom=Math.max(.55,Math.min(3,moonZoom*f));
+ else{globeZoom=Math.max(.5,Math.min(2.8,globeZoom*f));
+  if(globeZoom>=2.55){mapLat=globeLat;mapLon=globeLon;mapZoom=3.4;globeZoom=1.6;earthSetMode('map');}}
+}
+function earthHome(){
+ if(earthMode==='map'){earthFlyMap(30,58,3.4);}
+ else if(earthMode==='moon'){moonLat=0;moonLon=0;moonZoom=1;moonInfo();}
+ else{globeLat=26;globeLon=58;globeZoom=1;earthInfoDefault();}
+}
+function earthGoSaturn(){
+ closeEarth();
+ const p=UNI_PLANETS.find(x=>x.name==='Saturn');
+ if(p)uniFlyTo({kind:'planet',name:'Saturn',p:p});
+}
+function openEarth(mode){
+ $('universePage').hidden=false;
+ $('earthPage').hidden=false;
+ earthBind();
+ earthSetMode(mode||'globe');
+ earthLastT=performance.now();
+ cancelAnimationFrame(earthRAF);earthRAF=requestAnimationFrame(earthFrame);
+ earthTimers.forEach(clearInterval);earthTimers=[];
+ earthTimers.push(setInterval(()=>{if(!$('earthPage').hidden)gpsPoll();},8000));
+ earthTimers.push(setInterval(()=>{if(!$('earthPage').hidden&&liveIss)fetchIss();},10000));
+ earthTimers.push(setInterval(()=>{if(!$('earthPage').hidden)gpsRefreshPanel();},5000));
+ gpsPoll();gpsMaybeResume();
+ uniSendSync(mode==='moon'?'Moon':'Earth');
+}
+function closeEarth(){
+ $('earthPage').hidden=true;
+ cancelAnimationFrame(earthRAF);earthRAF=null;
+ earthTimers.forEach(clearInterval);earthTimers=[];
+ $('earthResults').hidden=true;
+ // dots are secret: leaving Sirin hides them from the screen at once
+}
+function earthBind(){
+ const cv=$('earthCanvas');if(!cv||cv.__earthBound)return;cv.__earthBound=true;
+ cv.addEventListener('pointerdown',e=>{
+  cv.setPointerCapture(e.pointerId);
+  earthPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  earthMoved=0;earthDownAt=Date.now();mapFly=null;
+  if(earthPointers.size===2){const a=[...earthPointers.values()];
+   earthPinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}
+ });
+ cv.addEventListener('pointermove',e=>{
+  if(!earthPointers.has(e.pointerId))return;
+  const prev=earthPointers.get(e.pointerId);
+  earthPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const W=cv.clientWidth,H=cv.clientHeight;
+  if(earthPointers.size===2){
+   const a=[...earthPointers.values()];
+   const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+   if(earthPinch>0)earthPinchZoom(d/earthPinch,(a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2,W,H);
+   earthPinch=d;earthMoved+=10;return;}
+  const dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+  earthMoved+=Math.abs(dx)+Math.abs(dy);
+  if(earthMode==='map'){
+   const c=mapUnproject(W/2-dx,H*0.44-dy,W,H);mapLat=c.lat;mapLon=c.lon;
+  }else if(earthMode==='moon'){
+   moonLon=earthNormLon(moonLon-dx*.28/moonZoom);
+   moonLat=Math.max(-55,Math.min(55,moonLat+dy*.22/moonZoom));
+  }else{
+   globeLon=earthNormLon(globeLon-dx*.30/globeZoom);
+   globeLat=Math.max(-72,Math.min(72,globeLat+dy*.24/globeZoom));
+  }
+ });
+ const up=e=>{
+  const wasTap=earthPointers.size===1&&earthMoved<9&&Date.now()-earthDownAt<600;
+  earthPointers.delete(e.pointerId);
+  if(wasTap)earthTap(e.clientX,e.clientY);
+ };
+ cv.addEventListener('pointerup',up);
+ cv.addEventListener('pointercancel',e=>earthPointers.delete(e.pointerId));
+ cv.addEventListener('wheel',e=>{e.preventDefault();
+  earthPinchZoom(e.deltaY<0?1.13:.885,e.clientX,e.clientY,cv.clientWidth,cv.clientHeight);
+ },{passive:false});
+}
+function earthPinchZoom(f,px,py,W,H){
+ if(earthMode==='map'){
+  const before=mapUnproject(px,py,W,H);
+  mapZoom=Math.max(2,Math.min(TILE_MAXZ[earthLayer],mapZoom+Math.log2(f)));
+  const after=mapProject(before.lat,before.lon,W,H);
+  const c=mapUnproject(W/2-(after.x-px),H*0.44-(after.y-py),W,H);
+  mapLat=c.lat;mapLon=c.lon;
+  if(mapZoom<=2.35&&f<1){globeLat=mapLat;globeLon=mapLon;globeZoom=1.5;earthSetMode('globe');}
+ }else if(earthMode==='moon'){
+  moonZoom=Math.max(.55,Math.min(3,moonZoom*f));
+ }else{
+  globeZoom=Math.max(.5,Math.min(2.8,globeZoom*f));
+  if(globeZoom>=2.55){mapLat=globeLat;mapLon=globeLon;mapZoom=3.4;globeZoom=1.6;earthSetMode('map');}
+ }
+}
+function earthTap(px,py){
+ const cv=$('earthCanvas'),W=cv.clientWidth,H=cv.clientHeight;
+ let best=null,bd=1e9;
+ for(const m of earthHitMarks){const d=Math.hypot(m.x-px,m.y-py);if(d<bd){bd=d;best=m;}}
+ if(best&&bd<34){
+  if(best.kind==='iss')issInfo();
+  else if(best.kind==='quake')quakeInfo(best.q);
+  else if(best.kind==='other')gpsOtherInfo();
+  else if(best.kind==='me')gpsMeInfo();
+  return;
+ }
+ if(earthMode==='map'){
+  const c=mapUnproject(px,py,W,H);
+  earthPin={lat:c.lat,lon:c.lon,name:''};earthPlaceTz=null;
+  placeInfo(c.lat,c.lon,null);
+ }else if(earthMode==='globe'){
+  const R=Math.min(W,H)*.36*globeZoom,cx=W/2,cy=H*.44;
+  const dx=(px-cx)/R,dy=(cy-py)/R;
+  if(dx*dx+dy*dy>1)return;
+  // unproject orthographic -> lat/lon
+  const rho=Math.hypot(dx,dy),cAng=Math.asin(Math.min(1,rho));
+  const lat0=earthRad(globeLat);
+  const lat=earthDeg(Math.asin(Math.cos(cAng)*Math.sin(lat0)+(rho?dy*Math.sin(cAng)*Math.cos(lat0)/rho:0)));
+  const lon=globeLon+earthDeg(Math.atan2(dx*Math.sin(cAng),
+   rho*Math.cos(lat0)*Math.cos(cAng)-dy*Math.sin(lat0)*Math.sin(cAng)));
+  earthPin={lat:lat,lon:earthNormLon(lon),name:''};earthPlaceTz=null;
+  placeInfo(lat,earthNormLon(lon),null);
+ }
+}
+
+// ---------- search, place info, live sky ----------
+async function earthDoSearch(){
+ const q=$('earthSearch').value.trim();if(!q)return;
+ const box=$('earthResults');box.hidden=false;
+ box.innerHTML='<button>Searching…</button>';
+ try{
+  const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&name='+encodeURIComponent(q));
+  const d=await r.json();const res=d.results||[];
+  if(!res.length){box.innerHTML='<button>No place found. Try another name.</button>';return;}
+  box.innerHTML='';
+  res.forEach(p=>{
+   const b=document.createElement('button');
+   b.innerHTML=esc(p.name)+'<small>'+esc([p.admin1,p.country].filter(Boolean).join(', '))+'</small>';
+   b.onclick=()=>{
+    box.hidden=true;$('earthSearch').blur();
+    earthPin={lat:p.latitude,lon:p.longitude,name:p.name};
+    earthPlaceTz=p.timezone||null;
+    if(earthMode!=='map')earthSetMode('map');
+    mapLat=p.latitude;mapLon=p.longitude;
+    earthFlyMap(p.latitude,p.longitude,12);
+    placeInfo(p.latitude,p.longitude,p.name,p.timezone);
+   };
+   box.appendChild(b);});
+ }catch(e){box.innerHTML='<button>Search could not load. Check internet and try again.</button>';}
+}
+function weatherWords(code){
+ if(code===0)return'☀️ clear sky';if(code<=2)return'🌤️ mostly clear';
+ if(code===3)return'☁️ cloudy';if(code===45||code===48)return'🌫️ fog';
+ if(code>=51&&code<=57)return'🌦️ light rain';if(code>=61&&code<=67)return'🌧️ rain';
+ if(code>=71&&code<=77)return'❄️ snow';if(code>=80&&code<=82)return'🌧️ rain showers';
+ if(code>=95)return'⛈️ thunderstorm';return'🌤️ weather';
+}
+async function placeInfo(lat,lon,name,tz){
+ const el=$('earthInfo');
+ const latS=Math.abs(lat).toFixed(3)+'° '+(lat>=0?'N':'S');
+ const lonS=Math.abs(lon).toFixed(3)+'° '+(lon>=0?'E':'W');
+ el.innerHTML='<h3>📍 '+(name?esc(name):'This place')+'</h3>'
+  +'<p>Finding the name and weather…</p>'
+  +'<div class="facts"><span>'+latS+', '+lonS+'</span></div>'+gpsPanelHtml();
+ let placeName=name||'',country='';
+ const jobs=[];
+ if(!placeName)jobs.push((async()=>{
+  try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat='+lat.toFixed(5)+'&lon='+lon.toFixed(5));
+   const d=await r.json();const a=d.address||{};
+   placeName=a.city||a.town||a.village||a.county||a.state||'';
+   country=a.country||'';
+   if(!placeName&&d.display_name)placeName=d.display_name.split(',').slice(0,2).join(',');
+  }catch(e){}})());
+ let wx=null,wxSrc='';
+ jobs.push((async()=>{
+  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat.toFixed(3)
+    +'&longitude='+lon.toFixed(3)+'&current=temperature_2m,wind_speed_10m,weather_code&timezone=auto');
+   const d=await r.json();
+   if(d.current){wx={t:d.current.temperature_2m,w:d.current.wind_speed_10m,c:d.current.weather_code};
+    wxSrc='Open-Meteo';if(!tz&&d.timezone)tz=d.timezone;}
+  }catch(e){}
+  if(!wx){try{const r=await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+lat.toFixed(3)+'&lon='+lon.toFixed(3));
+   const d=await r.json();const now=d.properties.timeseries[0];
+   wx={t:now.data.instant.details.air_temperature,
+       w:now.data.instant.details.wind_speed*3.6,c:null};
+   wxSrc='MET Norway (Yr)';}catch(e){}}
+ })());
+ await Promise.all(jobs);
+ if($('earthPage').hidden)return;
+ let timeStr='';
+ try{if(tz)timeStr=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:tz})+' there now';
+ }catch(e){}
+ if(!timeStr){const off=Math.round(lon/15);
+  const t=new Date(Date.now()+off*3600000);
+  timeStr='about '+t.toUTCString().slice(17,22)+' there now';}
+ const sp=sunSubPoint(new Date());
+ const sunHere=Math.cos(earthRad(lat))*Math.cos(earthRad(sp.lat))*Math.cos(earthRad(lon-sp.lon))
+  +Math.sin(earthRad(lat))*Math.sin(earthRad(sp.lat));
+ el.innerHTML='<h3>📍 '+esc(placeName||'This place')+(country?', '+esc(country):'')+'</h3>'
+  +'<p>'+(sunHere>0.08?'☀️ It is <b>day</b> there now.':sunHere<-0.08?'🌙 It is <b>night</b> there now.':'🌅 The Sun is rising or setting there now.')
+  +(wx?' Weather: <b>'+Math.round(wx.t)+'°C</b>'+(wx.c!=null?', '+weatherWords(wx.c):'')
+    +', wind '+Math.round(wx.w)+' km/h.':' Weather could not load.')
+  +'</p><div class="facts"><span>'+latS+', '+lonS+'</span><span>🕐 '+timeStr+'</span>'
+  +(wx?'<span>🌡️ '+Math.round(wx.t)+'°C now</span>':'')+'</div>'
+  +'<div class="uniactions"><button onclick="earthZoomPlace('+lat+','+lon+')">🔍 Zoom to streets</button>'
+  +'<button class="ghost" onclick="earthInfoDefault()">← Earth</button></div>'
+  +'<p class="src">Name: OpenStreetMap. Weather: '+(wxSrc||'—')+', live for this hour. '
+  +'Satellite photos are not live — usually a few years old.</p>'+gpsPanelHtml();
+}
+function earthZoomPlace(lat,lon){
+ if(earthMode!=='map')earthSetMode('map');
+ earthFlyMap(lat,lon,17);
+}
+async function fetchIss(){
+ try{const r=await fetch('https://api.wheretheiss.at/v1/satellites/25544');
+  const d=await r.json();
+  issData={lat:d.latitude,lon:d.longitude,alt:d.altitude,vel:d.velocity,ts:d.timestamp*1000};
+ }catch(e){}
+}
+async function fetchQuakes(){
+ try{const r=await fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson');
+  const d=await r.json();
+  quakeData=(d.features||[]).map(f=>({mag:f.properties.mag,place:f.properties.place,
+   time:f.properties.time,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],
+   depth:f.geometry.coordinates[2]})).filter(q=>isFinite(q.lat));
+ }catch(e){quakeData=[];}
+}
+function earthToggleLive(kind){
+ if(kind==='iss'){liveIss=!liveIss;$('liveIssBtn').classList.toggle('on',liveIss);
+  if(liveIss){fetchIss().then(()=>issInfo());}else earthInfoDefault();}
+ else{liveQuake=!liveQuake;$('liveQuakeBtn').classList.toggle('on',liveQuake);
+  if(liveQuake){fetchQuakes().then(()=>quakeSummary());}else earthInfoDefault();}
+}
+function issInfo(){
+ if(!issData){$('earthInfo').innerHTML='<h3>🛰️ Space station</h3><p>Finding it…</p>'+gpsPanelHtml();return;}
+ $('earthInfo').innerHTML='<h3>🛰️ Space station (ISS)</h3>'
+  +'<p>People live and work up there. It flies around Earth every <b>93 minutes</b> — '
+  +'about 16 sunrises every day. This dot is its real place, updated every 10 seconds.</p>'
+  +'<div class="facts"><span>Height '+Math.round(issData.alt)+' km</span>'
+  +'<span>Speed '+Math.round(issData.vel).toLocaleString()+' km/h</span>'
+  +'<span>Updated '+agoStr(issData.ts)+'</span></div>'
+  +'<div class="uniactions"><button onclick="earthFollowIss()">🗺️ See it on the map</button>'
+  +'<button class="ghost" onclick="earthInfoDefault()">← Earth</button></div>'
+  +'<p class="src">Live data: wheretheiss.at. The station is 109 m wide — too small to see in satellite photos.</p>'
+  +gpsPanelHtml();
+}
+function earthFollowIss(){if(!issData)return;
+ if(earthMode!=='map')earthSetMode('map');
+ earthFlyMap(issData.lat,issData.lon,4);}
+function quakeSummary(){
+ const q=quakeData||[];
+ const big=q.length?q.reduce((a,b)=>b.mag>a.mag?b:a):null;
+ $('earthInfo').innerHTML='<h3>🌋 Earthquakes — last 24 hours</h3>'
+  +'<p>'+(q.length?'<b>'+q.length+'</b> earthquakes of size 2.5 or more. '
+    +'The biggest was <b>'+big.mag.toFixed(1)+'</b> — '+esc(big.place||'')+', '+agoStr(big.time)+'. '
+    +'Tap a dot on the map to learn it.'
+    :'No earthquakes of size 2.5 or more in the last day. Good and quiet.')
+  +'</p><div class="facts"><span>Yellow = smaller</span><span>Orange = 5+</span><span>Red = 6+</span></div>'
+  +'<p class="src">Live data: USGS (United States Geological Survey), updated every minute. '
+  +'Size means magnitude — each +1 is about 32 times more energy.</p>'+gpsPanelHtml();
+}
+function quakeInfo(q){
+ $('earthInfo').innerHTML='<h3>🌋 Earthquake '+q.mag.toFixed(1)+'</h3>'
+  +'<p>'+esc(q.place||'Far away')+'. It happened <b>'+agoStr(q.time)+'</b>, '
+  +Math.round(q.depth)+' km under the ground. '
+  +(q.mag>=6?'This is a strong one.':q.mag>=5?'This is a medium one — people near it feel it well.'
+    :'This is a small one — most people do not feel it.')+'</p>'
+  +'<div class="facts"><span>Size '+q.mag.toFixed(1)+'</span><span>Depth '+Math.round(q.depth)+' km</span></div>'
+  +'<p class="src">Live data: USGS.</p>'+gpsPanelHtml();
+}
+
+// ---------- info panels (simple words, source + date) ----------
+function earthInfoDefault(){
+ const sp=sunSubPoint(new Date());
+ const now=new Date();
+ const utc=now.toUTCString().slice(17,25);
+ $('earthInfo').innerHTML='<h3>🌍 Earth — real, now</h3>'
+  +'<p>This is a real NASA picture of Earth. The bright side is <b>day</b>. '
+  +'The dark side is <b>night</b> — the little lights are real cities. '
+  +'The line between them is real for this minute. Drag to turn Earth. '
+  +'Pinch to zoom in — you will fly down to countries, seas, cities, streets and buildings.</p>'
+  +'<div class="facts"><span>☀️ Sun is over '+Math.abs(sp.lat).toFixed(0)+'°'+(sp.lat>=0?'N':'S')
+  +', '+Math.abs(sp.lon).toFixed(0)+'°'+(sp.lon>=0?'E':'W')+'</span>'
+  +'<span>🕐 '+utc+' UTC</span><span>🌡️ Earth mean 15°C</span></div>'
+  +gpsPanelHtml()
+  +'<div class="uniactions"><button onclick="earthSetMode(\'map\')">🗺️ Fly to the map</button>'
+  +'<button class="ghost" onclick="earthSetMode(\'moon\')">🌙 Moon close</button></div>'
+  +'<p class="src">Day picture: NASA Blue Marble. Night lights: NASA VIIRS, 2012. '
+  +'Satellite photos are not live — usually a few years old. Weather, space station '
+  +'and earthquakes are live.</p>';
+}
+function mapInfo(){
+ const z=mapZoom;
+ const what=z<5?'You see countries and seas. Keep zooming in.'
+  :z<9?'You see a country and its cities. Keep zooming in.'
+  :z<13?'You see a city. Keep zooming in for streets.'
+  :z<16?'You see streets and big buildings. Zoom more.'
+  :'You see streets, houses and buildings — as close as the photos go.';
+ $('earthInfo').innerHTML='<h3>🗺️ Earth map — '+(earthLayer==='sat'?'satellite photos':earthLayer==='streets'?'streets':'night')+'</h3>'
+  +'<p>'+what+' Drag to move. Pinch to zoom. <b>Tap any place</b> to learn its name, time and weather. '
+  +'Search a city above, or tap 📍 for your own place.</p>'
+  +'<div class="facts"><span>Zoom '+z.toFixed(0)+' / '+TILE_MAXZ[earthLayer]+'</span></div>'
+  +'<p class="src">'+(earthLayer==='sat'
+    ?'Photos: Esri / Maxar. They are not live — usually a few years old, and some places are newer than others.'
+    :earthLayer==='streets'
+    ?'Streets and names: © OpenStreetMap contributors — people all over the world draw this map.'
+    :'Night map: Esri. City lights on the globe are NASA VIIRS, 2012.')
+  +'</p>'+gpsPanelHtml();
+}
+function moonInfo(){
+ const ph=moonPhase(new Date());
+ $('earthInfo').innerHTML='<h3>🌙 The Moon — real NASA pictures</h3>'
+  +'<p>Tonight the Moon is <b>'+ph.name+'</b> — '+Math.round(ph.illum*100)+'% lit, '
+  +ph.age.toFixed(1)+' days old in its month. The dark seas are old lava plains. '
+  +'The bright land is old, broken rock. Drag to turn it a little. Pinch to come close.</p>'
+  +'<div class="facts"><span>☀️ Day up to 127°C</span><span>🌙 Night down to −173°C</span>'
+  +'<span>Far: 384,400 km</span><span>Gravity: 6× weaker than Earth</span></div>'
+  +'<div class="theory"><b>🪨 Rocks of the Moon</b><p>The dark plains are <b>basalt</b> — black lava rock, '
+  +'like on Earth. The bright high land is <b>anorthosite</b> — pale rock from the Moon’s first crust. '
+  +'Over everything lies <b>regolith</b> — grey dust and broken rock, made by billions of years of '
+  +'space rocks hitting it. There is no wind and no rain, so footprints stay for millions of years.</p></div>'
+  +'<p class="src">Picture map: NASA Lunar Reconnaissance Orbiter (LRO), Moon Trek. '
+  +'Phase: real math for today. Temperature: NASA. We always see the same face of the Moon.</p>'
+  +gpsPanelHtml();
+}
+
+// ---------- secret GPS dots (encrypted on the phone) ----------
+let gpsSharing=false,gpsWatchId=null,gpsMe=null,gpsOther=null,gpsLastPost=0,gpsKeyPromise=null,gpsDenied=false;
+function gpsWish(){try{return localStorage.getItem('angi-gps-share')==='1';}catch(e){return false;}}
+function gpsSetWish(on){try{on?localStorage.setItem('angi-gps-share','1'):localStorage.removeItem('angi-gps-share');}catch(e){}}
+function gpsFresh(p){return p&&(Date.now()-p.ts)<5*60*1000;}
+function b64enc(buf){let s='';const b=new Uint8Array(buf);
+ for(let i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s);}
+function b64dec(s){const bin=atob(s);const b=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return b;}
+async function gpsKey(){
+ if(gpsKeyPromise)return gpsKeyPromise;
+ gpsKeyPromise=(async()=>{
+  const code=savedCode();if(!code||!window.crypto||!crypto.subtle)return null;
+  const enc=new TextEncoder();
+  const base=await crypto.subtle.importKey('raw',enc.encode(code),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey(
+   {name:'PBKDF2',salt:enc.encode('angi-sirin-gps-v1'),iterations:100000,hash:'SHA-256'},
+   base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ })();
+ return gpsKeyPromise;
+}
+async function gpsEncrypt(obj){
+ const key=await gpsKey();if(!key)throw new Error('no key');
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,
+  new TextEncoder().encode(JSON.stringify(obj)));
+ return{iv:b64enc(iv),ct:b64enc(ct)};
+}
+async function gpsDecrypt(row){
+ const key=await gpsKey();if(!key)throw new Error('no key');
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64dec(row.iv)},key,b64dec(row.ct));
+ const o=JSON.parse(new TextDecoder().decode(pt));
+ if(!isFinite(o.lat)||!isFinite(o.lon)||Math.abs(o.lat)>90||Math.abs(o.lon)>180)throw new Error('bad');
+ return{lat:o.lat,lon:o.lon,acc:o.acc||null,ts:o.ts||Date.now()};
+}
+function gpsPanelHtml(){
+ const me=chatWho||'You',other=otherWho();
+ const meState=gpsDenied?['','You: GPS is blocked on this phone']
+  :gpsSharing&&gpsMe?['live','You are sharing your place 💗']
+  :gpsSharing?['wait','You: finding your place…']
+  :gpsWish()?['wait','You: sharing is on, waiting for GPS…']
+  :['','You: not sharing'];
+ let otherState;
+ if(gpsOther&&gpsFresh(gpsOther))
+  otherState=['live',other+' is sharing · updated '+agoStr(gpsOther.ts)];
+ else otherState=['',other+': not sharing now'];
+ let dist='';
+ if(gpsMe&&gpsOther&&gpsFresh(gpsOther))
+  dist='<div class="grow">💗 You are <b>'+fmtDist(haversineKm(gpsMe.lat,gpsMe.lon,gpsOther.lat,gpsOther.lon))
+   +'</b> apart</div>';
+ const btn=gpsSharing||gpsWish()
+  ?'<button class="gpsbig stop" onclick="gpsStop(true)">Stop sharing my place</button>'
+  :'<button class="gpsbig" onclick="gpsStart(true)">📍 Share my place with '+esc(other)+'</button>';
+ return '<div class="gpsbox" id="gpsBox">'
+  +'<div class="grow"><span class="gpsdot '+meState[0]+'"></span>'+meState[1]+'</div>'
+  +'<div class="grow"><span class="gpsdot '+otherState[0]+'"></span>'+otherState[1]+'</div>'
+  +dist+btn
+  +(gpsDenied?'<div class="gpsnote">GPS is blocked on this phone. Fix: open phone Settings → '
+    +'Apps / Safari → Location → Allow for Angi. Then tap Share again.</div>':'')
+  +'<div class="gpsnote">🔒 Secret between you two only. Your dot is locked with your secret code '
+  +'on this phone — even the server cannot read it. Only the newest dot is kept, never a history. '
+  +'It hides 5 minutes after you stop or close Angi, then it is deleted. '
+  +'GPS works while Angi is open; a closed app cannot share.</div></div>';
+}
+function gpsRefreshPanel(){
+ const box=$('gpsBox');if(!box||$('earthPage').hidden)return;
+ const tmp=document.createElement('div');tmp.innerHTML=gpsPanelHtml();
+ box.replaceWith(tmp.firstChild);
+ const tb=$('gpsToolBtn');if(tb)tb.classList.toggle('on',gpsSharing);
+}
+async function gpsPost(){
+ if(!gpsSharing||!gpsMe)return;
+ if(Date.now()-gpsLastPost<7000)return;
+ gpsLastPost=Date.now();
+ try{const sealed=await gpsEncrypt({lat:gpsMe.lat,lon:gpsMe.lon,acc:gpsMe.acc,ts:Date.now()});
+  await chatFetch('POST',{sender:chatWho,action:'gpsShare',iv:sealed.iv,ct:sealed.ct},null,8000);
+ }catch(e){/* weak signal: next tick tries again, quietly */}
+}
+async function gpsPoll(){
+ if(!chatWho)return;
+ try{const d=await chatFetch('GET',null,'gps=1',8000);
+  let found=null;
+  for(const row of(d.gps||[])){
+   if(row.sender===chatWho)continue;
+   try{found=await gpsDecrypt(row);}catch(e){found=null;}
+  }
+  gpsOther=found&&gpsFresh(found)?found:null;
+  gpsRefreshPanel();
+ }catch(e){}
+}
+function gpsOnPos(pos){
+ gpsDenied=false;
+ gpsMe={lat:pos.coords.latitude,lon:pos.coords.longitude,
+  acc:pos.coords.accuracy||null,ts:Date.now()};
+ gpsPost();gpsRefreshPanel();
+}
+function gpsOnErr(err){
+ if(err&&err.code===1){gpsDenied=true;gpsSharing=false;gpsSetWish(false);
+  if(gpsWatchId!=null&&navigator.geolocation)navigator.geolocation.clearWatch(gpsWatchId);
+  gpsWatchId=null;gpsRefreshPanel();}
+ // weak signal (code 2/3): stay quiet, the watch keeps trying
+}
+function gpsStart(fromTap){
+ if(!navigator.geolocation){gpsDenied=true;gpsRefreshPanel();return;}
+ gpsSetWish(true);gpsSharing=true;gpsDenied=false;gpsRefreshPanel();
+ if(gpsWatchId!=null)return;
+ gpsWatchId=navigator.geolocation.watchPosition(gpsOnPos,gpsOnErr,
+  {enableHighAccuracy:true,maximumAge:10000,timeout:20000});
+}
+async function gpsStop(fromTap){
+ gpsSetWish(false);gpsSharing=false;
+ if(gpsWatchId!=null&&navigator.geolocation)navigator.geolocation.clearWatch(gpsWatchId);
+ gpsWatchId=null;gpsMe=null;gpsRefreshPanel();
+ try{await chatFetch('POST',{sender:chatWho,action:'gpsOff'},null,8000);}catch(e){}
+}
+function gpsToolTap(){
+ if(gpsMe){ // fly to my dot
+  if(earthMode!=='map')earthSetMode('map');
+  earthFlyMap(gpsMe.lat,gpsMe.lon,16);
+  gpsMeInfo();
+ }else if(!gpsSharing&&!gpsWish()){gpsStart(true);}
+ else{gpsRefreshPanel();
+  const info=$('earthInfo');if(info)info.scrollTop=info.scrollHeight;}
+}
+function gpsMeInfo(){
+ if(!gpsMe)return;
+ $('earthInfo').innerHTML='<h3>📍 You are here</h3>'
+  +'<p>This is your place from your phone GPS. '
+  +(gpsMe.acc?'The circle shows how sure the phone is: about <b>'+Math.round(gpsMe.acc)+' m</b>. ':'')
+  +'Only '+esc(otherWho())+' can see your dot, and only while you share.</p>'
+  +'<div class="facts"><span>Updated '+agoStr(gpsMe.ts)+'</span></div>'+gpsPanelHtml();
+}
+function gpsOtherInfo(){
+ if(!gpsOther)return;
+ const dist=gpsMe?fmtDist(haversineKm(gpsMe.lat,gpsMe.lon,gpsOther.lat,gpsOther.lon)):null;
+ $('earthInfo').innerHTML='<h3>💗 '+esc(otherWho())+' is here</h3>'
+  +'<p>'+esc(otherWho())+' is sharing this place with you. Updated <b>'+agoStr(gpsOther.ts)+'</b>.'
+  +(dist?' You are <b>'+dist+'</b> apart.':'')+'</p>'
+  +'<div class="uniactions"><button onclick="earthFlyOther()">🗺️ Fly to '+esc(otherWho())+'</button></div>'
+  +gpsPanelHtml();
+}
+function earthFlyOther(){if(!gpsOther)return;
+ if(earthMode!=='map')earthSetMode('map');
+ earthFlyMap(gpsOther.lat,gpsOther.lon,15);}
+// Auto-resume: only if this phone already said yes before AND the browser
+// permission is already granted. Never a surprise popup, never hidden.
+async function gpsMaybeResume(){
+ if(!gpsWish()||gpsSharing)return;
+ try{
+  if(navigator.permissions&&navigator.permissions.query){
+   const st=await navigator.permissions.query({name:'geolocation'});
+   if(st.state==='granted')gpsStart(false);
+   else if(st.state==='denied'){gpsDenied=true;gpsRefreshPanel();}
+   // 'prompt': wait quietly for their own tap on Share
+  }
+ }catch(e){}
+}
+// Lock / background: dots leave the screen at once, sharing pauses,
+// server dot is deleted. The wish stays, so opening Angi resumes quietly.
+function gpsHideNow(){
+ if(gpsWatchId!=null&&navigator.geolocation)navigator.geolocation.clearWatch(gpsWatchId);
+ gpsWatchId=null;
+ const wasSharing=gpsSharing;gpsSharing=false;gpsMe=null;gpsOther=null;
+ if(wasSharing&&chatWho){
+  try{chatFetch('POST',{sender:chatWho,action:'gpsOff'},null,4000).catch(()=>{});}catch(e){}
+ }
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)gpsHideNow();
+ else if(!$('earthPage').hidden||!$('universePage').hidden){gpsMaybeResume();gpsPoll();}
+});
+
+// ---------- realistic planet pictures (texture disc) ----------
+const UNI_TEX={Mercury:'sirin-mercury',Venus:'sirin-venus',Earth:'sirin-earth-day',
+ Mars:'sirin-mars',Jupiter:'sirin-jupiter',Saturn:'sirin-saturn',
+ Uranus:'sirin-uranus',Neptune:'sirin-neptune'};
+const uniTexCache={};
+function uniTexture(name){
+ if(uniTexCache[name])return uniTexCache[name];
+ const file=UNI_TEX[name];if(!file)return null;
+ const img=new Image();img.src='/assets/'+file+'.jpg';
+ uniTexCache[name]=img;return img;
+}
+let ringTex=null,ringColors=null;
+function uniRingTexture(){
+ if(ringTex)return ringTex;
+ ringTex=new Image();ringTex.src='/assets/sirin-saturn-ring.png';
+ ringTex.onload=()=>{
+  try{const cv=document.createElement('canvas');
+   cv.width=ringTex.naturalWidth;cv.height=1;
+   const ctx=cv.getContext('2d');
+   ctx.drawImage(ringTex,0,0,cv.width,1);
+   const data=ctx.getImageData(0,0,cv.width,1).data;
+   ringColors=[];
+   for(let x=0;x<cv.width;x++)
+    ringColors.push([data[x*4],data[x*4+1],data[x*4+2],data[x*4+3]/255]);
+  }catch(e){}
+ };
+ return ringTex;
+}
+function drawTexDisc(ctx,img,cx,cy,R,centerLon,centerLat){
+ // equirect picture -> round world, column by column with latitude bands
+ const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+ if(!iw)return;
+ ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();
+ ctx.fillStyle='#0a0a20';ctx.fillRect(cx-R,cy-R,R*2,R*2);
+ const step=Math.max(2,R/90),bands=14;
+ const clat=earthRad(centerLat||0);
+ for(let x=-R;x<R;x+=step){
+  const dx=x/R,sinLon=dx;
+  const lon=centerLon+earthDeg(Math.asin(Math.max(-1,Math.min(1,sinLon))));
+  let u=((lon+180)%360+360)%360/360*iw;
+  const chord=R*Math.sqrt(Math.max(0,1-dx*dx));
+  const srcW=Math.max(1,iw*step/(2*Math.PI*R*Math.sqrt(Math.max(.08,1-dx*dx))));
+  for(let b=0;b<bands;b++){
+   const latTop=90-b*180/bands,latBot=90-(b+1)*180/bands;
+   // screen y of a latitude at this column (orthographic, tilted centre)
+   const yOf=lat=>{
+    const la=earthRad(lat);
+    const y=Math.sin(la)*Math.cos(clat)
+     -Math.cos(la)*Math.cos(earthRad(lon-centerLon))*Math.sin(clat);
+    return cy-y*R;};
+   const y1=yOf(latTop),y2=yOf(latBot);
+   const top=Math.min(y1,y2),h=Math.max(1,Math.abs(y2-y1));
+   if(top>cy+chord||top+h<cy-chord)continue;
+   ctx.drawImage(img,u,ih*b/bands,srcW,ih/bands,cx+x,top,step+1,h+1);
+   if(u+srcW>iw)ctx.drawImage(img,u-iw,ih*b/bands,srcW,ih/bands,cx+x,top,step+1,h+1);
+  }
+ }
+ // soft night edge + rim light
+ const night=ctx.createLinearGradient(cx-R,cy,cx+R,cy);
+ night.addColorStop(0,'rgba(0,0,20,0)');night.addColorStop(.74,'rgba(0,0,24,.14)');
+ night.addColorStop(1,'rgba(0,0,18,.66)');
+ ctx.fillStyle=night;ctx.fillRect(cx-R,cy-R,R*2,R*2);
+ ctx.restore();
+}
 
 
 // --- v72: hug + heart rain, fonts, today summary (on-phone only),
@@ -2120,7 +3273,7 @@ function askBox(msg){return new Promise(res=>{askResolve=res;$('askText').textCo
 function askDone(v){$('askBox').hidden=true;const r=askResolve;askResolve=null;if(r)r(v);}
 
 
-function instantLock(){exitChat();toast('🔒 Locked');}
+function instantLock(){if(typeof gpsHideNow==='function')gpsHideNow();exitChat();toast('🔒 Locked');}
 let pickerOpen=false,hiddenAt=0;
 document.querySelectorAll('input[type=file]').forEach(i=>{i.addEventListener('click',()=>{pickerOpen=true;setTimeout(()=>pickerOpen=false,120000);});i.addEventListener('change',()=>{pickerOpen=false;});});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();}else if(hiddenAt&&Date.now()-hiddenAt>180000&&!pickerOpen&&!$('chatMain').hidden&&localStorage.getItem('angi-pin-hash'))closeChatPage();});

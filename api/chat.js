@@ -14,11 +14,19 @@ async function sql(url,query,params){
  if(!r.ok)throw new Error('db '+r.status);
  return r.json();
 }
-let drawReady=false,capsuleReady=false,journalReady=false,skyReady=false;
+let drawReady=false,capsuleReady=false,journalReady=false,skyReady=false,gpsReady=false;
 async function ensureCapsule(url){if(capsuleReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_capsule(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,text TEXT NOT NULL,open_at TIMESTAMPTZ NOT NULL,opened BOOLEAN DEFAULT false,created_at TIMESTAMPTZ DEFAULT now())',[]);capsuleReady=true;}
 async function ensureDraw(url){if(drawReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_draw(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,stroke TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);drawReady=true;}
 async function ensureJournal(url){if(journalReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_journal(id BIGSERIAL PRIMARY KEY,kind TEXT NOT NULL,sender TEXT NOT NULL,title TEXT DEFAULT \'\',text TEXT NOT NULL,mood TEXT DEFAULT \'\',created_at TIMESTAMPTZ DEFAULT now())',[]);journalReady=true;}
 async function ensureSky(url){if(skyReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_sky(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,x REAL NOT NULL,y REAL NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);await sql(url,"ALTER TABLE angi_sky ADD COLUMN IF NOT EXISTS obj TEXT DEFAULT ''",[]);skyReady=true;}
+// v87 Sirin GPS: server stores ONLY locked text (AES-GCM ciphertext made on
+// the phone from the shared secret code). No readable coordinates ever reach
+// the server, the database, or logs. Latest dot per person only; deleted on
+// Stop and after 5 minutes of silence. No history.
+async function ensureGps(url){if(gpsReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_gps(sender TEXT PRIMARY KEY,iv TEXT NOT NULL,ct TEXT NOT NULL,updated_at TIMESTAMPTZ DEFAULT now())',[]);gpsReady=true;}
+function gpsValidSealed(iv,ct){
+ return typeof iv==='string'&&typeof ct==='string'
+  &&/^[A-Za-z0-9+/=]{8,64}$/.test(iv)&&/^[A-Za-z0-9+/=]{16,512}$/.test(ct);}
 function stripHeavy(row){try{const p=JSON.parse(row.body);if((p.t==='photo'||p.t==='voice')&&p.d){delete p.d;return{...row,body:JSON.stringify(p)};}}catch(e){}return row;}
 module.exports=async(req,res)=>{
  try{
@@ -44,7 +52,11 @@ module.exports=async(req,res)=>{
     const smoods={};for(const r of mst.rows){const who=String(r.sender).slice(8);
      if(['Zain','Angi'].includes(who))smoods[who]=r.status;}
     return res.json({shines:sr.rows,moods:smoods});}
-   if(req.query&&req.query.draw){await ensureDraw(url);
+   if(req.query&&req.query.gps){await ensureGps(url);
+     await sql(url,"DELETE FROM angi_gps WHERE updated_at<now()-interval '5 minutes'",[]);
+     const gr=await sql(url,'SELECT sender,iv,ct,updated_at FROM angi_gps',[]);
+     return res.json({gps:gr.rows});}
+    if(req.query&&req.query.draw){await ensureDraw(url);
     const da=parseInt(req.query.drawAfter||'0',10)||0;
     const clr=await sql(url,'SELECT COALESCE(MAX(id),0) AS id FROM angi_draw WHERE stroke=$1',['{"clear":true}']);
     const from=Math.max(da,parseInt(clr.rows[0].id)||0);
@@ -133,7 +145,16 @@ module.exports=async(req,res)=>{
     const d=await sql(url,'INSERT INTO angi_draw(sender,stroke) VALUES($1,$2) RETURNING id',[sender,JSON.stringify(clean)]);
     return res.json({ok:true,id:d.rows[0].id});
    }
-   if(action&&!['Zain','Angi'].includes(sender))return res.status(400).json({error:'bad sender'});
+    if(action&&!['Zain','Angi'].includes(sender))return res.status(400).json({error:'bad sender'});
+    if(action==='gpsShare'){
+     if(!gpsValidSealed(req.body.iv,req.body.ct))return res.status(400).json({error:'bad dot'});
+     await ensureGps(url);
+     await sql(url,'INSERT INTO angi_gps(sender,iv,ct,updated_at) VALUES($1,$2,$3,now()) ON CONFLICT(sender) DO UPDATE SET iv=$2,ct=$3,updated_at=now()',[sender,req.body.iv,req.body.ct]);
+     return res.json({ok:true});}
+    if(action==='gpsOff'){
+     await ensureGps(url);
+     await sql(url,'DELETE FROM angi_gps WHERE sender=$1',[sender]);
+     return res.json({ok:true});}
    if(action==='edit'){
     const mid=parseInt(req.body.id,10);
     const d=await sql(url,'UPDATE angi_chat SET body=$1 WHERE id=$2 AND sender=$3 RETURNING id,sender,body,created_at',[String(body).slice(0,1500000),mid,sender]);
@@ -252,3 +273,4 @@ module.exports=async(req,res)=>{
   return res.status(405).json({error:'method'});
  }catch(e){console.error('angi chat error',e&&e.message);return res.status(500).json({error:'chat error'});}
 };
+module.exports._gpsValidSealed=gpsValidSealed;

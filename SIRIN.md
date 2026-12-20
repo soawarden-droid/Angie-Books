@@ -1,0 +1,99 @@
+# Sirin Universe — roadmap and source ledger
+
+Sirin is the real-sky explorer inside Angi chat. Rule for every stage:
+**most accurate, beautiful, modern, real pictures and real data, simple words.**
+No fake pictures presented as real. Every claim carries its source and date.
+A stage is done only when the exact tap is proven at phone size.
+
+## Stages
+
+- **Stage 1 (v84, done)** — Solar System with real NASA/JPL Kepler positions,
+  Milky Way, near stars, both-phones shine sync.
+  Proof: positions computed from JPL elements; tap a world to fly close.
+- **Stage 2 (v85–v86, done)** — Fly-close Sun, stars, Sagittarius A* black
+  hole, planets; theory panels; accuracy fixes (opens paused on today,
+  2026 moon counts: Jupiter 115, Saturn 293, Uranus 29).
+- **Stage 3 (v87, this stage)** — Earth Deep Zoom + real Moon/Saturn +
+  secret GPS dots.
+  - Earth globe: NASA Blue Marble day + NASA VIIRS night lights, blended by
+    the real Sun position for this minute (real terminator, real night).
+  - Pinch past the globe → real map: Esri satellite + names/roads,
+    OpenStreetMap streets, Esri night map. Country → sea → city → streets →
+    buildings. Search a place; tap a place for name, local time, live weather.
+  - Live layers: ISS position (wheretheiss.at), earthquakes (USGS).
+  - Moon close: NASA LRO WAC mosaic, today's real phase, rocks + temperature.
+  - Saturn and all planets: real picture maps (Solar System Scope, CC BY 4.0,
+    made from NASA photos); Saturn rings with Cassini Division and shadows.
+  - Secret GPS dots: off by default, each phone taps Share and allows GPS
+    itself (nobody can turn it on hiddenly — browsers do not allow it, and we
+    would not). Independent per person: whoever shares, the other sees that
+    dot; distance shows when both are fresh. Coordinates are encrypted on the
+    phone (AES-GCM; key derived by PBKDF2 from the shared secret code already
+    on that phone) — the server stores only locked text, latest dot only,
+    deleted on Stop and after 5 minutes of silence. No history, no logs of
+    coordinates, visible only inside Sirin after PIN unlock; lock/background
+    hides dots and pauses sharing. Sharing wish is remembered per phone and
+    auto-resumes when Sirin opens if browser permission was already granted.
+    Honest limit: web GPS works while Angi is open; a closed app's dot goes
+    stale and is deleted within 5 minutes. No background tracking.
+  - Proof: unit tests (Sun/Moon math, map math, crypto: server payload has no
+    readable coordinates, wrong code cannot decrypt), phone-size screenshots
+    of every screen, live version + books + chat-lock checks after publish.
+- **Stage 4 (next)** — Real stars deep: spectra and HR diagram in simple
+  words, star sizes compared honestly, exoplanets from the NASA Exoplanet
+  Archive (real list, real distances), Mars close with NASA Mars Trek tiles
+  (same road as Moon Trek), Jupiter's moons. Proof: archive query returns
+  real rows; Mars tiles load; counts shown match the archive on that date.
+- **Stage 5** — Deep sky: real telescope pictures (NASA/ESA Hubble, JWST)
+  with honest scale, nebulae and galaxies near us, cosmic distance ladder.
+  Proof: each picture credited with telescope + date; no AI pictures.
+- **Stage 6** — Earth deeper: 3D buildings where open data exists, live
+  clouds from NASA GIBS daily imagery with the picture date shown (only if a
+  fresh daily layer verifies), aurora forecast, tide/sunrise for a tapped
+  place. Proof: date label matches the imagery date; never call it "live"
+  unless it is.
+- **Later, only if Zain orders** — anything that shares more between the two
+  phones. GPS sharing already follows his exact rule; nothing new is shared
+  without a new order.
+
+## Source ledger (verified live 2026-12-20, each URL actually loaded)
+
+| Source | Used for | Verified | Terms / credit shown in app |
+|---|---|---|---|
+| NASA GIBS BlueMarble_NextGeneration tiles | Earth day globe | 200, CORS `*`, 512px tiles, grid z2=5×3 span 72° | NASA; "NASA Blue Marble" |
+| NASA GIBS VIIRS_CityLights_2012 tiles | Earth night lights | 200, CORS `*` | NASA; "NASA VIIRS (2012)" |
+| NASA Moon Trek LRO_WAC_Mosaic_Global_303ppd_v02 | Moon close | 200, CORS `*`, 256px tiles, z2=8×4 | NASA LRO / Moon Trek |
+| Esri World_Imagery + World_Boundaries_and_Places + World_Transportation | Satellite map to buildings | 200, CORS `*`, z18 tile loads | "Esri, Maxar, Earthstar Geographics" + not-live label |
+| OpenStreetMap tiles | Streets map | 200, CORS `*` | "© OpenStreetMap contributors" |
+| Esri Canvas World_Dark_Gray_Base/Reference | Night map | 200, CORS `*` | "Esri, HERE, Garmin, OpenStreetMap contributors" |
+| Open-Meteo geocoding | Place search | 200, CORS `*` | Named in place panel |
+| Open-Meteo forecast | Live weather (first try) | 429 from the build VM's shared IP; graceful fallback | Named when used |
+| MET Norway locationforecast | Live weather (fallback; already used by Angi books) | 200, CORS `*` | Named when used |
+| Nominatim reverse | Tap-place name | 200 | "Name: OpenStreetMap" |
+| wheretheiss.at | ISS live position | 200, CORS `*` | Named in panel |
+| USGS earthquake feed 2.5_day | Earthquakes | 200, CORS `*` | Named in panel |
+| Solar System Scope textures via Wikimedia Commons | Planet picture maps + Saturn ring | All 11 files downloaded, resized to 1024px, kept in `/assets` | CC BY 4.0; credited in planet panels |
+
+Dropped after checking (never faked):
+- NASA GIBS daily MODIS true-color: recent dates returned 404 from here, so
+  no "today's clouds" claim is made. Revisit in Stage 6.
+- VIIRS_Black_Marble layer name: 400 in EPSG:4326; the verified night layer
+  is VIIRS_CityLights_2012, labelled with its year.
+- OpenFreeMap: loads, but vector rendering needs a heavy library; raster
+  OSM/Esri tiles keep the app light and offline-friendly.
+- BigDataCloud reverse geocode: 400; Nominatim used instead.
+- Solar System Scope direct download: bot-wall (202) from the build VM;
+  same CC BY 4.0 files fetched from Wikimedia Commons instead.
+
+## Honest limits (shown in the app in simple words)
+
+- Satellite photos are **not live** — usually a few years old; some places
+  newer, some older. Streets/buildings appear where photos and map data exist.
+- Night lights picture is from 2012; the day/night line is real for now.
+- Moon phase math is accurate; the Moon picture is a mosaic map, and we
+  always see the same face.
+- Planet picture maps are made from real NASA photos; small unmapped gaps in
+  some maps are filled by the texture maker (their own note). Colours are a
+  little stronger than true colour.
+- GPS: only while Angi is open, only after that phone's own tap + permission,
+  latest dot only, deleted on Stop / after 5 silent minutes.
