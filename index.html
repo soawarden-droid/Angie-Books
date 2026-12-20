@@ -210,6 +210,10 @@ body.dark .chatpage,body.dark #chatMain{background:linear-gradient(180deg,rgba(3
 .badge{display:inline-block;background:var(--rose);color:#fff;border-radius:999px;min-width:22px;text-align:center;padding:1px 7px;font-size:12px;font-weight:800;margin-left:8px;vertical-align:middle}
 body.dark .door{background:#33202b;color:#f7e8ef;border-color:#4a2f3e}
 body.dark .door small{color:#d8b7c6}
+body.dark .dailyverse{background:linear-gradient(160deg,#33202b,#281722);color:#f7e8ef;border-color:#4a2f3e}
+body.dark .dailyverse .vk,body.dark .dailyverse .vs{color:#e0b9ca}
+body.dark .feel{background:#33202b;color:#f7e8ef;border-color:#4a2f3e}
+body.dark .feel.on{background:var(--rose);color:#fff;border-color:var(--rose)}
 body.dark .chatbox{background:#281722;border-color:#4a2f3e}
 .chatpage,#chatMain{background:linear-gradient(180deg,rgba(255,247,250,.62),rgba(253,242,246,.78)),url('/assets/section-novel.jpg') center/cover!important}
 body.dark .chatpage,body.dark #chatMain{background:linear-gradient(180deg,rgba(30,16,22,.66),rgba(22,11,16,.80)),url('/assets/section-novel.jpg') center/cover!important}
@@ -1015,7 +1019,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v103</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v104</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
