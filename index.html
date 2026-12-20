@@ -652,6 +652,43 @@ body.chat-open{background:#180d14}
 .jnote-row p{margin:0;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap;flex:1;min-width:0}
 .jnote-row small{color:#e5b9cb;font-size:11.5px;display:block;margin-top:3px}
 .jnote-row .jdel{position:static;flex:0 0 auto}
+
+/* --- v83: Together Sky — same stars, tap one, she sees it shine --- */
+#skyPage{position:fixed;inset:0;top:var(--vvt,0px);bottom:auto;height:100vh;height:100svh;height:var(--vvh,100svh);z-index:1600;color:#fff7fb;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));overscroll-behavior:none;background:radial-gradient(120% 70% at 18% -8%,var(--skyHer,rgba(154,107,255,.38)),transparent 58%),radial-gradient(110% 70% at 88% 108%,var(--skyMe,rgba(255,95,143,.30)),transparent 58%),linear-gradient(180deg,#0b1026,#17102e 48%,#241126)}
+#skyPage[hidden]{display:none!important}
+#skyPage:not([hidden]){animation:chatIn .3s cubic-bezier(.22,1,.36,1)}
+.skyhead{position:relative;z-index:5}
+.skymoods{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:2px 0 10px;position:relative;z-index:5}
+.skymood{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:999px;padding:7px 13px;font-size:13px;color:#ffeef5}
+.skymood i{width:16px;height:16px;border-radius:50%;display:block;box-shadow:0 0 12px currentColor}
+.skymood b{font-weight:800}
+#skyBoard{position:relative;flex:1 1 0;min-height:0;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.20);box-shadow:inset 0 0 70px rgba(90,70,180,.35),0 20px 44px rgba(0,0,0,.45);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:radial-gradient(90% 60% at 70% 8%,rgba(140,110,255,.30),transparent 60%),radial-gradient(80% 55% at 16% 88%,rgba(255,110,170,.22),transparent 62%),linear-gradient(180deg,#070d24,#141033 55%,#25122e)}
+.skymoon{position:absolute;top:26px;right:30px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffdf2,#ffe9b8 58%,#f3cf8e);box-shadow:0 0 34px 12px rgba(255,226,160,.42),0 0 90px 34px rgba(255,214,140,.16);pointer-events:none}
+.skymoon::after{content:"";position:absolute;top:6px;left:20px;width:10px;height:10px;border-radius:50%;background:rgba(210,170,110,.35);box-shadow:-14px 20px 0 -2px rgba(210,170,110,.30),8px 30px 0 -3px rgba(210,170,110,.28)}
+.skyhill{position:absolute;left:-8%;right:-8%;bottom:-46px;height:118px;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#1b1230,#0d0819);pointer-events:none}
+.skyhill.h2{bottom:-72px;left:22%;right:-28%;background:linear-gradient(180deg,#241640,#120a24);opacity:.92}
+.skystar{position:absolute;border-radius:50%;background:#fff;pointer-events:none;animation:skyTwinkle var(--td,3s) ease-in-out var(--tdl,0s) infinite alternate}
+.skystar.big{box-shadow:0 0 10px 2px rgba(255,244,200,.75)}
+.skystar.cross::before,.skystar.cross::after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(90deg,transparent,rgba(255,248,220,.9),transparent);transform:translate(-50%,-50%)}
+.skystar.cross::before{width:20px;height:1.5px}
+.skystar.cross::after{width:1.5px;height:20px;background:linear-gradient(180deg,transparent,rgba(255,248,220,.9),transparent)}
+@keyframes skyTwinkle{from{opacity:.28;transform:scale(.78)}to{opacity:1;transform:scale(1.18)}}
+.skyshine{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;pointer-events:none;z-index:6;background:radial-gradient(circle,#fff 0 22%,var(--sc,#ffd76a) 46%,transparent 72%);box-shadow:0 0 26px 10px var(--sc,#ffd76a);animation:skyShine 2.6s ease-out forwards}
+.skyshine::before,.skyshine::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,#fff,transparent)}
+.skyshine::before{width:76px;height:2px}
+.skyshine::after{width:2px;height:76px;background:linear-gradient(180deg,transparent,#fff,transparent)}
+.skyshine .ring{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid var(--sc,#ffd76a);border-radius:50%;animation:skyRing 1.9s ease-out forwards}
+.skyshine .ring.r2{animation-delay:.35s}
+.skyshine .who{position:absolute;left:50%;top:16px;transform:translateX(-50%);white-space:nowrap;font-size:11.5px;font-weight:800;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8);background:rgba(20,10,34,.55);padding:3px 9px;border-radius:999px}
+@keyframes skyShine{0%{opacity:0;transform:scale(.35)}12%{opacity:1;transform:scale(1.5)}34%{transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:scale(.82)}}
+@keyframes skyRing{from{transform:scale(.5);opacity:.95}to{transform:scale(6.2);opacity:0}}
+.skyshoot{position:absolute;width:110px;height:2px;border-radius:99px;background:linear-gradient(90deg,#fff,rgba(255,230,180,.55),transparent);transform:rotate(-24deg);pointer-events:none;z-index:4;animation:skyShoot 1.35s ease-out forwards}
+@keyframes skyShoot{from{opacity:0;transform:translate(0,0) rotate(-24deg)}14%{opacity:1}to{opacity:0;transform:translate(-190px,86px) rotate(-24deg)}}
+.skyfoot{position:relative;z-index:5;text-align:center;padding:11px 8px 0}
+.skyfoot .hint{font-size:14.5px;font-weight:700}
+.skyfoot .last{font-size:12.5px;color:#e9c9dc;margin-top:3px;min-height:17px}
+.skyfoot .row{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){#skyPage{animation:none}.skystar,.skyshine,.skyshine .ring,.skyshoot{animation:none}}
 @media (prefers-reduced-motion:reduce){#dreamPage,.jentry,.jnote-row,.jpick{animation:none}.jarwrap.shake,.jarnote.drop{animation:none}.jarspark{animation:none}}
 </style></head><body>
 <div id="aiWrap" hidden><div id="aiBackdrop" onclick="closeAI()"></div><aside id="aiSide" aria-label="Angi AI">
@@ -720,6 +757,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <button class="feel" onclick="toggleCapsule()">🕰️ Time capsule</button>
 <button class="feel" onclick="openJournal('dream')">🌙 Dream journal</button>
 <button class="feel" onclick="openJournal('jar')">🫙 Gratitude jar</button>
+<button class="feel" onclick="openSky()">✨ Together sky</button>
 <button class="feel" onclick="toggleSummary()">✨ Today summary</button>
 <button class="feel" onclick="toggleFont()">Aa Font</button>
 <button class="feel" onclick="toggleLowData()">📉 Low data: <span id="lowDataLabel">off</span></button>
@@ -761,7 +799,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="wallpanel" id="profilePanel" hidden>
 <div class="profhead"><img id="profAvatar" src="/assets/icon-192.png" alt="Profile"><b id="profName">Angi ✿</b><div class="pbio" id="profBio"></div><div class="pmeta" id="profMeta"></div></div>
 <div class="profstats"><div><b id="profDays">–</b><span>days together</span></div><div><b id="profMsgs">–</b><span>messages</span></div><div><b id="profPhotos">–</b><span>photos</span></div></div>
-<div class="profactions"><button class="feel" onclick="sendHug()">🤗 Hug</button><button class="feel" onclick="openDraw()">🎨 Draw</button><button class="feel" onclick="openHand()">✍️ Handwriting</button><button class="feel" onclick="toggleMood()">🌈 Mood</button></div>
+<div class="profactions"><button class="feel" onclick="sendHug()">🤗 Hug</button><button class="feel" onclick="openDraw()">🎨 Draw</button><button class="feel" onclick="openHand()">✍️ Handwriting</button><button class="feel" onclick="toggleMood()">🌈 Mood</button><button class="feel" onclick="openSky()">✨ Sky</button></div>
 <div class="bioedit"><input id="bioInput" maxlength="80" placeholder="Your bio… (80 letters)"><button class="feel" onclick="saveBio()">Save bio</button></div>
 <div style="display:flex;gap:6px;justify-content:center;padding-top:9px"><button class="feel" onclick="document.getElementById('avatarPick').click()">📷 My profile picture</button><button class="feel" onclick="$('profilePanel').hidden=true">Close</button></div>
 </div>
@@ -778,7 +816,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v82</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v83</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -819,6 +857,11 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="jarList"></div>
 </div>
 </div></div>
+<div id="skyPage" hidden><div class="arthead skyhead"><button class="artbtn" onclick="closeSky()" aria-label="Close">✕</button><b>Together sky ✨<small><span class="livedot" id="skyDot"></span> <span id="skyLiveText">same stars, two phones ✿</span></small></b></div>
+<div class="skymoods"><span class="skymood"><i id="skyMyOrb"></i><span>You · <b id="skyMyMood">none</b></span></span><span class="skymood"><i id="skyHerOrb"></i><span><span id="skyHerName">Angi</span> · <b id="skyHerMood">none</b></span></span></div>
+<div id="skyBoard" onclick="skyTap(event)" role="button" aria-label="Tap a star"><div class="skymoon"></div><div id="skyStars"></div><div class="skyhill"></div><div class="skyhill h2"></div><div id="skyShines"></div></div>
+<div class="skyfoot"><div class="hint">Tap a star ✨ <span id="skyHintWho">she</span> will see it shine</div><div class="last" id="skyLast">One sky for both of you, wherever you are ✿</div>
+<div class="row"><button class="feel" onclick="skyRandom()">🌠 Make a star shine</button><button class="feel" onclick="closeSky();toggleMood()">🌈 Change my mood</button></div></div></div>
 <div id="photoViewer" onclick="if(event.target===this)closeViewer()"><img id="pvImg" alt=""><div class="pvbar"><button class="primary" onclick="saveViewer()">⬇ Save to gallery</button><button onclick="shareViewer()">Share</button><button onclick="closeViewer()">Close</button></div></div>
 <div class="installbar" id="installBar"><img src="/assets/icon-192.png" alt=""><div><b>Install Angi</b><span id="installText">Add Angi to your home screen, like a real app.</span></div><button class="act" id="installBtn">Install</button><button class="x" onclick="dismissInstall()">✕</button></div>
 
@@ -955,7 +998,7 @@ const _show=show;show=function(it){_show(it);markRead(it);const w=(it.body||[]).
 function toggleDoor(which){const rows=$(which==='lib'?'libRows':'verseRows');const arrow=$(which==='lib'?'libArrow':'verseArrow');const open=rows.hidden;rows.hidden=!open;if(which==='lib'){$('libHead').hidden=!open;if(open){if(!library.length)loadArchive(false);angiSafe(render);}}arrow.textContent=open?'‹':'›';if(open){history.pushState({door:which},'','#'+which);rows.scrollIntoView({behavior:'smooth',block:'start'});}}
 function closeDoors(){$('libRows').hidden=true;$('libHead').hidden=true;$('verseRows').hidden=true;$('libArrow').textContent='›';$('verseArrow').textContent='›';}
 
-window.addEventListener('popstate',()=>{if(typeof aiIsOpen==='function'&&aiIsOpen()){closeAI();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('drawPage').hidden){closeDraw();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('dreamPage').hidden){closeJournal();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('handPage').hidden){closeHand();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(document.body.classList.contains('chat-open'))closeChatPage();else if($('reader').style.display==='block')hideReader();else closeDoors();});
+window.addEventListener('popstate',()=>{if(typeof aiIsOpen==='function'&&aiIsOpen()){closeAI();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('drawPage').hidden){closeDraw();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('skyPage').hidden){closeSky();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('dreamPage').hidden){closeJournal();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('handPage').hidden){closeHand();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(document.body.classList.contains('chat-open'))closeChatPage();else if($('reader').style.display==='block')hideReader();else closeDoors();});
 async function refreshAll(){const b=$('refreshBtn');if(b.disabled)return;b.disabled=true;b.textContent='↻ …';try{showVerse(true);loadWeather();await load(true);renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
 async function showVerse(force){const el=document.getElementById('dailyVerse');try{const d=await(await fetch('data/verses.json'+(force?'?t='+Date.now():''))).json();const v=d.items[0];el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean"><b>Deep meaning, in simple words</b><br>${v.meaning}</div>`;renderVerses(d.items);}catch(_){}}
 function renderVerses(items){const box=document.getElementById('verseRows');if(!box)return;box.innerHTML=items.map(v=>`<div class="vrow"><div class="vdate">${v.date}</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean">${v.meaning}</div></div>`).join('');}
@@ -987,6 +1030,7 @@ function resetChatUI(){
  const dp=$('drawPage');if(dp&&!dp.hidden)closeDraw();
  const hp=$('handPage');if(hp&&!hp.hidden)closeHand();
  const jp=$('dreamPage');if(jp&&!jp.hidden)closeJournal();
+ const sp=$('skyPage');if(sp&&!sp.hidden)closeSky();
  selectMode=false;selected.clear();
  document.querySelectorAll('#chatMsgs .msg.selected').forEach(el=>el.classList.remove('selected'));
  replyTo=null;editId=null;const sb=$('sendBtn');if(sb)sb.textContent='Send';
@@ -1138,7 +1182,7 @@ function refreshMsg(m){m=normalizeMsg(m);msgStore[m.id]=m;const el=msgEls[m.id];
 // and only when chat/draw/hand are closed; otherwise reload on chat close.
 function angiReloadAllowed(){try{const last=parseInt(sessionStorage.getItem('angi-update-reload')||'0');if(Date.now()-last<60000)return false;sessionStorage.setItem('angi-update-reload',String(Date.now()));return true;}catch(e){return true;}}
 function angiUpdateReload(){if(angiReloadAllowed())location.reload();}
-if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;if(!$('chatMain').hidden||!$('drawPage').hidden||!$('handPage').hidden||!$('dreamPage').hidden){window.__angiUpdatePending=true;return;}reloaded=true;angiUpdateReload();});}
+if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;if(!$('chatMain').hidden||!$('drawPage').hidden||!$('handPage').hidden||!$('dreamPage').hidden||!$('skyPage').hidden){window.__angiUpdatePending=true;return;}reloaded=true;angiUpdateReload();});}
 // v69: fit chat to the VISUAL viewport (Android URL bar / keyboard / nav bar)
 function angiFitViewport(){try{const vv=window.visualViewport;const h=vv?vv.height:window.innerHeight;const t=vv?(vv.offsetTop||0):0;if(h>0){document.documentElement.style.setProperty('--vvh',Math.round(h)+'px');document.documentElement.style.setProperty('--vvt',Math.round(t)+'px');}}catch(e){}}
 angiFitViewport();
@@ -1445,6 +1489,77 @@ async function deleteJournal(id){const isDream=journalData.dream.some(e=>String(
   const pk=$('jarPick');if(pk)pk.innerHTML='';renderJournal();toast('Removed ✿');}
  catch(e){toast('Did not delete. Check internet.');}}
 
+
+// --- v83: Together Sky — same seeded stars on both phones; tap = shine
+// synced live through the server; both mood auras colour the sky. ---
+let skyTimer=null,skyShootTimer=null,skyLastId=0,skyBusy=false,skySeen=new Set(),skyStarsBuilt=false;
+function skySeedRand(seed){let t=seed;return function(){t+=0x6D2B79F5;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296;};}
+function buildSkyStars(){if(skyStarsBuilt)return;skyStarsBuilt=true;const box=$('skyStars');if(!box)return;
+ const rnd=skySeedRand(20261220);let html='';
+ for(let i=0;i<150;i++){const x=(rnd()*98+1).toFixed(2),y=(Math.pow(rnd(),1.35)*82+2).toFixed(2);
+  const sz=rnd()<.08?3.4:rnd()<.3?2.4:1.5, big=sz>3?' big':'', cross=rnd()<.07?' cross':'';
+  const tint=rnd()<.16?'#ffd7e8':rnd()<.30?'#cfe4ff':'#ffffff';
+  html+='<span class="skystar'+big+cross+'" style="left:'+x+'%;top:'+y+'%;width:'+sz+'px;height:'+sz+'px;background:'+tint+';--td:'+(2.2+rnd()*3.4).toFixed(2)+'s;--tdl:'+(-rnd()*4).toFixed(2)+'s"></span>';}
+ box.innerHTML=html;}
+function skyMoodColor(who){const m=who===chatWho?myMood:herMood;
+ return (m&&m!=='none'&&MOODS[m])?MOODS[m].c:(who===chatWho?'#ffd76a':'#ff8fb8');}
+function renderSkyMoods(){const page=$('skyPage');if(!page)return;
+ const mc=skyMoodColor(chatWho),hc=skyMoodColor(otherWho());
+ page.style.setProperty('--skyMe',mc+'4d');page.style.setProperty('--skyHer',hc+'55');
+ const mo=$('skyMyOrb'),ho=$('skyHerOrb');
+ if(mo){mo.style.background='radial-gradient(circle at 35% 32%,#fff,'+mc+' 55%)';mo.style.color=mc;}
+ if(ho){ho.style.background='radial-gradient(circle at 35% 32%,#fff,'+hc+' 55%)';ho.style.color=hc;}
+ const mm=$('skyMyMood'),hm=$('skyHerMood'),hn=$('skyHerName'),hw=$('skyHintWho');
+ if(mm)mm.textContent=moodLabel(myMood);if(hm)hm.textContent=moodLabel(herMood);
+ if(hn)hn.textContent=otherWho();if(hw)hw.textContent=otherWho();}
+function openSky(){$('chatMenu').hidden=true;const pp=$('profilePanel');if(pp)pp.hidden=true;
+ buildSkyStars();renderSkyMoods();$('skyPage').hidden=false;
+ loadSky(true);clearInterval(skyTimer);
+ skyTimer=setInterval(()=>{if(!$('skyPage').hidden)loadSky();},2000);
+ clearInterval(skyShootTimer);
+ skyShootTimer=setInterval(()=>{if(!$('skyPage').hidden&&Math.random()<.55)skyShooting();},9000);
+ setTimeout(()=>{if(!$('skyPage').hidden)skyShooting();},1600);}
+function closeSky(){$('skyPage').hidden=true;clearInterval(skyTimer);skyTimer=null;
+ clearInterval(skyShootTimer);skyShootTimer=null;}
+function skyShooting(){const b=$('skyBoard');if(!b||$('skyPage').hidden)return;
+ const el=document.createElement('div');el.className='skyshoot';
+ el.style.left=(58+Math.random()*34)+'%';el.style.top=(4+Math.random()*26)+'%';
+ b.appendChild(el);setTimeout(()=>el.remove(),1500);}
+function skyShineAt(x,y,who,quiet){const box=$('skyShines');if(!box)return;
+ const el=document.createElement('div');el.className='skyshine';
+ el.style.left=(x*100)+'%';el.style.top=(y*100)+'%';
+ el.style.setProperty('--sc',skyMoodColor(who));
+ el.innerHTML='<span class="ring"></span><span class="ring r2"></span>'
+  +(who!==chatWho?'<span class="who">'+esc(who)+' touched a star ✿</span>':'');
+ box.appendChild(el);setTimeout(()=>el.remove(),2700);
+ const last=$('skyLast');
+ if(last&&!quiet)last.textContent=who===chatWho
+  ?'✨ Your star is shining on '+otherWho()+'’s sky too'
+  :'✨ '+who+' touched a star, just now ✿';}
+async function skySend(x,y){skyShineAt(x,y,chatWho);
+ try{const d=await chatFetch('POST',{sender:chatWho,action:'skyShine',x:x,y:y},null,8000);
+  if(d&&d.id){skySeen.add(String(d.id));skyLastId=Math.max(skyLastId,parseInt(d.id)||0);}}
+ catch(e){const last=$('skyLast');if(last)last.textContent='Star shone here — internet is weak, tap again ✿';}}
+function skyTap(ev){const b=$('skyBoard');if(!b)return;const r=b.getBoundingClientRect();
+ const x=Math.min(.98,Math.max(.02,(ev.clientX-r.left)/r.width));
+ const y=Math.min(.94,Math.max(.03,(ev.clientY-r.top)/r.height));
+ skySend(x,y);}
+function skyRandom(){skySend(.12+Math.random()*.76,.08+Math.random()*.55);}
+async function loadSky(first){if(skyBusy||$('skyPage').hidden)return;skyBusy=true;
+ try{const d=await chatFetch('GET',null,'sky=1&skyAfter='+skyLastId,8000);
+  if(d.moods)applyMoods(d.moods);
+  renderSkyMoods();
+  const dot=$('skyDot');if(dot)dot.classList.remove('off');const lt=$('skyLiveText');if(lt)lt.textContent='same stars, two phones ✿';
+  (d.shines||[]).forEach(sh=>{const id=parseInt(sh.id)||0;
+   skyLastId=Math.max(skyLastId,id);
+   if(skySeen.has(String(sh.id)))return;skySeen.add(String(sh.id));
+   const age=Date.now()-new Date(sh.created_at).getTime();
+   if(sh.sender!==chatWho&&age<180000)
+    skyShineAt(parseFloat(sh.x)||.5,parseFloat(sh.y)||.3,sh.sender,!!first&&age>60000);});
+  if(skySeen.size>400)skySeen=new Set([...skySeen].slice(-200));}
+ catch(e){const dot=$('skyDot');if(dot)dot.classList.add('off');
+  const t=$('skyLiveText');if(t)t.textContent='waiting for internet…';}
+ finally{skyBusy=false;}}
 
 
 // --- v72: hug + heart rain, fonts, today summary (on-phone only),

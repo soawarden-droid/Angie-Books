@@ -14,10 +14,11 @@ async function sql(url,query,params){
  if(!r.ok)throw new Error('db '+r.status);
  return r.json();
 }
-let drawReady=false,capsuleReady=false,journalReady=false;
+let drawReady=false,capsuleReady=false,journalReady=false,skyReady=false;
 async function ensureCapsule(url){if(capsuleReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_capsule(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,text TEXT NOT NULL,open_at TIMESTAMPTZ NOT NULL,opened BOOLEAN DEFAULT false,created_at TIMESTAMPTZ DEFAULT now())',[]);capsuleReady=true;}
 async function ensureDraw(url){if(drawReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_draw(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,stroke TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);drawReady=true;}
 async function ensureJournal(url){if(journalReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_journal(id BIGSERIAL PRIMARY KEY,kind TEXT NOT NULL,sender TEXT NOT NULL,title TEXT DEFAULT \'\',text TEXT NOT NULL,mood TEXT DEFAULT \'\',created_at TIMESTAMPTZ DEFAULT now())',[]);journalReady=true;}
+async function ensureSky(url){if(skyReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_sky(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,x REAL NOT NULL,y REAL NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);skyReady=true;}
 function stripHeavy(row){try{const p=JSON.parse(row.body);if((p.t==='photo'||p.t==='voice')&&p.d){delete p.d;return{...row,body:JSON.stringify(p)};}}catch(e){}return row;}
 module.exports=async(req,res)=>{
  try{
@@ -34,6 +35,15 @@ module.exports=async(req,res)=>{
     const jd=await sql(url,"SELECT id,kind,sender,title,text,mood,created_at FROM angi_journal WHERE kind='dream' ORDER BY id DESC LIMIT 200",[]);
     const jg=await sql(url,"SELECT id,kind,sender,title,text,mood,created_at FROM angi_journal WHERE kind='grat' ORDER BY id ASC LIMIT 500",[]);
     return res.json({dreams:jd.rows,grat:jg.rows});}
+   if(req.query&&req.query.sky){await ensureSky(url);
+    const sa=parseInt(req.query.skyAfter||'0',10)||0;
+    const sr=sa>0
+     ?await sql(url,'SELECT id,sender,x,y,created_at FROM angi_sky WHERE id>$1 ORDER BY id ASC LIMIT 100',[sa])
+     :await sql(url,"SELECT id,sender,x,y,created_at FROM angi_sky WHERE created_at>now()-interval '3 minutes' ORDER BY id ASC LIMIT 100",[]);
+    const mst=await sql(url,"SELECT sender,status FROM angi_chat_state WHERE sender LIKE '__mood__%'",[]);
+    const smoods={};for(const r of mst.rows){const who=String(r.sender).slice(8);
+     if(['Zain','Angi'].includes(who))smoods[who]=r.status;}
+    return res.json({shines:sr.rows,moods:smoods});}
    if(req.query&&req.query.draw){await ensureDraw(url);
     const da=parseInt(req.query.drawAfter||'0',10)||0;
     const clr=await sql(url,'SELECT COALESCE(MAX(id),0) AS id FROM angi_draw WHERE stroke=$1',['{"clear":true}']);
@@ -166,6 +176,14 @@ module.exports=async(req,res)=>{
     await sql(url,'INSERT INTO angi_chat_state(sender,status) VALUES($1,$2) ON CONFLICT(sender) DO UPDATE SET status=$2',['__bio__'+sender,bio]);
     return res.json({ok:true,bio});
    }
+   if(action==='skyShine'){
+    const x=Math.min(1,Math.max(0,parseFloat(req.body.x)));
+    const y=Math.min(1,Math.max(0,parseFloat(req.body.y)));
+    if(!isFinite(x)||!isFinite(y))return res.status(400).json({error:'bad star'});
+    await ensureSky(url);
+    const d=await sql(url,'INSERT INTO angi_sky(sender,x,y) VALUES($1,$2,$3) RETURNING id',[sender,x,y]);
+    try{await sql(url,"DELETE FROM angi_sky WHERE created_at<now()-interval '2 days'",[]);}catch(e){}
+    return res.json({ok:true,id:d.rows[0].id});}
    if(action==='journalAdd'){
     const kind=req.body.kind==='grat'?'grat':req.body.kind==='dream'?'dream':null;
     const text=String(req.body.text||'').trim().slice(0,kind==='grat'?280:1000);
