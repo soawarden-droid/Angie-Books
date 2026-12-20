@@ -866,6 +866,17 @@ body.chat-open{background:#180d14}
 #yaldaPill{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);z-index:60;display:none;border:1px solid rgba(244,207,150,.75);background:linear-gradient(135deg,rgba(20,16,38,.94),rgba(96,10,34,.94));color:#ffe9c9;border-radius:999px;padding:11px 18px;font-weight:700;font-size:14px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
 #yaldaPill.on{display:block}
 @media(prefers-reduced-motion:reduce){#yalda.on,#yalda .ybg,#yalda .ymoon,#yalda .ykick,#yalda .yname,#yalda .yline,#yalda .ysub,#yalda .ywish,#yalda .ybtn,#yalda .yhint,#yalda .yglow{animation:none}}
+
+/* --- v100: Draw together rebuilt --- */
+#drawPage{touch-action:none}
+#drawPage .artboard{width:min(100%,calc((100svh - 292px)*0.75))}
+#drawTools{flex-direction:column;flex-wrap:nowrap;gap:8px;width:100%}
+.drawrow{display:flex;align-items:center;gap:8px;justify-content:flex-start;max-width:100%;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+.drawrow::-webkit-scrollbar{display:none}
+.drawrow .swatch{width:32px;height:32px}
+.stampbtn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,170,200,.35);background:rgba(255,255,255,.08);font-size:20px;flex:0 0 auto;padding:0}
+.stampbtn.on{background:rgba(255,170,200,.32);border-color:#fff;box-shadow:0 0 0 3px rgba(255,170,200,.5)}
+@media (max-height:700px){#drawPage .artboard{width:min(100%,calc((100svh - 272px)*0.75))}}
 </style></head><body>
 
 <div id="yalda" role="dialog" aria-label="Happy Yalda, Angi">
@@ -1004,7 +1015,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v99</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v100</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -4128,9 +4139,21 @@ function saveViewer(){const a=document.createElement('a');a.href=pvData;a.downlo
 async function shareViewer(){try{const r=await fetch(pvData);const b=await r.blob();const f=new File([b],angiFileName(),{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else saveViewer();}catch(e){}}
 
 // ===== v65: Draw together LIVE + Handwriting =====
-const DRAW_COLORS=['#ff8fb8','#c39bff','#ffd166','#8fe3c0','#8fc7ff','#ffffff'];
+// ===== v100: Draw together rebuilt (Zain: lines/dots shrink, undo/redo,
+// clear brings back dirty strokes on reopen) =====
+// Root causes fixed: (1) every finger-move used to be its OWN stroke object,
+// so redraw/undo/redo merged hundreds of tiny segments and the look changed
+// between live paint and redraw; now ONE stroke per finger-touch, chunks only
+// on the wire, merged by gid on both phones. (2) Clear had no server guard,
+// so strokes queued on the other phone before Clear landed AFTER it and
+// resurrected on reopen; now every stroke carries the clear-epoch it started
+// in and the server drops pre-clear chunks. (3) No repaint when the board
+// resized (zoom / URL bar / rotation), so the bitmap was stretched/shrunk by
+// CSS; now ResizeObserver + visualViewport repaint from normalized points.
+const DRAW_COLORS=['#ff8fb8','#ff5f8f','#e63946','#ff7b54','#ffb703','#ffd166','#f9f871','#8fe3c0','#2ec4b6','#06d6a0','#8fc7ff','#4cc9f0','#4361ee','#7209b7','#c39bff','#f72585','#ffffff','#e0e0e0','#9d9d9d','#5a4a5a','#8a5a2b','#ffe5d9','#caffbf','#bdb2ff'];
+const DRAW_STAMPS=[['earth','🌍'],['moon','🌙'],['jupiter','🪐'],['saturn','💫'],['sun','☀️'],['star','⭐'],['heart','💗'],['rocket','🚀']];
 const HAND_COLORS=['#4a2c3a','#c24d74','#7a4a9a','#2b4a8a','#1a1a1a','#b8862f'];
-let drawColor=DRAW_COLORS[0],drawBrush=0.012,drawStrokes=[],drawLastId=0,drawTimer=null,drawSeen=new Set(),drawQueue=Promise.resolve(),drawPending=[],drawOverlapOnly=false,drawDrawing=false,drawLastPt=null,drawFlushAt=0,drawFails=0,drawClearSeen=0,drawGid=null,drawRedoStack=[],drawUndoBusy=false,drawEpoch=0,drawPointerId=null,drawStyle=null,drawFlushTimer=null,drawLastActivity=0;
+let drawColor=DRAW_COLORS[0],drawBrush=0.012,drawStrokes=[],drawLastId=0,drawTimer=null,drawSeen=new Set(),drawQueue=Promise.resolve(),drawPending=[],drawOverlapOnly=false,drawDrawing=false,drawLastPt=null,drawFlushAt=0,drawFails=0,drawClearSeen=0,drawGid=null,drawRedoStack=[],drawUndoBusy=false,drawEpoch=0,drawPointerId=null,drawStyle=null,drawFlushTimer=null,drawLastActivity=0,drawReady=false,drawBase=0,drawStartedAt=0,drawTool='pen',drawStamp='earth',drawCurrent=null;
 function newGid(){return 'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
 let handColor=HAND_COLORS[0],handBrush=0.012,handStrokes=[],handCurrent=null,handPointerId=null,handLastActivity=0;
 function artTools(el,colors,getColor,setColor,getBrush,setBrush,extra){
@@ -4143,71 +4166,165 @@ function artTools(el,colors,getColor,setColor,getBrush,setBrush,extra){
  const u=el.querySelector('[data-act="undo"]');if(u)u.onclick=handUndo;
  const c=el.querySelector('[data-act="clear"]');if(c)c.onclick=()=>{handStrokes=[];redrawHand();};
 }
-function fitCanvas(cv){const r=cv.parentElement.getBoundingClientRect();const dpr=Math.min(2,window.devicePixelRatio||1);const W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}return{w:r.width,h:r.height,dpr};}
+function drawToolsRender(){
+ const el=$('drawTools');if(!el)return;
+ el.innerHTML='<div class="drawrow colors">'+DRAW_COLORS.map(c=>'<button class="swatch'+(drawTool==='pen'&&c===drawColor?' on':'')+'" style="background:'+c+'" data-c="'+c+'" aria-label="colour"></button>').join('')+'</div>'
+ +'<div class="drawrow">'
+ +DRAW_STAMPS.map(s=>'<button class="stampbtn'+(drawTool==='stamp'&&drawStamp===s[0]?' on':'')+'" data-stamp="'+s[0]+'" aria-label="'+s[0]+' stamp">'+s[1]+'</button>').join('')
+ +'<span class="sep"></span>'
+ +[0.006,0.012,0.024,0.04].map(w=>'<button class="brush'+(w===drawBrush?' on':'')+'" data-w="'+w+'" aria-label="brush size"><i style="width:'+Math.max(4,Math.min(20,w*700))+'px;height:'+Math.max(4,Math.min(20,w*700))+'px"></i></button>').join('')
+ +'<span class="sep"></span><button class="artbtn wide" id="drawUndoBtn">↩ Undo</button><button class="artbtn wide" id="drawRedoBtn">↪ Redo</button><button class="artbtn wide" id="drawSaveBtn" aria-label="Save drawing">⬇</button></div>';
+ el.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{drawColor=b.dataset.c;drawTool='pen';drawToolsRender();});
+ el.querySelectorAll('.stampbtn').forEach(b=>b.onclick=()=>{drawStamp=b.dataset.stamp;drawTool='stamp';drawToolsRender();toast('Tap the board to place it ✿');});
+ el.querySelectorAll('.brush').forEach(b=>b.onclick=()=>{drawBrush=parseFloat(b.dataset.w);drawToolsRender();});
+ const u=$('drawUndoBtn');if(u)u.onclick=drawUndo;
+ const r=$('drawRedoBtn');if(r)r.onclick=drawRedo;
+ const s=$('drawSaveBtn');if(s)s.onclick=saveDraw;
+}
+function fitCanvas(cv){const r=cv.parentElement.getBoundingClientRect();if(r.width<40||r.height<40)return{w:0,h:0,dpr:1};const dpr=Math.min(2,window.devicePixelRatio||1);const W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}return{w:r.width,h:r.height,dpr};}
 function strokePath(ctx,pts,w,h){if(!pts.length)return;ctx.beginPath();ctx.moveTo(pts[0][0]*w,pts[0][1]*h);if(pts.length===1)ctx.lineTo(pts[0][0]*w+0.01,pts[0][1]*h+0.01);else for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0]*w,pts[i][1]*h);ctx.stroke();}
-function paintStroke(ctx,st,w,h,glow){ctx.save();ctx.strokeStyle=st.c;ctx.lineWidth=Math.max(1.5,st.w*w);ctx.lineCap='round';ctx.lineJoin='round';if(glow){ctx.shadowColor=st.c;ctx.shadowBlur=6;}strokePath(ctx,st.pts,w,h);ctx.restore();}
-function redrawDraw(){const cv=$('drawCanvas');const{w,h,dpr}=fitCanvas(cv);const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);drawStrokes.forEach(st=>paintStroke(ctx,st,w,h,true));}
+function paintStamp(ctx,st,w,h){
+ const cx=st.pts[0][0]*w,cy=st.pts[0][1]*h,R=Math.max(10,(st.s||0.13)*w/2);
+ ctx.save();ctx.translate(cx,cy);
+ const disc=(stops)=>{const g=ctx.createRadialGradient(-R*.35,-R*.4,R*.1,0,0,R);stops.forEach(s=>g.addColorStop(s[0],s[1]));ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.fill();};
+ const clipDisc=()=>{ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.clip();};
+ if(st.stamp==='saturn'){ctx.save();ctx.rotate(-.32);ctx.strokeStyle='rgba(240,214,160,.9)';ctx.lineWidth=R*.34;ctx.beginPath();ctx.ellipse(0,0,R*1.55,R*.42,0,Math.PI,Math.PI*2);ctx.stroke();ctx.restore();}
+ if(st.stamp==='sun'){ctx.strokeStyle='rgba(255,190,70,.95)';ctx.lineWidth=R*.16;ctx.lineCap='round';for(let i=0;i<12;i++){const a=i*Math.PI/6;ctx.beginPath();ctx.moveTo(Math.cos(a)*R*1.08,Math.sin(a)*R*1.08);ctx.lineTo(Math.cos(a)*R*1.38,Math.sin(a)*R*1.38);ctx.stroke();}}
+ if(st.stamp==='earth'){disc([[0,'#bfe9ff'],[.45,'#4cc9f0'],[1,'#1d6fb8']]);ctx.save();clipDisc();ctx.fillStyle='#3ecf7a';[[-.4,-.25,.42],[.28,-.45,.3],[.05,.3,.38],[-.55,.35,.26],[.6,.15,.24]].forEach(b=>{ctx.beginPath();ctx.ellipse(b[0]*R,b[1]*R,b[2]*R,b[2]*R*.72,b[0]*2,0,7);ctx.fill();});ctx.fillStyle='rgba(255,255,255,.75)';[[-.2,.55,.5],[.45,-.1,.42]].forEach(b=>{ctx.beginPath();ctx.ellipse(b[0]*R,b[1]*R,b[2]*R,b[2]*R*.3,0,0,7);ctx.fill();});ctx.restore();}
+ else if(st.stamp==='moon'){disc([[0,'#ffffff'],[.6,'#e8e4da'],[1,'#b9b2a4']]);ctx.save();clipDisc();ctx.fillStyle='rgba(160,152,138,.55)';[[-.35,-.3,.2],[.3,-.05,.26],[-.05,.45,.17],[.55,.4,.13],[-.6,.25,.12]].forEach(b=>{ctx.beginPath();ctx.arc(b[0]*R,b[1]*R,b[2]*R,0,7);ctx.fill();});ctx.restore();}
+ else if(st.stamp==='jupiter'||st.stamp==='saturn'){disc(st.stamp==='jupiter'?[[0,'#ffe9d2'],[1,'#d9a066']]:[[0,'#fff3d6'],[1,'#e3c07f']]);ctx.save();clipDisc();const bands=st.stamp==='jupiter'?['rgba(190,120,70,.55)','rgba(255,240,220,.6)','rgba(170,95,55,.5)','rgba(255,235,210,.55)']:['rgba(210,175,110,.5)','rgba(255,248,225,.6)','rgba(200,160,95,.45)'];bands.forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(-R,-R+(i+.5)*(2*R/(bands.length+1)),2*R,R*.34);});if(st.stamp==='jupiter'){ctx.fillStyle='#e4572e';ctx.beginPath();ctx.ellipse(R*.34,R*.3,R*.3,R*.18,0,0,7);ctx.fill();}ctx.restore();}
+ else if(st.stamp==='sun'){disc([[0,'#fff7c4'],[.55,'#ffd166'],[1,'#ff9e2c']]);ctx.fillStyle='#8a4b12';ctx.beginPath();ctx.arc(-R*.3,-R*.12,R*.09,0,7);ctx.arc(R*.3,-R*.12,R*.09,0,7);ctx.fill();ctx.strokeStyle='#8a4b12';ctx.lineWidth=R*.09;ctx.lineCap='round';ctx.beginPath();ctx.arc(0,R*.12,R*.42,.25,Math.PI-.25);ctx.stroke();}
+ else if(st.stamp==='star'){ctx.fillStyle='#ffd93d';ctx.strokeStyle='#f0a832';ctx.lineWidth=R*.08;ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?R*.48:R;ctx[i?'lineTo':'moveTo'](Math.cos(a)*rr,Math.sin(a)*rr);}ctx.closePath();ctx.fill();ctx.stroke();}
+ else if(st.stamp==='heart'){ctx.fillStyle='#ff5f8f';ctx.beginPath();ctx.moveTo(0,R*.82);ctx.bezierCurveTo(-R*1.25,-R*.05,-R*.72,-R*1.05,0,-R*.42);ctx.bezierCurveTo(R*.72,-R*1.05,R*1.25,-R*.05,0,R*.82);ctx.fill();ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.ellipse(-R*.38,-R*.42,R*.2,R*.12,-.6,0,7);ctx.fill();}
+ else if(st.stamp==='rocket'){ctx.rotate(.6);ctx.fillStyle='#f4f6ff';ctx.beginPath();ctx.moveTo(0,-R);ctx.quadraticCurveTo(R*.55,-R*.25,R*.42,R*.45);ctx.lineTo(-R*.42,R*.45);ctx.quadraticCurveTo(-R*.55,-R*.25,0,-R);ctx.fill();ctx.fillStyle='#ff5f8f';ctx.beginPath();ctx.moveTo(-R*.42,R*.2);ctx.lineTo(-R*.85,R*.85);ctx.lineTo(-R*.3,R*.62);ctx.closePath();ctx.moveTo(R*.42,R*.2);ctx.lineTo(R*.85,R*.85);ctx.lineTo(R*.3,R*.62);ctx.closePath();ctx.fill();ctx.fillStyle='#4cc9f0';ctx.beginPath();ctx.arc(0,-R*.25,R*.24,0,7);ctx.fill();ctx.fillStyle='#ffb703';ctx.beginPath();ctx.moveTo(-R*.25,R*.5);ctx.lineTo(0,R*1.15);ctx.lineTo(R*.25,R*.5);ctx.closePath();ctx.fill();}
+ if(st.stamp==='saturn'){ctx.save();ctx.rotate(-.32);ctx.strokeStyle='rgba(250,228,180,.95)';ctx.lineWidth=R*.34;ctx.beginPath();ctx.ellipse(0,0,R*1.55,R*.42,0,0,Math.PI);ctx.stroke();ctx.restore();}
+ ctx.restore();
+}
+function paintStroke(ctx,st,w,h,glow){
+ if(st.stamp){paintStamp(ctx,st,w,h);return;}
+ if(!st.pts||!st.pts.length)return;
+ ctx.save();ctx.strokeStyle=st.c;ctx.fillStyle=st.c;ctx.lineCap='round';ctx.lineJoin='round';
+ const lw=Math.max(1.5,(st.w||0.012)*w);ctx.lineWidth=lw;
+ if(glow){ctx.shadowColor=st.c;ctx.shadowBlur=Math.min(7,w*0.018);}
+ const p0=st.pts[0],pN=st.pts[st.pts.length-1];
+ if(st.pts.length===1||(st.pts.length<4&&Math.abs(pN[0]-p0[0])*w<lw&&Math.abs(pN[1]-p0[1])*h<lw)){
+  ctx.beginPath();ctx.arc(p0[0]*w,p0[1]*h,lw/2,0,7);ctx.fill();ctx.restore();return;}
+ strokePath(ctx,st.pts,w,h);ctx.restore();
+}
+function redrawDraw(){const cv=$('drawCanvas');if(!cv||$('drawPage').hidden)return;const{w,h,dpr}=fitCanvas(cv);if(!w)return;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);drawStrokes.forEach(st=>paintStroke(ctx,st,w,h,true));}
 function setDrawLive(ok){const dot=$('drawDot'),tx=$('drawLiveText');if(dot)dot.classList.toggle('off',!ok);if(tx)tx.textContent=ok?'live — you both see every stroke':'connection weak — trying again…';}
-function openDraw(){$('chatMenu').hidden=true;const _pp=$('profilePanel');if(_pp)_pp.hidden=true;$('drawPage').hidden=false;drawDrawing=false;drawPointerId=null;drawPending=[];
- artTools($('drawTools'),DRAW_COLORS,()=>drawColor,c=>drawColor=c,()=>drawBrush,w=>drawBrush=w,
-  '<span class="sep"></span><button class="artbtn wide" onclick="drawUndo()">↩ Undo mine</button><button class="artbtn wide" onclick="drawRedo()">↪ Redo</button>');
- drawStrokes=[];drawSeen=new Set();drawLastId=0;drawClearSeen=0;drawFails=0;drawRedoStack=[];setDrawLive(true);redrawDraw();requestAnimationFrame(()=>{if(!$('drawPage').hidden)redrawDraw();});pollDraw();
+// Pure helpers (harness-tested): merge a wire chunk into the stroke list.
+function mergeDrawStroke(list,st,sender,id){
+ if(st.gid){const ex=list.find(x=>x.gid===st.gid&&x._sender===sender);
+  if(ex){if(id&&!ex._id)ex._id=id;
+   if(st.pts&&ex.pts){const last=ex.pts[ex.pts.length-1];
+    const add=(last&&st.pts.length&&last[0]===st.pts[0][0]&&last[1]===st.pts[0][1])?st.pts.slice(1):st.pts;
+    ex.pts.push(...add);}
+   return ex;}}
+ const copy={...st,pts:st.pts?st.pts.slice():[],_sender:sender,_id:id};list.push(copy);return copy;
+}
+function chunkDrawPts(pts,size){const out=[];if(!pts||!pts.length)return out;
+ for(let i=0;i<pts.length;i+=size-1){out.push(pts.slice(i,i+size));if(i+size>=pts.length)break;}return out;}
+function openDraw(){$('chatMenu').hidden=true;const _pp=$('profilePanel');if(_pp)_pp.hidden=true;$('drawPage').hidden=false;
+ drawDrawing=false;drawPointerId=null;drawPending=[];drawCurrent=null;drawReady=false;
+ drawToolsRender();
+ drawStrokes=[];drawSeen=new Set();drawLastId=0;drawFails=0;drawRedoStack=[];setDrawLive(true);
+ const tx=$('drawLiveText');if(tx)tx.textContent='connecting…';
+ redrawDraw();requestAnimationFrame(()=>{redrawDraw();setTimeout(redrawDraw,120);});
+ pollDraw();
  clearInterval(drawTimer);drawTimer=setInterval(pollDraw,700);}
-function closeDraw(){flushDraw(true);drawDrawing=false;drawPointerId=null;$('drawPage').hidden=true;clearInterval(drawTimer);drawTimer=null;clearTimeout(drawFlushTimer);
+function closeDraw(){flushDraw(true);drawDrawing=false;drawPointerId=null;drawCurrent=null;$('drawPage').hidden=true;clearInterval(drawTimer);drawTimer=null;clearTimeout(drawFlushTimer);
  if(window.__angiUpdatePending){window.__angiUpdatePending=false;setTimeout(angiUpdateReload,60);}}
 let drawPollBusy=false;
-async function pollDraw(){if(drawPollBusy)return;drawPollBusy=true;try{const d=await chatFetch('GET',null,'draw=1&drawAfter='+drawLastId,8000);drawFails=0;setDrawLive(true);
- const clearId=parseInt(d.clearId||'0')||0;
- if(clearId>drawClearSeen){drawClearSeen=clearId;if(clearId>drawLastId&&drawStrokes.length){drawStrokes=[];drawRedoStack=[];redrawDraw();}}
- (d.draw||[]).forEach(row=>{drawLastId=Math.max(drawLastId,parseInt(row.id));if(drawSeen.has(String(row.id)))return;drawSeen.add(String(row.id));
-  let st;try{st=JSON.parse(row.stroke);}catch(e){return;}
-  if(st.clear){drawStrokes=[];drawRedoStack=[];redrawDraw();return;}
-  if(st.undo){drawStrokes=drawStrokes.filter(x=>x.gid!==st.undo);redrawDraw();return;}
-  if(st.undoId){drawStrokes=drawStrokes.filter(x=>String(x._id)!==String(st.undoId));redrawDraw();return;}
-  if(!st.pts||!st.pts.length)return;
-  if(row.sender===chatWho&&st.gid&&drawStrokes.some(x=>x.gid===st.gid)){drawStrokes.forEach(x=>{if(x.gid===st.gid&&!x._id)x._id=row.id;});return;}
-  st._sender=row.sender;st._id=row.id;drawStrokes.push(st);
-  const cv=$('drawCanvas');const r=cv.parentElement.getBoundingClientRect();const dpr=Math.min(2,window.devicePixelRatio||1);
-  if(cv.width!==Math.round(r.width*dpr)||cv.height!==Math.round(r.height*dpr)){redrawDraw();return;}
-  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);paintStroke(ctx,st,r.width,r.height,true);});
- if(clearId>drawLastId)drawLastId=clearId;
- }catch(e){drawFails++;if(drawFails>=3)setDrawLive(false);}finally{drawPollBusy=false;}}
+async function pollDraw(){if(drawPollBusy||$('drawPage').hidden)return;drawPollBusy=true;let again=false;
+ try{const d=await chatFetch('GET',null,'draw=1&drawAfter='+drawLastId,8000);drawFails=0;drawReady=true;setDrawLive(true);
+  const clearId=parseInt(d.clearId||'0')||0;let changed=false;
+  if(clearId>drawClearSeen){const firstSync=drawLastId===0&&!drawStrokes.length;
+   drawClearSeen=clearId;
+   if(!firstSync){ // a clear happened: drop everything from before it,
+    // including my unsent pre-clear stroke, keep only post-clear rows.
+    drawStrokes=drawStrokes.filter(x=>x._id&&parseInt(x._id)>clearId);
+    if(drawDrawing&&drawBase<clearId){drawDrawing=false;drawPointerId=null;drawPending=[];drawCurrent=null;drawEpoch++;}
+    drawRedoStack=[];changed=true;}}
+  (d.draw||[]).forEach(row=>{const rid=parseInt(row.id);drawLastId=Math.max(drawLastId,rid);
+   if(rid<=drawClearSeen||drawSeen.has(String(row.id)))return;drawSeen.add(String(row.id));
+   let st;try{st=JSON.parse(row.stroke);}catch(e){return;}
+   if(st.clear){drawStrokes=drawStrokes.filter(x=>x._id&&parseInt(x._id)>rid);drawRedoStack=[];changed=true;return;}
+   if(st.undo){drawStrokes=drawStrokes.filter(x=>x.gid!==st.undo);changed=true;return;}
+   if(st.undoId){drawStrokes=drawStrokes.filter(x=>String(x._id)!==String(st.undoId));changed=true;return;}
+   if(!st.pts||!st.pts.length)return;
+   const mine=row.sender===chatWho&&st.gid&&drawStrokes.some(x=>x.gid===st.gid);
+   if(mine){drawStrokes.forEach(x=>{if(x.gid===st.gid&&!x._id)x._id=row.id;});return;}
+   mergeDrawStroke(drawStrokes,st,row.sender,row.id);changed=true;});
+  if(clearId>drawLastId)drawLastId=clearId;
+  if(changed)redrawDraw();
+  if((d.draw||[]).length>=1000)again=true;
+ }catch(e){drawFails++;if(drawFails>=3)setDrawLive(false);}
+ finally{drawPollBusy=false;if(again&&!$('drawPage').hidden)setTimeout(pollDraw,60);}}
+function postDrawStroke(st,epoch,startedAt){
+ drawQueue=drawQueue.then(async()=>{if(epoch!==drawEpoch)return;
+  for(let i=0;i<2;i++){try{
+   const d=await chatFetch('POST',{sender:chatWho,action:'draw',stroke:JSON.stringify(st),base:drawBase,ready:drawReady?1:0},null,8000);
+   if(d&&d.stale){ // board was cleared while this stroke was in flight
+    const clearAt=parseInt(d.clearAt||'0')||0;
+    if(startedAt&&clearAt&&startedAt>clearAt+2500&&epoch===drawEpoch){
+     // fresh stroke that only raced the clear news: repost in new epoch
+     drawClearSeen=Math.max(drawClearSeen,parseInt(d.clearId||'0')||0);drawBase=drawClearSeen;
+     const d2=await chatFetch('POST',{sender:chatWho,action:'draw',stroke:JSON.stringify(st),base:drawBase,ready:1},null,8000);
+     if(d2&&d2.id)drawSeen.add(String(d2.id));}
+    else{drawStrokes=drawStrokes.filter(x=>x.gid!==st.gid);redrawDraw();}
+    pollDraw();return;}
+   if(d&&d.id)drawSeen.add(String(d.id));setDrawLive(true);return;
+  }catch(e){await new Promise(r=>setTimeout(r,500*(i+1)));}}
+  setDrawLive(false);toast('Drawing connection weak — a stroke may not reach.');});}
 function flushDraw(force){if(!drawPending.length||(drawPending.length<2&&drawOverlapOnly))return;
  if(!force&&Date.now()-drawFlushAt<180&&drawPending.length<40){clearTimeout(drawFlushTimer);drawFlushTimer=setTimeout(()=>flushDraw(true),200);return;}
  clearTimeout(drawFlushTimer);drawFlushAt=Date.now();
  const pts=drawPending;drawPending=[pts[pts.length-1]];drawOverlapOnly=true;
- const sty=drawStyle||{c:drawColor,w:drawBrush};const st={c:sty.c,w:sty.w,pts,gid:drawGid};const epoch=drawEpoch;
- drawQueue=drawQueue.then(async()=>{if(epoch!==drawEpoch)return;for(let i=0;i<2;i++){try{const d=await chatFetch('POST',{sender:chatWho,action:'draw',stroke:JSON.stringify(st)},null,8000);if(d&&d.id)drawSeen.add(String(d.id));setDrawLive(true);return;}catch(e){await new Promise(r=>setTimeout(r,500*(i+1)));}}setDrawLive(false);toast('Drawing connection weak — a stroke may not reach.');});}
+ const sty=drawStyle||{c:drawColor,w:drawBrush};
+ postDrawStroke({c:sty.c,w:sty.w,pts,gid:drawGid},drawEpoch,drawStartedAt);}
 async function clearDraw(){if(!(await askBox('Clear the whole drawing for both of you?')))return;
- drawEpoch++;drawPending=[];drawDrawing=false;drawPointerId=null;clearTimeout(drawFlushTimer);
+ drawEpoch++;drawPending=[];drawDrawing=false;drawPointerId=null;drawCurrent=null;clearTimeout(drawFlushTimer);
+ const keepEpoch=drawEpoch;
  try{await drawQueue;const d=await chatFetch('POST',{sender:chatWho,action:'drawClear'},null,8000);
+  if(keepEpoch!==drawEpoch)return;
   drawStrokes=[];drawRedoStack=[];redrawDraw();
-  if(d&&d.id){drawSeen.add(String(d.id));drawClearSeen=Math.max(drawClearSeen,parseInt(d.id));drawLastId=Math.max(drawLastId,parseInt(d.id));}
- }catch(e){setDrawLive(false);toast('Clear did not reach. Check internet.','Retry',clearDraw);}}
+  if(d&&d.id){drawSeen.add(String(d.id));drawClearSeen=Math.max(drawClearSeen,parseInt(d.id));drawBase=drawClearSeen;drawLastId=Math.max(drawLastId,parseInt(d.id));}
+  toast('Board cleared for both ✿');
+ }catch(e){setDrawLive(false);toast('Clear did not reach. Check internet.','Retry',clearDraw);pollDraw();}}
 async function drawUndo(){if(drawUndoBusy)return;drawUndoBusy=true;
+ // Snapshot MY latest stroke BEFORE the server round-trip: the poll may
+ // apply the undo tombstone first, and redo must still remember the line.
+ const mine=[...drawStrokes].reverse().find(x=>x._sender===chatWho);
  try{flushDraw(true);await drawQueue;
   const d=await chatFetch('POST',{sender:chatWho,action:'drawUndo'},null,8000);
   if(!d||!d.undone){toast('Nothing of yours to undo ✿');return;}
-  let removed=[];
-  if(d.gid){removed=drawStrokes.filter(x=>x.gid===d.gid);drawStrokes=drawStrokes.filter(x=>x.gid!==d.gid);}
-  else if(d.undoId){removed=drawStrokes.filter(x=>String(x._id)===String(d.undoId));drawStrokes=drawStrokes.filter(x=>String(x._id)!==String(d.undoId));}
-  if(removed.length)drawRedoStack.push(removed.map(x=>({c:x.c,w:x.w,pts:x.pts})));
+  if(d.id)drawSeen.add(String(d.id));
+  let removed=null;
+  if(d.gid){removed=(mine&&mine.gid===d.gid)?mine:drawStrokes.find(x=>x.gid===d.gid);
+   drawStrokes=drawStrokes.filter(x=>x.gid!==d.gid);}
+  else if(d.undoId){removed=(mine&&String(mine._id)===String(d.undoId))?mine:drawStrokes.find(x=>String(x._id)===String(d.undoId));
+   drawStrokes=drawStrokes.filter(x=>String(x._id)!==String(d.undoId));}
+  if(removed)drawRedoStack.push({c:removed.c,w:removed.w,pts:removed.pts?removed.pts.slice():[],stamp:removed.stamp,s:removed.s});
   redrawDraw();toast('Your last line is undone ↩');
  }catch(e){toast('Undo did not reach. Check internet.','Retry',drawUndo);}
  finally{drawUndoBusy=false;}}
-async function drawRedo(){if(drawUndoBusy)return;const segs=drawRedoStack.pop();
- if(!segs||!segs.length){toast('Nothing to redo ✿');return;}
- drawUndoBusy=true;const gid=newGid();
- try{const merged=[];for(const s of segs){const last=merged[merged.length-1];
-   if(last&&last.c===s.c&&last.w===s.w&&s.pts.length&&last.pts.length&&last.pts[last.pts.length-1][0]===s.pts[0][0]&&last.pts[last.pts.length-1][1]===s.pts[0][1])last.pts.push(...s.pts.slice(1));
-   else merged.push({c:s.c,w:s.w,pts:s.pts.slice()});}
-  for(const s of merged){const st={c:s.c,w:s.w,pts:s.pts,gid};
-   const d=await chatFetch('POST',{sender:chatWho,action:'draw',stroke:JSON.stringify(st)},null,8000);
+async function drawRedo(){if(drawUndoBusy)return;const item=drawRedoStack.pop();
+ if(!item){toast('Nothing to redo ✿');return;}
+ drawUndoBusy=true;const gid=newGid();drawBase=drawClearSeen;
+ try{const chunks=item.stamp?[item.pts]:chunkDrawPts(item.pts,200);
+  for(const pts of chunks){const st=item.stamp?{stamp:item.stamp,s:item.s,pts,gid}:{c:item.c,w:item.w,pts,gid};
+   const d=await chatFetch('POST',{sender:chatWho,action:'draw',stroke:JSON.stringify(st),base:drawBase,ready:drawReady?1:0},null,8000);
+   if(d&&d.stale)throw new Error('stale');
    if(d&&d.id)drawSeen.add(String(d.id));
-   drawStrokes.push({...st,_sender:chatWho,_id:d&&d.id});}
+   mergeDrawStroke(drawStrokes,st,chatWho,d&&d.id);}
   redrawDraw();toast('Line is back ↪');
- }catch(e){drawRedoStack.push(segs);toast('Redo did not reach. Check internet.','Retry',drawRedo);}
+ }catch(e){drawRedoStack.push(item);toast('Redo did not reach. Check internet.','Retry',drawRedo);}
  finally{drawUndoBusy=false;}}
+function saveDraw(){try{const W=900,H=1200,c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');
+ const g=ctx.createRadialGradient(W/2,0,80,W/2,H*.6,H);g.addColorStop(0,'#3a1d30');g.addColorStop(1,'#21101c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ drawStrokes.forEach(st=>paintStroke(ctx,st,W,H,true));
+ const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='angi-drawing.png';document.body.appendChild(a);a.click();a.remove();toast('Drawing saved ⬇');}catch(e){toast('Save did not work on this phone.');}}
 function artPoint(e,cv){const r=cv.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))];}
 function bindArtInput(cv,down,move,up){
  if(window.PointerEvent){
@@ -4226,18 +4343,33 @@ function bindArtInput(cv,down,move,up){
 (function(){const cv=$('drawCanvas');
  bindArtInput(cv,
   e=>{if(drawDrawing&&drawPointerId!==null&&e.pointerId!==undefined&&e.pointerId!==drawPointerId){if(Date.now()-drawLastActivity<1500)return;flushDraw(true);}
-   drawLastActivity=Date.now();
+   drawLastActivity=Date.now();drawStartedAt=Date.now();drawBase=drawClearSeen;
+   const pt=artPoint(e,cv);
+   if(drawTool==='stamp'){const gid=newGid();drawRedoStack=[];
+    const st={stamp:drawStamp,s:0.16,pts:[pt],gid,_sender:chatWho};drawStrokes.push(st);redrawDraw();
+    postDrawStroke({stamp:drawStamp,s:0.16,pts:[pt],gid},drawEpoch,drawStartedAt);return;}
    drawDrawing=true;drawPointerId=(e.pointerId===undefined?null:e.pointerId);drawGid=newGid();drawRedoStack=[];drawStyle={c:drawColor,w:drawBrush};
-   const pt=artPoint(e,cv);drawLastPt=pt;drawPending=[pt];drawOverlapOnly=false;
-   const st={c:drawStyle.c,w:drawStyle.w,pts:[pt],gid:drawGid,_sender:chatWho};drawStrokes.push(st);
-   const r=cv.parentElement.getBoundingClientRect();const ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);ctx.setTransform(dpr,0,0,dpr,0,0);paintStroke(ctx,st,r.width,r.height,false);},
-  e=>{if(!drawDrawing)return;if(drawPointerId!==null&&e.pointerId!==undefined&&e.pointerId!==drawPointerId)return;drawLastActivity=Date.now();const pt=artPoint(e,cv);
-   const sty=drawStyle||{c:drawColor,w:drawBrush};
-   const seg={c:sty.c,w:sty.w,pts:[drawLastPt,pt],gid:drawGid,_sender:chatWho};drawStrokes.push(seg);
-   const r=cv.parentElement.getBoundingClientRect();const ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);ctx.setTransform(dpr,0,0,dpr,0,0);paintStroke(ctx,seg,r.width,r.height,false);
-   drawPending.push(pt);drawOverlapOnly=false;drawLastPt=pt;if(drawPending.length>=300)flushDraw(true);else flushDraw(false);},
-  e=>{if(!drawDrawing)return;if(e&&drawPointerId!==null&&e.pointerId!==undefined&&e.pointerId!==drawPointerId)return;drawDrawing=false;drawPointerId=null;flushDraw(true);});
+   drawLastPt=pt;drawPending=[pt];drawOverlapOnly=false;
+   drawCurrent={c:drawStyle.c,w:drawStyle.w,pts:[pt],gid:drawGid,_sender:chatWho};drawStrokes.push(drawCurrent);
+   redrawDraw();},
+  e=>{if(!drawDrawing||!drawCurrent)return;if(drawPointerId!==null&&e.pointerId!==undefined&&e.pointerId!==drawPointerId)return;drawLastActivity=Date.now();const pt=artPoint(e,cv);
+   const prev=drawCurrent.pts[drawCurrent.pts.length-1];
+   const r=cv.parentElement.getBoundingClientRect();
+   if(Math.abs(pt[0]-prev[0])*r.width<1.2&&Math.abs(pt[1]-prev[1])*r.height<1.2)return;
+   drawCurrent.pts.push(pt);
+   const ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);ctx.setTransform(dpr,0,0,dpr,0,0);
+   paintStroke(ctx,{c:drawCurrent.c,w:drawCurrent.w,pts:[prev,pt]},r.width,r.height,false);
+   drawPending.push(pt);drawOverlapOnly=false;drawLastPt=pt;if(drawPending.length>=240)flushDraw(true);else flushDraw(false);},
+  e=>{if(!drawDrawing)return;if(e&&drawPointerId!==null&&e.pointerId!==undefined&&e.pointerId!==drawPointerId)return;
+   drawDrawing=false;drawPointerId=null;flushDraw(true);drawCurrent=null;redrawDraw();});
+ // Board resize (zoom, URL bar, rotation, tools wrapping) must repaint from
+ // normalized points, never leave a CSS-stretched bitmap behind.
+ if(window.ResizeObserver){let lastW=0,lastH=0,rt=null;
+  new ResizeObserver(()=>{const r=cv.parentElement.getBoundingClientRect();
+   if(Math.abs(r.width-lastW)<2&&Math.abs(r.height-lastH)<2)return;lastW=r.width;lastH=r.height;
+   clearTimeout(rt);rt=setTimeout(()=>{if(!$('drawPage').hidden)redrawDraw();},40);}).observe(cv.parentElement);}
 })();
+
 // --- handwriting ---
 function handPaper(ctx,w,h){const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#fffaf2');g.addColorStop(1,'#fdf1e3');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
  ctx.strokeStyle='rgba(194,77,116,.16)';ctx.lineWidth=1;for(let y=h*0.10;y<h;y+=h*0.075){ctx.beginPath();ctx.moveTo(w*0.07,y);ctx.lineTo(w*0.93,y);ctx.stroke();}

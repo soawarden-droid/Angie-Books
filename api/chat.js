@@ -27,6 +27,23 @@ async function ensureGps(url){if(gpsReady)return;await sql(url,'CREATE TABLE IF 
 function gpsValidSealed(iv,ct){
  return typeof iv==='string'&&typeof ct==='string'
   &&/^[A-Za-z0-9+/=]{8,64}$/.test(iv)&&/^[A-Za-z0-9+/=]{16,512}$/.test(ct);}
+
+// v100 draw stroke cleaning (exported for harness tests). A stamp is a
+// planet/heart placed by tap; a pen stroke is normalized points.
+const DRAW_STAMP_NAMES=['earth','moon','jupiter','saturn','sun','star','heart','rocket'];
+function cleanDrawStroke(st){
+ if(!st||!Array.isArray(st.pts)||!st.pts.length||st.pts.length>600)return null;
+ const pts=st.pts.map(pt=>[Math.min(1,Math.max(0,parseFloat(pt[0])||0)),Math.min(1,Math.max(0,parseFloat(pt[1])||0))]);
+ let clean;
+ if(DRAW_STAMP_NAMES.includes(st.stamp)){
+  clean={stamp:st.stamp,s:Math.min(0.3,Math.max(0.05,parseFloat(st.s)||0.16)),pts:[pts[0]]};
+ }else{
+  clean={c:/^#[0-9a-fA-F]{6}$/.test(st.c||'')?st.c:'#ff8fb8',
+   w:Math.min(0.05,Math.max(0.002,parseFloat(st.w)||0.012)),pts};
+ }
+ if(typeof st.gid==='string'&&/^[a-zA-Z0-9-]{1,64}$/.test(st.gid))clean.gid=st.gid;
+ return clean;
+}
 function stripHeavy(row){try{const p=JSON.parse(row.body);if((p.t==='photo'||p.t==='voice')&&p.d){delete p.d;return{...row,body:JSON.stringify(p)};}}catch(e){}return row;}
 module.exports=async(req,res)=>{
  try{
@@ -58,10 +75,11 @@ module.exports=async(req,res)=>{
      return res.json({gps:gr.rows});}
     if(req.query&&req.query.draw){await ensureDraw(url);
     const da=parseInt(req.query.drawAfter||'0',10)||0;
-    const clr=await sql(url,'SELECT COALESCE(MAX(id),0) AS id FROM angi_draw WHERE stroke=$1',['{"clear":true}']);
-    const from=Math.max(da,parseInt(clr.rows[0].id)||0);
+    const clr=await sql(url,'SELECT id,EXTRACT(EPOCH FROM created_at)*1000 AS at FROM angi_draw WHERE stroke=$1 ORDER BY id DESC LIMIT 1',['{"clear":true}']);
+    const clearId=clr.rows.length?parseInt(clr.rows[0].id)||0:0;
+    const from=Math.max(da,clearId);
     const dr=await sql(url,'SELECT id,sender,stroke FROM angi_draw WHERE id>$1 ORDER BY id ASC LIMIT 1000',[from]);
-    return res.json({draw:dr.rows,clearId:parseInt(clr.rows[0].id)||0});}
+    return res.json({draw:dr.rows,clearId,clearAt:clr.rows.length?Math.round(parseFloat(clr.rows[0].at)||0):0});}
    if(req.query&&req.query.notify!=null){
     const na=parseInt(req.query.notify,10)||0;
     const nd=await sql(url,'SELECT id,sender FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[na]);
@@ -137,11 +155,16 @@ module.exports=async(req,res)=>{
      const t2=await sql(url,'INSERT INTO angi_draw(sender,stroke) VALUES($1,$2) RETURNING id',[sender,JSON.stringify({undoId:mid,by:sender})]);
      return res.json({ok:true,undone:1,undoId:mid,id:t2.rows[0].id});}
     let st;try{st=JSON.parse(String(req.body.stroke||''));}catch(e){return res.status(400).json({error:'bad stroke'});}
-    if(!st||!Array.isArray(st.pts)||!st.pts.length||st.pts.length>600)return res.status(400).json({error:'bad stroke'});
-    const clean={c:/^#[0-9a-fA-F]{6}$/.test(st.c||'')?st.c:'#ff8fb8',
-     w:Math.min(0.05,Math.max(0.002,parseFloat(st.w)||0.012)),
-     pts:st.pts.map(pt=>[Math.min(1,Math.max(0,parseFloat(pt[0])||0)),Math.min(1,Math.max(0,parseFloat(pt[1])||0))])};
-    if(typeof st.gid==='string'&&/^[a-zA-Z0-9-]{1,64}$/.test(st.gid))clean.gid=st.gid;
+    const clean=cleanDrawStroke(st);
+    if(!clean)return res.status(400).json({error:'bad stroke'});
+    // v100 clear-epoch guard: a chunk that started before the latest Clear
+    // (queued on the other phone) must not resurrect after the clear.
+    // ready=1 means the phone had synced once, so its base epoch is real.
+    if(parseInt(req.body.ready,10)===1){
+     const clr=await sql(url,'SELECT id,EXTRACT(EPOCH FROM created_at)*1000 AS at FROM angi_draw WHERE stroke=$1 ORDER BY id DESC LIMIT 1',['{"clear":true}']);
+     const clearId=clr.rows.length?parseInt(clr.rows[0].id)||0:0;
+     const base=parseInt(req.body.base,10)||0;
+     if(clearId>base)return res.json({ok:true,stale:true,clearId,clearAt:Math.round(parseFloat(clr.rows[0].at)||0)});}
     const d=await sql(url,'INSERT INTO angi_draw(sender,stroke) VALUES($1,$2) RETURNING id',[sender,JSON.stringify(clean)]);
     return res.json({ok:true,id:d.rows[0].id});
    }
@@ -274,3 +297,4 @@ module.exports=async(req,res)=>{
  }catch(e){console.error('angi chat error',e&&e.message);return res.status(500).json({error:'chat error'});}
 };
 module.exports._gpsValidSealed=gpsValidSealed;
+module.exports._cleanDrawStroke=cleanDrawStroke;
