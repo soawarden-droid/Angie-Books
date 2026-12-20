@@ -1015,7 +1015,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v101</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v102</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -4186,7 +4186,14 @@ function strokePath(ctx,pts,w,h){if(!pts.length)return;ctx.beginPath();ctx.moveT
 function paintStamp(ctx,st,w,h){
  const cx=st.pts[0][0]*w,cy=st.pts[0][1]*h,R=Math.max(10,(st.s||0.13)*w/2);
  ctx.save();ctx.translate(cx,cy);
- const disc=(stops)=>{const g=ctx.createRadialGradient(-R*.35,-R*.4,R*.1,0,0,R);stops.forEach(s=>g.addColorStop(s[0],s[1]));ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.fill();};
+ // v102: soft blurry cozy glow, not a hard sharp sticker
+ const glowC={earth:'rgba(76,201,240,',moon:'rgba(240,235,220,',jupiter:'rgba(255,190,130,',saturn:'rgba(255,220,160,',sun:'rgba(255,190,70,',star:'rgba(255,217,61,',heart:'rgba(255,95,143,',rocket:'rgba(170,200,255,'}[st.stamp]||'rgba(255,200,220,';
+ const halo=ctx.createRadialGradient(0,0,R*.35,0,0,R*2.05);
+ halo.addColorStop(0,glowC+'0.34)');halo.addColorStop(.55,glowC+'0.16)');halo.addColorStop(1,glowC+'0)');
+ ctx.fillStyle=halo;ctx.beginPath();ctx.arc(0,0,R*2.05,0,7);ctx.fill();
+ const disc=(stops)=>{const g=ctx.createRadialGradient(-R*.35,-R*.4,R*.1,0,0,R);stops.forEach(s=>g.addColorStop(s[0],s[1]));ctx.save();ctx.shadowColor=glowC+'0.85)';ctx.shadowBlur=R*.5;ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.fill();ctx.restore();
+  const rim=ctx.createRadialGradient(0,0,R*.72,0,0,R*1.04);rim.addColorStop(0,'rgba(255,255,255,0)');rim.addColorStop(.82,'rgba(255,255,255,0.10)');rim.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=rim;ctx.beginPath();ctx.arc(0,0,R*1.04,0,7);ctx.fill();};
  const clipDisc=()=>{ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.clip();};
  if(st.stamp==='saturn'){ctx.save();ctx.rotate(-.32);ctx.strokeStyle='rgba(240,214,160,.9)';ctx.lineWidth=R*.34;ctx.beginPath();ctx.ellipse(0,0,R*1.55,R*.42,0,Math.PI,Math.PI*2);ctx.stroke();ctx.restore();}
  if(st.stamp==='sun'){ctx.strokeStyle='rgba(255,190,70,.95)';ctx.lineWidth=R*.16;ctx.lineCap='round';for(let i=0;i<12;i++){const a=i*Math.PI/6;ctx.beginPath();ctx.moveTo(Math.cos(a)*R*1.08,Math.sin(a)*R*1.08);ctx.lineTo(Math.cos(a)*R*1.38,Math.sin(a)*R*1.38);ctx.stroke();}}
@@ -4194,9 +4201,9 @@ function paintStamp(ctx,st,w,h){
  else if(st.stamp==='moon'){disc([[0,'#ffffff'],[.6,'#e8e4da'],[1,'#b9b2a4']]);ctx.save();clipDisc();ctx.fillStyle='rgba(160,152,138,.55)';[[-.35,-.3,.2],[.3,-.05,.26],[-.05,.45,.17],[.55,.4,.13],[-.6,.25,.12]].forEach(b=>{ctx.beginPath();ctx.arc(b[0]*R,b[1]*R,b[2]*R,0,7);ctx.fill();});ctx.restore();}
  else if(st.stamp==='jupiter'||st.stamp==='saturn'){disc(st.stamp==='jupiter'?[[0,'#ffe9d2'],[1,'#d9a066']]:[[0,'#fff3d6'],[1,'#e3c07f']]);ctx.save();clipDisc();const bands=st.stamp==='jupiter'?['rgba(190,120,70,.55)','rgba(255,240,220,.6)','rgba(170,95,55,.5)','rgba(255,235,210,.55)']:['rgba(210,175,110,.5)','rgba(255,248,225,.6)','rgba(200,160,95,.45)'];bands.forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(-R,-R+(i+.5)*(2*R/(bands.length+1)),2*R,R*.34);});if(st.stamp==='jupiter'){ctx.fillStyle='#e4572e';ctx.beginPath();ctx.ellipse(R*.34,R*.3,R*.3,R*.18,0,0,7);ctx.fill();}ctx.restore();}
  else if(st.stamp==='sun'){disc([[0,'#fff7c4'],[.55,'#ffd166'],[1,'#ff9e2c']]);ctx.fillStyle='#8a4b12';ctx.beginPath();ctx.arc(-R*.3,-R*.12,R*.09,0,7);ctx.arc(R*.3,-R*.12,R*.09,0,7);ctx.fill();ctx.strokeStyle='#8a4b12';ctx.lineWidth=R*.09;ctx.lineCap='round';ctx.beginPath();ctx.arc(0,R*.12,R*.42,.25,Math.PI-.25);ctx.stroke();}
- else if(st.stamp==='star'){ctx.fillStyle='#ffd93d';ctx.strokeStyle='#f0a832';ctx.lineWidth=R*.08;ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?R*.48:R;ctx[i?'lineTo':'moveTo'](Math.cos(a)*rr,Math.sin(a)*rr);}ctx.closePath();ctx.fill();ctx.stroke();}
- else if(st.stamp==='heart'){ctx.fillStyle='#ff5f8f';ctx.beginPath();ctx.moveTo(0,R*.82);ctx.bezierCurveTo(-R*1.25,-R*.05,-R*.72,-R*1.05,0,-R*.42);ctx.bezierCurveTo(R*.72,-R*1.05,R*1.25,-R*.05,0,R*.82);ctx.fill();ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.ellipse(-R*.38,-R*.42,R*.2,R*.12,-.6,0,7);ctx.fill();}
- else if(st.stamp==='rocket'){ctx.rotate(.6);ctx.fillStyle='#f4f6ff';ctx.beginPath();ctx.moveTo(0,-R);ctx.quadraticCurveTo(R*.55,-R*.25,R*.42,R*.45);ctx.lineTo(-R*.42,R*.45);ctx.quadraticCurveTo(-R*.55,-R*.25,0,-R);ctx.fill();ctx.fillStyle='#ff5f8f';ctx.beginPath();ctx.moveTo(-R*.42,R*.2);ctx.lineTo(-R*.85,R*.85);ctx.lineTo(-R*.3,R*.62);ctx.closePath();ctx.moveTo(R*.42,R*.2);ctx.lineTo(R*.85,R*.85);ctx.lineTo(R*.3,R*.62);ctx.closePath();ctx.fill();ctx.fillStyle='#4cc9f0';ctx.beginPath();ctx.arc(0,-R*.25,R*.24,0,7);ctx.fill();ctx.fillStyle='#ffb703';ctx.beginPath();ctx.moveTo(-R*.25,R*.5);ctx.lineTo(0,R*1.15);ctx.lineTo(R*.25,R*.5);ctx.closePath();ctx.fill();}
+ else if(st.stamp==='star'){ctx.shadowColor=glowC+'0.9)';ctx.shadowBlur=R*.5;ctx.fillStyle='#ffd93d';ctx.strokeStyle='#f0a832';ctx.lineWidth=R*.08;ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?R*.48:R;ctx[i?'lineTo':'moveTo'](Math.cos(a)*rr,Math.sin(a)*rr);}ctx.closePath();ctx.fill();ctx.stroke();}
+ else if(st.stamp==='heart'){ctx.shadowColor=glowC+'0.9)';ctx.shadowBlur=R*.5;ctx.fillStyle='#ff5f8f';ctx.beginPath();ctx.moveTo(0,R*.82);ctx.bezierCurveTo(-R*1.25,-R*.05,-R*.72,-R*1.05,0,-R*.42);ctx.bezierCurveTo(R*.72,-R*1.05,R*1.25,-R*.05,0,R*.82);ctx.fill();ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.ellipse(-R*.38,-R*.42,R*.2,R*.12,-.6,0,7);ctx.fill();}
+ else if(st.stamp==='rocket'){ctx.rotate(.6);ctx.shadowColor=glowC+'0.9)';ctx.shadowBlur=R*.5;ctx.fillStyle='#f4f6ff';ctx.beginPath();ctx.moveTo(0,-R);ctx.quadraticCurveTo(R*.55,-R*.25,R*.42,R*.45);ctx.lineTo(-R*.42,R*.45);ctx.quadraticCurveTo(-R*.55,-R*.25,0,-R);ctx.fill();ctx.fillStyle='#ff5f8f';ctx.beginPath();ctx.moveTo(-R*.42,R*.2);ctx.lineTo(-R*.85,R*.85);ctx.lineTo(-R*.3,R*.62);ctx.closePath();ctx.moveTo(R*.42,R*.2);ctx.lineTo(R*.85,R*.85);ctx.lineTo(R*.3,R*.62);ctx.closePath();ctx.fill();ctx.fillStyle='#4cc9f0';ctx.beginPath();ctx.arc(0,-R*.25,R*.24,0,7);ctx.fill();ctx.fillStyle='#ffb703';ctx.beginPath();ctx.moveTo(-R*.25,R*.5);ctx.lineTo(0,R*1.15);ctx.lineTo(R*.25,R*.5);ctx.closePath();ctx.fill();}
  if(st.stamp==='saturn'){ctx.save();ctx.rotate(-.32);ctx.strokeStyle='rgba(250,228,180,.95)';ctx.lineWidth=R*.34;ctx.beginPath();ctx.ellipse(0,0,R*1.55,R*.42,0,0,Math.PI);ctx.stroke();ctx.restore();}
  ctx.restore();
 }
@@ -4207,8 +4214,12 @@ function paintStroke(ctx,st,w,h,glow){
  ctx.save();ctx.strokeStyle=st.c;ctx.fillStyle=st.c;ctx.lineCap='round';ctx.lineJoin='round';
  const lw=Math.max(1.5,(st.w||0.012)*w);ctx.lineWidth=lw;
  if(glow){ctx.shadowColor=st.c;ctx.shadowBlur=Math.min(7,w*0.018);}
- const p0=st.pts[0],pN=st.pts[st.pts.length-1];
- if(st.pts.length===1||(st.pts.length<4&&Math.abs(pN[0]-p0[0])*w<lw&&Math.abs(pN[1]-p0[1])*h<lw)){
+ const p0=st.pts[0];
+ let extX=0,extY=0;
+ if(st.pts.length<8){let mnx=1,mxx=0,mny=1,mxy=0;
+  for(const q of st.pts){if(q[0]<mnx)mnx=q[0];if(q[0]>mxx)mxx=q[0];if(q[1]<mny)mny=q[1];if(q[1]>mxy)mxy=q[1];}
+  extX=(mxx-mnx)*w;extY=(mxy-mny)*h;}
+ if(st.pts.length===1||(st.pts.length<4&&extX<Math.max(2,lw*.55)&&extY<Math.max(2,lw*.55))){
   ctx.beginPath();ctx.arc(p0[0]*w,p0[1]*h,lw/2,0,7);ctx.fill();ctx.restore();return;}
  strokePath(ctx,st.pts,w,h);ctx.restore();
 }
