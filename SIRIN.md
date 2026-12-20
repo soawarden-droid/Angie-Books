@@ -158,3 +158,19 @@ Dropped after checking (never faked):
   closing Earth back to the solar system; hides only when Sirin closes.
   Tapping Apple from Solar/Galaxy opens the Earth map and flies to the
   live dot. Info panels sit above the pill. Proof: harness 8/8.
+
+- **v95 place details (2026-12-20)** — Zain: details general to smallest.
+  Tapping any place, the pin, the 🍎 Apple dot (also right after tapping
+  Apple), or the 💗 dot now shows the whole hierarchy from Nominatim
+  reverse geocode at zoom 18: continent → country → province/state →
+  region → state district → county/district → municipality →
+  city/town/village/hamlet → city district → suburb → neighbourhood →
+  residential area → street → place/building → house number → postcode
+  (only levels that exist, duplicates removed), exact coordinates
+  (6-decimal + degrees/minutes/seconds, copy button), accuracy/height/
+  speed for the live dot, and 📖 History & about from the nearest
+  Wikipedia article (settlement article preferred, distance shown,
+  honest label). Panel grows taller (62%) for details, still hides with
+  ✕/i/tap-away. Results cached per ~11 m cell; lookups only on tap.
+  Switch labels stay only 🍎 Apple / 🍊 Orange. Proof: harness 10/10
+  (hierarchy order, street/house, history pick, DMS, dedupe, cache).

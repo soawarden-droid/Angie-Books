@@ -810,6 +810,19 @@ body.chat-open{background:#180d14}
 .ml-pin{font-size:30px;line-height:1;cursor:pointer;filter:drop-shadow(0 5px 10px rgba(0,0,0,.55));transform:translateY(-6px)}
 .ml-heart{font-size:15px;line-height:1;position:absolute;top:-17px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 2px 5px rgba(0,0,0,.6))}
 @media(prefers-reduced-motion:reduce){.ml-dot.pulse::before{animation:none}}
+/* --- v95: Sirin place details, general -> smallest --- */
+#earthInfo.tall{max-height:62%}
+.placepath{margin:10px 0 4px;position:relative}
+.placepath::before{content:'';position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,#ffd76a,#ff5f8f,#8b5cf6);opacity:.65;border-radius:2px}
+.placerow{display:flex;gap:10px;align-items:flex-start;padding:5px 0;position:relative}
+.placerow .pic{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(20,16,52,.95);border:1px solid rgba(255,255,255,.28);font-size:15px;z-index:1}
+.placerow small{display:block;color:#cbb8e8;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.placerow b{font-size:14.5px;line-height:1.35;color:#fff}
+.coordbox{margin:10px 0;background:rgba(255,215,106,.09);border:1px solid rgba(255,215,106,.35);border-radius:16px;padding:10px 12px}
+.coordbox b{font-size:15px;letter-spacing:.02em}.coordbox p{font-size:12.5px!important;color:#e9dcff!important}
+.histbox{margin:10px 0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 12px}
+.histbox>b{color:#ffd76a;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.histbox a{color:#ff9fc4;font-weight:800}
 /* --- v91: information hidden by default — whole screen is sky/map, small i shows it --- */
 #universePage.infohidden #uniInfo{display:none!important}
 #uniInfo{max-height:38%}
@@ -942,7 +955,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v94</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v95</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -2466,7 +2479,7 @@ function earthInfoHide(){earthInfoOpen=false;earthInfoSync();}
 function earthInfoToggle(){earthInfoOpen=!earthInfoOpen;earthInfoSync();}
 function earthCenterY(H){return H*(earthInfoOpen?0.44:0.53);}
 let earthInfoKeepHidden=false;
-function earthInfoSet(html){if(!earthInfoKeepHidden)earthInfoShow();earthInfoKeepHidden=false;$('earthInfo').innerHTML='<button class="earthinfox" onclick="earthInfoHide()" aria-label="Hide">✕</button>'+html;}
+function earthInfoSet(html,tall){if(!earthInfoKeepHidden)earthInfoShow();earthInfoKeepHidden=false;$('earthInfo').classList.toggle('tall',!!tall);$('earthInfo').innerHTML='<button class="earthinfox" onclick="earthInfoHide()" aria-label="Hide">✕</button>'+html;}
 function drawMap(ctx,W,H){
  const iz=Math.max(2,Math.min(TILE_MAXZ[earthLayer],Math.round(mapZoom)));
  const scale=Math.pow(2,mapZoom-iz),ts=256*scale;
@@ -3084,7 +3097,7 @@ function mlSyncOverlays(force){
   return;
  }
  // pin
- if(earthPin)mlMarker('pin',earthPin.lat,earthPin.lon,'ml-pin','📍',null);
+ if(earthPin)mlMarker('pin',earthPin.lat,earthPin.lon,'ml-pin','📍',()=>placeInfo(earthPin.lat,earthPin.lon,earthPin.name||null));
  else mlRemoveMarker('pin');
  // space station + its road across the sky
  if(liveIss&&issData){
@@ -3156,22 +3169,126 @@ function weatherWords(code){
  if(code>=71&&code<=77)return'❄️ snow';if(code>=80&&code<=82)return'🌧️ rain showers';
  if(code>=95)return'⛈️ thunderstorm';return'🌤️ weather';
 }
+// ---------- v95 place details: general -> smallest + history ----------
+const placeCache={};
+async function fetchJsonT(url,ms){
+ const ctl=('AbortController' in window)?new AbortController():null;
+ const to=ctl?setTimeout(()=>ctl.abort(),ms||9000):null;
+ try{const r=await fetch(url,ctl?{signal:ctl.signal}:undefined);
+  if(!r.ok)throw new Error(r.status);return await r.json();}
+ finally{if(to)clearTimeout(to);}
+}
+function dmsStr(v,pos,neg){
+ const a=Math.abs(v),d=Math.floor(a),mF=(a-d)*60,m=Math.floor(mF),sec=((mF-m)*60);
+ return d+'° '+String(m).padStart(2,'0')+'′ '+sec.toFixed(1).padStart(4,'0')+'″ '+(v>=0?pos:neg);
+}
+function coordHtml(lat,lon,extra){
+ return '<div class="coordbox"><small style="color:#ffd76a;font-weight:800;letter-spacing:.07em">🧭 COORDINATES</small>'
+  +'<p><b>'+lat.toFixed(6)+'°, '+lon.toFixed(6)+'°</b><br>'
+  +dmsStr(lat,'N','S')+' · '+dmsStr(lon,'E','W')
+  +(extra?'<br>'+extra:'')+'</p>'
+  +'<div class="uniactions"><button class="ghost" onclick="copyCoords('+lat+','+lon+')">📋 Copy coordinates</button></div></div>';
+}
+function copyCoords(lat,lon){
+ const t=lat.toFixed(6)+', '+lon.toFixed(6);
+ if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});
+}
+function placeRows(a,d){
+ const rows=[],seen=new Set();
+ const add=(icon,label,val)=>{
+  if(!val)return;const v=String(val).trim();if(!v)return;
+  const k=v.toLowerCase();if(seen.has(k))return;seen.add(k);
+  rows.push({icon:icon,label:label,value:v});};
+ add('🌍','Continent',a.continent);
+ add('🏳️','Country',a.country);
+ add('🗺️','Province / State',a.state||a.province);
+ add('🧭','Region',a.region);
+ add('🏛️','State district',a.state_district);
+ add('📍','County / District',a.county||a.district);
+ add('🏙️','Municipality',a.municipality);
+ // settlement: city -> town -> village -> smallest hamlet
+ const settle=[['city','City'],['town','Town'],['village','Village'],
+  ['hamlet','Village / Hamlet'],['isolated_dwelling','Small settlement'],
+  ['croft','Small settlement'],['allotments','Allotments']];
+ for(const [k,label] of settle){if(a[k]){add('🏘️',label,a[k]);break;}}
+ add('🧩','City district',a.city_district||a.borough);
+ add('🏡','Suburb / Area',a.suburb);
+ add('🌿','Neighbourhood',a.neighbourhood||a.quarter);
+ add('🏠','Residential area',a.residential);
+ add('🛣️','Street',a.road||a.pedestrian||a.footway||a.path||a.cycleway||a.bridleway);
+ // smallest: the named building / place itself, then house number
+ const named=(d&&d.name)||a.amenity||a.shop||a.tourism||a.leisure||a.office||a.building||a.house_name;
+ if(named&&(!a.road||named!==a.road))add('📌','Place / Building',named);
+ add('🔢','House number',a.house_number);
+ add('✉️','Postcode',a.postcode);
+ return rows;
+}
+async function fetchPlaceHistory(lat,lon,settlement){
+ try{
+  const g=await fetchJsonT('https://en.wikipedia.org/w/api.php?action=query&list=geosearch'
+   +'&gscoord='+lat.toFixed(5)+'|'+lon.toFixed(5)
+   +'&gsradius=10000&gslimit=8&format=json&origin=*',8000);
+  const list=(g.query&&g.query.geosearch)||[];
+  if(!list.length)return null;
+  let pick=list[0];
+  if(settlement){const m=list.find(x=>x.title.toLowerCase()===settlement.toLowerCase());
+   if(m)pick=m;}
+  const q=await fetchJsonT('https://en.wikipedia.org/w/api.php?action=query&prop=extracts|info'
+   +'&exintro=1&explaintext=1&exsentences=5&inprop=url&format=json&origin=*&pageids='+pick.pageid,8000);
+  const page=q.query&&q.query.pages&&q.query.pages[pick.pageid];
+  if(!page||!page.extract)return null;
+  let text=page.extract.replace(/\s+/g,' ').trim();
+  if(text.length>700)text=text.slice(0,700).replace(/\s+\S*$/,'')+'…';
+  return{title:page.title,text:text,url:page.fullurl||'',
+   distKm:(pick.dist!=null?pick.dist/1000:null)};
+ }catch(e){return null;}
+}
+async function fetchPlaceDetails(lat,lon){
+ const key=lat.toFixed(4)+','+lon.toFixed(4);
+ if(placeCache[key])return placeCache[key];
+ let out={rows:[],display:'',placeName:'',country:'',settlement:'',history:null};
+ try{
+  const d=await fetchJsonT('https://nominatim.openstreetmap.org/reverse?format=jsonv2'
+   +'&zoom=18&addressdetails=1&namedetails=1&lat='+lat.toFixed(6)+'&lon='+lon.toFixed(6),10000);
+  const a=d.address||{};
+  out.rows=placeRows(a,d);
+  out.display=d.display_name||'';
+  out.country=a.country||'';
+  out.settlement=a.city||a.town||a.village||a.hamlet||a.county||a.state||'';
+  out.placeName=d.name||out.settlement||(out.display?out.display.split(',')[0]:'');
+ }catch(e){}
+ out.history=await fetchPlaceHistory(lat,lon,out.settlement);
+ placeCache[key]=out;
+ return out;
+}
+function placeDetailsHtml(d){
+ if(!d)return'';
+ let h='';
+ if(d.rows&&d.rows.length){
+  h+='<div class="placepath">'+d.rows.map(r=>
+   '<div class="placerow"><span class="pic">'+r.icon+'</span><span><small>'
+   +esc(r.label)+'</small><b dir="auto">'+esc(r.value)+'</b></span></div>').join('')
+   +'</div>';
+ }else{
+  h+='<p>No street names are mapped here yet — the coordinates below are exact.</p>';
+ }
+ if(d.history){
+  h+='<div class="histbox"><b>📖 History &amp; about</b>'
+   +'<p><b dir="auto">'+esc(d.history.title)+'</b>'
+   +(d.history.distKm!=null?' · '+fmtDist(d.history.distKm)+' from this point':'')
+   +'</p><p dir="auto">'+esc(d.history.text)+'</p>'
+   +(d.history.url?'<p><a href="'+esc(d.history.url)+'" target="_blank" rel="noopener">Read more on Wikipedia ↗</a></p>':'')
+   +'</div>';
+ }
+ return h;
+}
 async function placeInfo(lat,lon,name,tz){
  const el=$('earthInfo');
- const latS=Math.abs(lat).toFixed(3)+'° '+(lat>=0?'N':'S');
- const lonS=Math.abs(lon).toFixed(3)+'° '+(lon>=0?'E':'W');
  earthInfoSet('<h3>📍 '+(name?esc(name):'This place')+'</h3>'
-  +'<p>Finding the name and weather…</p>'
-  +'<div class="facts"><span>'+latS+', '+lonS+'</span></div>'+gpsPanelHtml());
- let placeName=name||'',country='';
- const jobs=[];
- if(!placeName)jobs.push((async()=>{
-  try{const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat='+lat.toFixed(5)+'&lon='+lon.toFixed(5));
-   const d=await r.json();const a=d.address||{};
-   placeName=a.city||a.town||a.village||a.county||a.state||'';
-   country=a.country||'';
-   if(!placeName&&d.display_name)placeName=d.display_name.split(',').slice(0,2).join(',');
-  }catch(e){}})());
+  +'<p>Finding every detail — country to street, and its history…</p>'
+  +coordHtml(lat,lon)+gpsPanelHtml(),true);
+ let details=null;
+ const jobs=[(async()=>{details=await fetchPlaceDetails(lat,lon);})()];
  let wx=null,wxSrc='';
  jobs.push((async()=>{
   try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat.toFixed(3)
@@ -3197,16 +3314,21 @@ async function placeInfo(lat,lon,name,tz){
  const sp=sunSubPoint(new Date());
  const sunHere=Math.cos(earthRad(lat))*Math.cos(earthRad(sp.lat))*Math.cos(earthRad(lon-sp.lon))
   +Math.sin(earthRad(lat))*Math.sin(earthRad(sp.lat));
- earthInfoSet('<h3>📍 '+esc(placeName||'This place')+(country?', '+esc(country):'')+'</h3>'
+ const title=name||(details&&details.placeName)||'This place';
+ const country=details?details.country:'';
+ earthInfoSet('<h3>📍 '+esc(title)+(country&&title!==country?', '+esc(country):'')+'</h3>'
   +'<p>'+(sunHere>0.08?'☀️ It is <b>day</b> there now.':sunHere<-0.08?'🌙 It is <b>night</b> there now.':'🌅 The Sun is rising or setting there now.')
   +(wx?' Weather: <b>'+Math.round(wx.t)+'°C</b>'+(wx.c!=null?', '+weatherWords(wx.c):'')
     +', wind '+Math.round(wx.w)+' km/h.':' Weather could not load.')
-  +'</p><div class="facts"><span>'+latS+', '+lonS+'</span><span>🕐 '+timeStr+'</span>'
-  +(wx?'<span>🌡️ '+Math.round(wx.t)+'°C now</span>':'')+'</div>'
+  +' 🕐 '+timeStr+'.</p>'
+  +placeDetailsHtml(details)
+  +coordHtml(lat,lon)
   +'<div class="uniactions"><button onclick="earthZoomPlace('+lat+','+lon+')">🔍 Zoom to streets</button>'
   +'<button class="ghost" onclick="earthInfoDefault()">← Earth</button></div>'
-  +'<p class="src">Name: OpenStreetMap. Weather: '+(wxSrc||'—')+', live for this hour. '
-  +'Satellite photos are not live — usually a few years old.</p>'+gpsPanelHtml());
+  +'<p class="src">Place, street &amp; district: OpenStreetMap (Nominatim), general to smallest. '
+  +(details&&details.history?'History: Wikipedia, nearest article. ':'')
+  +'Weather: '+(wxSrc||'—')+', live for this hour. '
+  +'Satellite photos are not live — usually a few years old.</p>'+gpsPanelHtml(),true);
 }
 function earthZoomPlace(lat,lon){
  if(earthMode!=='map')earthSetMode('map');
@@ -3391,7 +3513,7 @@ async function gpsDecrypt(row){
  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64dec(row.iv)},key,b64dec(row.ct));
  const o=JSON.parse(new TextDecoder().decode(pt));
  if(!isFinite(o.lat)||!isFinite(o.lon)||Math.abs(o.lat)>90||Math.abs(o.lon)>180)throw new Error('bad');
- return{lat:o.lat,lon:o.lon,acc:o.acc||null,ts:o.ts||Date.now()};
+ return{lat:o.lat,lon:o.lon,acc:o.acc||null,alt:(o.alt!=null?o.alt:null),ts:o.ts||Date.now()};
 }
 function gpsIsOn(){return gpsSharing;} // Apple only when really asking/live; a saved wish alone shows Orange so a tap starts
 function gpsPanelHtml(){
@@ -3437,7 +3559,7 @@ async function gpsPost(){
  if(!gpsSharing||!gpsMe)return;
  if(Date.now()-gpsLastPost<7000)return;
  gpsLastPost=Date.now();
- try{const sealed=await gpsEncrypt({lat:gpsMe.lat,lon:gpsMe.lon,acc:gpsMe.acc,ts:Date.now()});
+ try{const sealed=await gpsEncrypt({lat:gpsMe.lat,lon:gpsMe.lon,acc:gpsMe.acc,alt:gpsMe.alt,ts:Date.now()});
   await chatFetch('POST',{sender:chatWho,action:'gpsShare',iv:sealed.iv,ct:sealed.ct},null,8000);
  }catch(e){/* weak signal: next tick tries again, quietly */}
 }
@@ -3456,8 +3578,10 @@ async function gpsPoll(){
 function gpsOnPos(pos){
  gpsDenied=false;gpsWaiting=false;gpsRetried=false;
  gpsMe={lat:pos.coords.latitude,lon:pos.coords.longitude,
-  acc:pos.coords.accuracy||null,ts:Date.now()};
- if(gpsWantFly){gpsWantFly=false;gpsFlyToMe();} // tapped Apple: go straight to the live dot
+  acc:pos.coords.accuracy||null,alt:(pos.coords.altitude!=null?pos.coords.altitude:null),
+  speed:(pos.coords.speed!=null?pos.coords.speed:null),
+  heading:(pos.coords.heading!=null?pos.coords.heading:null),ts:Date.now()};
+ if(gpsWantFly){gpsWantFly=false;gpsFlyToMe();gpsMeInfo();} // tapped Apple: fly to dot + full place details
  gpsPost();gpsRefreshPanel();
 }
 function gpsOnErr(err){
@@ -3477,7 +3601,7 @@ function gpsStart(fromTap){
  gpsSetWish(true);gpsSharing=true;gpsDenied=false;gpsRetried=false;
  if(fromTap)gpsWantFly=true;
  if(gpsMe){gpsWaiting=false;gpsRefreshPanel();
-  if(gpsWantFly){gpsWantFly=false;gpsFlyToMe();}
+  if(gpsWantFly){gpsWantFly=false;gpsFlyToMe();gpsMeInfo();}
   return;}
  gpsWaiting=true;gpsRefreshPanel();
  // ask NOW (permission popup + first dot fast), then keep watching live
@@ -3500,19 +3624,42 @@ function gpsToolTap(){
  }else if(!gpsSharing){gpsStart(true);}
  else{gpsWantFly=true;gpsRefreshPanel();}
 }
-function gpsMeInfo(){
+async function gpsMeInfo(){
  if(!gpsMe)return;
- earthInfoSet('<h3>📍 ●</h3>'
-  +'<p>'+(gpsMe.acc?'The circle shows how sure the phone is: about <b>'+Math.round(gpsMe.acc)+' m</b>.':'')+'</p>'
-  +'<div class="facts"><span>'+agoStr(gpsMe.ts)+'</span></div>'+gpsPanelHtml());
+ const me=gpsMe;
+ const extra=(me.acc?'🎯 Sure within about <b>'+Math.round(me.acc)+' m</b>':'')
+  +(me.alt!=null?' · ⛰️ Height about <b>'+Math.round(me.alt)+' m</b>':'')
+  +(me.speed!=null&&me.speed>0.5?' · 🚶 <b>'+(me.speed*3.6).toFixed(1)+' km/h</b>':'')
+  +' · '+agoStr(me.ts);
+ earthInfoSet('<h3>🍎 ●</h3><p>Finding every detail — country to street, and its history…</p>'
+  +coordHtml(me.lat,me.lon,extra)+gpsPanelHtml(),true);
+ const d=await fetchPlaceDetails(me.lat,me.lon);
+ if($('earthPage').hidden||!gpsMe)return;
+ earthInfoSet('<h3>🍎 '+(d.placeName?esc(d.placeName):'●')+'</h3>'
+  +placeDetailsHtml(d)+coordHtml(me.lat,me.lon,extra)
+  +'<p class="src">Place, street &amp; district: OpenStreetMap (Nominatim), general to smallest.'
+  +(d.history?' History: Wikipedia, nearest article.':'')+'</p>'
+  +gpsPanelHtml(),true);
 }
-function gpsOtherInfo(){
+async function gpsOtherInfo(){
  if(!gpsOther)return;
- const dist=gpsMe?fmtDist(haversineKm(gpsMe.lat,gpsMe.lon,gpsOther.lat,gpsOther.lon)):null;
- earthInfoSet('<h3>💗</h3>'
-  +'<p><b>'+agoStr(gpsOther.ts)+'</b>'+(dist?' · <b>'+dist+'</b>':'')+'</p>'
+ const other=gpsOther;
+ const dist=gpsMe?fmtDist(haversineKm(gpsMe.lat,gpsMe.lon,other.lat,other.lon)):null;
+ const extra='<b>'+agoStr(other.ts)+'</b>'+(dist?' · 💗 <b>'+dist+'</b> from you':'')
+  +(other.acc?' · 🎯 about '+Math.round(other.acc)+' m':'')
+  +(other.alt!=null?' · ⛰️ about '+Math.round(other.alt)+' m':'');
+ earthInfoSet('<h3>💗</h3><p>Finding every detail — country to street, and its history…</p>'
+  +coordHtml(other.lat,other.lon,extra)
   +'<div class="uniactions"><button onclick="earthFlyOther()">🗺️ Fly there</button></div>'
-  +gpsPanelHtml());
+  +gpsPanelHtml(),true);
+ const d=await fetchPlaceDetails(other.lat,other.lon);
+ if($('earthPage').hidden||!gpsOther)return;
+ earthInfoSet('<h3>💗 '+(d.placeName?esc(d.placeName):'')+'</h3>'
+  +placeDetailsHtml(d)+coordHtml(other.lat,other.lon,extra)
+  +'<div class="uniactions"><button onclick="earthFlyOther()">🗺️ Fly there</button></div>'
+  +'<p class="src">Place, street &amp; district: OpenStreetMap (Nominatim), general to smallest.'
+  +(d.history?' History: Wikipedia, nearest article.':'')+'</p>'
+  +gpsPanelHtml(),true);
 }
 function earthFlyOther(){if(!gpsOther)return;
  if(earthMode!=='map')earthSetMode('map');
