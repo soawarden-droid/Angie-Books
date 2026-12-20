@@ -1015,7 +1015,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v102</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v103</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -3541,7 +3541,7 @@ function moonInfo(){
 
 // ---------- secret GPS dots (encrypted on the phone) ----------
 let gpsSharing=false,gpsWatchId=null,gpsMe=null,gpsOther=null,gpsLastPost=0,gpsKeyPromise=null,gpsDenied=false,gpsTimer=null;
-let gpsWantFly=false,gpsWaiting=false,gpsRetried=false;
+let gpsWantFly=false,gpsWaiting=false,gpsRetried=false,gpsPostOkAt=0;
 function gpsWish(){try{return localStorage.getItem('angi-gps-share')==='1';}catch(e){return false;}}
 function gpsSetWish(on){try{on?localStorage.setItem('angi-gps-share','1'):localStorage.removeItem('angi-gps-share');}catch(e){}}
 function gpsFresh(p){return p&&(Date.now()-p.ts)<5*60*1000;}
@@ -3587,8 +3587,8 @@ function gpsPanelHtml(){
   +'<span class="sw"></span><span>'+(on?'🍎 Apple':'🍊 Orange')+'</span>'
   +(gpsSharing&&!gpsMe?'<span style="font-weight:700;color:#ffd76a">…</span>':'')
   +'</button>'
-  +'<div class="grow"><span class="gpsdot '+(otherOn?'live':'')+'"></span>💗 '+(otherOn?'🍎 Apple':'🍊 Orange')
-  +(otherOn?' · '+agoStr(gpsOther.ts):'')+'</div>'
+  +(otherOn?'<button class="gpsswitch" onclick="earthFlyOther()" aria-label="Apple"><span class="gpsdot live"></span>💗 🍎 Apple · '+agoStr(gpsOther.ts)+' · 🗺️</button>'
+   :'<div class="grow"><span class="gpsdot"></span>💗 🍊 Orange</div>')
   +dist
   +(gpsDenied?'<div class="gpsnote">Blocked on this phone. Allow it in phone Settings, then tap 🍎 Apple.</div>':'')
   +'<div class="gpsnote">🔒 Only two phones. Locked with your secret code on this phone — '
@@ -3603,17 +3603,20 @@ function gpsPillRefresh(){
  const on=gpsIsOn();
  pill.classList.toggle('on',on);
  pill.classList.toggle('wait',gpsWaiting&&!gpsMe);
- const t=$('gpsPillTxt');if(t)t.textContent=on?('🍎 Apple'+(gpsWaiting&&!gpsMe?' …':'')):'🍊 Orange';
+ const t=$('gpsPillTxt');if(t)t.textContent=on?('🍎 Apple'+((gpsWaiting&&!gpsMe)||(gpsMe&&!gpsPostOkAt)?' …':'')):'🍊 Orange';
  const tb=$('gpsToolBtn');if(tb){tb.textContent=on?'🍎':'🍊';tb.classList.toggle('on',on);}
  const h=$('gpsPillHeart');if(h)h.hidden=!(gpsOther&&gpsFresh(gpsOther));
 }
 function gpsRefreshPanel(){
  gpsPillRefresh();
+ // v103: sync the map dots FIRST and always. Before, a closed info panel
+ // (no gpsBox in the page) returned early and her 💗 dot was received but
+ // never drawn on the vector map — one phone saw, the other did not.
+ try{mlSyncOverlays();}catch(e){}
  const box=$('gpsBox');if(!box||$('earthPage').hidden)return;
  const tmp=document.createElement('div');tmp.innerHTML=gpsPanelHtml();
  box.replaceWith(tmp.firstChild);
  const tb=$('gpsToolBtn');if(tb)tb.classList.toggle('on',gpsSharing);
- mlSyncOverlays();
 }
 // v96 mutual dots: a still phone may send no new GPS tick for minutes, so
 // Apple must heartbeat its newest dot or the other phone loses it after 5
@@ -3628,22 +3631,39 @@ function gpsEnsureTimers(){
  },20000);
 }
 async function gpsPost(force){
- if(!gpsSharing||!gpsMe)return;
+ if(!chatWho&&typeof restoreIdentity==='function')restoreIdentity();
+ if(!gpsSharing||!gpsMe||!chatWho)return;
  if(!force&&Date.now()-gpsLastPost<7000)return;
  gpsLastPost=Date.now();
  try{const sealed=await gpsEncrypt({lat:gpsMe.lat,lon:gpsMe.lon,acc:gpsMe.acc,alt:gpsMe.alt,ts:Date.now()});
   await chatFetch('POST',{sender:chatWho,action:'gpsShare',iv:sealed.iv,ct:sealed.ct},null,8000);
+  gpsPostOkAt=Date.now();
  }catch(e){gpsLastPost=0;/* weak signal: heartbeat/next tick retries at once, quietly */}
 }
 async function gpsPoll(){
+ if(!chatWho&&typeof restoreIdentity==='function')restoreIdentity();
  if(!chatWho)return;
  try{const d=await chatFetch('GET',null,'gps=1',8000);
-  let found=null;
+  let found=null,sameFar=null;
   for(const row of(d.gps||[])){
-   if(row.sender===chatWho)continue;
-   try{found=await gpsDecrypt(row);}catch(e){found=null;}
+   let dec=null;
+   try{dec=await gpsDecrypt(row);}catch(e){dec=null;}
+   if(!dec)continue; // one bad row must never wipe a good dot
+   // v103: freshness by SERVER time, not the sending phone's clock.
+   // A phone clock a few minutes behind made its dot look dead to the
+   // other phone while it still saw theirs — exactly one-way.
+   const srv=row.updated_at?Date.parse(row.updated_at):NaN;
+   if(isFinite(srv))dec.ts=srv;
+   if(row.sender!==chatWho){if(!found||dec.ts>found.ts)found=dec;}
+   else if(gpsSharing&&gpsMe&&gpsFresh(dec)
+     &&haversineKm(gpsMe.lat,gpsMe.lon,dec.lat,dec.lon)>5){
+    // Same name on both phones: the row is far from my own live dot,
+    // so it can only be the other phone overwriting the shared row.
+    sameFar=dec;
+   }
   }
-  gpsOther=found&&gpsFresh(found)?found:null;
+  const best=found||sameFar;
+  gpsOther=best&&gpsFresh(best)?best:null;
   gpsRefreshPanel();
  }catch(e){}
 }
@@ -3686,7 +3706,7 @@ function gpsStart(fromTap){
 async function gpsStop(fromTap){
  gpsSetWish(false);gpsSharing=false;gpsWaiting=false;gpsWantFly=false;
  if(gpsWatchId!=null&&navigator.geolocation)navigator.geolocation.clearWatch(gpsWatchId);
- gpsWatchId=null;gpsMe=null;gpsRefreshPanel();
+ gpsWatchId=null;gpsMe=null;gpsPostOkAt=0;gpsRefreshPanel();
  try{await chatFetch('POST',{sender:chatWho,action:'gpsOff'},null,8000);}catch(e){}
 }
 function gpsToolTap(){
@@ -3740,14 +3760,20 @@ function earthFlyOther(){if(!gpsOther)return;
 // permission is already granted. Never a surprise popup, never hidden.
 async function gpsMaybeResume(){
  if(!gpsWish()||gpsSharing)return;
+ // v103: iPhone Safari may not answer permissions.query for geolocation
+ // (it throws or is missing). Before, that silently killed Apple after
+ // any background/lock on her phone, while Android resumed fine — she
+ // saw his dot, he never saw hers. Her saved wish means SHE tapped
+ // 🍎 Apple herself before, so resume directly when we cannot ask.
  try{
   if(navigator.permissions&&navigator.permissions.query){
    const st=await navigator.permissions.query({name:'geolocation'});
    if(st.state==='granted')gpsStart(false);
    else if(st.state==='denied'){gpsDenied=true;gpsRefreshPanel();}
-   // 'prompt': wait quietly for their own tap on Share
-  }
- }catch(e){}
+   else if(/iPhone|iPad|iPod/.test(navigator.userAgent||''))gpsStart(false);
+   // Android 'prompt': wait quietly for their own tap
+  }else gpsStart(false);
+ }catch(e){gpsStart(false);}
 }
 // Lock / background: dots leave the screen at once, sharing pauses,
 // server dot is deleted. The wish stays, so opening Angi resumes quietly.
