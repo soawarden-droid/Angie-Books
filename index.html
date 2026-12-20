@@ -690,6 +690,24 @@ body.chat-open{background:#180d14}
 .skyfoot .row{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){#skyPage{animation:none}.skystar,.skyshine,.skyshine .ring,.skyshoot{animation:none}}
 @media (prefers-reduced-motion:reduce){#dreamPage,.jentry,.jnote-row,.jpick{animation:none}.jarwrap.shake,.jarnote.drop{animation:none}.jarspark{animation:none}}
+
+/* --- v84: Sirin Universe — real 3D explorer --- */
+#universePage{position:fixed;inset:0;top:var(--vvt,0px);bottom:auto;height:100vh;height:100svh;height:var(--vvh,100svh);z-index:1650;color:#fff7fb;display:flex;flex-direction:column;background:#02030a;overscroll-behavior:none}
+#universePage[hidden]{display:none!important}
+.unihead{position:absolute;top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;z-index:8;display:flex;align-items:center;gap:9px;pointer-events:none}
+.unihead>*{pointer-events:auto}.unihead b{font-size:19px;text-shadow:0 2px 14px #000}.unihead small{display:block;font-size:11.5px;color:#d9c8ff;font-weight:600}
+#uniCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.unichips{position:absolute;top:calc(66px + env(safe-area-inset-top));left:0;right:0;z-index:8;display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:0 8px}
+.unichips button,.unitools button{border:1px solid rgba(255,255,255,.28);background:rgba(18,14,42,.72);color:#fff;border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px;backdrop-filter:blur(10px)}
+.unichips button.on{background:linear-gradient(135deg,#ff5f8f,#8b5cf6);border-color:transparent;box-shadow:0 8px 24px rgba(190,80,220,.45)}
+.unitools{position:absolute;right:10px;top:38%;z-index:8;display:flex;flex-direction:column;gap:7px}.unitools button{width:42px;height:42px;padding:0;font-size:18px}
+#uniInfo{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;background:rgba(12,10,34,.78);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:13px 15px;backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.5);max-height:34%;overflow:auto}
+#uniInfo h3{margin:0 0 4px;font-size:19px}#uniInfo p{margin:4px 0;font-size:13.5px;line-height:1.55;color:#efe6ff}
+#uniInfo .facts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#uniInfo .facts span{background:rgba(255,255,255,.10);border-radius:999px;padding:5px 9px;font-size:12px;font-weight:700}
+.unitime{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.unitime button{border:0;border-radius:999px;padding:7px 11px;font-weight:800;background:rgba(255,255,255,.14);color:#fff}.unitime button.on{background:#ffd76a;color:#3a2400}
+#uniSync{position:absolute;left:50%;top:calc(112px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9;background:rgba(40,16,54,.82);border:1px solid rgba(255,180,220,.5);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}
+#uniSync.show{opacity:1}
+@media(prefers-reduced-motion:reduce){#universePage{animation:none}}
 </style></head><body>
 <div id="aiWrap" hidden><div id="aiBackdrop" onclick="closeAI()"></div><aside id="aiSide" aria-label="Angi AI">
 <div class="aihead"><div class="aispark">✨</div><div><b>Angi AI</b><small id="aiSub">free model · auto</small></div><div class="sp"></div><button onclick="clearAI()" aria-label="Clear AI chat" title="Clear">🗑</button><button onclick="closeAI()" aria-label="Close AI">✕</button></div>
@@ -758,6 +776,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <button class="feel" onclick="openJournal('dream')">🌙 Dream journal</button>
 <button class="feel" onclick="openJournal('jar')">🫙 Gratitude jar</button>
 <button class="feel" onclick="openSky()">✨ Together sky</button>
+<button class="feel" onclick="openUniverse()">🌌 Sirin Universe</button>
 <button class="feel" onclick="toggleSummary()">✨ Today summary</button>
 <button class="feel" onclick="toggleFont()">Aa Font</button>
 <button class="feel" onclick="toggleLowData()">📉 Low data: <span id="lowDataLabel">off</span></button>
@@ -799,7 +818,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="wallpanel" id="profilePanel" hidden>
 <div class="profhead"><img id="profAvatar" src="/assets/icon-192.png" alt="Profile"><b id="profName">Angi ✿</b><div class="pbio" id="profBio"></div><div class="pmeta" id="profMeta"></div></div>
 <div class="profstats"><div><b id="profDays">–</b><span>days together</span></div><div><b id="profMsgs">–</b><span>messages</span></div><div><b id="profPhotos">–</b><span>photos</span></div></div>
-<div class="profactions"><button class="feel" onclick="sendHug()">🤗 Hug</button><button class="feel" onclick="openDraw()">🎨 Draw</button><button class="feel" onclick="openHand()">✍️ Handwriting</button><button class="feel" onclick="toggleMood()">🌈 Mood</button><button class="feel" onclick="openSky()">✨ Sky</button></div>
+<div class="profactions"><button class="feel" onclick="sendHug()">🤗 Hug</button><button class="feel" onclick="openDraw()">🎨 Draw</button><button class="feel" onclick="openHand()">✍️ Handwriting</button><button class="feel" onclick="toggleMood()">🌈 Mood</button><button class="feel" onclick="openSky()">✨ Sky</button><button class="feel" onclick="openUniverse()">🌌 Sirin Universe</button></div>
 <div class="bioedit"><input id="bioInput" maxlength="80" placeholder="Your bio… (80 letters)"><button class="feel" onclick="saveBio()">Save bio</button></div>
 <div style="display:flex;gap:6px;justify-content:center;padding-top:9px"><button class="feel" onclick="document.getElementById('avatarPick').click()">📷 My profile picture</button><button class="feel" onclick="$('profilePanel').hidden=true">Close</button></div>
 </div>
@@ -816,7 +835,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v83</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v84</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -862,6 +881,15 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="skyBoard" onclick="skyTap(event)" role="button" aria-label="Tap a star"><div class="skymoon"></div><div id="skyStars"></div><div class="skyhill"></div><div class="skyhill h2"></div><div id="skyShines"></div></div>
 <div class="skyfoot"><div class="hint">Tap a star ✨ <span id="skyHintWho">she</span> will see it shine</div><div class="last" id="skyLast">One sky for both of you, wherever you are ✿</div>
 <div class="row"><button class="feel" onclick="skyRandom()">🌠 Make a star shine</button><button class="feel" onclick="closeSky();toggleMood()">🌈 Change my mood</button></div></div></div>
+
+<div id="universePage" hidden>
+<canvas id="uniCanvas" aria-label="Sirin Universe 3D explorer"></canvas>
+<div class="unihead"><button class="artbtn" onclick="closeUniverse()" aria-label="Close">✕</button><b>Sirin Universe 🌌<small>real sky · real math · two hearts</small></b></div>
+<div class="unichips"><button id="uniModeSolar" class="on" onclick="uniSetMode('solar')">☀️ Solar System</button><button id="uniModeGalaxy" onclick="uniSetMode('galaxy')">🌌 Milky Way</button><button id="uniModeStars" onclick="uniSetMode('stars')">✨ Near Stars</button></div>
+<div id="uniSync"></div>
+<div class="unitools"><button onclick="uniZoom(1.25)" aria-label="Zoom in">+</button><button onclick="uniZoom(.8)" aria-label="Zoom out">−</button><button onclick="uniReset()" aria-label="Reset view">⌂</button></div>
+<div id="uniInfo"></div>
+</div>
 <div id="photoViewer" onclick="if(event.target===this)closeViewer()"><img id="pvImg" alt=""><div class="pvbar"><button class="primary" onclick="saveViewer()">⬇ Save to gallery</button><button onclick="shareViewer()">Share</button><button onclick="closeViewer()">Close</button></div></div>
 <div class="installbar" id="installBar"><img src="/assets/icon-192.png" alt=""><div><b>Install Angi</b><span id="installText">Add Angi to your home screen, like a real app.</span></div><button class="act" id="installBtn">Install</button><button class="x" onclick="dismissInstall()">✕</button></div>
 
@@ -998,7 +1026,7 @@ const _show=show;show=function(it){_show(it);markRead(it);const w=(it.body||[]).
 function toggleDoor(which){const rows=$(which==='lib'?'libRows':'verseRows');const arrow=$(which==='lib'?'libArrow':'verseArrow');const open=rows.hidden;rows.hidden=!open;if(which==='lib'){$('libHead').hidden=!open;if(open){if(!library.length)loadArchive(false);angiSafe(render);}}arrow.textContent=open?'‹':'›';if(open){history.pushState({door:which},'','#'+which);rows.scrollIntoView({behavior:'smooth',block:'start'});}}
 function closeDoors(){$('libRows').hidden=true;$('libHead').hidden=true;$('verseRows').hidden=true;$('libArrow').textContent='›';$('verseArrow').textContent='›';}
 
-window.addEventListener('popstate',()=>{if(typeof aiIsOpen==='function'&&aiIsOpen()){closeAI();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('drawPage').hidden){closeDraw();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('skyPage').hidden){closeSky();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('dreamPage').hidden){closeJournal();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('handPage').hidden){closeHand();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(document.body.classList.contains('chat-open'))closeChatPage();else if($('reader').style.display==='block')hideReader();else closeDoors();});
+window.addEventListener('popstate',()=>{if(typeof aiIsOpen==='function'&&aiIsOpen()){closeAI();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('drawPage').hidden){closeDraw();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('universePage').hidden){closeUniverse();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('skyPage').hidden){closeSky();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('dreamPage').hidden){closeJournal();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('handPage').hidden){closeHand();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(document.body.classList.contains('chat-open'))closeChatPage();else if($('reader').style.display==='block')hideReader();else closeDoors();});
 async function refreshAll(){const b=$('refreshBtn');if(b.disabled)return;b.disabled=true;b.textContent='↻ …';try{showVerse(true);loadWeather();await load(true);renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
 async function showVerse(force){const el=document.getElementById('dailyVerse');try{const d=await(await fetch('data/verses.json'+(force?'?t='+Date.now():''))).json();const v=d.items[0];el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean"><b>Deep meaning, in simple words</b><br>${v.meaning}</div>`;renderVerses(d.items);}catch(_){}}
 function renderVerses(items){const box=document.getElementById('verseRows');if(!box)return;box.innerHTML=items.map(v=>`<div class="vrow"><div class="vdate">${v.date}</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean">${v.meaning}</div></div>`).join('');}
@@ -1030,7 +1058,7 @@ function resetChatUI(){
  const dp=$('drawPage');if(dp&&!dp.hidden)closeDraw();
  const hp=$('handPage');if(hp&&!hp.hidden)closeHand();
  const jp=$('dreamPage');if(jp&&!jp.hidden)closeJournal();
- const sp=$('skyPage');if(sp&&!sp.hidden)closeSky();
+ const sp=$('skyPage');if(sp&&!sp.hidden)closeSky();const up=$('universePage');if(up&&!up.hidden)closeUniverse();
  selectMode=false;selected.clear();
  document.querySelectorAll('#chatMsgs .msg.selected').forEach(el=>el.classList.remove('selected'));
  replyTo=null;editId=null;const sb=$('sendBtn');if(sb)sb.textContent='Send';
@@ -1182,7 +1210,7 @@ function refreshMsg(m){m=normalizeMsg(m);msgStore[m.id]=m;const el=msgEls[m.id];
 // and only when chat/draw/hand are closed; otherwise reload on chat close.
 function angiReloadAllowed(){try{const last=parseInt(sessionStorage.getItem('angi-update-reload')||'0');if(Date.now()-last<60000)return false;sessionStorage.setItem('angi-update-reload',String(Date.now()));return true;}catch(e){return true;}}
 function angiUpdateReload(){if(angiReloadAllowed())location.reload();}
-if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;if(!$('chatMain').hidden||!$('drawPage').hidden||!$('handPage').hidden||!$('dreamPage').hidden||!$('skyPage').hidden){window.__angiUpdatePending=true;return;}reloaded=true;angiUpdateReload();});}
+if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;if(!$('chatMain').hidden||!$('drawPage').hidden||!$('handPage').hidden||!$('dreamPage').hidden||!$('skyPage').hidden||!$('universePage').hidden){window.__angiUpdatePending=true;return;}reloaded=true;angiUpdateReload();});}
 // v69: fit chat to the VISUAL viewport (Android URL bar / keyboard / nav bar)
 function angiFitViewport(){try{const vv=window.visualViewport;const h=vv?vv.height:window.innerHeight;const t=vv?(vv.offsetTop||0):0;if(h>0){document.documentElement.style.setProperty('--vvh',Math.round(h)+'px');document.documentElement.style.setProperty('--vvt',Math.round(t)+'px');}}catch(e){}}
 angiFitViewport();
@@ -1560,6 +1588,210 @@ async function loadSky(first){if(skyBusy||$('skyPage').hidden)return;skyBusy=tru
  catch(e){const dot=$('skyDot');if(dot)dot.classList.add('off');
   const t=$('skyLiveText');if(t)t.textContent='waiting for internet…';}
  finally{skyBusy=false;}}
+
+
+
+// --- v84: Sirin Universe — Stage 1 real 3D explorer ---
+// Solar positions: NASA/JPL Keplerian elements & rates (Table 1, J2000,
+// valid 1800-2050). Planet facts: NASA Planetary Fact Sheet.
+// Milky Way: NASA ~100,000 ly across, Sun ~26,000 ly from centre, Orion arm.
+// Visual planet sizes are enlarged (true scale would make planets invisible);
+// orbital distances use a soft log scale so inner + outer planets share a screen.
+// The math underneath (a,e,I,L,perihelion,node -> Kepler equation) is real.
+const UNI_PLANETS=[
+{name:'Mercury',c:'#c9b8a6',d:4879,period:88.0,moons:0,temp:'167°C mean',el:[0.38709927,0.20563593,7.00497902,252.25032350,77.45779628,48.33076593],rate:[0.00000037,0.00001906,-0.00594749,149472.67411175,0.16047689,-0.12534081],fact:'Fastest planet. A year is 88 Earth days, yet one solar day lasts 176 Earth days.'},
+{name:'Venus',c:'#f2c879',d:12104,period:224.7,moons:0,temp:'464°C mean',el:[0.72333566,0.00677672,3.39467605,181.97909950,131.60246718,76.67984255],rate:[0.00000390,-0.00004107,-0.00078890,58517.81538729,0.00268329,-0.27769418],fact:'Hottest planet. Thick CO₂ air traps heat; it spins backwards, slowly.'},
+{name:'Earth',c:'#5aa7ff',d:12756,period:365.2,moons:1,temp:'15°C mean',el:[1.00000261,0.01671123,-0.00001531,100.46457166,102.93768193,0.0],rate:[0.00000562,-0.00004392,-0.01294668,35999.37244981,0.32327364,0.0],fact:'Our home. The only known world with liquid-water oceans and life.'},
+{name:'Mars',c:'#ff7a4d',d:6792,period:687.0,moons:2,temp:'-65°C mean',el:[1.52371034,0.09339410,1.84969142,-4.55343205,-23.94362959,49.55953891],rate:[0.00001847,0.00007882,-0.00813131,19140.30268499,0.44441088,-0.29257343],fact:'Red desert world. Olympus Mons is the tallest volcano known.'},
+{name:'Jupiter',c:'#e8b07d',d:142984,period:4331,moons:95,temp:'-110°C mean',el:[5.20288700,0.04838624,1.30439695,34.39644051,14.72847983,100.47390909],rate:[-0.00011607,-0.00013253,-0.00183714,3034.74612775,0.21252668,0.20469106],fact:'King of planets — 318 Earth masses. The Great Red Spot is a storm wider than Earth.'},
+{name:'Saturn',c:'#f4d79a',d:120536,period:10747,moons:146,temp:'-140°C mean',el:[9.53667594,0.05386179,2.48599187,49.95424423,92.59887831,113.66242448],rate:[-0.00125060,-0.00050991,0.00193609,1222.49362201,-0.41897216,-0.28867794],fact:'Ring world. Its rings are ice and rock, wide yet only about 10 metres thick in places.'},
+{name:'Uranus',c:'#8fe3e0',d:51118,period:30589,moons:28,temp:'-195°C mean',el:[19.18916464,0.04725744,0.77263783,313.23810451,170.95427630,74.01692503],rate:[-0.00196176,-0.00004397,-0.00242939,428.48202785,0.40805281,0.04240589],fact:'Ice giant tipped on its side — axial tilt 98°, so it rolls around the Sun.'},
+{name:'Neptune',c:'#5f7dff',d:49528,period:59800,moons:16,temp:'-200°C mean',el:[30.06992276,0.00859048,1.77004347,-55.12002969,44.96476227,131.78422574],rate:[0.00026291,0.00005105,0.00035372,218.45945325,-0.32241464,-0.00508664],fact:'Farthest planet. Fastest winds known: up to about 2,100 km/h.'}];
+const UNI_STARS=[ // name, RA hours, Dec deg, distance ly, colour, fact
+['Alpha Centauri',14.66,-60.83,4.37,'#ffe9b8','Nearest star system. Proxima Centauri, its red dwarf, holds a rocky planet in the habitable zone.'],
+['Sirius',6.75,-16.72,8.60,'#dbeaff','Brightest star in our night sky. A white star with a tiny white-dwarf companion.'],
+['Procyon',7.66,5.22,11.46,'#fff3d6','Bright star in Canis Minor, only 11.5 light-years away.'],
+['Vega',18.62,38.78,25.3,'#cfe0ff','Blue-white star in Lyra. In about 12,000 years it will be our north pole star.'],
+['Arcturus',14.26,19.18,36.7,'#ffb37a','Orange giant, brightest star of the northern sky.'],
+['Capella',5.28,45.99,42.9,'#ffe6a8','A pair of yellow giants dancing around each other.'],
+['Aldebaran',4.60,16.51,65.3,'#ff9d6b','The red eye of Taurus the Bull.'],
+['Altair',19.85,8.87,16.7,'#eaf2ff','Fast-spinning star in Aquila; it bulges at its equator.'],
+['Canopus',6.40,-52.70,310,'#fff0c8','Second-brightest star in the sky, a southern giant spacecraft use for navigation.'],
+['Betelgeuse',5.92,7.41,550,'#ff8a5c','Red supergiant shoulder of Orion. One day it will explode as a supernova.'],
+['Rigel',5.24,-8.20,860,'#bcd6ff','Blue supergiant foot of Orion, tens of thousands of times brighter than the Sun.'],
+['Polaris',2.53,89.26,447,'#fff6da','The North Star — almost exactly above Earth’s north pole.']];
+let uniMode='solar',uniYaw=-0.6,uniPitch=0.85,uniZoomVal=1,uniRAF=null,uniSimDays=0,uniSpeed=1,uniLastT=0;
+let uniSel=null,uniHits=[],uniPointers=new Map(),uniPinch=0,uniMoved=0,uniSyncTimer=null,uniLastSyncId=0,uniSyncSeen=new Set(),uniHighlight=null,uniGalaxy=null,uniBelt=null;
+function uniJulian(ms){return ms/86400000+2440587.5;}
+function uniKepler(Mdeg,e){let M=((Mdeg+180)%360+360)%360-180;const eStar=57.29578*e;let E=M+eStar*Math.sin(M*Math.PI/180);
+ for(let i=0;i<12;i++){const dM=M-(E-eStar*Math.sin(E*Math.PI/180));const dE=dM/(1-e*Math.cos(E*Math.PI/180));E+=dE;if(Math.abs(dE)<1e-7)break;}return E;}
+function uniPlanetPos(p,ms){const T=(uniJulian(ms)-2451545.0)/36525;const el=p.el.map((v,i)=>v+p.rate[i]*T);
+ const[a,e,I,L,peri,node]=el;const w=(peri-node)*Math.PI/180;const M=L-peri;const E=uniKepler(M,e)*Math.PI/180;
+ const xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E);
+ const cw=Math.cos(w),sw=Math.sin(w),cO=Math.cos(node*Math.PI/180),sO=Math.sin(node*Math.PI/180),cI=Math.cos(I*Math.PI/180),sI=Math.sin(I*Math.PI/180);
+ return{x:(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,y:(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,z:(sw*sI)*xp+(cw*sI)*yp,a:a,e:e,r:Math.hypot(xp,yp)};}
+function uniScaleAU(r){return 26+Math.log10(1+r)*118;} // soft log: all 8 planets share screen
+function uniProject(x,y,z,cx,cy,scale){const cyaw=Math.cos(uniYaw),syaw=Math.sin(uniYaw),cp=Math.cos(uniPitch),sp=Math.sin(uniPitch);
+ const X=x*cyaw-y*syaw,Y=x*syaw+y*cyaw;const Y2=Y*cp-z*sp,Z=Y*sp+z*cp;const f=900/(900+Z*scale*0.35);
+ return[sx(cx+X*scale*f),sy(cy+Y2*scale*f),Z,f];function sx(v){return v}function sy(v){return v}}
+function uniBuildGalaxy(){if(uniGalaxy)return uniGalaxy;const rnd=skySeedRand(26000);const pts=[];
+ const arms=[0,Math.PI]; // two major arms (NASA Spitzer): Scutum-Centaurus + Perseus
+ for(let i=0;i<6500;i++){const arm=arms[i%2];const t=Math.pow(rnd(),0.72);const R=4+t*46;
+  const ang=arm+t*3.4+(rnd()-0.5)*(0.55-t*0.25);const spread=(rnd()+rnd()+rnd()-1.5)*(2.2+t*3);
+  const x=Math.cos(ang)*R+spread*0.5,y=Math.sin(ang)*R+spread*0.5,z=(rnd()+rnd()-1)*(1.6-t*0.9);
+  const warm=rnd();pts.push({x,y,z,c:warm<.25?'#ffd9a8':warm<.6?'#fff3e0':warm<.85?'#cfe0ff':'#ffb7d5',s:rnd()<.02?2.2:rnd()<.2?1.4:0.9});}
+ for(let i=0;i<1600;i++){const a=rnd()*Math.PI*2,R=Math.pow(rnd(),1.8)*13;pts.push({x:Math.cos(a)*R*1.25,y:Math.sin(a)*R*0.62,z:(rnd()+rnd()-1)*3.2,c:'#ffe2b0',s:rnd()<.15?1.5:0.9});}
+ uniGalaxy=pts;return pts;}
+function uniBuildBelt(){if(uniBelt)return uniBelt;const rnd=skySeedRand(3200);const pts=[];
+ for(let i=0;i<900;i++){const a=rnd()*Math.PI*2,R=2.2+rnd()*1.0;pts.push({x:Math.cos(a)*R,y:Math.sin(a)*R,z:(rnd()-0.5)*0.08});}
+ uniBelt=pts;return pts;}
+function uniInfo(html){const el=$('uniInfo');if(el)el.innerHTML=html;}
+function uniDefaultInfo(){if(uniMode==='solar')uniInfo('<h3>☀️ Solar System — today, real positions</h3><p>Drag to fly around. Pinch to zoom. Tap a planet — '+esc(otherWho())+' sees it shine too ✿</p><div class="facts"><span>Math: NASA/JPL Kepler elements</span><span>1 AU = 149.6M km</span></div>'+uniTimeHtml());
+ else if(uniMode==='galaxy')uniInfo('<h3>🌌 Milky Way — our galaxy</h3><p>About 100,000 light-years across, 100–400 billion stars. We live in the Orion arm, ~26,000 light-years from the centre, where Sagittarius A* — a black hole of ~4 million Suns — sleeps. Drag to turn the galaxy.</p><div class="facts"><span>☀️ = our Sun</span><span>Barred spiral</span><span>One galactic year ≈ 230M years</span></div>');
+ else uniInfo('<h3>✨ Near Stars — real neighbours</h3><p>True directions and distances from the Sun. Tap a star to learn it — and to make it shine on '+esc(otherWho())+'’s phone.</p><div class="facts"><span>Nearest: Alpha Centauri 4.37 ly</span><span>Light-year = 9.46 trillion km</span></div>');}
+function uniTimeHtml(){const sp=[[0,'⏸ Now'],[1,'1 day/s'],[30,'30 days/s'],[365,'1 year/s']];
+ return '<div class="unitime">'+sp.map(([v,l])=>'<button class="'+(uniSpeed===v?'on':'')+'" onclick="uniSetSpeed('+v+')">'+l+'</button>').join('')+'<button onclick="uniToday()">↺ Today</button></div>';}
+function uniSetSpeed(v){uniSpeed=v;if(uniSel&&uniSel.kind==='planet')uniShowPlanet(uniSel.p);else uniDefaultInfo();}
+function uniToday(){uniSimDays=0;uniSpeed=1;uniDefaultInfo();}
+function uniShowPlanet(p){const ms=Date.now()+uniSimDays*86400000;const pos=uniPlanetPos(p,ms);
+ uniInfo('<h3><span style="color:'+p.c+'">●</span> '+p.name+'</h3><p>'+p.fact+'</p><div class="facts"><span>☀️ '+pos.r.toFixed(3)+' AU now</span><span>⌀ '+p.d.toLocaleString()+' km</span><span>Year '+p.period.toLocaleString()+' days</span><span>Moons '+p.moons+'</span><span>'+p.temp+'</span></div>'+uniTimeHtml());}
+function uniSetMode(m){uniMode=m;uniSel=null;uniReset(true);
+ ['Solar','Galaxy','Stars'].forEach(k=>{const b=$('uniMode'+k);if(b)b.classList.toggle('on',k.toLowerCase()===m||(m==='solar'&&k==='Solar'));});
+ uniDefaultInfo();}
+function uniReset(keep){uniYaw=uniMode==='galaxy'?-0.4:-0.6;uniPitch=uniMode==='galaxy'?1.05:0.85;uniZoomVal=1;}
+function uniZoom(f){uniZoomVal=Math.min(6,Math.max(0.35,uniZoomVal*f));}
+function openUniverse(){$('chatMenu').hidden=true;const pp=$('profilePanel');if(pp)pp.hidden=true;
+ $('universePage').hidden=false;uniDefaultInfo();uniBind();uniLastT=performance.now();
+ cancelAnimationFrame(uniRAF);uniRAF=requestAnimationFrame(uniFrame);
+ clearInterval(uniSyncTimer);uniLoadSync(true);uniSyncTimer=setInterval(()=>{if(!$('universePage').hidden)uniLoadSync();},2500);}
+function closeUniverse(){$('universePage').hidden=true;cancelAnimationFrame(uniRAF);uniRAF=null;clearInterval(uniSyncTimer);uniSyncTimer=null;}
+function uniBind(){const cv=$('uniCanvas');if(!cv||cv.__uniBound)return;cv.__uniBound=true;
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);uniPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});uniMoved=0;
+  if(uniPointers.size===2){const a=[...uniPointers.values()];uniPinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}});
+ cv.addEventListener('pointermove',e=>{if(!uniPointers.has(e.pointerId))return;const prev=uniPointers.get(e.pointerId);
+  uniPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(uniPointers.size===2){const a=[...uniPointers.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+   if(uniPinch>0)uniZoom(d/uniPinch);uniPinch=d;uniMoved+=10;return;}
+  const dx=e.clientX-prev.x,dy=e.clientY-prev.y;uniMoved+=Math.abs(dx)+Math.abs(dy);
+  uniYaw+=dx*0.006;uniPitch=Math.min(1.5,Math.max(0.05,uniPitch+dy*0.005));});
+ const up=e=>{const wasTap=uniPointers.size===1&&uniMoved<9;uniPointers.delete(e.pointerId);
+  if(wasTap)uniTap(e.clientX,e.clientY);};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>uniPointers.delete(e.pointerId));
+ cv.addEventListener('wheel',e=>{e.preventDefault();uniZoom(e.deltaY<0?1.12:0.89);},{passive:false});}
+function uniTap(cx,cy){let best=null,bd=1e9;for(const h of uniHits){const d=Math.hypot(h.x-cx,h.y-cy);if(d<bd){bd=d;best=h;}}
+ if(!best||bd>44)return;uniSel=best;uniHighlight={name:best.name,until:Date.now()+4000};
+ if(best.kind==='planet')uniShowPlanet(best.p);
+ else if(best.kind==='star')uniInfo('<h3>✨ '+esc(best.name)+'</h3><p>'+esc(best.fact)+'</p><div class="facts"><span>'+best.dist+' light-years away</span><span>Its light left '+Math.round(best.dist)+' years ago</span></div>');
+ else uniInfo('<h3>'+esc(best.name)+'</h3><p>'+esc(best.fact||'')+'</p>');
+ uniSendSync(best.name);}
+async function uniSendSync(name){try{const d=await chatFetch('POST',{sender:chatWho,action:'skyShine',x:0.5,y:0.5,obj:name},null,8000);
+  if(d&&d.id){uniSyncSeen.add(String(d.id));uniLastSyncId=Math.max(uniLastSyncId,parseInt(d.id)||0);}
+  uniSyncToast('🌌 '+name+' is shining on '+otherWho()+'’s universe too');}catch(e){}}
+function uniSyncToast(t){const el=$('uniSync');if(!el)return;el.textContent=t;el.classList.add('show');
+ clearTimeout(el.__t);el.__t=setTimeout(()=>el.classList.remove('show'),3400);}
+async function uniLoadSync(first){if($('universePage').hidden)return;
+ try{const d=await chatFetch('GET',null,'sky=1&skyAfter='+uniLastSyncId,8000);
+  (d.shines||[]).forEach(sh=>{const id=parseInt(sh.id)||0;uniLastSyncId=Math.max(uniLastSyncId,id);
+   if(uniSyncSeen.has(String(sh.id)))return;uniSyncSeen.add(String(sh.id));
+   const age=Date.now()-new Date(sh.created_at).getTime();
+   if(sh.sender!==chatWho&&sh.obj&&age<180000&&!(first&&age>60000)){
+    uniHighlight={name:sh.obj,until:Date.now()+5000};
+    uniSyncToast('✨ '+sh.sender+' touched '+sh.obj+' ✿');}});}catch(e){}}
+function uniFrame(now){if($('universePage').hidden)return;const dt=Math.min(0.05,(now-uniLastT)/1000);uniLastT=now;
+ if(uniMode==='solar'&&uniSpeed)uniSimDays+=uniSpeed*dt;
+ uniDraw();uniRAF=requestAnimationFrame(uniFrame);}
+function uniDraw(){const cv=$('uniCanvas');if(!cv)return;const dpr=Math.min(2,window.devicePixelRatio||1);
+ const W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+ const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ const bg=ctx.createRadialGradient(W*0.5,H*0.42,40,W*0.5,H*0.5,Math.max(W,H)*0.75);
+ bg.addColorStop(0,'#0a1030');bg.addColorStop(0.55,'#05071a');bg.addColorStop(1,'#010208');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ // distant background stars (seeded, same both phones)
+ const rnd=skySeedRand(777);ctx.fillStyle='#ffffff';
+ for(let i=0;i<220;i++){ctx.globalAlpha=0.25+rnd()*0.7;const s=rnd()<0.06?1.8:1;ctx.fillRect(rnd()*W,rnd()*H,s,s);}
+ ctx.globalAlpha=1;uniHits=[];
+ if(uniMode==='solar')uniDrawSolar(ctx,W,H);
+ else if(uniMode==='galaxy')uniDrawGalaxy(ctx,W,H);
+ else uniDrawStars(ctx,W,H);}
+function uniGlow(ctx,x,y,r,color){const g=ctx.createRadialGradient(x,y,0,x,y,r*3.2);
+ g.addColorStop(0,color);g.addColorStop(0.35,color+'55');g.addColorStop(1,'transparent');
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*3.2,0,7);ctx.fill();}
+function uniLabel(ctx,x,y,text,color){ctx.font='700 12px system-ui';ctx.textAlign='center';
+ ctx.fillStyle='rgba(0,0,10,.65)';const w=ctx.measureText(text).width+12;
+ ctx.beginPath();ctx.roundRect(x-w/2,y-10,w,19,9);ctx.fill();ctx.fillStyle=color||'#fff';ctx.fillText(text,x,y+4);}
+function uniRing(ctx,x,y,r){ctx.strokeStyle='rgba(255,215,106,.95)';ctx.lineWidth=2;
+ ctx.beginPath();ctx.arc(x,y,r+7+Math.sin(Date.now()/240)*2,0,7);ctx.stroke();}
+function uniDrawSolar(ctx,W,H){const cx=W/2,cy=H*0.46;const scale=(Math.min(W,H)/330)*uniZoomVal;
+ const ms=Date.now()+uniSimDays*86400000;
+ // asteroid belt
+ ctx.fillStyle='rgba(210,190,170,.55)';
+ for(const b of uniBuildBelt()){const rr=uniScaleAU(Math.hypot(b.x,b.y))/Math.hypot(b.x,b.y);
+  const[x,y]=uniProject(b.x*rr,b.y*rr,b.z*rr,cx,cy,scale);ctx.fillRect(x,y,1.2,1.2);}
+ // orbits + planets
+ const drawn=[];
+ for(const p of UNI_PLANETS){ctx.strokeStyle='rgba(170,180,255,.28)';ctx.lineWidth=1;ctx.beginPath();
+  for(let i=0;i<=140;i++){const E=i/140*Math.PI*2;const fake={...p};
+   // orbit path: same elements, sweep eccentric anomaly
+   const T=(uniJulian(ms)-2451545.0)/36525;const el=p.el.map((v,j)=>v+p.rate[j]*T);
+   const[a,e,I,L,peri,node]=el;const w=(peri-node)*Math.PI/180;
+   const xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E);
+   const cw=Math.cos(w),sw=Math.sin(w),cO=Math.cos(node*Math.PI/180),sO=Math.sin(node*Math.PI/180),cI=Math.cos(I*Math.PI/180),sI=Math.sin(I*Math.PI/180);
+   let X=(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,Y=(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,Z=(sw*sI)*xp+(cw*sI)*yp;
+   const rr=Math.hypot(X,Y,Z)||1,k=uniScaleAU(rr)/rr;const[sx,sy]=uniProject(X*k,Y*k,Z*k,cx,cy,scale);
+   i?ctx.lineTo(sx,sy):ctx.moveTo(sx,sy);}
+  ctx.stroke();
+  const pos=uniPlanetPos(p,ms);const rr=Math.hypot(pos.x,pos.y,pos.z)||1,k=uniScaleAU(rr)/rr;
+  const[sx,sy,depth]=uniProject(pos.x*k,pos.y*k,pos.z*k,cx,cy,scale);
+  const rad=Math.max(3.2,Math.sqrt(p.d)/26)*Math.min(1.6,uniZoomVal);
+  drawn.push({p,sx,sy,depth,rad});}
+ drawn.sort((a,b)=>b.depth-a.depth);
+ // Sun
+ uniGlow(ctx,cx,cy,17*scale,'#ffd76a');ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.arc(cx,cy,11*scale,0,7);ctx.fill();
+ uniLabel(ctx,cx,cy-24*scale,'☀️ Sun','#ffe9a8');
+ uniHits.push({kind:'sun',name:'Sun',x:cx,y:cy,fact:'Our star. 99.86% of all mass in the solar system. Light takes 8 minutes 20 seconds to reach Earth.'});
+ for(const d of drawn){uniGlow(ctx,d.sx,d.sy,d.rad,d.p.c);
+  const g=ctx.createRadialGradient(d.sx-d.rad*0.4,d.sy-d.rad*0.4,d.rad*0.1,d.sx,d.sy,d.rad);
+  g.addColorStop(0,'#ffffff');g.addColorStop(0.35,d.p.c);g.addColorStop(1,'#141428');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(d.sx,d.sy,d.rad,0,7);ctx.fill();
+  if(d.p.name==='Saturn'){ctx.strokeStyle='rgba(244,215,154,.9)';ctx.lineWidth=2.4;
+   ctx.beginPath();ctx.ellipse(d.sx,d.sy,d.rad*2.15,d.rad*0.62,-0.32,0,7);ctx.stroke();
+   ctx.strokeStyle='rgba(244,215,154,.45)';ctx.beginPath();ctx.ellipse(d.sx,d.sy,d.rad*2.6,d.rad*0.78,-0.32,0,7);ctx.stroke();}
+  if(d.p.name==='Earth'){ctx.fillStyle='#cfe4ff';ctx.beginPath();ctx.arc(d.sx+d.rad*1.7,d.sy-d.rad*1.2,1.8,0,7);ctx.fill();}
+  uniLabel(ctx,d.sx,d.sy-d.rad-13,d.p.name);
+  if(uniHighlight&&uniHighlight.name===d.p.name&&Date.now()<uniHighlight.until)uniRing(ctx,d.sx,d.sy,d.rad);
+  uniHits.push({kind:'planet',name:d.p.name,p:d.p,x:d.sx,y:d.sy});}
+ const date=new Date(ms);ctx.font='700 12.5px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(230,220,255,.9)';
+ ctx.fillText('📅 '+date.toISOString().slice(0,10)+(uniSpeed?' · time ×'+uniSpeed+' day/s':' · real time'),cx,118);}
+function uniDrawGalaxy(ctx,W,H){const cx=W/2,cy=H*0.47;const scale=(Math.min(W,H)/118)*uniZoomVal;
+ const pts=uniBuildGalaxy().map(pt=>{const[sx,sy,depth]=uniProject(pt.x,pt.y,pt.z,cx,cy,scale);return{...pt,sx,sy,depth};});
+ pts.sort((a,b)=>b.depth-a.depth);
+ for(const pt of pts){ctx.globalAlpha=0.55;ctx.fillStyle=pt.c;ctx.beginPath();ctx.arc(pt.sx,pt.sy,pt.s,0,7);ctx.fill();}
+ ctx.globalAlpha=1;
+ uniGlow(ctx,cx,cy,15*scale,'#ffe2b0');
+ // Sun marker: 26,000 ly from centre = 26 units on 100,000 ly / 100-unit disc
+ const sunAng=2.25,sunR=26;const[sunX,sunY]=uniProject(Math.cos(sunAng)*sunR,Math.sin(sunAng)*sunR,0,cx,cy,scale);
+ uniGlow(ctx,sunX,sunY,7,'#ffd76a');ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(sunX,sunY,3.4,0,7);ctx.fill();
+ uniLabel(ctx,sunX,sunY-17,'☀️ You are here — Orion arm','#ffe9a8');
+ uniLabel(ctx,cx,cy-26*scale,'Sagittarius A* 🕳️','#ffd9a8');
+ if(uniHighlight&&Date.now()<uniHighlight.until&&(uniHighlight.name==='Milky Way'||uniHighlight.name==='Sagittarius A*'))uniRing(ctx,cx,cy,16*scale);
+ uniHits.push({kind:'galaxy',name:'Sagittarius A*',x:cx,y:cy,fact:'The black hole at the heart of the Milky Way — about 4 million times the mass of the Sun. First imaged in 2022.'});
+ uniHits.push({kind:'galaxy',name:'Milky Way',x:sunX,y:sunY,fact:'Our home in the Orion arm, ~26,000 light-years from the galactic centre. The Sun orbits it once every ~230 million years.'});
+ ctx.font='700 12.5px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(230,220,255,.9)';
+ ctx.fillText('🌌 ~100,000 light-years across · 100–400 billion stars',cx,118);}
+function uniDrawStars(ctx,W,H){const cx=W/2,cy=H*0.47;const scale=(Math.min(W,H)/2.6)*uniZoomVal;
+ uniGlow(ctx,cx,cy,9,'#ffd76a');ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill();
+ uniLabel(ctx,cx,cy-19,'☀️ Sun','#ffe9a8');
+ for(const[name,ra,dec,dist,color,fact]of UNI_STARS){
+  const rar=ra*15*Math.PI/180,decr=dec*Math.PI/180;const R=Math.log10(1+dist)*0.62;
+  const X=R*Math.cos(decr)*Math.cos(rar),Y=R*Math.cos(decr)*Math.sin(rar),Z=R*Math.sin(decr);
+  const[sx,sy]=uniProject(X,Y,Z,cx,cy,scale*0.42);
+  ctx.strokeStyle='rgba(160,180,255,.16)';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(sx,sy);ctx.stroke();
+  uniGlow(ctx,sx,sy,5,color);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(sx,sy,2.8,0,7);ctx.fill();
+  uniLabel(ctx,sx,sy-15,name+' · '+dist+' ly',color);
+  if(uniHighlight&&uniHighlight.name===name&&Date.now()<uniHighlight.until)uniRing(ctx,sx,sy,6);
+  uniHits.push({kind:'star',name,x:sx,y:sy,dist,fact});}
+ ctx.font='700 12.5px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(230,220,255,.9)';
+ ctx.fillText('✨ Real directions + distances (log scale)',cx,118);}
 
 
 // --- v72: hug + heart rain, fonts, today summary (on-phone only),
