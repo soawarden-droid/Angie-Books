@@ -152,3 +152,9 @@ Dropped after checking (never faked):
   Sirius 53:49 (named in Qur'an), Black hole 81:15–16 with honest note
   (classical tafsir: stars/planets that run and disappear; black-hole
   reading not claimed as definite). Proof: harness 11/11 panels.
+- v94: Apple/Orange pill moved out of Earth page to a fixed body-level
+  button (z-1700, big, bottom-left) — visible in every Sirin view
+  (Solar, Galaxy, Near Stars, Earth, Moon, full-screen), including after
+  closing Earth back to the solar system; hides only when Sirin closes.
+  Tapping Apple from Solar/Galaxy opens the Earth map and flies to the
+  live dot. Info panels sit above the pill. Proof: harness 8/8.

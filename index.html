@@ -701,7 +701,7 @@ body.chat-open{background:#180d14}
 .unichips button,.unitools button{border:1px solid rgba(255,255,255,.28);background:rgba(18,14,42,.72);color:#fff;border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px;backdrop-filter:blur(10px)}
 .unichips button.on{background:linear-gradient(135deg,#ff5f8f,#8b5cf6);border-color:transparent;box-shadow:0 8px 24px rgba(190,80,220,.45)}
 .unitools{position:absolute;right:10px;top:38%;z-index:8;display:flex;flex-direction:column;gap:7px}.unitools button{width:42px;height:42px;padding:0;font-size:18px}
-#uniInfo{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;background:rgba(12,10,34,.78);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:13px 15px;backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.5);max-height:34%;overflow:auto}
+#uniInfo{position:absolute;left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:8;background:rgba(12,10,34,.78);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:13px 15px;backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.5);max-height:34%;overflow:auto}
 #uniInfo h3{margin:0 0 4px;font-size:19px}#uniInfo p{margin:4px 0;font-size:13.5px;line-height:1.55;color:#efe6ff}
 #uniInfo .facts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#uniInfo .facts span{background:rgba(255,255,255,.10);border-radius:999px;padding:5px 9px;font-size:12px;font-weight:700}
 .unitime{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.unitime button{border:0;border-radius:999px;padding:7px 11px;font-weight:800;background:rgba(255,255,255,.14);color:#fff}.unitime button.on{background:#ffd76a;color:#3a2400}
@@ -748,7 +748,7 @@ body.chat-open{background:#180d14}
 .earthtools button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(18,14,42,.78);color:#fff;font-size:18px;font-weight:900;backdrop-filter:blur(10px)}
 .earthtools button.on{background:linear-gradient(135deg,#ff5f8f,#8b5cf6);border-color:transparent}
 #earthAttrib{position:absolute;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:10;font-size:10px;line-height:1.35;color:rgba(255,255,255,.92);background:rgba(8,8,26,.62);border-radius:10px;padding:4px 8px;max-width:94%;text-align:right;backdrop-filter:blur(6px)}
-#earthInfo{position:absolute;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:12;background:rgba(12,10,34,.84);border:1px solid rgba(255,255,255,.22);border-radius:24px;padding:13px 15px;backdrop-filter:blur(16px);box-shadow:0 18px 44px rgba(0,0,0,.55);max-height:42%;overflow:auto;-webkit-overflow-scrolling:touch}
+#earthInfo{position:absolute;left:10px;right:10px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:12;background:rgba(12,10,34,.84);border:1px solid rgba(255,255,255,.22);border-radius:24px;padding:13px 15px;backdrop-filter:blur(16px);box-shadow:0 18px 44px rgba(0,0,0,.55);max-height:42%;overflow:auto;-webkit-overflow-scrolling:touch}
 #earthInfo h3{margin:0 0 4px;font-size:18px}#earthInfo p{margin:4px 0;font-size:13.5px;line-height:1.55;color:#efe6ff}
 #earthInfo .facts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#earthInfo .facts span{background:rgba(255,255,255,.10);border-radius:999px;padding:5px 9px;font-size:12px;font-weight:700}
 #earthInfo .src{font-size:11px;color:#bda8dd;margin-top:8px;line-height:1.45}
@@ -768,9 +768,10 @@ body.chat-open{background:#180d14}
 @media(max-width:640px){.earthlayers{top:calc(156px + env(safe-area-inset-top));bottom:auto}.earthlive{top:calc(202px + env(safe-area-inset-top));bottom:auto}}
 /* --- v88: clear full-screen map, hideable UI, On/Off only --- */
 #earthInfo{max-height:30%}
-#earthPage.mapmode #earthInfo{bottom:calc(78px + env(safe-area-inset-bottom))}
+#earthPage.mapmode #earthInfo{bottom:calc(88px + env(safe-area-inset-bottom))}
 #earthUiBtn{position:absolute;right:10px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(14,12,38,.72);color:#fff;font-size:19px;font-weight:900;backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.45)}
-#gpsPill{position:absolute;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;display:flex!important;align-items:center;gap:9px;min-height:50px;border:2px solid rgba(255,180,220,.65);background:rgba(14,12,38,.88);color:#fff;border-radius:999px;padding:9px 16px 9px 11px;font-weight:900;font-size:15.5px;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 4px rgba(255,95,143,.14)}
+#gpsPill{position:fixed;left:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:1700;display:flex!important;align-items:center;gap:10px;min-height:58px;border:2px solid rgba(255,180,220,.65);background:rgba(14,12,38,.88);color:#fff;border-radius:999px;padding:11px 20px 11px 13px;font-weight:900;font-size:17px;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 4px rgba(255,95,143,.14)}
+#gpsPill[hidden]{display:none!important}
 #gpsPill.on{border-color:#4ade80;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 18px rgba(74,222,128,.55)}
 #gpsPill.wait{border-color:#ffd76a}
 #gpsPill .sw{width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.22);position:relative;flex:0 0 auto;transition:.2s}
@@ -941,7 +942,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v93</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v94</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -1028,12 +1029,12 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <button id="mlNorthBtn" onclick="mlNorth()" aria-label="North up">🧭</button>
 <button onclick="earthHome()" aria-label="Reset view">⌂</button>
 </div>
-<button id="gpsPill" onclick="gpsPillTap()" aria-label="Apple or Orange"><span class="sw"></span><span id="gpsPillTxt">🍊 Orange</span><span class="heart" id="gpsPillHeart" hidden>💗</span></button>
 <button id="earthUiBtn" onclick="earthToggleUi()" aria-label="Hide or show">⛶</button>
 <div id="earthLoading" hidden>Loading real pictures… ✿</div>
 <div id="earthInfo"></div>
 <div id="earthAttrib"></div>
 </div>
+<button id="gpsPill" hidden onclick="gpsPillTap()" aria-label="Apple or Orange"><span class="sw"></span><span id="gpsPillTxt">🍊 Orange</span><span class="heart" id="gpsPillHeart" hidden>💗</span></button>
 <div id="photoViewer" onclick="if(event.target===this)closeViewer()"><img id="pvImg" alt=""><div class="pvbar"><button class="primary" onclick="saveViewer()">⬇ Save to gallery</button><button onclick="shareViewer()">Share</button><button onclick="closeViewer()">Close</button></div></div>
 <div class="installbar" id="installBar"><img src="/assets/icon-192.png" alt=""><div><b>Install Angi</b><span id="installText">Add Angi to your home screen, like a real app.</span></div><button class="act" id="installBtn">Install</button><button class="x" onclick="dismissInstall()">✕</button></div>
 
@@ -1830,9 +1831,9 @@ function uniZoom(f){if(uniFocus){uniFocusZoom=Math.min(3.2,Math.max(0.55,uniFocu
 function openUniverse(){$('chatMenu').hidden=true;const pp=$('profilePanel');if(pp)pp.hidden=true;
  $('universePage').hidden=false;uniSimDays=0;uniSpeed=0;uniFocus=null;uniFocusT=0;uniInfoHide();uniDefaultInfo();uniBind();uniLastT=performance.now();
  cancelAnimationFrame(uniRAF);uniRAF=requestAnimationFrame(uniFrame);
- clearInterval(uniSyncTimer);uniLoadSync(true);uniSyncTimer=setInterval(()=>{if(!$('universePage').hidden)uniLoadSync();},2500);if(typeof gpsMaybeResume==='function'){gpsMaybeResume();gpsPoll();}}
+ gpsPillSync();clearInterval(uniSyncTimer);uniLoadSync(true);uniSyncTimer=setInterval(()=>{if(!$('universePage').hidden)uniLoadSync();},2500);if(typeof gpsMaybeResume==='function'){gpsMaybeResume();gpsPoll();}}
 function uniFlySaturn(){const p=UNI_PLANETS.find(x=>x.name==='Saturn');if(p){uniMode='solar';uniFlyTo({kind:'planet',name:'Saturn',p:p});}}
-function closeUniverse(){if(typeof closeEarth==='function'&&!$('earthPage').hidden)closeEarth();$('universePage').hidden=true;cancelAnimationFrame(uniRAF);uniRAF=null;clearInterval(uniSyncTimer);uniSyncTimer=null;}
+function closeUniverse(){if(typeof closeEarth==='function'&&!$('earthPage').hidden)closeEarth();$('universePage').hidden=true;if(typeof gpsPillSync==='function')gpsPillSync();cancelAnimationFrame(uniRAF);uniRAF=null;clearInterval(uniSyncTimer);uniSyncTimer=null;}
 function uniBind(){const cv=$('uniCanvas');if(!cv||cv.__uniBound)return;cv.__uniBound=true;
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);uniPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});uniMoved=0;
   if(uniPointers.size===2){const a=[...uniPointers.values()];uniPinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}});
@@ -2699,7 +2700,7 @@ function openEarth(mode){
  uniSendSync(mode==='moon'?'Moon':'Earth');
 }
 function closeEarth(){
- $('earthPage').hidden=true;
+ $('earthPage').hidden=true;gpsPillSync();
  cancelAnimationFrame(earthRAF);earthRAF=null;
  earthTimers.forEach(clearInterval);earthTimers=[];
  $('earthResults').hidden=true;
@@ -3412,9 +3413,11 @@ function gpsPanelHtml(){
   +'even the server cannot read it. Only the newest dot is kept, never a history. '
   +'It hides 5 minutes after 🍊 Orange or closing Angi, then it is deleted.</div></div>';
 }
+function gpsFlyToMe(){if(!gpsMe)return;if($('earthPage').hidden)openEarth('map');if(earthMode!=='map')earthSetMode('map');earthFlyMap(gpsMe.lat,gpsMe.lon,16);}
 function gpsPillTap(){if(gpsSharing)gpsStop(true);else gpsStart(true);}
+function gpsPillSync(){const pill=$('gpsPill');if(!pill)return;const open=(!$('universePage').hidden)||(!$('earthPage').hidden);pill.hidden=!open;}
 function gpsPillRefresh(){
- const pill=$('gpsPill');if(!pill)return;
+ const pill=$('gpsPill');if(!pill)return;gpsPillSync();
  const on=gpsIsOn();
  pill.classList.toggle('on',on);
  pill.classList.toggle('wait',gpsWaiting&&!gpsMe);
@@ -3454,9 +3457,7 @@ function gpsOnPos(pos){
  gpsDenied=false;gpsWaiting=false;gpsRetried=false;
  gpsMe={lat:pos.coords.latitude,lon:pos.coords.longitude,
   acc:pos.coords.accuracy||null,ts:Date.now()};
- if(gpsWantFly){gpsWantFly=false; // tapped Apple: go straight to the live dot
-  if(earthMode!=='map')earthSetMode('map');
-  earthFlyMap(gpsMe.lat,gpsMe.lon,16);}
+ if(gpsWantFly){gpsWantFly=false;gpsFlyToMe();} // tapped Apple: go straight to the live dot
  gpsPost();gpsRefreshPanel();
 }
 function gpsOnErr(err){
@@ -3476,9 +3477,7 @@ function gpsStart(fromTap){
  gpsSetWish(true);gpsSharing=true;gpsDenied=false;gpsRetried=false;
  if(fromTap)gpsWantFly=true;
  if(gpsMe){gpsWaiting=false;gpsRefreshPanel();
-  if(gpsWantFly){gpsWantFly=false;
-   if(earthMode!=='map')earthSetMode('map');
-   earthFlyMap(gpsMe.lat,gpsMe.lon,16);}
+  if(gpsWantFly){gpsWantFly=false;gpsFlyToMe();}
   return;}
  gpsWaiting=true;gpsRefreshPanel();
  // ask NOW (permission popup + first dot fast), then keep watching live
@@ -3496,8 +3495,7 @@ async function gpsStop(fromTap){
 }
 function gpsToolTap(){
  if(gpsMe){ // fly to my dot
-  if(earthMode!=='map')earthSetMode('map');
-  earthFlyMap(gpsMe.lat,gpsMe.lon,16);
+  gpsFlyToMe();
   gpsMeInfo();
  }else if(!gpsSharing){gpsStart(true);}
  else{gpsWantFly=true;gpsRefreshPanel();}
