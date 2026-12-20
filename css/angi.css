@@ -894,3 +894,14 @@ body.chat-open{background:#180d14}
 #morsePanel .mrow{display:flex;gap:8px;margin-top:10px}
 #morsePanel .mrow .artbtn{flex:1}
 #morseDrawBtn{background:linear-gradient(135deg,#ff5f8f,#c24d74);color:#fff;border-color:transparent;font-weight:800}
+
+/* v108 Read Together live */
+#rtBtn.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+#rtBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:rgba(255,143,184,.14);border:1px solid rgba(255,143,184,.45);border-radius:999px;padding:8px 12px;margin:4px 0 6px;font-size:14px;font-weight:600}
+#rtBar[hidden]{display:none}
+#rtBar button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;color:var(--muted)}
+#rtText{flex:1;min-width:140px}
+#rbody p{border-radius:14px;padding:6px 10px;margin-left:-10px;margin-right:-10px;transition:background .5s,box-shadow .5s}
+#rbody p.rt-her{background:rgba(255,143,184,.22);box-shadow:0 0 0 1px rgba(255,143,184,.5),0 0 22px rgba(255,143,184,.35)}
+#rbody p.rt-me{background:rgba(255,215,106,.20);box-shadow:0 0 0 1px rgba(255,215,106,.45)}
+body.dark #rtBar button{background:#2b1d28}

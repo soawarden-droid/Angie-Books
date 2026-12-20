@@ -69,14 +69,14 @@ function render(){
 }
 function show(it){currentId=idOf(it);history.pushState({reader:currentId},'', '#book');$('home').style.display='none';$('reader').style.display='block';$('bottomNav').style.visibility='hidden';$('installBar').style.visibility='hidden';window.scrollTo(0,0);
  $('rcat').textContent=it.category+(it.date?' · '+it.date:'');$('rtitle').textContent=it.title;$('rsub').textContent=it.subtitle||'';
- $('rbody').innerHTML=(it.body||[]).map(p=>`<p>${esc(p)}</p>`).join('');
+ $('rbody').innerHTML=(it.body||[]).map((p,i)=>`<p data-i="${i}">${esc(p)}</p>`).join('');if(typeof rtOnBookShown==='function')rtOnBookShown();
  if(it.terms&&it.terms.length){$('rterms').hidden=false;$('rtermslist').innerHTML=it.terms.map(t=>`<li><b>${esc(t[0])}</b> — ${esc(t[1])}</li>`).join('');}else $('rterms').hidden=true;
  if(it.note){$('rnote').hidden=false;$('rnote').textContent=it.note;}else $('rnote').hidden=true;
  syncSave();syncRead();syncFeel();}
 function openBook(i){show(library[i]);}
 function openToday(i){const t=today[i];const full=library.find(x=>x.title===t.title);show(full?{...full,note:t.note||full.note,terms:t.terms||full.terms}:t);}
 function closeReader(){if(history.state&&history.state.reader){history.back();return;}hideReader();}
-function hideReader(){$('reader').style.display='none';$('home').style.display='';$('bottomNav').style.visibility='';$('installBar').style.visibility='';$('progress').style.width='0';}
+function hideReader(){if(typeof rtStop==='function')rtStop(true);$('reader').style.display='none';$('home').style.display='';$('bottomNav').style.visibility='';$('installBar').style.visibility='';$('progress').style.width='0';}
 function fontSize(d){fs=Math.min(24,Math.max(15,fs+d));document.documentElement.style.setProperty('--fs',fs+'px');}
 window.addEventListener('scroll',()=>{if($('reader').style.display==='block'){const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;$('progress').style.width=p+'%';}},{passive:true});
 
@@ -3565,3 +3565,70 @@ async function aiSummarizeToday(){
   '✨ Summarize today');}
 function askAIAbout(id){closeActions();const m=msgStore[id];if(!m)return;
  openAI('Explain this message in simple words, and translate it if it is Dari: "'+msgText(m).slice(0,500)+'"');}
+
+// v108 Read Together live — same book, same paragraph, two phones.
+// No link: tap Read together in the reader; server state syncs like Draw.
+// Whoever scrolls or taps a paragraph leads; the other follows (toggle).
+/*RT-PURE-START*/
+function rtOtherRow(rows,me){return (rows||[]).find(r=>r&&r.sender&&r.sender!==me&&r.age<15)||null;}
+function rtShouldFollow(other,me,book,followOn){return !!(followOn&&other&&other.leader&&other.book===book&&other.sender!==me);}
+function rtBookTitle(bookId){const t=String(bookId||'');const i=t.indexOf('|');return i>=0?t.slice(i+1):t;}
+/*RT-PURE-END*/
+let rtOn=false,rtFollow=true,rtLeader=false,rtPoll=null,rtBeat=null,rtSendAt=0,rtProgUntil=0,rtOther=null,rtMyPara=0;
+function rtParas(){return [...document.querySelectorAll('#rbody p[data-i]')];}
+function rtCurrentPara(){const ps=rtParas();let cur=0;for(const el of ps){if(el.getBoundingClientRect().top<=140)cur=parseInt(el.dataset.i)||0;else break;}return cur;}
+function rtHighlight(){rtParas().forEach(el=>{const i=parseInt(el.dataset.i)||0;
+ el.classList.toggle('rt-me',rtOn&&rtLeader&&i===rtMyPara);
+ el.classList.toggle('rt-her',rtOn&&!!rtOther&&rtOther.book===currentId&&i===(parseInt(rtOther.para)||0)&&!(rtLeader&&i===rtMyPara));});}
+function rtBarText(){const t=$('rtText');if(!t)return;const other=otherWho();
+ if(!rtOther)t.textContent='Waiting for '+other+' — tell her tap 📖 Read together ✿';
+ else if(rtOther.book!==currentId)t.textContent=other+' is reading “'+rtBookTitle(rtOther.book)+'” ✿';
+ else if(rtLeader)t.textContent='You lead — '+other+' follows your page ✿';
+ else t.textContent=other+' is here — '+(rtFollow?'following her page':'follow is off')+' ✿';
+ $('rtJoin').hidden=!(rtOther&&rtOther.book!==currentId);
+ $('rtFollow').textContent='Follow: '+(rtFollow?'on':'off');}
+async function rtSend(force){if(!rtOn||!currentId)return;const now=Date.now();
+ if(!force&&now-rtSendAt<700)return;rtSendAt=now;rtMyPara=rtCurrentPara();
+ try{await chatFetch('POST',{sender:chatWho,action:'readSync',book:currentId,para:rtMyPara,frac:0,leader:rtLeader},null,8000);}catch(e){}
+ rtHighlight();rtBarText();}
+async function rtPollNow(){if(!rtOn)return;
+ try{const d=await chatFetch('GET',null,'read=1',8000);rtOther=rtOtherRow(d.read,chatWho);}catch(e){return;}
+ rtBarText();rtHighlight();
+ if(rtShouldFollow(rtOther,chatWho,currentId,rtFollow)){
+  rtLeader=false;const target=rtParas()[parseInt(rtOther.para)||0];
+  if(target&&Math.abs(target.getBoundingClientRect().top-110)>90){
+   rtProgUntil=Date.now()+1100;
+   window.scrollTo({top:window.scrollY+target.getBoundingClientRect().top-110,behavior:'smooth'});}
+  rtHighlight();}}
+function rtOnBookShown(){if(!rtOn)return;rtMyPara=0;rtSend(true);rtPollNow();}
+function rtToggleFollow(){rtFollow=!rtFollow;rtBarText();if(rtFollow)rtPollNow();}
+async function rtJoinOther(){if(!rtOther)return;const id=rtOther.book;
+ let it=library.find(x=>idOf(x)===id)||today.find(x=>idOf(x)===id);
+ if(!it){await loadArchive(true);it=library.find(x=>idOf(x)===id);}
+ if(!it){toast('That book is not on this phone yet. Tap Refresh ✿');return;}
+ rtLeader=false;show(it);rtFollow=true;rtBarText();setTimeout(()=>rtPollNow(),350);}
+function rtStop(silent){if(!rtOn)return;rtOn=false;clearInterval(rtPoll);clearInterval(rtBeat);rtPoll=rtBeat=null;rtOther=null;rtLeader=false;
+ const b=$('rtBtn');if(b){b.classList.remove('on');b.setAttribute('aria-pressed','false');}
+ const bar=$('rtBar');if(bar)bar.hidden=true;rtHighlight();
+ if(chatWho&&savedCode())chatFetch('POST',{sender:chatWho,action:'readOff'},null,5000).catch(()=>{});
+ if(!silent)toast('Read together off ✿');}
+function toggleReadTogether(){
+ if(rtOn){rtStop(false);return;}
+ restoreIdentity();
+ if(!chatWho||!savedCode()){toast('First open Our chat once and enter the secret code — then Read together works here ✿');return;}
+ if(!currentId)return;
+ rtOn=true;rtFollow=true;rtLeader=false;rtMyPara=rtCurrentPara();
+ $('rtBtn').classList.add('on');$('rtBtn').setAttribute('aria-pressed','true');$('rtBar').hidden=false;
+ rtBarText();rtSend(true);rtPollNow();
+ clearInterval(rtPoll);clearInterval(rtBeat);
+ rtPoll=setInterval(rtPollNow,2000);
+ rtBeat=setInterval(()=>rtSend(true),4000);
+ toast('Read together on 📖 Scroll or tap a paragraph to lead ✿');}
+window.addEventListener('scroll',()=>{if(!rtOn||$('reader').style.display!=='block')return;
+ if(Date.now()<rtProgUntil){rtProgUntil=Date.now()+600;return;}
+ const p=rtCurrentPara();
+ if(p!==rtMyPara||!rtLeader){rtMyPara=p;if(!rtLeader){rtLeader=true;rtBarText();}rtSend(false);rtHighlight();}
+},{passive:true});
+document.addEventListener('click',e=>{if(!rtOn)return;const el=e.target.closest&&e.target.closest('#rbody p[data-i]');
+ if(!el)return;rtMyPara=parseInt(el.dataset.i)||0;rtLeader=true;rtProgUntil=Date.now()+400;rtSend(true);rtHighlight();rtBarText();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&rtOn)rtSend(true);});

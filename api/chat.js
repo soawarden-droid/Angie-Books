@@ -14,7 +14,7 @@ async function sql(url,query,params){
  if(!r.ok)throw new Error('db '+r.status);
  return r.json();
 }
-let drawReady=false,capsuleReady=false,journalReady=false,skyReady=false,gpsReady=false;
+let drawReady=false,capsuleReady=false,journalReady=false,skyReady=false,gpsReady=false,readReady=false;
 async function ensureCapsule(url){if(capsuleReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_capsule(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,text TEXT NOT NULL,open_at TIMESTAMPTZ NOT NULL,opened BOOLEAN DEFAULT false,created_at TIMESTAMPTZ DEFAULT now())',[]);capsuleReady=true;}
 async function ensureDraw(url){if(drawReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_draw(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,stroke TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);drawReady=true;}
 async function ensureJournal(url){if(journalReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_journal(id BIGSERIAL PRIMARY KEY,kind TEXT NOT NULL,sender TEXT NOT NULL,title TEXT DEFAULT \'\',text TEXT NOT NULL,mood TEXT DEFAULT \'\',created_at TIMESTAMPTZ DEFAULT now())',[]);journalReady=true;}
@@ -24,6 +24,16 @@ async function ensureSky(url){if(skyReady)return;await sql(url,'CREATE TABLE IF 
 // the server, the database, or logs. Latest dot per person only; deleted on
 // Stop and after 5 minutes of silence. No history.
 async function ensureGps(url){if(gpsReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_gps(sender TEXT PRIMARY KEY,iv TEXT NOT NULL,ct TEXT NOT NULL,updated_at TIMESTAMPTZ DEFAULT now())',[]);gpsReady=true;}
+// v108 Read Together: one live row per person — book id, paragraph, leader.
+async function ensureRead(url){if(readReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_read(sender TEXT PRIMARY KEY,book TEXT NOT NULL,para INT DEFAULT 0,frac REAL DEFAULT 0,leader BOOLEAN DEFAULT false,updated_at TIMESTAMPTZ DEFAULT now())',[]);readReady=true;}
+function cleanReadState(b){
+ if(!b||typeof b.book!=='string')return null;
+ const book=b.book.replace(/[\u0000-\u001f\u007f<>]/g,'').trim().slice(0,160);
+ if(!book)return null;
+ const para=Math.min(5000,Math.max(0,parseInt(b.para,10)||0));
+ let frac=parseFloat(b.frac); if(!isFinite(frac))frac=0; frac=Math.min(1,Math.max(0,frac));
+ return {book,para,frac,leader:b.leader===true};
+}
 function gpsValidSealed(iv,ct){
  return typeof iv==='string'&&typeof ct==='string'
   &&/^[A-Za-z0-9+/=]{8,64}$/.test(iv)&&/^[A-Za-z0-9+/=]{16,512}$/.test(ct);}
@@ -80,6 +90,10 @@ module.exports=async(req,res)=>{
     const from=Math.max(da,clearId);
     const dr=await sql(url,'SELECT id,sender,stroke FROM angi_draw WHERE id>$1 ORDER BY id ASC LIMIT 1000',[from]);
     return res.json({draw:dr.rows,clearId,clearAt:clr.rows.length?Math.round(parseFloat(clr.rows[0].at)||0):0});}
+   if(req.query&&req.query.read){await ensureRead(url);
+    await sql(url,"DELETE FROM angi_read WHERE updated_at<now()-interval '2 minutes'",[]);
+    const rr=await sql(url,'SELECT sender,book,para,frac,leader,EXTRACT(EPOCH FROM (now()-updated_at)) AS age FROM angi_read',[]);
+    return res.json({read:rr.rows.map(r=>({sender:r.sender,book:r.book,para:parseInt(r.para)||0,frac:parseFloat(r.frac)||0,leader:!!r.leader,age:Math.max(0,parseFloat(r.age)||0)}))});}
    if(req.query&&req.query.notify!=null){
     const na=parseInt(req.query.notify,10)||0;
     const nd=await sql(url,'SELECT id,sender FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[na]);
@@ -177,6 +191,17 @@ module.exports=async(req,res)=>{
     if(action==='gpsOff'){
      await ensureGps(url);
      await sql(url,'DELETE FROM angi_gps WHERE sender=$1',[sender]);
+     return res.json({ok:true});}
+   if(action==='readSync'){
+     const clean=cleanReadState(req.body);
+     if(!clean)return res.status(400).json({error:'bad read'});
+     await ensureRead(url);
+     if(clean.leader)await sql(url,'UPDATE angi_read SET leader=false WHERE sender<>$1',[sender]);
+     await sql(url,'INSERT INTO angi_read(sender,book,para,frac,leader,updated_at) VALUES($1,$2,$3,$4,$5,now()) ON CONFLICT(sender) DO UPDATE SET book=$2,para=$3,frac=$4,leader=$5,updated_at=now()',[sender,clean.book,clean.para,clean.frac,clean.leader]);
+     return res.json({ok:true});}
+    if(action==='readOff'){
+     await ensureRead(url);
+     await sql(url,'DELETE FROM angi_read WHERE sender=$1',[sender]);
      return res.json({ok:true});}
    if(action==='edit'){
     const mid=parseInt(req.body.id,10);
@@ -298,3 +323,4 @@ module.exports=async(req,res)=>{
 };
 module.exports._gpsValidSealed=gpsValidSealed;
 module.exports._cleanDrawStroke=cleanDrawStroke;
+module.exports._cleanReadState=cleanReadState;
