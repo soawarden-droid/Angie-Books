@@ -905,3 +905,8 @@ body.chat-open{background:#180d14}
 #rbody p.rt-her{background:rgba(255,143,184,.22);box-shadow:0 0 0 1px rgba(255,143,184,.5),0 0 22px rgba(255,143,184,.35)}
 #rbody p.rt-me{background:rgba(255,215,106,.20);box-shadow:0 0 0 1px rgba(255,215,106,.45)}
 body.dark #rtBar button{background:#2b1d28}
+
+/* v109 hug beside emoji in composer */
+.composerrow #hugBtn{background:rgba(255,143,184,.22)!important;border-color:rgba(255,170,200,.55)!important}
+.composerrow #hugBtn:active{transform:scale(.88)}
+@media (max-width:380px){.composerrow .iconbtn{width:36px;height:36px;font-size:16px}.composerrow{gap:4px}#sendBtn{padding:11px 12px!important}}

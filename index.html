@@ -2,7 +2,7 @@
 <title>Angi — A Book Every Day</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#fff7f9">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Angi"><link rel="apple-touch-icon" href="/assets/icon-512.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/angi.css?v=107"></head><body>
+<link rel="stylesheet" href="/css/angi.css?v=109"></head><body>
 
 <div id="yalda" role="dialog" aria-label="Happy Yalda, Angi">
 <div class="ybg"></div><div class="yveil"></div><canvas id="yaldaStars"></canvas><div class="yglow"></div><div class="yglow yglow2"></div><div class="yvig"></div>
@@ -75,7 +75,6 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <button class="feel" onclick="openHand()">✍️ Handwriting</button>
 <button class="feel" onclick="toggleStatus()">● Status</button>
 <button class="feel" onclick="toggleMood()">🌈 Mood aura</button>
-<button class="feel" onclick="sendHug()">🤗 Send hug</button>
 <button class="feel" onclick="openProfile()">🌸 Profile &amp; bio</button>
 <button class="feel" onclick="toggleCapsule()">🕰️ Time capsule</button>
 <button class="feel" onclick="openJournal('dream')">🌙 Dream journal</button>
@@ -123,7 +122,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="wallpanel" id="profilePanel" hidden>
 <div class="profhead"><img id="profAvatar" src="/assets/icon-192.png" alt="Profile"><b id="profName">Angi ✿</b><div class="pbio" id="profBio"></div><div class="pmeta" id="profMeta"></div></div>
 <div class="profstats"><div><b id="profDays">–</b><span>days together</span></div><div><b id="profMsgs">–</b><span>messages</span></div><div><b id="profPhotos">–</b><span>photos</span></div></div>
-<div class="profactions"><button class="feel" onclick="sendHug()">🤗 Hug</button><button class="feel" onclick="openDraw()">🎨 Draw</button><button class="feel" onclick="openHand()">✍️ Handwriting</button><button class="feel" onclick="toggleMood()">🌈 Mood</button><button class="feel" onclick="openSky()">✨ Sky</button><button class="feel" onclick="openUniverse()">🌌 Sirin Universe</button></div>
+<div class="profactions"><button class="feel" onclick="openDraw()">🎨 Draw</button><button class="feel" onclick="openHand()">✍️ Handwriting</button><button class="feel" onclick="toggleMood()">🌈 Mood</button><button class="feel" onclick="openSky()">✨ Sky</button><button class="feel" onclick="openUniverse()">🌌 Sirin Universe</button></div>
 <div class="bioedit"><input id="bioInput" maxlength="80" placeholder="Your bio… (80 letters)"><button class="feel" onclick="saveBio()">Save bio</button></div>
 <div style="display:flex;gap:6px;justify-content:center;padding-top:9px"><button class="feel" onclick="document.getElementById('avatarPick').click()">📷 My profile picture</button><button class="feel" onclick="$('profilePanel').hidden=true">Close</button></div>
 </div>
@@ -137,10 +136,10 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="chatmsgs" id="chatMsgs"></div>
 <div class="chatfoot"><div id="typingLine"></div><div id="seenLine"></div>
 <div id="emojiBar" hidden><div id="emojiTabs"></div><div id="emojiGrid"></div></div>
-<div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
+<div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" id="hugBtn" onclick="sendHug()" title="Send hug" aria-label="Send hug">🤗</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v108</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v109</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -253,7 +252,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <p class="feellabel">How was this book?</p><div class="feelrow" id="feelRow"></div><button class="bigdone" id="bigDone" onclick="toggleRead(currentId)">✓ I read this — done</button><button class="back" onclick="closeReader()">← Back to library</button>
 </article>
 
-<script src="/js/boot.js?v=107"></script>
-<script src="/js/app.js?v=107"></script>
-<script src="/js/yalda.js?v=107"></script>
+<script src="/js/boot.js?v=109"></script>
+<script src="/js/app.js?v=109"></script>
+<script src="/js/yalda.js?v=109"></script>
 </body></html>
