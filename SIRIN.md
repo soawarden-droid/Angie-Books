@@ -39,6 +39,23 @@ A stage is done only when the exact tap is proven at phone size.
   - Proof: unit tests (Sun/Moon math, map math, crypto: server payload has no
     readable coordinates, wrong code cannot decrypt), phone-size screenshots
     of every screen, live version + books + chat-lock checks after publish.
+- **Stage 3.5 (v89, done)** — Live vector map engine: MapLibre GL JS
+  (GPU, lazy-loaded only when the map opens) rendering OpenFreeMap vector
+  tiles (OpenMapTiles schema, OpenStreetMap data) — sharp street/shop/POI
+  names at every zoom, 3D buildings with real heights (tilt with two
+  fingers or the 3D button), compass, scale bar. Satellite = Esri World
+  Imagery under the same vector names with glass 3D buildings; Night =
+  same vector map recoloured dark. Live overlays: ISS + trail
+  (wheretheiss.at), earthquakes (USGS), rain radar (RainViewer, new every
+  10 minutes, time shown). Tap a shop/place name to learn it. Canvas tile
+  map remains as honest fallback if the library or WebGL fails.
+  Switch words are secret hints only: 🍎 Apple = on, 🍊 Orange = off —
+  no On/Off/location/share/name labels anywhere.
+  Proof: Node harness on the real code (style build from live liberty
+  style, layer switching, night paint + restore, overlays, secret dots
+  removed on close, Apple/Orange panel) 29/29, MapLibre style-spec
+  validation clean, syntax clean. No headless browser in the build VM
+  (Chrome policy-blocked), so phone screenshots are Zain's tap.
 - **Stage 4 (next)** — Real stars deep: spectra and HR diagram in simple
   words, star sizes compared honestly, exoplanets from the NASA Exoplanet
   Archive (real list, real distances), Mars close with NASA Mars Trek tiles
@@ -72,6 +89,9 @@ A stage is done only when the exact tap is proven at phone size.
 | Nominatim reverse | Tap-place name | 200 | "Name: OpenStreetMap" |
 | wheretheiss.at | ISS live position | 200, CORS `*` | Named in panel |
 | USGS earthquake feed 2.5_day | Earthquakes | 200, CORS `*` | Named in panel |
+| MapLibre GL JS 4.7.1 (unpkg, jsdelivr fallback) | Live vector map engine | 200, CORS `*` | BSD-3; loaded only when map opens |
+| OpenFreeMap liberty style + planet vector tiles | Streets/night, 3D buildings, POI names | 200, CORS `*`, tile z14 loads, style-spec valid | "OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors" |
+| RainViewer weather-maps API + radar tiles | Live rain radar | 200, CORS `*`, tile loads | Named in rain panel with radar time |
 | Solar System Scope textures via Wikimedia Commons | Planet picture maps + Saturn ring | All 11 files downloaded, resized to 1024px, kept in `/assets` | CC BY 4.0; credited in planet panels |
 
 Dropped after checking (never faked):

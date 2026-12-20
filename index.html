@@ -786,6 +786,27 @@ body.chat-open{background:#180d14}
 .gpsswitch .sw{width:46px;height:26px;border-radius:999px;background:rgba(255,255,255,.22);position:relative;flex:0 0 auto;transition:.2s}
 .gpsswitch .sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
 .gpsswitch.on .sw{background:#22c55e}.gpsswitch.on .sw::after{left:23px}
+
+/* --- v89: Sirin live vector map (MapLibre GL) + Apple/Orange --- */
+#sirinMap{position:absolute;inset:0;z-index:1;background:#0a1a2a}
+#sirinMap[hidden]{display:none!important}
+#glCanvas{z-index:1}#earthCanvas{z-index:2}
+#sirinMap .maplibregl-canvas{outline:none}
+#sirinMap .maplibregl-ctrl-bottom-left{left:10px;bottom:calc(112px + env(safe-area-inset-bottom));z-index:9}
+#sirinMap .maplibregl-ctrl-scale{background:rgba(10,10,30,.55);color:#fff;border-color:rgba(255,255,255,.75);font-size:10px;font-weight:700;padding:1px 6px;border-radius:0 0 6px 6px;backdrop-filter:blur(6px)}
+#earthPage.uihidden #sirinMap .maplibregl-ctrl-bottom-left{display:none}
+.earthlive{flex-wrap:wrap;max-width:calc(100% - 74px)}
+.earthtools button.small{font-size:12.5px;font-weight:900}
+.earthtools button.on{background:linear-gradient(135deg,#ff5f8f,#8b5cf6);border-color:transparent}
+.ml-dot{width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.55);cursor:pointer;position:relative}
+.ml-dot::after{content:'';position:absolute;inset:5px;border-radius:50%;background:#fff}
+.ml-dot.me{background:#22c55e}.ml-dot.other{background:#ff5f8f}.ml-dot.iss{background:#38bdf8}
+.ml-dot.pulse::before{content:'';position:absolute;inset:-11px;border-radius:50%;border:2px solid currentColor;opacity:.55;animation:mlpulse 1.8s ease-out infinite}
+.ml-dot.me{color:#22c55e}.ml-dot.other{color:#ff5f8f}.ml-dot.iss{color:#38bdf8}
+@keyframes mlpulse{0%{transform:scale(.55);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+.ml-pin{font-size:30px;line-height:1;cursor:pointer;filter:drop-shadow(0 5px 10px rgba(0,0,0,.55));transform:translateY(-6px)}
+.ml-heart{font-size:15px;line-height:1;position:absolute;top:-17px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 2px 5px rgba(0,0,0,.6))}
+@media(prefers-reduced-motion:reduce){.ml-dot.pulse::before{animation:none}}
 </style></head><body>
 <div id="aiWrap" hidden><div id="aiBackdrop" onclick="closeAI()"></div><aside id="aiSide" aria-label="Angi AI">
 <div class="aihead"><div class="aispark">✨</div><div><b>Angi AI</b><small id="aiSub">free model · auto</small></div><div class="sp"></div><button onclick="clearAI()" aria-label="Clear AI chat" title="Clear">🗑</button><button onclick="closeAI()" aria-label="Close AI">✕</button></div>
@@ -913,7 +934,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v88</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v89</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -969,6 +990,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="uniInfo"></div>
 </div>
 <div id="earthPage" hidden>
+<div id="sirinMap" hidden aria-label="Live Earth map"></div>
 <canvas id="glCanvas" aria-label="Real Earth and Moon globe"></canvas>
 <canvas id="earthCanvas" aria-label="Real Earth map — drag and zoom to streets"></canvas>
 <div class="earthhead"><button class="artbtn" onclick="closeEarth()" aria-label="Back to Sirin Universe">←</button><b><span id="earthTitle">Earth 🌍</span><small id="earthSub">real NASA pictures · real night · zoom to streets</small></b><button class="artbtn" onclick="closeEarth();closeUniverse()" aria-label="Close">✕</button></div>
@@ -988,14 +1010,17 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="earthlive" id="earthLive">
 <button id="liveIssBtn" onclick="earthToggleLive('iss')">🛰️ Space station</button>
 <button id="liveQuakeBtn" onclick="earthToggleLive('quake')">🌋 Earthquakes</button>
+<button id="liveRainBtn" onclick="earthToggleLive('rain')">🌧️ Rain live</button>
 </div>
 <div class="earthtools">
 <button onclick="earthZoomBtn(1.35)" aria-label="Zoom in">+</button>
 <button onclick="earthZoomBtn(.74)" aria-label="Zoom out">−</button>
-<button id="gpsToolBtn" onclick="gpsToolTap()" aria-label="On or off">📍</button>
+<button id="gpsToolBtn" onclick="gpsToolTap()" aria-label="Apple or Orange">📍</button>
+<button id="ml3dBtn" class="small" onclick="mlToggle3d()" aria-label="3D buildings">3D</button>
+<button id="mlNorthBtn" onclick="mlNorth()" aria-label="North up">🧭</button>
 <button onclick="earthHome()" aria-label="Reset view">⌂</button>
 </div>
-<button id="gpsPill" onclick="gpsPillTap()" aria-label="On or off"><span class="sw"></span><span id="gpsPillTxt">Off</span><span class="heart" id="gpsPillHeart" hidden>💗</span></button>
+<button id="gpsPill" onclick="gpsPillTap()" aria-label="Apple or Orange"><span class="sw"></span><span id="gpsPillTxt">🍊 Orange</span><span class="heart" id="gpsPillHeart" hidden>💗</span></button>
 <button id="earthUiBtn" onclick="earthToggleUi()" aria-label="Hide or show">⛶</button>
 <div id="earthLoading" hidden>Loading real pictures… ✿</div>
 <div id="earthInfo"></div>
@@ -2098,9 +2123,9 @@ let earthPin=null,earthPlaceTz=null,liveIss=false,liveQuake=false;
 let issData=null,quakeData=null,earthTimers=[];
 const EARTH_ATTRIB={
  globe:'Day: NASA Blue Marble · Night lights: NASA VIIRS (2012) · Sun line: real for this minute',
- mapSat:'Satellite: Esri, Maxar, Earthstar Geographics · Names/roads: Esri · Photos are not live — usually a few years old',
- mapStreets:'© OpenStreetMap contributors · © CARTO',
- mapNight:'© OpenStreetMap contributors · © CARTO',
+ mapSat:'Satellite: Esri, Maxar, Earthstar Geographics · Names: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors · Photos are not live — usually a few years old',
+ mapStreets:'OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors',
+ mapNight:'OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors',
  moon:'Moon photo map: NASA Lunar Reconnaissance Orbiter (LRO) WAC mosaic · NASA Moon Trek'};
 function earthClampLat(v){return Math.max(-85,Math.min(85,v));}
 function earthNormLon(v){return ((v+540)%360)-180;}
@@ -2424,8 +2449,15 @@ function earthDraw(){
  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
  ctx.clearRect(0,0,W,H);
  earthHitMarks=[];
+ if(earthMode==='map'&&mlReady){
+  $('glCanvas').style.display='none';
+  $('earthCanvas').style.display='none';
+  mlSyncOverlays();
+  return;
+ }
  if(earthMode==='map'){
   $('glCanvas').style.display='none';
+  $('earthCanvas').style.display='block';
   drawMap(ctx,W,H);
   const P=(lat,lon)=>mapProject(lat,lon,W,H);
   if(liveQuake&&quakeData)for(const q of quakeData){
@@ -2457,6 +2489,7 @@ function earthDraw(){
    drawMarker(ctx,p.x,p.y,'#22c55e','',gpsSharing);
    earthHitMarks.push({x:p.x,y:p.y,kind:'me'});}
  }else{
+  $('earthCanvas').style.display='block';
   $('glCanvas').style.display='block';
   // star background
   const bg=ctx.createRadialGradient(W*.5,H*.42,40,W*.5,H*.5,Math.max(W,H)*.75);
@@ -2517,8 +2550,16 @@ function earthFrame(now){
  earthRAF=requestAnimationFrame(earthFrame);
 }
 function earthFlyMap(lat,lon,zoom){
+ const z=Math.max(2,Math.min(TILE_MAXZ[earthLayer],zoom));
+ if(mlReady&&earthMode==='map'){
+  mapFly=null;
+  const pitch=z>=16?50:z>=14?38:z<10?0:mlMap.getPitch();
+  mlMap.flyTo({center:[lon,earthClampLat(lat)],zoom:z-1,pitch:pitch,
+   duration:1500,curve:1.35,essential:true});
+  return;
+ }
  mapFly={la0:mapLat,lo0:mapLon,z0:mapZoom,la1:earthClampLat(lat),lo1:lon,
-  z1:Math.max(2,Math.min(TILE_MAXZ[earthLayer],zoom)),t0:performance.now(),dur:950};
+  z1:z,t0:performance.now(),dur:950};
 }
 function earthSetMode(m){
  earthMode=m;
@@ -2536,8 +2577,10 @@ function earthSetMode(m){
  $('earthAttrib').textContent=m==='moon'?EARTH_ATTRIB.moon
   :m==='map'?EARTH_ATTRIB[earthLayer==='sat'?'mapSat':earthLayer==='streets'?'mapStreets':'mapNight']
   :EARTH_ATTRIB.globe;
+ if(m!=='map'){const sm=$('sirinMap');if(sm)sm.hidden=true;
+  if(mlMap)mlMap.stop();mlSyncOverlays();}
  if(m==='moon'){moonLoadTexture();moonInfo();}
- else if(m==='map'){mapInfo();}
+ else if(m==='map'){mapInfo();mlEnsure();}
  else{earthLoadTextures();earthInfoDefault();}
 }
 function earthSetLayer(l){
@@ -2545,17 +2588,24 @@ function earthSetLayer(l){
  document.querySelectorAll('#earthLayers button').forEach(b=>b.classList.toggle('on',b.dataset.layer===l));
  mapZoom=Math.min(mapZoom,TILE_MAXZ[l]);
  $('earthAttrib').textContent=EARTH_ATTRIB[l==='sat'?'mapSat':l==='streets'?'mapStreets':'mapNight'];
+ mlApplyLayer();
  mapInfo();
 }
 function earthZoomBtn(f){
- if(earthMode==='map'){mapFly=null;mapZoom=Math.max(2,Math.min(TILE_MAXZ[earthLayer],mapZoom+Math.log2(f)));
+ if(earthMode==='map'&&mlReady){
+  const z=mlMap.getZoom()+Math.log2(f);
+  if(z<=1.35&&f<1){globeLat=mapLat;globeLon=mapLon;globeZoom=1.5;earthSetMode('globe');return;}
+  mlMap.easeTo({zoom:Math.max(1.15,Math.min(19,z)),duration:320});
+ }
+ else if(earthMode==='map'){mapFly=null;mapZoom=Math.max(2,Math.min(TILE_MAXZ[earthLayer],mapZoom+Math.log2(f)));
   if(mapZoom<=2.35&&f<1)earthSetMode('globe');}
  else if(earthMode==='moon')moonZoom=Math.max(.55,Math.min(3,moonZoom*f));
  else{globeZoom=Math.max(.5,Math.min(2.8,globeZoom*f));
   if(globeZoom>=2.55){mapLat=globeLat;mapLon=globeLon;mapZoom=3.4;globeZoom=1.6;earthSetMode('map');}}
 }
 function earthHome(){
- if(earthMode==='map'){earthFlyMap(30,58,3.4);}
+ if(earthMode==='map'&&mlReady){mlMap.flyTo({center:[58,30],zoom:2.4,pitch:0,bearing:0,duration:1300,essential:true});}
+ else if(earthMode==='map'){earthFlyMap(30,58,3.4);}
  else if(earthMode==='moon'){moonLat=0;moonLon=0;moonZoom=1;moonInfo();}
  else{globeLat=26;globeLon=58;globeZoom=1;earthInfoDefault();}
 }
@@ -2575,6 +2625,7 @@ function openEarth(mode){
  earthTimers.forEach(clearInterval);earthTimers=[];
  earthTimers.push(setInterval(()=>{if(!$('earthPage').hidden)gpsPoll();},8000));
  earthTimers.push(setInterval(()=>{if(!$('earthPage').hidden&&liveIss)fetchIss();},10000));
+ earthTimers.push(setInterval(()=>{if(!$('earthPage').hidden&&liveRain)fetchRain();},300000));
  earthTimers.push(setInterval(()=>{if(!$('earthPage').hidden)gpsRefreshPanel();},5000));
  gpsPoll();gpsMaybeResume();
  uniSendSync(mode==='moon'?'Moon':'Earth');
@@ -2584,6 +2635,8 @@ function closeEarth(){
  cancelAnimationFrame(earthRAF);earthRAF=null;
  earthTimers.forEach(clearInterval);earthTimers=[];
  $('earthResults').hidden=true;
+ if(mlMap)mlMap.stop();
+ mlSyncOverlays();
  // dots are secret: leaving Sirin hides them from the screen at once
 }
 function earthBind(){
@@ -2672,6 +2725,330 @@ function earthTap(px,py){
   earthPin={lat:lat,lon:earthNormLon(lon),name:''};earthPlaceTz=null;
   placeInfo(lat,earthNormLon(lon),null);
  }
+}
+
+
+// ---------- v89: Sirin live vector map (MapLibre GL + OpenFreeMap) ----------
+// Million-dollar engine, free real data: MapLibre GL renders OpenFreeMap
+// vector tiles (OpenMapTiles schema, OpenStreetMap data, refreshed weekly)
+// on the GPU — sharp street/shop/POI names at every zoom, 3D buildings
+// with real heights, smooth pinch/tilt/rotate. Satellite = Esri World
+// Imagery under the same vector names. Night = same vector map recoloured
+// dark. Live overlays: ISS (wheretheiss.at), earthquakes (USGS), rain
+// radar (RainViewer). If the library or WebGL fails, the old canvas tile
+// map above takes over — the map never dies.
+let mlMap=null,mlReady=false,mlLoading=false,mlFailed=false;
+let mlLibertyIds=[],mlOrigPaint={},liveRain=false,rainTime=null;
+let mlMarkers={},mlOverlaySig='',issTrail=[],mlEnterAt=0;
+const ML_LIB=[
+ ['https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css',
+  'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'],
+ ['https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css',
+  'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js']];
+function mlLoadOne(url,isCss){
+ return new Promise((res,rej)=>{
+  const el=document.createElement(isCss?'link':'script');
+  if(isCss){el.rel='stylesheet';el.href=url;}
+  else{el.src=url;el.async=true;}
+  el.onload=()=>res();el.onerror=()=>rej(new Error(url));
+  document.head.appendChild(el);
+ });
+}
+async function mlLoadLib(){
+ if(window.maplibregl)return;
+ let lastErr=null;
+ for(const pair of ML_LIB){
+  try{await mlLoadOne(pair[0],true);await mlLoadOne(pair[1],false);
+   if(window.maplibregl)return;}catch(e){lastErr=e;}
+ }
+ throw lastErr||new Error('map library');
+}
+async function mlBuildStyle(){
+ const r=await fetch('https://tiles.openfreemap.org/styles/liberty');
+ if(!r.ok)throw new Error('style '+r.status);
+ const style=await r.json();
+ mlLibertyIds=style.layers.map(l=>l.id);
+ mlOrigPaint={};
+ for(const l of style.layers)mlOrigPaint[l.id]=JSON.parse(JSON.stringify(l.paint||{}));
+ style.sources['sirin-sat']={type:'raster',tileSize:256,maxzoom:19,
+  tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}']};
+ style.sources['sirin-rain']={type:'raster',tileSize:256,maxzoom:12,
+  tiles:['https://tilecache.rainviewer.com/v2/radar/0/256/{z}/{x}/{y}/2/1_1.png']};
+ const empty={type:'FeatureCollection',features:[]};
+ style.sources['sirin-quakes']={type:'geojson',data:empty};
+ style.sources['sirin-acc']={type:'geojson',data:empty};
+ style.sources['sirin-trail']={type:'geojson',data:empty};
+ // satellite photo under the vector names; rain above roads, under names
+ const satIdx=style.layers.findIndex(l=>l.id==='natural_earth');
+ style.layers.splice(satIdx+1,0,{id:'sirin-sat-layer',type:'raster',
+  source:'sirin-sat',layout:{visibility:'none'},
+  paint:{'raster-fade-duration':120}});
+ const firstSymbol=style.layers.findIndex(l=>l.type==='symbol');
+ style.layers.splice(firstSymbol,0,{id:'sirin-rain-layer',type:'raster',
+  source:'sirin-rain',layout:{visibility:'none'},
+  paint:{'raster-opacity':0.72,'raster-fade-duration':200}});
+ // buildings: real heights, taller = deeper colour
+ const b3=style.layers.find(l=>l.id==='building-3d');
+ if(b3){b3.paint=b3.paint||{};
+  b3.paint['fill-extrusion-color']=['interpolate',['linear'],
+   ['coalesce',['get','render_height'],6],
+   0,'#eadfce',40,'#dec9ac',120,'#c3a8c8',300,'#8f7fc0'];
+  b3.paint['fill-extrusion-vertical-gradient']=true;
+  b3.paint['fill-extrusion-opacity']=0.92;}
+ style.layers.push(
+  {id:'sirin-acc-layer',type:'fill',source:'sirin-acc',
+   paint:{'fill-color':['get','color'],'fill-opacity':0.16}},
+  {id:'sirin-trail-layer',type:'line',source:'sirin-trail',
+   layout:{'line-cap':'round','line-join':'round'},
+   paint:{'line-color':'#38bdf8','line-width':2.4,'line-opacity':0.75,
+    'line-dasharray':[1.6,1.4]}},
+  {id:'sirin-quake-layer',type:'circle',source:'sirin-quakes',
+   paint:{'circle-radius':['interpolate',['linear'],['get','mag'],2.5,5,5,10,6,15,8,24],
+    'circle-color':['step',['get','mag'],'#ffd60a',5,'#ff9500',6,'#ff3b30'],
+    'circle-opacity':0.78,'circle-stroke-color':'#ffffff','circle-stroke-width':1.4}});
+ return style;
+}
+async function mlEnsure(){
+ const sm=$('sirinMap');
+ if(mlReady){if(sm)sm.hidden=earthMode!=='map';
+  if(earthMode==='map'){mlMap.resize();
+   mlMap.jumpTo({center:[mapLon,mapLat],zoom:Math.max(1.15,mapZoom-1)});
+   mlApplyLayer();mlSyncOverlays(true);}
+  return;}
+ if(mlLoading||mlFailed)return;
+ mlLoading=true;mlEnterAt=Date.now();
+ earthLoading(true,'Loading live map… ✿');
+ try{
+  await mlLoadLib();
+  const style=await mlBuildStyle();
+  mlInit(style);
+ }catch(e){
+  mlFailed=true;mlLoading=false;earthLoading(false);
+  // honest fallback: canvas tile map keeps working
+  if(earthMode==='map'){$('earthCanvas').style.display='block';mapInfo();}
+ }
+}
+function mlInit(style){
+ const sm=$('sirinMap');if(sm)sm.hidden=false;
+ mlMap=new maplibregl.Map({
+  container:'sirinMap',style:style,
+  center:[mapLon,mapLat],zoom:Math.max(1.15,mapZoom-1),
+  minZoom:1.15,maxZoom:19,maxPitch:70,
+  attributionControl:false,antialias:true,fadeDuration:120,
+  dragRotate:true,touchPitch:true,pitchWithRotate:true,
+  localIdeographFontFamily:'system-ui, sans-serif'});
+ mlMap.touchZoomRotate.enableRotation();
+ mlMap.addControl(new maplibregl.ScaleControl({maxWidth:90,unit:'metric'}),'bottom-left');
+ mlMap.on('load',()=>{
+  mlReady=true;mlLoading=false;earthLoading(false);
+  if(earthMode==='map'){sm.hidden=false;$('earthCanvas').style.display='none';
+   mlMap.resize();}
+  mlApplyLayer();mlSyncOverlays(true);
+  if(liveRain)fetchRain();
+ });
+ mlMap.on('move',()=>{
+  const c=mlMap.getCenter();
+  mapLat=earthClampLat(c.lat);mapLon=earthNormLon(c.lng);
+  mapZoom=mlMap.getZoom()+1;
+  const b=$('ml3dBtn');if(b)b.classList.toggle('on',mlMap.getPitch()>12);
+  const nb=$('mlNorthBtn');
+  if(nb)nb.style.transform='rotate('+(-mlMap.getBearing())+'deg)';
+ });
+ mlMap.on('zoomend',()=>{
+  if(earthMode==='map'&&mlMap.getZoom()<=1.22&&Date.now()-mlEnterAt>2500){
+   globeLat=mapLat;globeLon=mapLon;globeZoom=1.5;earthSetMode('globe');}
+ });
+ mlMap.on('click',e=>{
+  if(earthUiHidden){earthToggleUi(false);return;}
+  const qf=mlMap.queryRenderedFeatures(e.point,{layers:['sirin-quake-layer']});
+  if(qf&&qf.length){const pr=qf[0].properties;
+   quakeInfo({mag:+pr.mag,place:pr.place,time:+pr.time,depth:+pr.depth,
+    lat:qf[0].geometry.coordinates[1],lon:qf[0].geometry.coordinates[0]});
+   return;}
+  const lat=e.lngLat.lat,lon=earthNormLon(e.lngLat.lng);
+  let name='';
+  try{
+   const feats=mlMap.queryRenderedFeatures(e.point);
+   for(const f of feats){
+    const id=f.layer&&f.layer.id||'';
+    if(!/^(poi_|label_|airport|highway-name)/.test(id))continue;
+    const pr=f.properties||{};
+    name=pr['name:en']||pr['name:latin']||pr.name||'';
+    if(name)break;
+   }
+  }catch(err){}
+  earthPin={lat:lat,lon:lon,name:name};earthPlaceTz=null;
+  mlSyncOverlays(true);
+  placeInfo(lat,lon,name||null);
+ });
+ mlMap.on('error',e=>{
+  if(!mlReady&&e&&e.error&&/webgl|context/i.test(String(e.error.message||e.error))){
+   mlFailed=true;mlLoading=false;earthLoading(false);
+   if(sm)sm.hidden=true;
+   if(earthMode==='map'){$('earthCanvas').style.display='block';mapInfo();}
+  }
+ });
+ const cv=mlMap.getCanvas();
+ cv.addEventListener('webglcontextlost',()=>{
+  mlReady=false;mlFailed=true;
+  if(sm)sm.hidden=true;
+  if(earthMode==='map'){$('earthCanvas').style.display='block';mapInfo();}
+ });
+}
+function mlNightPaint(id,type){
+ if(id==='background')return{'background-color':'#0b1026'};
+ if(id==='water')return{'fill-color':'#0a2148'};
+ if(id.indexOf('waterway')===0&&type==='line')return{'line-color':'#16407c'};
+ if(id==='park'||id.indexOf('landcover_wood')===0)return{'fill-color':'#12291e','fill-opacity':0.85};
+ if(id.indexOf('landcover')===0||id.indexOf('landuse')===0||id==='aeroway_fill')
+  return{'fill-color':'#161c33','fill-opacity':0.9};
+ if(id==='building')return{'fill-color':'#1e2748','fill-outline-color':'#2a3560'};
+ if(id==='building-3d')return{'fill-extrusion-color':
+  ['interpolate',['linear'],['coalesce',['get','render_height'],6],
+   0,'#232f57',60,'#2d3a6e',180,'#4a3f7d'],
+  'fill-extrusion-opacity':0.95};
+ if(id.indexOf('boundary')===0)return{'line-color':'#5b6bb0'};
+ if(type==='line'){
+  if(/motorway|trunk/.test(id)&&!/casing/.test(id))return{'line-color':'#d99a45'};
+  if(/primary|secondary|tertiary|link/.test(id)&&!/casing/.test(id))return{'line-color':'#8a6f45'};
+  if(/casing/.test(id))return{'line-color':'#131a30'};
+  if(/rail/.test(id))return{'line-color':'#3a456e'};
+  return{'line-color':'#2c3760'};
+ }
+ if(type==='symbol'){
+  if(/water/.test(id))return{'text-color':'#7fb2ff','text-halo-color':'#0b1026','text-halo-width':1.4};
+  if(/^poi/.test(id))return{'text-color':'#b9c4ff','text-halo-color':'#0b1026','text-halo-width':1.2};
+  if(/highway-name/.test(id))return{'text-color':'#cfd6ff','text-halo-color':'#0b1026','text-halo-width':1.2};
+  return{'text-color':'#f2efff','text-halo-color':'#0b1026','text-halo-width':1.5};
+ }
+ return null;
+}
+function mlApplyLayer(){
+ if(!mlReady||!mlMap)return;
+ const mode=earthLayer;
+ for(const id of mlLibertyIds){
+  const layer=mlMap.getLayer(id);if(!layer)continue;
+  const type=layer.type;
+  let vis='visible';
+  if(mode==='sat'){
+   vis=(type==='symbol'||id.indexOf('boundary')===0||id==='building-3d')
+    ?'visible':'none';
+  }else if(id==='natural_earth'&&mode==='night')vis='none';
+  mlMap.setLayoutProperty(id,'visibility',vis);
+  // paint: night recolours, other modes restore the original
+  const orig=mlOrigPaint[id]||{};
+  if(mode==='night'){
+   const np=mlNightPaint(id,type);
+   if(np)for(const k in np)try{mlMap.setPaintProperty(id,k,np[k]);}catch(e){}
+  }else{
+   const np=mlNightPaint(id,type);
+   if(np)for(const k in np){
+    try{mlMap.setPaintProperty(id,k,(k in orig)?orig[k]:null);}catch(e){}
+   }
+   if(id==='building-3d'&&mode==='sat'){
+    try{mlMap.setPaintProperty(id,'fill-extrusion-opacity',0.38);
+        mlMap.setPaintProperty(id,'fill-extrusion-color','#ffffff');}catch(e){}
+   }
+  }
+ }
+ if(mlMap.getLayer('sirin-sat-layer'))
+  mlMap.setLayoutProperty('sirin-sat-layer','visibility',mode==='sat'?'visible':'none');
+ if(mlMap.getLayer('sirin-rain-layer'))
+  mlMap.setLayoutProperty('sirin-rain-layer','visibility',liveRain?'visible':'none');
+}
+function mlToggle3d(){
+ if(!mlReady){earthZoomBtn(1.6);return;}
+ if(earthMode!=='map')earthSetMode('map');
+ const pitch=mlMap.getPitch()>12?0:55;
+ const zoom=Math.max(mlMap.getZoom(),pitch?14.6:mlMap.getZoom());
+ mlMap.easeTo({pitch:pitch,zoom:zoom,duration:900,essential:true});
+}
+function mlNorth(){
+ if(!mlReady)return;
+ mlMap.easeTo({bearing:0,pitch:0,duration:700,essential:true});
+}
+function mlMarker(key,lat,lon,cls,inner,onTap){
+ let m=mlMarkers[key];
+ if(!m){
+  const el=document.createElement('div');
+  el.className=cls;el.innerHTML=inner||'';
+  if(onTap)el.addEventListener('click',ev=>{ev.stopPropagation();onTap();});
+  m=new maplibregl.Marker({element:el,anchor:'center'})
+   .setLngLat([lon,lat]).addTo(mlMap);
+  mlMarkers[key]=m;
+ }else m.setLngLat([lon,lat]);
+ return m;
+}
+function mlRemoveMarker(key){
+ if(mlMarkers[key]){mlMarkers[key].remove();delete mlMarkers[key];}
+}
+function mlAccCircle(lat,lon,accM,color){
+ if(!accM||accM<8)return null;
+ const pts=[];const dLat=accM/111320;
+ const dLon=accM/(111320*Math.max(0.2,Math.cos(earthRad(lat))));
+ for(let i=0;i<=48;i++){const a=i/48*Math.PI*2;
+  pts.push([lon+Math.cos(a)*dLon,lat+Math.sin(a)*dLat]);}
+ return{type:'Feature',properties:{color:color},
+  geometry:{type:'Polygon',coordinates:[pts]}};
+}
+function mlSyncOverlays(force){
+ if(!mlReady||!mlMap||!window.maplibregl)return;
+ const pageOpen=!$('earthPage').hidden&&earthMode==='map';
+ const sig=[pageOpen,liveIss,liveQuake,
+  issData?issData.lat.toFixed(3)+','+issData.lon.toFixed(3):'',
+  quakeData?quakeData.length:'',
+  earthPin?earthPin.lat.toFixed(4)+','+earthPin.lon.toFixed(4):'',
+  gpsMe?gpsMe.lat.toFixed(5)+','+gpsMe.lon.toFixed(5)+','+Math.round(gpsMe.acc||0):'',
+  gpsOther&&gpsFresh(gpsOther)?gpsOther.lat.toFixed(5)+','+gpsOther.lon.toFixed(5):''
+ ].join('|');
+ if(!force&&sig===mlOverlaySig)return;
+ mlOverlaySig=sig;
+ if(!pageOpen){
+  // secret dots leave the screen at once when Sirin closes
+  mlRemoveMarker('me');mlRemoveMarker('other');
+  const acc=mlMap.getSource('sirin-acc');
+  if(acc)acc.setData({type:'FeatureCollection',features:[]});
+  return;
+ }
+ // pin
+ if(earthPin)mlMarker('pin',earthPin.lat,earthPin.lon,'ml-pin','📍',null);
+ else mlRemoveMarker('pin');
+ // space station + its road across the sky
+ if(liveIss&&issData){
+  mlMarker('iss',issData.lat,issData.lon,'ml-dot iss pulse','',()=>issInfo());
+  const last=issTrail[issTrail.length-1];
+  if(!last||Math.abs(last[0]-issData.lon)>180)issTrail=[[issData.lon,issData.lat]];
+  else if(Math.hypot(last[0]-issData.lon,last[1]-issData.lat)>0.35){
+   issTrail.push([issData.lon,issData.lat]);
+   if(issTrail.length>140)issTrail.shift();
+  }
+ }else mlRemoveMarker('iss');
+ const trail=mlMap.getSource('sirin-trail');
+ if(trail)trail.setData({type:'FeatureCollection',features:
+  issTrail.length>1?[{type:'Feature',properties:{},
+   geometry:{type:'LineString',coordinates:issTrail}}]:[]});
+ // earthquakes
+ const qs=mlMap.getSource('sirin-quakes');
+ if(qs)qs.setData({type:'FeatureCollection',features:
+  (liveQuake&&quakeData?quakeData:[]).map(q=>({type:'Feature',
+   properties:{mag:q.mag,place:q.place||'',time:q.time,depth:q.depth||0},
+   geometry:{type:'Point',coordinates:[q.lon,q.lat]}}))});
+ // secret dots: only here, only while this page is open
+ const accFeats=[];
+ if(gpsOther&&gpsFresh(gpsOther)){
+  mlMarker('other',gpsOther.lat,gpsOther.lon,'ml-dot other pulse',
+   '<span class="ml-heart">💗</span>',()=>gpsOtherInfo());
+  const c=mlAccCircle(gpsOther.lat,gpsOther.lon,gpsOther.acc,'#ff5f8f');
+  if(c)accFeats.push(c);
+ }else mlRemoveMarker('other');
+ if(gpsMe){
+  mlMarker('me',gpsMe.lat,gpsMe.lon,'ml-dot me'+(gpsSharing?' pulse':''),
+   '',()=>gpsMeInfo());
+  const c=mlAccCircle(gpsMe.lat,gpsMe.lon,gpsMe.acc,'#22c55e');
+  if(c)accFeats.push(c);
+ }else mlRemoveMarker('me');
+ const acc=mlMap.getSource('sirin-acc');
+ if(acc)acc.setData({type:'FeatureCollection',features:accFeats});
 }
 
 // ---------- search, place info, live sky ----------
@@ -2766,6 +3143,7 @@ async function fetchIss(){
  try{const r=await fetch('https://api.wheretheiss.at/v1/satellites/25544');
   const d=await r.json();
   issData={lat:d.latitude,lon:d.longitude,alt:d.altitude,vel:d.velocity,ts:d.timestamp*1000};
+  mlSyncOverlays();
  }catch(e){}
 }
 async function fetchQuakes(){
@@ -2774,13 +3152,35 @@ async function fetchQuakes(){
   quakeData=(d.features||[]).map(f=>({mag:f.properties.mag,place:f.properties.place,
    time:f.properties.time,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],
    depth:f.geometry.coordinates[2]})).filter(q=>isFinite(q.lat));
+  mlSyncOverlays();
  }catch(e){quakeData=[];}
 }
 function earthToggleLive(kind){
  if(kind==='iss'){liveIss=!liveIss;$('liveIssBtn').classList.toggle('on',liveIss);
-  if(liveIss){fetchIss().then(()=>issInfo());}else earthInfoDefault();}
+  if(liveIss){fetchIss().then(()=>issInfo());}else{mlSyncOverlays();earthInfoDefault();}}
+ else if(kind==='rain'){liveRain=!liveRain;$('liveRainBtn').classList.toggle('on',liveRain);
+  if(liveRain){fetchRain().then(()=>rainInfo());}else{mlApplyLayer();mapInfo();}}
  else{liveQuake=!liveQuake;$('liveQuakeBtn').classList.toggle('on',liveQuake);
-  if(liveQuake){fetchQuakes().then(()=>quakeSummary());}else earthInfoDefault();}
+  if(liveQuake){fetchQuakes().then(()=>quakeSummary());}else{mlSyncOverlays();earthInfoDefault();}}
+}
+async function fetchRain(){
+ try{const r=await fetch('https://api.rainviewer.com/public/weather-maps.json');
+  const d=await r.json();const past=(d.radar&&d.radar.past)||[];
+  const last=past[past.length-1];if(!last)return;
+  rainTime=last.time*1000;
+  if(mlReady){const src=mlMap.getSource('sirin-rain');
+   if(src&&src.setTiles)src.setTiles([d.host+last.path+'/256/{z}/{x}/{y}/2/1_1.png']);}
+  mlApplyLayer();
+ }catch(e){}
+}
+function rainInfo(){
+ earthInfoSet('<h3>🌧️ Rain — live radar</h3>'
+  +'<p>Colour on the map is real rain, seen by weather radar. '
+  +'Green is light rain. Yellow and red are heavy rain. '
+  +'It is new every 10 minutes.</p>'
+  +'<div class="facts"><span>'+(rainTime?'Radar: '+agoStr(rainTime):'Finding rain…')+'</span></div>'
+  +'<p class="src">Live data: RainViewer radar. Radar shows rain that is falling now — '
+  +'it is not a promise about tomorrow.</p>'+gpsPanelHtml());
 }
 function issInfo(){
  if(!issData){earthInfoSet('<h3>🛰️ Space station</h3><p>Finding it…</p>'+gpsPanelHtml());return;}
@@ -2849,14 +3249,16 @@ function mapInfo(){
   :z<16?'You see streets and big buildings. Zoom more.'
   :'You see streets, houses and buildings — as close as the photos go.';
  earthInfoSet('<h3>🗺️ Earth map — '+(earthLayer==='sat'?'satellite photos':earthLayer==='streets'?'streets':'night')+'</h3>'
-  +'<p>'+what+' Drag to move. Pinch to zoom. <b>Tap any place</b> to learn its name, time and weather. '
+  +'<p>'+what+' Drag to move. Pinch to zoom. Two fingers tilt the world — '
+  +'zoom close and buildings stand up in <b>3D</b>. <b>Tap any place</b> to learn its name, time and weather. '
   +'Tap ⛶ to hide everything and see the whole map. Tap the map to bring it back.</p>'
-  +'<div class="facts"><span>Zoom '+z.toFixed(0)+' / '+TILE_MAXZ[earthLayer]+'</span></div>'
+  +'<div class="facts"><span>Zoom '+z.toFixed(0)+' / '+TILE_MAXZ[earthLayer]+'</span>'
+  +(mlReady?'<span>🏙️ 3D buildings</span><span>✨ Sharp names</span>':'')+'</div>'
   +'<p class="src">'+(earthLayer==='sat'
-    ?'Photos: Esri / Maxar. They are not live — usually a few years old, and some places are newer than others.'
+    ?'Photos: Esri / Maxar. They are not live — usually a few years old, and some places are newer than others. Names: OpenFreeMap, data © OpenStreetMap contributors.'
     :earthLayer==='streets'
-    ?'Streets, names and shops: © OpenStreetMap contributors · © CARTO.'
-    :'Night streets and names: © OpenStreetMap contributors · © CARTO.')
+    ?'Live vector map: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. New map data comes every week.'
+    :'Night vector map: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors.')
   +'</p>'+gpsPanelHtml());
 }
 function moonInfo(){
@@ -2919,24 +3321,24 @@ function gpsPanelHtml(){
  if(gpsMe&&otherOn)
   dist='<div class="grow">💗 <b>'+fmtDist(haversineKm(gpsMe.lat,gpsMe.lon,gpsOther.lat,gpsOther.lon))+'</b></div>';
  return '<div class="gpsbox" id="gpsBox">'
-  +'<button class="gpsswitch'+(on?' on':'')+'" onclick="gpsPillTap()" aria-label="On or off">'
-  +'<span class="sw"></span><span>'+(on?'On':'Off')+'</span>'
+  +'<button class="gpsswitch'+(on?' on':'')+'" onclick="gpsPillTap()" aria-label="Apple or Orange">'
+  +'<span class="sw"></span><span>'+(on?'🍎 Apple':'🍊 Orange')+'</span>'
   +(gpsSharing&&!gpsMe?'<span style="font-weight:700;color:#ffd76a">…</span>':'')
   +'</button>'
-  +'<div class="grow"><span class="gpsdot '+(otherOn?'live':'')+'"></span>💗 '+(otherOn?'On':'Off')
+  +'<div class="grow"><span class="gpsdot '+(otherOn?'live':'')+'"></span>💗 '+(otherOn?'🍎 Apple':'🍊 Orange')
   +(otherOn?' · '+agoStr(gpsOther.ts):'')+'</div>'
   +dist
-  +(gpsDenied?'<div class="gpsnote">Blocked on this phone. Allow it in phone Settings, then tap On.</div>':'')
+  +(gpsDenied?'<div class="gpsnote">Blocked on this phone. Allow it in phone Settings, then tap 🍎 Apple.</div>':'')
   +'<div class="gpsnote">🔒 Only two phones. Locked with your secret code on this phone — '
   +'even the server cannot read it. Only the newest dot is kept, never a history. '
-  +'It hides 5 minutes after Off or closing Angi, then it is deleted.</div></div>';
+  +'It hides 5 minutes after 🍊 Orange or closing Angi, then it is deleted.</div></div>';
 }
 function gpsPillTap(){if(gpsIsOn())gpsStop(true);else gpsStart(true);}
 function gpsPillRefresh(){
  const pill=$('gpsPill');if(!pill)return;
  const on=gpsIsOn();
  pill.classList.toggle('on',on);
- const t=$('gpsPillTxt');if(t)t.textContent=on?'On':'Off';
+ const t=$('gpsPillTxt');if(t)t.textContent=on?'🍎 Apple':'🍊 Orange';
  const h=$('gpsPillHeart');if(h)h.hidden=!(gpsOther&&gpsFresh(gpsOther));
 }
 function gpsRefreshPanel(){
@@ -2945,6 +3347,7 @@ function gpsRefreshPanel(){
  const tmp=document.createElement('div');tmp.innerHTML=gpsPanelHtml();
  box.replaceWith(tmp.firstChild);
  const tb=$('gpsToolBtn');if(tb)tb.classList.toggle('on',gpsSharing);
+ mlSyncOverlays();
 }
 async function gpsPost(){
  if(!gpsSharing||!gpsMe)return;
@@ -3035,6 +3438,7 @@ function gpsHideNow(){
  if(gpsWatchId!=null&&navigator.geolocation)navigator.geolocation.clearWatch(gpsWatchId);
  gpsWatchId=null;
  const wasSharing=gpsSharing;gpsSharing=false;gpsMe=null;gpsOther=null;
+ mlSyncOverlays();
  if(wasSharing&&chatWho){
   try{chatFetch('POST',{sender:chatWho,action:'gpsOff'},null,4000).catch(()=>{});}catch(e){}
  }
