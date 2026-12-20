@@ -941,7 +941,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input id="chatInput" placeholder="Message…" maxlength="2000" autocomplete="off" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"><button id="sendBtn" onclick="sendChat()">Send</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v91</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v92</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -991,7 +991,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="universePage" class="infohidden" hidden>
 <canvas id="uniCanvas" aria-label="Sirin Universe 3D explorer"></canvas>
 <div class="unihead"><button class="artbtn" onclick="closeUniverse()" aria-label="Close">✕</button><b>Sirin Universe 🌌<small>real sky · real math · two hearts</small></b></div>
-<div class="unichips"><button id="uniModeSolar" class="on" onclick="uniSetMode('solar')">☀️ Solar System</button><button id="uniModeGalaxy" onclick="uniSetMode('galaxy')">🌌 Milky Way</button><button id="uniModeStars" onclick="uniSetMode('stars')">✨ Near Stars</button><button onclick="openEarth('globe')">🌍 Earth — zoom to streets</button><button onclick="openEarth('moon')">🌙 Moon close</button><button onclick="uniFlySaturn()">🪐 Saturn close</button><button onclick="uniFlyBlackHole()">🕳️ Black Hole</button><button onclick="uniFlySun()">☀️ Sun close</button></div>
+<div class="unichips"><button id="uniModeSolar" class="on" onclick="uniSetMode('solar')">☀️ Solar System</button><button id="uniModeGalaxy" onclick="uniSetMode('galaxy')">🌌 Milky Way</button><button id="uniModeStars" onclick="uniSetMode('stars')">✨ Near Stars</button><button onclick="openEarth('globe')">🌍 Earth — zoom to streets</button><button onclick="openEarth('moon')">🌙 Moon close</button><button onclick="uniFlySaturn()">🪐 Saturn close</button><button onclick="uniFlyBlackHole()">🕳️ Black Hole</button><button onclick="uniFlySun()">☀️ Sun close</button><button id="uniTrailBtn" onclick="uniToggleTrail()">🌀 Sun’s journey</button></div>
 <div id="uniSync"></div><div id="uniScale">Stage 3 · real Earth, Moon & Saturn · tap a world ✿</div>
 <div class="unitools"><button id="uniInfoBtn" onclick="uniInfoToggle()" aria-label="Information" aria-pressed="false" title="Information">i</button><button onclick="uniZoom(1.25)" aria-label="Zoom in">+</button><button onclick="uniZoom(.8)" aria-label="Zoom out">−</button><button onclick="uniReset()" aria-label="Reset view">⌂</button></div>
 <div id="uniInfo"></div>
@@ -1765,6 +1765,7 @@ const UNI_STARS=[ // name, RA hours, Dec deg, distance ly, colour, fact
 ['Rigel',5.24,-8.20,860,'#bcd6ff','Blue supergiant foot of Orion, tens of thousands of times brighter than the Sun.'],
 ['Polaris',2.53,89.26,447,'#fff6da','The North Star — almost exactly above Earth’s north pole.']];
 let uniMode='solar',uniYaw=-0.6,uniPitch=0.85,uniZoomVal=1,uniRAF=null,uniSimDays=0,uniSpeed=0,uniLastT=0;
+let uniTrail=false,uniJourneyDays=0;
 let uniSel=null,uniFocus=null,uniFocusT=0,uniFocusZoom=1,uniHits=[],uniPointers=new Map(),uniPinch=0,uniMoved=0,uniSyncTimer=null,uniLastSyncId=0,uniSyncSeen=new Set(),uniHighlight=null,uniGalaxy=null,uniBelt=null;
 function uniJulian(ms){return ms/86400000+2440587.5;}
 function uniKepler(Mdeg,e){let M=((Mdeg+180)%360+360)%360-180;const eStar=57.29578*e;let E=M+eStar*Math.sin(M*Math.PI/180);
@@ -1800,7 +1801,7 @@ function uniInfo(html,show){const el=$('uniInfo');
  if(show)uniInfoShow();}
 function uniCenterY(H){return H*(uniInfoOpen?0.42:0.53);}
 function uniDefaultInfo(){if(uniMode==='solar')uniInfo('<h3>☀️ Solar System — today, real positions</h3><p>Drag to fly around. Pinch to zoom. <b>Tap the Sun, a planet or a star to fly close</b> — '+esc(otherWho())+' sees it shine too ✿</p><div class="facts"><span>📅 '+uniDateStr()+(uniSpeed?' · time flowing':' · today, paused')+'</span><span>Math: NASA/JPL Kepler elements</span><span>1 AU = 149.6M km</span></div>'+uniTimeHtml());
- else if(uniMode==='galaxy')uniInfo('<h3>🌌 Milky Way — our galaxy</h3><p>About 100,000 light-years across, 100–400 billion stars. We live in the Orion arm, ~26,000 light-years from the centre, where Sagittarius A* — a black hole of ~4 million Suns — sleeps. Drag to turn the galaxy.</p><div class="facts"><span>☀️ = our Sun</span><span>Barred spiral</span><span>One galactic year ≈ 230M years</span></div>');
+ else if(uniMode==='galaxy')uniInfo('<h3>🌌 Milky Way — our galaxy</h3><p>About 100,000 light-years across, 100–400 billion stars. We live in the Orion arm, ~26,000 light-years from the centre, where Sagittarius A* — a black hole of ~4 million Suns — sleeps. Drag to turn the galaxy.</p><div class="facts"><span>☀️ = our Sun</span><span>Barred spiral</span><span>One galactic year ≈ 230M years</span><span>Sun speed 828,000 km/h</span></div>');
  else uniInfo('<h3>✨ Near Stars — real neighbours</h3><p>True directions and distances from the Sun. Tap a star to learn it — and to make it shine on '+esc(otherWho())+'’s phone.</p><div class="facts"><span>Nearest: Alpha Centauri 4.37 ly</span><span>Light-year = 9.46 trillion km</span></div>');}
 function uniDateStr(){const d=new Date(Date.now()+uniSimDays*86400000);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
 function uniTimeHtml(){const sp=[[0,'⏸ Now'],[1,'1 day/s'],[30,'30 days/s'],[365,'1 year/s']];
@@ -1809,7 +1810,18 @@ function uniSetSpeed(v){uniSpeed=v;if(uniSel&&uniSel.kind==='planet')uniShowPlan
 function uniToday(){uniSimDays=0;uniSpeed=0;uniDefaultInfo();}
 function uniShowPlanet(p){const ms=Date.now()+uniSimDays*86400000;const pos=uniPlanetPos(p,ms);
  uniInfo('<h3><span style="color:'+p.c+'">●</span> '+p.name+'</h3><p>'+p.fact+'</p><div class="facts"><span>☀️ '+pos.r.toFixed(3)+' AU now</span><span>⌀ '+p.d.toLocaleString()+' km</span><span>Year '+p.period.toLocaleString()+' days</span><span>Moons '+p.moons+'</span><span>'+p.temp+'</span></div>'+uniTimeHtml());}
-function uniSetMode(m){uniMode=m;uniSel=null;uniFocus=null;uniFocusT=0;uniInfoHide();uniReset(true);
+function uniSunJourneyInfo(){uniInfo('<h3>☀️ The Sun is travelling — it never sits still</h3>'
+ +'<p>Our Sun flies around the centre of the Milky Way at about <b>828,000 km/h</b> (230 km every second). One full circle — one <b>galactic year</b> — takes about <b>230 million years</b>. In its 4.6-billion-year life the Sun has made only about 20 such circles. The last time we were on this side of the galaxy, dinosaurs still walked the Earth.</p>'
+ +'<p>Because the Sun moves, the planets do not draw flat circles in space. They chase the Sun and draw <b>helical trails — corkscrew paths</b>, like springs flying through the galaxy. No planet ever returns to the same place. Watch Earth’s blue spring behind the Sun.</p>'
+ +'<div class="facts"><span>🚀 828,000 km/h around the galaxy</span><span>🌀 1 galactic year ≈ 230M years</span><span>📍 ~26,000 ly from centre</span><span>↕️ Sun also bobs up/down through the galaxy disc</span></div>'
+ +uniTheory('Which way?','Around the galaxy we travel roughly toward the constellation Cygnus. Compared with our nearby stars, the Sun drifts toward the “solar apex”, near the bright star Vega in Lyra — that is the arrow in this view. The drawing compresses the spring: in truth the Sun moves ~48 AU in one Earth year, so the real helix is stretched far longer than this picture. Planet positions still come from the real NASA/JPL math.')
+ +'<div class="theory"><b>📖 Surah Ya-Sin 36:38</b><p>“And the sun runs toward its appointed term — that is the decree of the Almighty, the All-Knowing.” The verse speaks of the Sun running on its course to a place and time appointed for it. Today, telescopes also show the Sun is not standing still: it is running around the galaxy, carrying all of us with it. ✿</p></div>'
+ +'<div class="uniactions"><button class="ghost" onclick="uniToggleTrail()">← Back to flat Solar System</button><button onclick="uniFlySun()">☀️ Sun close</button></div>',true);}
+function uniToggleTrail(){uniTrail=!uniTrail;uniMode='solar';uniFocus=null;uniFocusT=0;uniJourneyDays=0;
+ const b=$('uniTrailBtn');if(b)b.classList.toggle('on',uniTrail);
+ ['Solar','Galaxy','Stars'].forEach(k=>{const x=$('uniMode'+k);if(x)x.classList.toggle('on',k==='Solar');});
+ if(uniTrail)uniSunJourneyInfo();else{uniInfoHide();uniDefaultInfo();}}
+function uniSetMode(m){uniMode=m;if(m!=='solar'){uniTrail=false;const tb=$('uniTrailBtn');if(tb)tb.classList.remove('on');}uniSel=null;uniFocus=null;uniFocusT=0;uniInfoHide();uniReset(true);
  ['Solar','Galaxy','Stars'].forEach(k=>{const b=$('uniMode'+k);if(b)b.classList.toggle('on',k.toLowerCase()===m||(m==='solar'&&k==='Solar'));});
  uniDefaultInfo();}
 function uniReset(keep){uniYaw=uniMode==='galaxy'?-0.4:-0.6;uniPitch=uniMode==='galaxy'?1.05:0.85;uniZoomVal=1;uniFocusZoom=1;if(!keep){uniFocus=null;uniFocusT=0;uniInfoHide();uniDefaultInfo();}}
@@ -1846,7 +1858,8 @@ function uniBackBtn(){return '<div class="uniactions"><button class="ghost" oncl
 const UNI_STAR_DATA={'Alpha Centauri':['G2V + K1V + red dwarf','~5,790 K','1.1 R☉','Hydrogen fusion, like the Sun'],'Sirius':['A1V white star','9,940 K','1.71 R☉','25× brighter than the Sun'],'Procyon':['F5IV-V','6,530 K','2.05 R☉','Beginning to swell toward giant'],'Vega':['A0V blue-white','9,600 K','2.36 R☉','Spins in ~12.5 hours; poles hotter than equator'],'Arcturus':['K1.5III orange giant','4,286 K','25 R☉','An old star, ~7 billion years'],'Capella':['Two G giants','~5,700 K','~12 R☉ each','Two giants orbiting every 104 days'],'Aldebaran':['K5III orange giant','3,900 K','45 R☉','~44× wider than the Sun'],'Altair':['A7V','7,550 K','1.79 R☉','Spins so fast it is egg-shaped'],'Canopus':['F0 supergiant','7,350 K','71 R☉','~10,000× brighter than the Sun'],'Betelgeuse':['M1-M2 red supergiant','~3,600 K','~700–900 R☉','Would swallow Mars’ orbit; future supernova'],'Rigel':['B8 blue supergiant','12,100 K','~79 R☉','~120,000× brighter than the Sun'],'Polaris':['F7 supergiant Cepheid','6,015 K','~37 R☉','Pulses — brightness breathes every ~4 days']};
 const UNI_PLANET_THEORY={Mercury:'Gravity 3.7 m/s². No real atmosphere, so day and night differ by ~600°C. Its huge iron core is ~85% of its radius.',Venus:'Gravity 8.9 m/s². Runaway greenhouse: CO₂ + sulphuric-acid clouds. Surface pressure ~92× Earth — like 900 m under our ocean.',Earth:'Gravity 9.8 m/s², escape velocity 11.2 km/s. Liquid water + oxygen + magnetic field shield make life possible.',Mars:'Gravity 3.7 m/s². Thin CO₂ air, ancient river beds, polar ice. Olympus Mons is ~2.5× Everest height.',Jupiter:'Gravity 24.8 m/s². Mostly hydrogen/helium; deep inside, hydrogen becomes metallic and makes a huge magnetic field.',Saturn:'Gravity 10.4 m/s². Average density lower than water. Rings span ~280,000 km yet are often only ~10 m thick.',Uranus:'Gravity 8.9 m/s². Methane gives the cyan colour. Tilted 98°, probably by an ancient giant collision.',Neptune:'Gravity 11.2 m/s². Internal heat drives supersonic winds; it radiates ~2.6× the heat it receives from the Sun.'};
 function uniShowFocusInfo(best){
- if(best.kind==='sun'){uniInfo('<h3>☀️ The Sun — real star, close</h3><p>A G2V yellow dwarf, 4.6 billion years old. The boiling surface you see is the <b>photosphere</b> at 5,772 K; above it the corona reaches 1–3 million K — hotter farther out, still a deep mystery of solar physics.</p><div class="facts"><span>⌀ 1,391,400 km · 109 Earths wide</span><span>Mass 333,000 Earths</span><span>Core ~15.7M K</span><span>Light to Earth 8m 20s</span></div>'+uniTheory('Fusion','In the core, 4 hydrogen nuclei fuse into helium (proton–proton chain). ~600 million tonnes of hydrogen fuse every second; the lost mass becomes light by E = mc². That energy takes ~170,000 years to fight outward, then 8 minutes to reach us.')+uniBackBtn(),true);}
+ if(best.kind==='sun'){uniInfo('<h3>☀️ The Sun — real star, close</h3><p>A G2V yellow dwarf, 4.6 billion years old. The boiling surface you see is the <b>photosphere</b> at 5,772 K; above it the corona reaches 1–3 million K — hotter farther out, still a deep mystery of solar physics.</p><div class="facts"><span>⌀ 1,391,400 km · 109 Earths wide</span><span>Mass 333,000 Earths</span><span>Core ~15.7M K</span><span>Light to Earth 8m 20s</span></div>'+'<p>And the Sun itself is running: around the Milky Way at <b>828,000 km/h</b>, one galactic year ≈ 230 million years. Tap <b>Sun’s journey</b> below to see the planets’ helical trails.</p>'
+ +uniTheory('Fusion','In the core, 4 hydrogen nuclei fuse into helium (proton–proton chain). ~600 million tonnes of hydrogen fuse every second; the lost mass becomes light by E = mc². That energy takes ~170,000 years to fight outward, then 8 minutes to reach us.')+'<div class="uniactions"><button onclick="uniUnfocus();if(!uniTrail)uniToggleTrail()">🌀 Sun’s journey — helical trails</button></div>'+uniBackBtn(),true);}
  else if(best.kind==='blackhole'||best.name==='Sagittarius A*'){uniInfo('<h3>🕳️ Sagittarius A* — our black hole</h3><p>4.297 million Suns of mass, ~27,000 light-years away. The black disc is the <b>shadow</b>; the bright ring is hot gas orbiting near light-speed, bent by gravity. First imaged by the Event Horizon Telescope in 2022.</p><div class="facts"><span>Event horizon ⌀ ~25M km</span><span>Schwarzschild radius ~12M km</span><span>Ring seen: 51.8 µas</span><span>Star S2 orbits in ~16 years</span></div>'+uniTheory('General relativity','Rs = 2GM/c². Inside the event horizon every path leads inward — not even light escapes. The side of the disk spinning toward us looks brighter (relativistic beaming); gravity bends the far side of the disk above and below the shadow, so we see it wrapped around.')+uniBackBtn(),true);}
  else if(best.kind==='planet'){const p=best.p;const ms=Date.now()+uniSimDays*86400000;const pos=uniPlanetPos(p,ms);
   const doors=p.name==='Earth'
@@ -1877,7 +1890,7 @@ async function uniLoadSync(first){if($('universePage').hidden)return;
     uniHighlight={name:sh.obj,until:Date.now()+5000};
     uniSyncToast('✨ '+sh.sender+' touched '+sh.obj+' ✿');}});}catch(e){}}
 function uniFrame(now){if($('universePage').hidden)return;const dt=Math.min(0.05,(now-uniLastT)/1000);uniLastT=now;
- if(uniMode==='solar'&&uniSpeed)uniSimDays+=uniSpeed*dt;if(uniFocus&&uniFocusT<1)uniFocusT=Math.min(1,uniFocusT+dt*0.9);
+ if(uniMode==='solar'&&uniSpeed)uniSimDays+=uniSpeed*dt;if(uniTrail&&!uniFocus)uniJourneyDays+=dt*45;if(uniFocus&&uniFocusT<1)uniFocusT=Math.min(1,uniFocusT+dt*0.9);
  uniDraw();uniRAF=requestAnimationFrame(uniFrame);}
 function uniDraw(){const cv=$('uniCanvas');if(!cv)return;const dpr=Math.min(2,window.devicePixelRatio||1);
  const W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}
@@ -1893,7 +1906,7 @@ function uniDraw(){const cv=$('uniCanvas');if(!cv)return;const dpr=Math.min(2,wi
  else if(uniMode==='solar')uniDrawSolar(ctx,W,H);
  else if(uniMode==='galaxy')uniDrawGalaxy(ctx,W,H);
  else uniDrawStars(ctx,W,H);
- const sc=$('uniScale');if(sc&&!uniFocus)sc.textContent=uniMode==='solar'?'☀️ Real positions today · tap a world · i = information':uniMode==='galaxy'?'🌌 100,000 ly across · tap centre · i = information':'✨ Real stars · tap one · i = information';}
+ const sc=$('uniScale');if(sc&&!uniFocus)sc.textContent=uniMode==='solar'?(uniTrail?'🌀 Sun flying 828,000 km/h · planets draw springs · i = information':'☀️ Real positions today · tap a world · i = information'):uniMode==='galaxy'?'🌌 100,000 ly across · tap centre · i = information':'✨ Real stars · tap one · i = information';}
 function uniGlow(ctx,x,y,r,color){const g=ctx.createRadialGradient(x,y,0,x,y,r*3.2);
  g.addColorStop(0,color);g.addColorStop(0.35,color+'55');g.addColorStop(1,'transparent');
  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*3.2,0,7);ctx.fill();}
@@ -1903,14 +1916,28 @@ function uniLabel(ctx,x,y,text,color){ctx.font='700 12px system-ui';ctx.textAlig
 function uniRing(ctx,x,y,r){ctx.strokeStyle='rgba(255,215,106,.95)';ctx.lineWidth=2;
  ctx.beginPath();ctx.arc(x,y,r+7+Math.sin(Date.now()/240)*2,0,7);ctx.stroke();}
 function uniDrawSolar(ctx,W,H){const cx=W/2,cy=uniCenterY(H);const scale=(Math.min(W,H)/330)*uniZoomVal;
- const ms=Date.now()+uniSimDays*86400000;
- // asteroid belt
+ const ms=Date.now()+(uniSimDays+(uniTrail?uniJourneyDays:0))*86400000;
+ // Sun's galactic journey: Sun flies +X, planets chase it in helices.
+ // Real pitch is ~48 AU per Earth year; compressed here so springs are visible.
+ const pitch=85,sunWX=uniTrail?pitch*0.42:0;
+ const[sunSx,sunSy]=uniProject(sunWX,0,0,cx,cy,scale);
+ if(!uniTrail){ // asteroid belt
  ctx.fillStyle='rgba(210,190,170,.55)';
  for(const b of uniBuildBelt()){const rr=uniScaleAU(Math.hypot(b.x,b.y))/Math.hypot(b.x,b.y);
-  const[x,y]=uniProject(b.x*rr,b.y*rr,b.z*rr,cx,cy,scale);ctx.fillRect(x,y,1.2,1.2);}
+  const[x,y]=uniProject(b.x*rr,b.y*rr,b.z*rr,cx,cy,scale);ctx.fillRect(x,y,1.2,1.2);}}
  // orbits + planets
  const drawn=[];
- for(const p of UNI_PLANETS){ctx.strokeStyle='rgba(170,180,255,.28)';ctx.lineWidth=1;ctx.beginPath();
+ for(const p of UNI_PLANETS){
+  if(uniTrail){ // helical trail: past positions around the moving Sun
+   const span=Math.min(p.period*1.7,1000),steps=110;let prev=null;
+   for(let i=steps;i>=0;i--){const back=span*i/steps;
+    const pp=uniPlanetPos(p,ms-back*86400000);const rr2=Math.hypot(pp.x,pp.y,pp.z)||1,k2=uniScaleAU(rr2)/rr2;
+    const[sx2,sy2]=uniProject(sunWX-(back/365.25)*pitch+pp.x*k2,pp.y*k2,pp.z*k2,cx,cy,scale);
+    if(prev){ctx.strokeStyle=p.c;ctx.globalAlpha=0.06+0.5*(1-i/steps);ctx.lineWidth=p.name==='Earth'?2.2:1.4;
+     ctx.beginPath();ctx.moveTo(prev[0],prev[1]);ctx.lineTo(sx2,sy2);ctx.stroke();}
+    prev=[sx2,sy2];}
+   ctx.globalAlpha=1;
+  }else{ctx.strokeStyle='rgba(170,180,255,.28)';ctx.lineWidth=1;ctx.beginPath();
   for(let i=0;i<=140;i++){const E=i/140*Math.PI*2;const fake={...p};
    // orbit path: same elements, sweep eccentric anomaly
    const T=(uniJulian(ms)-2451545.0)/36525;const el=p.el.map((v,j)=>v+p.rate[j]*T);
@@ -1920,16 +1947,23 @@ function uniDrawSolar(ctx,W,H){const cx=W/2,cy=uniCenterY(H);const scale=(Math.m
    let X=(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,Y=(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,Z=(sw*sI)*xp+(cw*sI)*yp;
    const rr=Math.hypot(X,Y,Z)||1,k=uniScaleAU(rr)/rr;const[sx,sy]=uniProject(X*k,Y*k,Z*k,cx,cy,scale);
    i?ctx.lineTo(sx,sy):ctx.moveTo(sx,sy);}
-  ctx.stroke();
+  ctx.stroke();}
   const pos=uniPlanetPos(p,ms);const rr=Math.hypot(pos.x,pos.y,pos.z)||1,k=uniScaleAU(rr)/rr;
-  const[sx,sy,depth]=uniProject(pos.x*k,pos.y*k,pos.z*k,cx,cy,scale);
+  const[sx,sy,depth]=uniProject(sunWX+pos.x*k,pos.y*k,pos.z*k,cx,cy,scale);
   const rad=Math.max(3.2,Math.sqrt(p.d)/26)*Math.min(1.6,uniZoomVal);
   drawn.push({p,sx,sy,depth,rad});}
  drawn.sort((a,b)=>b.depth-a.depth);
  // Sun
- uniGlow(ctx,cx,cy,17*scale,'#ffd76a');ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.arc(cx,cy,11*scale,0,7);ctx.fill();
- uniLabel(ctx,cx,cy-24*scale,'☀️ Sun','#ffe9a8');
- uniHits.push({kind:'sun',name:'Sun',x:cx,y:cy,fact:'Our star. 99.86% of all mass in the solar system. Light takes 8 minutes 20 seconds to reach Earth.'});
+ uniGlow(ctx,sunSx,sunSy,17*scale,'#ffd76a');ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.arc(sunSx,sunSy,11*scale,0,7);ctx.fill();
+ uniLabel(ctx,sunSx,sunSy-24*scale,'☀️ Sun','#ffe9a8');
+ if(uniTrail){const[ax,ay]=uniProject(sunWX+pitch*0.95,0,0,cx,cy,scale);
+  ctx.strokeStyle='rgba(255,215,106,.9)';ctx.lineWidth=2.4;ctx.setLineDash([7,6]);
+  ctx.beginPath();ctx.moveTo(sunSx,sunSy);ctx.lineTo(ax,ay);ctx.stroke();ctx.setLineDash([]);
+  const ang=Math.atan2(ay-sunSy,ax-sunSx);ctx.fillStyle='#ffd76a';ctx.beginPath();
+  ctx.moveTo(ax,ay);ctx.lineTo(ax-Math.cos(ang-0.42)*13,ay-Math.sin(ang-0.42)*13);
+  ctx.lineTo(ax-Math.cos(ang+0.42)*13,ay-Math.sin(ang+0.42)*13);ctx.closePath();ctx.fill();
+  uniLabel(ctx,ax,ay-18,'✨ toward Vega · 828,000 km/h','#ffe9a8');}
+ uniHits.push({kind:'sun',name:'Sun',x:sunSx,y:sunSy,fact:'Our star. 99.86% of all mass in the solar system. Light takes 8 minutes 20 seconds to reach Earth.'});
  for(const d of drawn){uniGlow(ctx,d.sx,d.sy,d.rad,d.p.c);
   const g=ctx.createRadialGradient(d.sx-d.rad*0.4,d.sy-d.rad*0.4,d.rad*0.1,d.sx,d.sy,d.rad);
   g.addColorStop(0,'#ffffff');g.addColorStop(0.35,d.p.c);g.addColorStop(1,'#141428');
@@ -1942,7 +1976,7 @@ function uniDrawSolar(ctx,W,H){const cx=W/2,cy=uniCenterY(H);const scale=(Math.m
   if(uniHighlight&&uniHighlight.name===d.p.name&&Date.now()<uniHighlight.until)uniRing(ctx,d.sx,d.sy,d.rad);
   uniHits.push({kind:'planet',name:d.p.name,p:d.p,x:d.sx,y:d.sy});}
  const date=new Date(ms);ctx.font='700 12.5px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(230,220,255,.9)';
- ctx.fillText('📅 '+date.toISOString().slice(0,10)+(uniSpeed?' · time ×'+uniSpeed+' day/s':' · real time'),cx,118);}
+ ctx.fillText(uniTrail?'🌀 Sun’s journey · '+(uniJourneyDays/365.25).toFixed(1)+' years of flight shown':'📅 '+date.toISOString().slice(0,10)+(uniSpeed?' · time ×'+uniSpeed+' day/s':' · real time'),cx,118);}
 function uniDrawGalaxy(ctx,W,H){const cx=W/2,cy=uniCenterY(H);const scale=(Math.min(W,H)/118)*uniZoomVal;
  const pts=uniBuildGalaxy().map(pt=>{const[sx,sy,depth]=uniProject(pt.x,pt.y,pt.z,cx,cy,scale);return{...pt,sx,sy,depth};});
  pts.sort((a,b)=>b.depth-a.depth);

@@ -131,3 +131,14 @@ Dropped after checking (never faked):
   button in the side tools shows it, tap i again (or ✕, or tap empty
   sky/map) hides it. Tapping a planet/star/place still shows its
   information. View recentres to true screen centre when info is hidden.
+- **v92 Sun's journey (2026-12-20)** — Zain: the Sun is not stationary.
+  New 🌀 Sun's journey toggle in Sirin: Sun flies forward, planets chase it
+  and draw helical (corkscrew) trails from real NASA/JPL positions; arrow
+  toward Vega (solar apex) labelled 828,000 km/h. Info in simple words:
+  230 km/s around the Milky Way, one galactic year ≈230M years, ~20 orbits
+  in the Sun's life, bobbing through the disc; honest note that galactic
+  travel is roughly toward Cygnus, apex near Vega, and the helix pitch is
+  compressed (real ≈48 AU per Earth year). Respectful Surah Ya-Sin 36:38
+  note: the Sun runs toward its appointed term. Sun-close panel links here.
+  Proof: Node harness on real code 12/12 (flat/trail draw, helix segments,
+  Vega label, toggle/mode behaviour, speed math), inline scripts parse.
