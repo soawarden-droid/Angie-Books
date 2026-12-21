@@ -78,21 +78,77 @@ function cleanDrawStroke(st){
  return clean;
 }
 function stripHeavy(row){try{const p=JSON.parse(row.body);if((p.t==='photo'||p.t==='voice')&&p.d){delete p.d;return{...row,body:JSON.stringify(p)};}}catch(e){}return row;}
-// v113 ROOT FIX: never pull photo/voice base64 out of Neon just to strip it
-// in JS. Open fetched latest 50 FULL bodies + poll fetched latest 60 FULL
-// bodies every 4s for meta; with photos up to 700k chars each that is many
-// MB per request -> Neon/Vercel payload+time failure (E500) once enough
-// photos sit in the latest 50/60. Strip inside SQL instead: only the
-// newest `keep` heavy payloads travel, the rest arrive tap-to-load.
-const HEAVY="left(body,12) IN ('{\"t\":\"photo\"','{\"t\":\"voice\"')";
+// v113: never pull photo/voice base64 out of Neon just to strip it in JS;
+// only the newest `keep` heavy payloads travel, rest tap-to-load.
+// v114 ROOT FIX: v113 stripped with (body::jsonb-'d') — ONE malformed or
+// truncated heavy body in the window makes that cast throw, the whole
+// core query 500s, and the lite fallback casts the same rows so it fails
+// too (E500-core-messages on Zain's phone, reproduced in PGlite). Also
+// left(body,12) throws if body is a jsonb column. So: NO jsonb cast and
+// NO bare left(body) anywhere on the open path. Stripped heavy rows get a
+// synthetic placeholder body built by string ops only, preserving react/
+// exp extracted by regex from the last 2000 chars (they sit after `d`).
+const HEAVY="(left(body::text,20) LIKE '{\"t\":\"photo\"%' OR left(body::text,20) LIKE '{\"t\": \"photo\"%'"
+ +" OR left(body::text,20) LIKE '{\"t\":\"voice\"%' OR left(body::text,20) LIKE '{\"t\": \"voice\"%'"
+ // jsonb column: keys reordered, {"d": "data:...", "t": "photo"} — t near end
+ +" OR (left(body::text,9)='{\"d\": \"da' AND (right(body::text,2000) LIKE '%\"t\": \"photo\"%'"
+ +" OR right(body::text,2000) LIKE '%\"t\": \"voice\"%')))";
+const PLACEHOLDER="('{\"t\":\"'||(CASE WHEN left(body::text,20) LIKE '%photo%'"
+ +" OR right(body::text,2000) LIKE '%\"t\": \"photo\"%' THEN 'photo' ELSE 'voice' END)"
+ +"||'\",\"d\":\"\"'"
+ +"||COALESCE(',\"react\":'||(regexp_match(right(body::text,2000),'\"react\": ?(\\{[^{}]*\\})'))[1],'')"
+ +"||COALESCE(',\"exp\":'||(regexp_match(right(body::text,2000),'\"exp\": ?([0-9]{10,})'))[1],'')"
+ +"||'}')";
 function listQuery(where,order,lim,keep){
- const inner='SELECT id,sender,body,created_at,('+HEAVY+') AS heavy FROM angi_chat '+where+' ORDER BY '+order+' LIMIT '+lim;
+ const inner='SELECT id,sender::text AS sender,body::text AS body,created_at,('+HEAVY+') AS heavy FROM angi_chat '+where+' ORDER BY '+order+' LIMIT '+lim;
  return 'SELECT id,sender,created_at,CASE WHEN heavy AND keep_rank>'+keep
-  +" THEN (body::jsonb-'d')::text ELSE body END AS body FROM ("
+  +' THEN '+PLACEHOLDER+' ELSE body END AS body FROM ('
   +'SELECT *,SUM(CASE WHEN heavy THEN 1 ELSE 0 END) OVER (ORDER BY id DESC) AS keep_rank FROM ('+inner+') b) r ORDER BY id ASC';
 }
 function metaQuery(){
- return "SELECT id,sender,created_at,CASE WHEN "+HEAVY+" THEN (body::jsonb-'d')::text ELSE body END AS body FROM angi_chat ORDER BY id DESC LIMIT 60";
+ return 'SELECT id,sender::text AS sender,created_at,CASE WHEN '+HEAVY+' THEN '+PLACEHOLDER
+  +' ELSE left(body::text,20000) END AS body FROM angi_chat ORDER BY id DESC LIMIT 60';
+}
+// v114 tier-2: no window function, no payloads at all — every heavy row is
+// a placeholder, text capped. Tier-3: does not even reference body.
+function simpleQuery(after,lim){
+ return 'SELECT id,sender::text AS sender,created_at,CASE WHEN '+HEAVY+' THEN '+PLACEHOLDER
+  +' ELSE left(body::text,20000) END AS body FROM angi_chat'
+  +(after>0?' WHERE id>$1::bigint ORDER BY id ASC':' ORDER BY id DESC')+' LIMIT '+lim;
+}
+function bareQuery(after){
+ return "SELECT id,sender::text AS sender,created_at,'{\"t\":\"text\",\"d\":\"\"}' AS body FROM angi_chat"
+  +(after>0?' WHERE id>$1::bigint ORDER BY id ASC':' ORDER BY id DESC')+' LIMIT 20';
+}
+// v114: chat open must NEVER 500. Three query tiers, then degraded empty
+// (client retries, poll refills) instead of an error card.
+async function fetchCoreMessages(sqlFn,url,after,lim,keep,ensureFn){
+ const params=after>0?[after]:[];
+ try{
+  const d=after===0?await sqlFn(url,listQuery('','id DESC',lim,keep),[])
+   :await sqlFn(url,listQuery('WHERE id>$1::bigint','id ASC',lim,keep),params);
+  return{rows:d.rows||[],tier:1,degraded:false};
+ }catch(e1){
+  console.error('angi core tier1',e1&&e1.message);
+  if(ensureFn&&/42P01|42703|does not exist/i.test(String(e1&&e1.message||''))){
+   try{await ensureFn(url);
+    const d=after===0?await sqlFn(url,listQuery('','id DESC',lim,keep),[])
+     :await sqlFn(url,listQuery('WHERE id>$1::bigint','id ASC',lim,keep),params);
+    return{rows:d.rows||[],tier:1,degraded:false};
+   }catch(e){console.error('angi core tier1-repair',e&&e.message);}
+  }
+ }
+ try{
+  const d=await sqlFn(url,simpleQuery(after,lim),params);
+  const rows=d.rows||[];if(after===0)rows.reverse();
+  return{rows,tier:2,degraded:true};
+ }catch(e2){console.error('angi core tier2',e2&&e2.message);}
+ try{
+  const d=await sqlFn(url,bareQuery(after),params);
+  const rows=d.rows||[];if(after===0)rows.reverse();
+  return{rows,tier:3,degraded:true};
+ }catch(e3){console.error('angi core tier3',e3&&e3.message);
+  return{rows:[],tier:0,degraded:true};}
 }
 module.exports=async(req,res)=>{
  let stage='auth';
@@ -143,22 +199,15 @@ module.exports=async(req,res)=>{
    const lim=Math.min(200,Math.max(20,parseInt((req.query&&req.query.limit)||'200',10)||200));
    const keep=(req.query&&req.query.lite)?0:Math.min(8,Math.max(0,parseInt((req.query&&req.query.mediaRecent)||'4',10)||0));
    const wantAvatar=after===0||(req.query&&req.query.avatar);
-   // v113: tables exist since Dec 17 — no 8 sequential DDL on every cold
-   // open. Self-repair only if the core query itself fails, then retry once.
-   let d;
+   // v114: tiered core fetch — never throws, never 500s chat open.
+   const core=await fetchCoreMessages(sql,url,after,lim,keep,ensureCore);
+   const d={rows:core.rows};
+   // v114: ALL optional processing is fenced — a JS/SQL failure in state,
+   // deleted, meta or capsules can no longer take chat open down with it.
+   let state=[],deleted=[],meta=null,capsules=[],pinned=null;
+   const moods={},hugs={},bios={};
    try{
-    d=after===0
-     ?await sql(url,listQuery('','id DESC',lim,keep),[])
-     :await sql(url,listQuery('WHERE id>$1::bigint','id ASC',lim,keep),[after]);
-   }catch(e){
-    console.error('angi core first try',e&&e.message);
-    await ensureCore(url);
-    d=after===0
-     ?await sql(url,listQuery('','id DESC',lim,keep),[])
-     :await sql(url,listQuery('WHERE id>$1::bigint','id ASC',lim,keep),[after]);
-   }
-   // v113: optionals in parallel, avatar base64 only when wanted.
-   const opt=async(q,params)=>{try{return await sql(url,q,params||[]);}catch(e){console.error('angi optional',e&&e.message);return{rows:[]};}};
+   const opt=async(q,params)=>{try{const r=await sql(url,q,params||[]);return{rows:(r&&r.rows)||[]};}catch(e){console.error('angi optional',e&&e.message);return{rows:[]};}};
    const [st,del,metaQ,capsuleQ]=await Promise.all([
     opt('SELECT sender,last_seen,typing_until,'+(wantAvatar?'avatar':'NULL AS avatar')+',status,last_active FROM angi_chat_state'),
     opt('SELECT id FROM angi_chat_deleted ORDER BY id DESC LIMIT 500'),
@@ -166,29 +215,32 @@ module.exports=async(req,res)=>{
     opt('SELECT id,sender,text,open_at,opened,created_at FROM angi_capsule ORDER BY id DESC LIMIT 50'),
    ]);
    const pinRow=st.rows.find(r=>r.sender==='__pin__');
-   const MOODS=['rose','violet','blue','green','amber','grey','none'];const moods={};const hugs={};const bios={};
+   pinned=pinRow?String(pinRow.last_seen):null;
+   const MOODS=['rose','violet','blue','green','amber','grey','none'];
    for(const r of st.rows){if(String(r.sender).startsWith('__mood__')){const who=String(r.sender).slice(8);if(['Zain','Angi'].includes(who)&&MOODS.includes(r.status))moods[who]=r.status;}
     if(String(r.sender).startsWith('__hug__')){const who=String(r.sender).slice(7);const at=parseInt(r.status)||0;if(['Zain','Angi'].includes(who)&&at)hugs[who]=at;}
     if(String(r.sender).startsWith('__bio__')){const who=String(r.sender).slice(7);if(['Zain','Angi'].includes(who))bios[who]=String(r.status||'').slice(0,80);}}
-   let meta=(req.query&&req.query.meta)?metaQ.rows.reverse():null;
+   meta=(req.query&&req.query.meta)?metaQ.rows.reverse():null;
+   state=st.rows.filter(r=>!String(r.sender).startsWith('__'));
+   deleted=del.rows.map(r=>String(r.id));
+   // v75 time capsules: sealed text is NEVER sent before its open time.
+   capsules=capsuleQ.rows.reverse().map(r=>{const opened=!!r.opened||new Date(r.open_at)<=new Date();
+    return{id:r.id,sender:r.sender,open_at:r.open_at,opened,created_at:r.created_at,text:opened?r.text:null};});
+   }catch(e){console.error('angi optionals fenced',e&&e.message);}
    // v72 love counter: real totals from the server, never fake numbers.
    // Only on first load / explicit counts request, not every poll.
    let counts=null;
    if(req.query&&req.query.counts){
-    try{    const cq=await sql(url,"SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE left(body,12)='{\"t\":\"photo\"')::int AS photos,COUNT(*) FILTER (WHERE left(body,12)='{\"t\":\"voice\"')::int AS voices,MIN(created_at) AS first_at FROM angi_chat",[]);
+    try{    const cq=await sql(url,"SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE left(body::text,20) LIKE '{\"t\":\"photo\"%' OR left(body::text,20) LIKE '{\"t\": \"photo\"%')::int AS photos,COUNT(*) FILTER (WHERE left(body::text,20) LIKE '{\"t\":\"voice\"%' OR left(body::text,20) LIKE '{\"t\": \"voice\"%')::int AS voices,MIN(created_at) AS first_at FROM angi_chat",[]);
         counts=cq.rows[0]||null;}catch(e){counts=null;console.error('angi counts optional',e&&e.message);}
     if(counts){try{await ensureDraw(url);const dq=await sql(url,"SELECT COUNT(*)::int AS n FROM angi_draw WHERE created_at>=date_trunc('day',now()) AND stroke LIKE '{\"c\":%'",[]);counts.draw_today=dq.rows[0]?dq.rows[0].n:0;}catch(e){counts.draw_today=0;}}
    }
    // v72 low-data: lite strips photo/voice payloads until tap-to-load.
    // v73: mediaRecent=N keeps only the newest N photo/voice payloads full;
    // older media arrive as tap-to-load placeholders (chat-open payload cap).
-   let messages=d.rows; // v113 already SQL-stripped except newest `keep`
-   const state=st.rows.filter(r=>!String(r.sender).startsWith('__'));
-   // v75 time capsules: sealed text is NEVER sent before its open time.
-   // opened flag computed from time; no write on the open/poll path.
-   let capsules=capsuleQ.rows.reverse().map(r=>{const opened=!!r.opened||new Date(r.open_at)<=new Date();
-    return{id:r.id,sender:r.sender,open_at:r.open_at,opened,created_at:r.created_at,text:opened?r.text:null};});
-   return res.json({messages,meta,state,moods,hugs,bios,capsules,counts,pinned:pinRow?String(pinRow.last_seen):null,deleted:del.rows.map(r=>String(r.id))});
+   let messages=d.rows; // SQL-stripped except newest `keep` (tier 1)
+   return res.json({messages,meta,state,moods,hugs,bios,capsules,counts,pinned,deleted,
+    degraded:core.degraded,tier:core.tier});
   }
   if(req.method==='POST'){stage='post';
    const {sender,body,action,seen}=req.body||{};
@@ -205,7 +257,7 @@ module.exports=async(req,res)=>{
      if(!last.rows.length)return res.json({ok:true,undone:0});
      let gid=null;try{gid=JSON.parse(last.rows[0].stroke).gid||null;}catch(e){}
      if(gid&&/^[a-zA-Z0-9-]{1,64}$/.test(gid)){
-      const del=await sql(url,"DELETE FROM angi_draw WHERE sender=$1 AND (stroke::jsonb->>'gid')=$2 RETURNING id",[sender,gid]);
+      const del=await sql(url,"DELETE FROM angi_draw WHERE sender=$1 AND right(stroke,1)='}' AND stroke LIKE '%\"gid\":\"'||$2||'\"%' RETURNING id",[sender,gid]);
       const t=await sql(url,'INSERT INTO angi_draw(sender,stroke) VALUES($1,$2) RETURNING id',[sender,JSON.stringify({undo:gid,by:sender})]);
       return res.json({ok:true,undone:del.rows.length,gid,id:t.rows[0].id});}
      const mid=last.rows[0].id;
@@ -370,3 +422,6 @@ module.exports._cleanDrawStroke=cleanDrawStroke;
 module.exports._cleanReadState=cleanReadState;
 module.exports._listQuery=listQuery;
 module.exports._metaQuery=metaQuery;
+module.exports._simpleQuery=simpleQuery;
+module.exports._bareQuery=bareQuery;
+module.exports._fetchCoreMessages=fetchCoreMessages;
