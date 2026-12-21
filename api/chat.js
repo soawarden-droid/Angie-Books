@@ -48,7 +48,14 @@ function dbUrlShape(raw){
   channelBinding=x.searchParams.has('channel_binding');
   masked=/\u2022|\*{3}|xxxx/i.test(decodeURIComponent(x.password||''));
  }catch(e){}
- return{present:!!u.trim(),parseable,pooled,channelBinding,masked,
+ let userLen=0,passLen=0,dbLen=0,hostLabels=0,sslmode=false;
+ try{const x=new URL((u.match(/postgres(?:ql)?:\/\/[^\s'"]+/)||[u])[0]);
+  userLen=decodeURIComponent(x.username||'').length;
+  passLen=decodeURIComponent(x.password||'').length;
+  dbLen=x.pathname.replace(/^\//,'').length;
+  hostLabels=x.hostname.split('.').length;sslmode=x.searchParams.has('sslmode');
+ }catch(e){}
+ return{present:!!u.trim(),parseable,pooled,channelBinding,masked,userLen,passLen,dbLen,hostLabels,sslmode,
   psqlPrefix:/^\s*psql\b/.test(u),quoted:/^\s*['"]/.test(u)};
 }
 async function sql(rawUrl,query,params,opts){
@@ -249,7 +256,7 @@ module.exports=async(req,res)=>{
   // v118 public diag: booleans/categories ONLY — no host/user/pass/messages.
   if(req.method==='GET'&&req.query&&req.query.diag){
    const raw2=process.env.ANGI_DB2_URL||'';
-   const out={version:'v119',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
+   const out={version:'v120',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
    if(raw2){const u2=cleanDbUrl(raw2);
     try{await sql(u2,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
      out.db2Probe={ok:true,category:'ok',dbStatus:200};
@@ -262,6 +269,14 @@ module.exports=async(req,res)=>{
     try{await sql(dbUrl(dc),'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
      out.db1={ok:true,category:'ok',dbStatus:200};}
     catch(e){out.db1={ok:false,...dbDiag(e)};}
+   }
+   if(raw2&&out.db2Probe&&!out.db2Probe.ok){
+    out.db2Variants={};
+    const variants={raw:raw2.trim(),noParams:(()=>{try{const x=new URL(cleanDbUrl(raw2));x.search='';return x.toString();}catch(e){return '';}})()};
+    for(const[k,v]of Object.entries(variants)){if(!v)continue;
+     try{await sql(v,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
+      out.db2Variants[k]={ok:true};}
+     catch(e){out.db2Variants[k]={ok:false,...dbDiag(e)};}}
    }
    return res.json(out);
   }
