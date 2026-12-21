@@ -1,0 +1,71 @@
+# Angi Human Universe — sources & licences ledger
+
+Every model labelled **real data** or **reconstruction**. No copyrighted book
+pictures. Checked 2026-12-21.
+
+## Macro anatomy (real)
+
+### Human Reference Atlas / HuBMAP — 3D Reference Organs — CC BY 4.0
+- Library: https://humanatlas.io/3d-reference-library
+- Manifest used: https://humanatlas.io/assets/content/3d-reference-library-page/data.yaml
+- Licence: Creative Commons Attribution 4.0 International
+  https://creativecommons.org/licenses/by/4.0/
+- Basis: Visible Human Male (US National Library of Medicine) CT/anatomical
+  cross-sections; brain from Allen Human Brain Reference Atlas; large intestine
+  Stony Brook University. Organs built by a 3D medical illustrator and approved
+  by organ experts (HRA SOP, Zenodo 10358858).
+- Files used (male): skin v1.4, brain v1.4, heart v1.3, lung v1.4, liver v1.2,
+  kidney L/R v1.3, spleen v1.3, pancreas v1.3, spinal cord v1.1, trachea v1.1,
+  large intestine v1.3, small intestine v1.2, urinary bladder v1.2,
+  blood vasculature v1.3, pelvis v1.3.
+  URL pattern: https://cdn.humanatlas.io/digital-objects/ref-organ/{organ}-male/{version}/assets/{file}.glb
+- Changes: decimated with gltfpack/meshoptimizer (simplify ratios 0.10–0.60,
+  error ≤0.5%), quantized + EXT_meshopt_compression, natural PBR materials
+  assigned in the viewer. Geometry otherwise unchanged, true body coordinates.
+
+### BodyParts3D 4.0 — DBCLS — CC BY 4.0
+- Download: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+- Licence page (updated 2025-02-27, verified 2026-12-21):
+  https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+  "BodyParts3D, © The Database Center for Life Science licensed under
+  CC Attribution 4.0 International"
+- Note: OBJ headers inside the 2013 archive still mention the older
+  CC BY-SA 2.1 Japan; the licensor's current database licence is CC BY 4.0.
+- Basis: polygon data extracted from full-body MRI (adult male, TARO) with
+  anatomical refinement. Mitsuhashi et al., Nucleic Acids Res 2009,
+  doi:10.1093/nar/gkn613.
+- Files: isa_BP3D_4.0_obj_99.zip (bone organ FMA5018, muscle organ FMA5022
+  element sets), partof_BP3D_4.0_obj_99.zip
+  (sha256 1fba9424c85fafa28ccebf939fd4a6b36cce216f51ae5936f790b0419cccee11).
+- Changes: elements merged, transformed mm→m into the HRA body frame
+  (height-scaled 1.824/1.7195, axes remapped), decimated + meshopt compressed.
+  Skeleton/muscle are a different reference man than the Visible Human organs;
+  alignment is by body frame, not same-person registration.
+
+### Z-Anatomy — CC BY-SA 4.0 (researched, not shipped this stage)
+- https://github.com/Z-Anatomy/Models-of-human-anatomy — libre atlas derived
+  from BodyParts3D; inner-ear (CC BY-NC-SA) and kidney (CC BY-NC) parts would
+  need exclusion. Blender pipeline staged for a later refinement pass.
+
+## Micro anatomy
+See `public/models/micro/SOURCES-micro.md`:
+- DNA: RCSB PDB 1BNA, X-ray 1.90 Å, CC0 — REAL measured atoms.
+- Neuron: Allen Cell Types specimen 545612828 human cortical neuron SWC
+  tracing — REAL tracing, Allen noncommercial + citation terms, tube radius
+  exaggerated for visibility (labelled).
+- Organelle: RCSB PDB 6QZP human 80S ribosome, cryo-EM 2.9 Å, CC0 — REAL.
+- Cell: RECONSTRUCTION shell only, labelled in UI and GLB metadata.
+  OpenOrganelle/CellMap FIB-SEM (CC BY 4.0) is the staged real replacement.
+
+## Rendering pipeline
+TypeScript + Vite + Three.js WebGL. PBR MeshPhysicalMaterial (clearcoat,
+sheen), ACES tone mapping, RoomEnvironment IBL at low intensity, 3-point
+studio directional light, soft shadows. No bloom/glow. Models decimated and
+meshopt-compressed with gltfpack 1.3 (zeux/meshoptimizer, MIT); Python
+(numpy/trimesh) merge/transform pipeline in `tools/build_bp3d.py`.
+Blender 4.5 headless is staged for AO/normal baking in the next pass.
+
+## Honest limits
+Reference anatomy, not a scan of any living user. Decimation removes fine
+detail. Skin has no photographic texture. Cell shell is a reconstruction.
+Education only, not medical advice.
