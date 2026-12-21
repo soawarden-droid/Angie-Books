@@ -958,3 +958,8 @@ body.dark #rtBar button{background:#2b1d28}
 #sendBtn:not(:disabled){opacity:1}
 .replybar{margin:2px 4px 6px}
 @media (max-width:380px){.composerrow .iconbtn{flex-basis:33px!important;width:33px!important;font-size:17px!important}#sendBtn{flex-basis:40px!important;width:40px!important;height:40px!important}}
+
+/* v123 chat core states: clock sending, tick sent, blue seen, warn failed */
+#chatMsgs .msg.tmp .ticks{letter-spacing:0;font-size:11px}
+#chatMsgs .msg.failed .ticks{color:#ffb3b3}
+#chatMsgs .msg.sending{opacity:.78}

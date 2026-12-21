@@ -111,6 +111,9 @@ async function ensureCore(url){
  for(const col of ['last_seen BIGINT DEFAULT 0','typing_until TIMESTAMPTZ','avatar TEXT','status TEXT','last_active TIMESTAMPTZ'])
   await sql(url,'ALTER TABLE angi_chat_state ADD COLUMN IF NOT EXISTS '+col,[]);
  await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat_deleted(id BIGINT PRIMARY KEY)',[]);
+ // v123 client message id: additive, old rows keep client_id NULL.
+ try{await sql(url,'ALTER TABLE angi_chat ADD COLUMN IF NOT EXISTS client_id TEXT',[]);
+  await sql(url,'CREATE UNIQUE INDEX IF NOT EXISTS angi_chat_client_id_uniq ON angi_chat(sender,client_id) WHERE client_id IS NOT NULL',[]);}catch(e){console.error('angi cid ensure',e&&e.message);}
  coreReadyHosts.add(_h);
 }
 const _readyHosts={draw:new Set(),capsule:new Set(),journal:new Set(),sky:new Set(),gps:new Set(),read:new Set()};
@@ -165,23 +168,30 @@ function stripHeavy(row){try{const p=JSON.parse(row.body);if((p.t==='photo'||p.t
 // NO bare left(body) anywhere on the open path. Stripped heavy rows get a
 // synthetic placeholder body built by string ops only, preserving react/
 // exp extracted by regex from the last 2000 chars (they sit after `d`).
-const HEAVY="(left(body::text,20) LIKE '{\"t\":\"photo\"%' OR left(body::text,20) LIKE '{\"t\": \"photo\"%'"
+const HEAVY="((left(body::text,20) LIKE '{\"t\":\"photo\"%' OR left(body::text,20) LIKE '{\"t\": \"photo\"%'"
  +" OR left(body::text,20) LIKE '{\"t\":\"voice\"%' OR left(body::text,20) LIKE '{\"t\": \"voice\"%'"
+ +" OR (left(body::text,8)='{\"cid\":\"' AND (left(body::text,200) LIKE '%\"t\":\"photo\"%' OR left(body::text,200) LIKE '%\"t\":\"voice\"%')))"
  // jsonb column: keys reordered, {"d": "data:...", "t": "photo"} — t near end
  +" OR (left(body::text,9)='{\"d\": \"da' AND (right(body::text,2000) LIKE '%\"t\": \"photo\"%'"
- +" OR right(body::text,2000) LIKE '%\"t\": \"voice\"%')))";
-const PLACEHOLDER="('{\"t\":\"'||(CASE WHEN left(body::text,20) LIKE '%photo%'"
+ +" OR right(body::text,2000) LIKE '%\"t\": \"voice\"%' OR right(body::text,2000) LIKE '%\"th\":%')))";
+function placeholder(withThumb){
+ return "('{\"t\":\"'||(CASE WHEN left(body::text,200) LIKE '%photo%'"
  +" OR right(body::text,2000) LIKE '%\"t\": \"photo\"%' THEN 'photo' ELSE 'voice' END)"
  +"||'\",\"d\":\"\"'"
+ +"||COALESCE(',\"cid\":\"'||(regexp_match(left(body::text,300),'\"cid\": ?\"([a-zA-Z0-9-]{8,64})\"'))[1]||'\"','')"
  +"||COALESCE(',\"react\":'||(regexp_match(right(body::text,2000),'\"react\": ?(\\{[^{}]*\\})'))[1],'')"
  +"||COALESCE(',\"exp\":'||(regexp_match(right(body::text,2000),'\"exp\": ?([0-9]{10,})'))[1],'')"
  +"||COALESCE(',\"w\":'||(regexp_match(right(body::text,2000),'\"w\": ?([0-9]{1,5})'))[1],'')"
  +"||COALESCE(',\"h\":'||(regexp_match(right(body::text,2000),'\"h\": ?([0-9]{1,5})'))[1],'')"
+ +(withThumb?"||COALESCE(',\"th\":\"'||(regexp_match(body::text,'\"th\": ?\"(data:image/[a-z]+;base64,[A-Za-z0-9+/=]+)\"'))[1]||'\"','')":"")
  +"||'}')";
+}
+const PLACEHOLDER=placeholder(false);
+const PLACEHOLDER_THUMB=placeholder(true);
 function listQuery(where,order,lim,keep){
  const inner='SELECT id,sender::text AS sender,body::text AS body,created_at,('+HEAVY+') AS heavy FROM angi_chat '+where+' ORDER BY '+order+' LIMIT '+lim;
  return 'SELECT id,sender,created_at,CASE WHEN heavy AND keep_rank>'+keep
-  +' THEN '+PLACEHOLDER+' ELSE body END AS body FROM ('
+  +' THEN '+PLACEHOLDER_THUMB+' ELSE body END AS body FROM ('
   +'SELECT *,SUM(CASE WHEN heavy THEN 1 ELSE 0 END) OVER (ORDER BY id DESC) AS keep_rank FROM ('+inner+') b) r ORDER BY id ASC';
 }
 function metaQuery(){
@@ -235,18 +245,30 @@ async function fetchCoreMessages(sqlFn,url,after,lim,keep,ensureFn){
  }catch(e3){console.error('angi core tier3',e3&&e3.message);
   return{rows:[],tier:0,degraded:true,diag:dbDiag(e3)};}
 }
-// v115 send path, exported for harness: insert, and if the table is
-// missing (42P01) self-repair CREATE IF NOT EXISTS then retry ONCE.
-// Never deletes or resets anything.
+// v115 send path + v123 idempotent insert: same (sender,cid) retry
+// returns the ORIGINAL row, never a second copy (Telegram random_id
+// procedure). Missing table self-repairs once. Never deletes anything.
+function cleanCid(body){
+ try{const p=JSON.parse(String(body));const c=p&&p.cid;
+  return (typeof c==='string'&&/^[a-zA-Z0-9-]{8,64}$/.test(c))?c:null;}catch(e){return null;}
+}
 async function insertMessage(sqlFn,url,sender,body,ensureFn){
- try{
-  const d=await sqlFn(url,'INSERT INTO angi_chat(sender,body) VALUES($1,$2) RETURNING id,sender,body,created_at',[sender,String(body)]);
-  return d.rows[0];
- }catch(e){
-  if(ensureFn&&dbCategory(e)==='no-table'){
-   await ensureFn(url);
+ const cid=cleanCid(body);
+ const attempt=async()=>{
+  if(!cid){
    const d=await sqlFn(url,'INSERT INTO angi_chat(sender,body) VALUES($1,$2) RETURNING id,sender,body,created_at',[sender,String(body)]);
    return d.rows[0];
+  }
+  const d=await sqlFn(url,'INSERT INTO angi_chat(sender,body,client_id) VALUES($1,$2,$3) ON CONFLICT (sender,client_id) WHERE client_id IS NOT NULL DO NOTHING RETURNING id,sender,body,created_at',[sender,String(body),cid]);
+  if(d.rows&&d.rows.length)return d.rows[0];
+  const ex=await sqlFn(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE sender=$1 AND client_id=$2',[sender,cid]);
+  if(ex.rows&&ex.rows.length)return ex.rows[0];
+  throw new Error('insert conflict without row');
+ };
+ try{return await attempt();}
+ catch(e){
+  if(ensureFn&&(dbCategory(e)==='no-table'||dbCategory(e)==='no-column')){
+   await ensureFn(url);return attempt();
   }
   throw e;
  }
@@ -258,7 +280,7 @@ module.exports=async(req,res)=>{
   // v118 public diag: booleans/categories ONLY — no host/user/pass/messages.
   if(req.method==='GET'&&req.query&&req.query.diag){
    const raw2=process.env.ANGI_DB2_URL||'';
-   const out={version:'v120',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
+   const out={version:'v123',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
    if(raw2){const u2=cleanDbUrl(raw2);
     try{await sql(u2,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
      out.db2Probe={ok:true,category:'ok',dbStatus:200};
@@ -336,15 +358,15 @@ module.exports=async(req,res)=>{
    const d={rows:core.rows};
    // v114: ALL optional processing is fenced — a JS/SQL failure in state,
    // deleted, meta or capsules can no longer take chat open down with it.
-   let state=[],deleted=[],meta=null,capsules=[],pinned=null;
+   let state=[],deleted=null,meta=null,capsules=null,pinned=null;
    const moods={},hugs={},bios={};
    try{
    const opt=async(q,params)=>{try{const r=await sql(url,q,params||[]);return{rows:(r&&r.rows)||[]};}catch(e){console.error('angi optional',e&&e.message);return{rows:[]};}};
    const [st,del,metaQ,capsuleQ]=await Promise.all([
     opt('SELECT sender,last_seen,typing_until,'+(wantAvatar?'avatar':'NULL AS avatar')+',status,last_active FROM angi_chat_state'),
-    opt('SELECT id FROM angi_chat_deleted ORDER BY id DESC LIMIT 500'),
+    (req.query&&req.query.full)?opt('SELECT id FROM angi_chat_deleted ORDER BY id DESC LIMIT 500'):Promise.resolve({rows:[]}),
     (req.query&&req.query.meta)?opt(metaQuery()):Promise.resolve({rows:[]}),
-    opt('SELECT id,sender,text,open_at,opened,created_at FROM angi_capsule ORDER BY id DESC LIMIT 50'),
+    (req.query&&(req.query.full||after===0))?opt('SELECT id,sender,text,open_at,opened,created_at FROM angi_capsule ORDER BY id DESC LIMIT 50'):Promise.resolve({rows:[]}),
    ]);
    const pinRow=st.rows.find(r=>r.sender==='__pin__');
    pinned=pinRow?String(pinRow.last_seen):null;
@@ -354,10 +376,10 @@ module.exports=async(req,res)=>{
     if(String(r.sender).startsWith('__bio__')){const who=String(r.sender).slice(7);if(['Zain','Angi'].includes(who))bios[who]=String(r.status||'').slice(0,80);}}
    meta=(req.query&&req.query.meta)?metaQ.rows.reverse():null;
    state=st.rows.filter(r=>!String(r.sender).startsWith('__'));
-   deleted=del.rows.map(r=>String(r.id));
+   deleted=(req.query&&req.query.full)?del.rows.map(r=>String(r.id)):null;
    // v75 time capsules: sealed text is NEVER sent before its open time.
-   capsules=capsuleQ.rows.reverse().map(r=>{const opened=!!r.opened||new Date(r.open_at)<=new Date();
-    return{id:r.id,sender:r.sender,open_at:r.open_at,opened,created_at:r.created_at,text:opened?r.text:null};});
+   capsules=(req.query&&(req.query.full||after===0))?capsuleQ.rows.reverse().map(r=>{const opened=!!r.opened||new Date(r.open_at)<=new Date();
+    return{id:r.id,sender:r.sender,open_at:r.open_at,opened,created_at:r.created_at,text:opened?r.text:null};}):null;
    }catch(e){console.error('angi optionals fenced',e&&e.message);}
    // v72 love counter: real totals from the server, never fake numbers.
    // Only on first load / explicit counts request, not every poll.
@@ -565,3 +587,5 @@ module.exports._dbCategory=dbCategory;
 module.exports._dbDiag=dbDiag;
 module.exports._cleanDbUrl=cleanDbUrl;
 module.exports._dbUrlShape=dbUrlShape;
+module.exports._cleanCid=cleanCid;
+module.exports._placeholder=placeholder;
