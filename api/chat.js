@@ -18,7 +18,7 @@ async function sql(url,query,params){
   try{
    const r=await fetch('https://'+host+'/sql',{method:'POST',headers:{'Neon-Connection-String':url,'Content-Type':'application/json'},body:JSON.stringify({query,params})});
    if(r.ok)return r.json();
-   let detail='';try{const j=await r.json();detail=String(j.message||j.error||'').slice(0,160);}catch(e){}
+   let detail='';try{const j=await r.json();detail=String((j.code?j.code+' ':'')+(j.message||j.error||'')).slice(0,160);}catch(e){}
    lastErr=new Error('db '+r.status+(detail?' '+detail:''));lastErr.status=r.status;
    if(![429,500,502,503,504].includes(r.status))throw lastErr;
   }catch(e){lastErr=e;if(e&&e.status&&![429,500,502,503,504].includes(e.status))throw e;}
@@ -78,6 +78,22 @@ function cleanDrawStroke(st){
  return clean;
 }
 function stripHeavy(row){try{const p=JSON.parse(row.body);if((p.t==='photo'||p.t==='voice')&&p.d){delete p.d;return{...row,body:JSON.stringify(p)};}}catch(e){}return row;}
+// v113 ROOT FIX: never pull photo/voice base64 out of Neon just to strip it
+// in JS. Open fetched latest 50 FULL bodies + poll fetched latest 60 FULL
+// bodies every 4s for meta; with photos up to 700k chars each that is many
+// MB per request -> Neon/Vercel payload+time failure (E500) once enough
+// photos sit in the latest 50/60. Strip inside SQL instead: only the
+// newest `keep` heavy payloads travel, the rest arrive tap-to-load.
+const HEAVY="left(body,12) IN ('{\"t\":\"photo\"','{\"t\":\"voice\"')";
+function listQuery(where,order,lim,keep){
+ const inner='SELECT id,sender,body,created_at,('+HEAVY+') AS heavy FROM angi_chat '+where+' ORDER BY '+order+' LIMIT '+lim;
+ return 'SELECT id,sender,created_at,CASE WHEN heavy AND keep_rank>'+keep
+  +" THEN (body::jsonb-'d')::text ELSE body END AS body FROM ("
+  +'SELECT *,SUM(CASE WHEN heavy THEN 1 ELSE 0 END) OVER (ORDER BY id DESC) AS keep_rank FROM ('+inner+') b) r ORDER BY id ASC';
+}
+function metaQuery(){
+ return "SELECT id,sender,created_at,CASE WHEN "+HEAVY+" THEN (body::jsonb-'d')::text ELSE body END AS body FROM angi_chat ORDER BY id DESC LIMIT 60";
+}
 module.exports=async(req,res)=>{
  let stage='auth';
  try{
@@ -122,28 +138,43 @@ module.exports=async(req,res)=>{
     const na=parseInt(req.query.notify,10)||0;
     const nd=await sql(url,'SELECT id,sender FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[na]);
     return res.json({messages:nd.rows});}
-   stage='core-messages';try{await ensureCore(url);}catch(e){console.error('angi ensureCore',e&&e.message);}
+   stage='core-messages';
    const after=parseInt((req.query&&req.query.after)||'0',10)||0;
    const lim=Math.min(200,Math.max(20,parseInt((req.query&&req.query.limit)||'200',10)||200));
-   // v74: LIMIT as a validated integer literal — a bound LIMIT parameter is
-   // a needless risk on the Neon HTTP driver; lim is clamped 20..200 above.
-   const d=after===0
-    ?await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT '+lim,[])
-    :await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1::bigint ORDER BY id ASC LIMIT '+lim,[after]);
-   if(after===0)d.rows.reverse();
-   let st={rows:[]};try{st=await sql(url,'SELECT sender,last_seen,typing_until,avatar,status,last_active FROM angi_chat_state',[]);}catch(e){console.error('angi state optional',e&&e.message);}
+   const keep=(req.query&&req.query.lite)?0:Math.min(8,Math.max(0,parseInt((req.query&&req.query.mediaRecent)||'4',10)||0));
+   const wantAvatar=after===0||(req.query&&req.query.avatar);
+   // v113: tables exist since Dec 17 — no 8 sequential DDL on every cold
+   // open. Self-repair only if the core query itself fails, then retry once.
+   let d;
+   try{
+    d=after===0
+     ?await sql(url,listQuery('','id DESC',lim,keep),[])
+     :await sql(url,listQuery('WHERE id>$1::bigint','id ASC',lim,keep),[after]);
+   }catch(e){
+    console.error('angi core first try',e&&e.message);
+    await ensureCore(url);
+    d=after===0
+     ?await sql(url,listQuery('','id DESC',lim,keep),[])
+     :await sql(url,listQuery('WHERE id>$1::bigint','id ASC',lim,keep),[after]);
+   }
+   // v113: optionals in parallel, avatar base64 only when wanted.
+   const opt=async(q,params)=>{try{return await sql(url,q,params||[]);}catch(e){console.error('angi optional',e&&e.message);return{rows:[]};}};
+   const [st,del,metaQ,capsuleQ]=await Promise.all([
+    opt('SELECT sender,last_seen,typing_until,'+(wantAvatar?'avatar':'NULL AS avatar')+',status,last_active FROM angi_chat_state'),
+    opt('SELECT id FROM angi_chat_deleted ORDER BY id DESC LIMIT 500'),
+    (req.query&&req.query.meta)?opt(metaQuery()):Promise.resolve({rows:[]}),
+    opt('SELECT id,sender,text,open_at,opened,created_at FROM angi_capsule ORDER BY id DESC LIMIT 50'),
+   ]);
    const pinRow=st.rows.find(r=>r.sender==='__pin__');
    const MOODS=['rose','violet','blue','green','amber','grey','none'];const moods={};const hugs={};const bios={};
    for(const r of st.rows){if(String(r.sender).startsWith('__mood__')){const who=String(r.sender).slice(8);if(['Zain','Angi'].includes(who)&&MOODS.includes(r.status))moods[who]=r.status;}
     if(String(r.sender).startsWith('__hug__')){const who=String(r.sender).slice(7);const at=parseInt(r.status)||0;if(['Zain','Angi'].includes(who)&&at)hugs[who]=at;}
     if(String(r.sender).startsWith('__bio__')){const who=String(r.sender).slice(7);if(['Zain','Angi'].includes(who))bios[who]=String(r.status||'').slice(0,80);}}
-   let del={rows:[]};try{del=await sql(url,'SELECT id FROM angi_chat_deleted ORDER BY id DESC LIMIT 500',[]);}catch(e){console.error('angi deleted optional',e&&e.message);}
-   let meta=null;
-   if(req.query&&req.query.meta){try{const md=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT 60',[]);meta=md.rows.reverse().map(stripHeavy);}catch(e){meta=null;}}
+   let meta=(req.query&&req.query.meta)?metaQ.rows.reverse():null;
    // v72 love counter: real totals from the server, never fake numbers.
    // Only on first load / explicit counts request, not every poll.
    let counts=null;
-   if(after===0||(req.query&&req.query.counts)){
+   if(req.query&&req.query.counts){
     try{    const cq=await sql(url,"SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE left(body,12)='{\"t\":\"photo\"')::int AS photos,COUNT(*) FILTER (WHERE left(body,12)='{\"t\":\"voice\"')::int AS voices,MIN(created_at) AS first_at FROM angi_chat",[]);
         counts=cq.rows[0]||null;}catch(e){counts=null;console.error('angi counts optional',e&&e.message);}
     if(counts){try{await ensureDraw(url);const dq=await sql(url,"SELECT COUNT(*)::int AS n FROM angi_draw WHERE created_at>=date_trunc('day',now()) AND stroke LIKE '{\"c\":%'",[]);counts.draw_today=dq.rows[0]?dq.rows[0].n:0;}catch(e){counts.draw_today=0;}}
@@ -151,26 +182,12 @@ module.exports=async(req,res)=>{
    // v72 low-data: lite strips photo/voice payloads until tap-to-load.
    // v73: mediaRecent=N keeps only the newest N photo/voice payloads full;
    // older media arrive as tap-to-load placeholders (chat-open payload cap).
-   let messages=d.rows;
-   if(req.query&&req.query.lite)messages=d.rows.map(stripHeavy);
-   else if(req.query&&req.query.mediaRecent!=null){
-    let keep=Math.max(0,parseInt(req.query.mediaRecent,10)||0);
-    const rev=[...d.rows].reverse().map(row=>{
-     let heavy=false;try{const pp=JSON.parse(row.body);heavy=(pp.t==='photo'||pp.t==='voice')&&!!pp.d;}catch(e){}
-     if(heavy){if(keep>0){keep--;return row;}return stripHeavy(row);}
-     return row;});
-    messages=rev.reverse();}
-   // avatars are base64 — send them on first load only, never every poll
-   const wantAvatar=after===0||(req.query&&req.query.avatar);
-   const state=st.rows.filter(r=>!String(r.sender).startsWith('__'))
-    .map(r=>wantAvatar?r:{...r,avatar:null});
+   let messages=d.rows; // v113 already SQL-stripped except newest `keep`
+   const state=st.rows.filter(r=>!String(r.sender).startsWith('__'));
    // v75 time capsules: sealed text is NEVER sent before its open time.
-   let capsules=[];
-   try{await ensureCapsule(url);
-    await sql(url,'UPDATE angi_capsule SET opened=true WHERE opened=false AND open_at<=now()',[]);
-    const cq=await sql(url,'SELECT id,sender,text,open_at,opened,created_at FROM angi_capsule ORDER BY id DESC LIMIT 50',[]);
-    capsules=cq.rows.reverse().map(r=>({id:r.id,sender:r.sender,open_at:r.open_at,opened:!!r.opened,created_at:r.created_at,text:r.opened?r.text:null}));
-   }catch(e){capsules=[];}
+   // opened flag computed from time; no write on the open/poll path.
+   let capsules=capsuleQ.rows.reverse().map(r=>{const opened=!!r.opened||new Date(r.open_at)<=new Date();
+    return{id:r.id,sender:r.sender,open_at:r.open_at,opened,created_at:r.created_at,text:opened?r.text:null};});
    return res.json({messages,meta,state,moods,hugs,bios,capsules,counts,pinned:pinRow?String(pinRow.last_seen):null,deleted:del.rows.map(r=>String(r.id))});
   }
   if(req.method==='POST'){stage='post';
@@ -346,8 +363,10 @@ module.exports=async(req,res)=>{
    return res.json({message:d.rows[0]});
   }
   return res.status(405).json({error:'method'});
- }catch(e){console.error('angi chat error',e&&e.message);return res.status(500).json({error:'chat error',stage});}
+ }catch(e){console.error('angi chat error',e&&e.message);return res.status(500).json({error:'chat error',stage,detail:String(e&&e.message||'').slice(0,120)});}
 };
 module.exports._gpsValidSealed=gpsValidSealed;
 module.exports._cleanDrawStroke=cleanDrawStroke;
 module.exports._cleanReadState=cleanReadState;
+module.exports._listQuery=listQuery;
+module.exports._metaQuery=metaQuery;
