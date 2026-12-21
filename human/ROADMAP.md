@@ -2,7 +2,7 @@
 Name includes Angi, at Zain's order 2026-12-21. Biggest project: zoom whole human → systems → organs → tissue → cell → neuron → organelle → DNA, research-based, simple words, staged over weeks/months. Honest rule: label every model **real data** or **reconstruction**; never claim a scan we do not have; education only, not medical advice.
 
 ## Stage 1 — tonight (live shell)
-Procedural 3D zoom (drag/pinch/scroll/slider), 8 scale levels with simple-words facts, installable PWA app shell, sources panel.
+Modern stack: TypeScript + Vite + Three.js WebGL (physical materials, environment light, bloom). Realistic procedural 3D: beating heart, breathing lungs, wrinkled brain, branching neuron with signal pulse, DNA helix. Drag/pinch/scroll/slider zoom, 8 scale levels, tap-anything whole-story info, Qur'an beside science at every level (accurate citation, parallel, honest), installable PWA, sources panel. Live inside Angi at /human/ until its own domain/project scope is approved.
 
 ## Research doors (verified 2026-12-21)
 - Human Cell Atlas — mapping every cell type; ~37.2 trillion cells; 18 biological networks. https://www.humancellatlas.org/learn-more/frequently-asked-questions/
