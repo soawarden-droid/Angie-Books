@@ -27,7 +27,32 @@ function dbCategory(e){
  return 'db';
 }
 function dbDiag(e){return e?{dbStatus:e.status||0,dbCode:e.pgCode||'',category:dbCategory(e)}:{dbStatus:0,dbCode:'',category:'db'};}
-async function sql(url,query,params,opts){
+// v118: Neon console copy can be `psql 'postgresql://...-pooler...?channel_binding=require'`.
+// The HTTP /sql endpoint needs the DIRECT host (strip -pooler); channel_binding
+// breaks the HTTP proxy parser. Normalize every URL before use. Never logged.
+function cleanDbUrl(raw){
+ let u=String(raw||'').trim();
+ const m=u.match(/postgres(?:ql)?:\/\/[^\s'"]+/); if(m)u=m[0];
+ u=u.replace(/^['"]|['"]$/g,'');
+ try{const x=new URL(u);
+  x.hostname=x.hostname.replace('-pooler.','.');
+  x.searchParams.delete('channel_binding');
+  return x.toString();
+ }catch(e){return u;}
+}
+function dbUrlShape(raw){
+ const u=String(raw||'');
+ let parseable=false,pooled=false,channelBinding=false,masked=false;
+ try{const x=new URL((u.match(/postgres(?:ql)?:\/\/[^\s'"]+/)||[u])[0]);
+  parseable=true;pooled=x.hostname.includes('-pooler.');
+  channelBinding=x.searchParams.has('channel_binding');
+  masked=/\u2022|\*{3}|xxxx/i.test(decodeURIComponent(x.password||''));
+ }catch(e){}
+ return{present:!!u.trim(),parseable,pooled,channelBinding,masked,
+  psqlPrefix:/^\s*psql\b/.test(u),quoted:/^\s*['"]/.test(u)};
+}
+async function sql(rawUrl,query,params,opts){
+ const url=cleanDbUrl(rawUrl);
  const host=new URL(url).hostname;
  const attempts=(opts&&opts.attempts)||2,timeoutMs=(opts&&opts.timeoutMs)||6000;
  let lastErr=null;
@@ -53,7 +78,7 @@ async function sql(url,query,params,opts){
 // while old is down; old messages stay untouched for merge after reset.
 let oldDownUntil=0,oldOkUntil=0;
 async function pickUrl(code){
- const old=dbUrl(code);const db2=process.env.ANGI_DB2_URL||'';
+ const old=dbUrl(code);const db2=cleanDbUrl(process.env.ANGI_DB2_URL||'');
  if(!db2)return old;
  const now=Date.now();
  if(now<oldDownUntil)return db2;
@@ -72,18 +97,19 @@ async function ensureCore(url){
  await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat_deleted(id BIGINT PRIMARY KEY)',[]);
  coreReadyHosts.add(_h);
 }
-let drawReady=false,capsuleReady=false,journalReady=false,skyReady=false,gpsReady=false,readReady=false;
-async function ensureCapsule(url){if(capsuleReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_capsule(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,text TEXT NOT NULL,open_at TIMESTAMPTZ NOT NULL,opened BOOLEAN DEFAULT false,created_at TIMESTAMPTZ DEFAULT now())',[]);capsuleReady=true;}
-async function ensureDraw(url){if(drawReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_draw(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,stroke TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);drawReady=true;}
-async function ensureJournal(url){if(journalReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_journal(id BIGSERIAL PRIMARY KEY,kind TEXT NOT NULL,sender TEXT NOT NULL,title TEXT DEFAULT \'\',text TEXT NOT NULL,mood TEXT DEFAULT \'\',created_at TIMESTAMPTZ DEFAULT now())',[]);journalReady=true;}
-async function ensureSky(url){if(skyReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_sky(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,x REAL NOT NULL,y REAL NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);await sql(url,"ALTER TABLE angi_sky ADD COLUMN IF NOT EXISTS obj TEXT DEFAULT ''",[]);skyReady=true;}
+const _readyHosts={draw:new Set(),capsule:new Set(),journal:new Set(),sky:new Set(),gps:new Set(),read:new Set()};
+function _hostOf(u){try{return new URL(cleanDbUrl(u)).hostname;}catch(e){return '';}}
+async function ensureCapsule(url){const _h=_hostOf(url);if(_readyHosts.capsule.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_capsule(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,text TEXT NOT NULL,open_at TIMESTAMPTZ NOT NULL,opened BOOLEAN DEFAULT false,created_at TIMESTAMPTZ DEFAULT now())',[]);_readyHosts.capsule.add(_h);}
+async function ensureDraw(url){const _h=_hostOf(url);if(_readyHosts.draw.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_draw(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,stroke TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);_readyHosts.draw.add(_h);}
+async function ensureJournal(url){const _h=_hostOf(url);if(_readyHosts.journal.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_journal(id BIGSERIAL PRIMARY KEY,kind TEXT NOT NULL,sender TEXT NOT NULL,title TEXT DEFAULT \'\',text TEXT NOT NULL,mood TEXT DEFAULT \'\',created_at TIMESTAMPTZ DEFAULT now())',[]);_readyHosts.journal.add(_h);}
+async function ensureSky(url){const _h=_hostOf(url);if(_readyHosts.sky.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_sky(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,x REAL NOT NULL,y REAL NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);await sql(url,"ALTER TABLE angi_sky ADD COLUMN IF NOT EXISTS obj TEXT DEFAULT ''",[]);_readyHosts.sky.add(_h);}
 // v87 Sirin GPS: server stores ONLY locked text (AES-GCM ciphertext made on
 // the phone from the shared secret code). No readable coordinates ever reach
 // the server, the database, or logs. Latest dot per person only; deleted on
 // Stop and after 5 minutes of silence. No history.
-async function ensureGps(url){if(gpsReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_gps(sender TEXT PRIMARY KEY,iv TEXT NOT NULL,ct TEXT NOT NULL,updated_at TIMESTAMPTZ DEFAULT now())',[]);gpsReady=true;}
+async function ensureGps(url){const _h=_hostOf(url);if(_readyHosts.gps.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_gps(sender TEXT PRIMARY KEY,iv TEXT NOT NULL,ct TEXT NOT NULL,updated_at TIMESTAMPTZ DEFAULT now())',[]);_readyHosts.gps.add(_h);}
 // v108 Read Together: one live row per person — book id, paragraph, leader.
-async function ensureRead(url){if(readReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_read(sender TEXT PRIMARY KEY,book TEXT NOT NULL,para INT DEFAULT 0,frac REAL DEFAULT 0,leader BOOLEAN DEFAULT false,updated_at TIMESTAMPTZ DEFAULT now())',[]);readReady=true;}
+async function ensureRead(url){const _h=_hostOf(url);if(_readyHosts.read.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_read(sender TEXT PRIMARY KEY,book TEXT NOT NULL,para INT DEFAULT 0,frac REAL DEFAULT 0,leader BOOLEAN DEFAULT false,updated_at TIMESTAMPTZ DEFAULT now())',[]);_readyHosts.read.add(_h);}
 function cleanReadState(b){
  if(!b||typeof b.book!=='string')return null;
  const book=b.book.replace(/[\u0000-\u001f\u007f<>]/g,'').trim().slice(0,160);
@@ -211,9 +237,32 @@ module.exports=async(req,res)=>{
  let stage='auth';
  try{
   res.setHeader('Cache-Control','no-store');
+  // v118 public diag: booleans/categories ONLY — no host/user/pass/messages.
+  if(req.method==='GET'&&req.query&&req.query.diag){
+   const raw2=process.env.ANGI_DB2_URL||'';
+   const out={version:'v118',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
+   if(raw2){const u2=cleanDbUrl(raw2);
+    try{await sql(u2,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
+     out.db2Probe={ok:true,category:'ok',dbStatus:200};
+     try{const t=await sql(u2,"SELECT to_regclass('public.angi_chat') IS NOT NULL AS chat,to_regclass('public.angi_chat_state') IS NOT NULL AS state",[],{attempts:1,timeoutMs:5000});
+      out.db2Tables={chat:!!(t.rows[0]&&t.rows[0].chat),state:!!(t.rows[0]&&t.rows[0].state)};}catch(e){out.db2Tables={error:dbCategory(e)};}
+    }catch(e){out.db2Probe={ok:false,...dbDiag(e)};}
+   }
+   const dc=String(req.headers['x-angi-code']||'').trim().toLowerCase();
+   if(crypto.createHash('sha256').update(dc).digest('hex')===CODE_HASH){
+    try{await sql(dbUrl(dc),'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
+     out.db1={ok:true,category:'ok',dbStatus:200};}
+    catch(e){out.db1={ok:false,...dbDiag(e)};}
+   }
+   return res.json(out);
+  }
   const code=String(req.headers['x-angi-code']||'').trim().toLowerCase();
   if(crypto.createHash('sha256').update(code).digest('hex')!==CODE_HASH)return res.status(401).json({error:'wrong code'});
   const url=await pickUrl(code);stage='db-open';
+  // v118: fresh DB2 has no tables; presence/seen/state actions assumed
+  // they exist. Create core tables once per host before any routing.
+  try{await ensureCore(url);}catch(e){console.error('angi ensureCore',e&&e.message);
+   if(req.method==='POST')throw e;}
   if(req.method==='GET'){
    if(req.query&&req.query.one){const oid=parseInt(req.query.one,10)||0;
     const od=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id=$1',[oid]);
@@ -488,3 +537,5 @@ module.exports._fetchCoreMessages=fetchCoreMessages;
 module.exports._insertMessage=insertMessage;
 module.exports._dbCategory=dbCategory;
 module.exports._dbDiag=dbDiag;
+module.exports._cleanDbUrl=cleanDbUrl;
+module.exports._dbUrlShape=dbUrlShape;
