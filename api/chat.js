@@ -79,11 +79,12 @@ function cleanDrawStroke(st){
 }
 function stripHeavy(row){try{const p=JSON.parse(row.body);if((p.t==='photo'||p.t==='voice')&&p.d){delete p.d;return{...row,body:JSON.stringify(p)};}}catch(e){}return row;}
 module.exports=async(req,res)=>{
+ let stage='auth';
  try{
   res.setHeader('Cache-Control','no-store');
   const code=String(req.headers['x-angi-code']||'').trim().toLowerCase();
   if(crypto.createHash('sha256').update(code).digest('hex')!==CODE_HASH)return res.status(401).json({error:'wrong code'});
-  const url=dbUrl(code);
+  const url=dbUrl(code);stage='db-open';
   if(req.method==='GET'){
    if(req.query&&req.query.one){const oid=parseInt(req.query.one,10)||0;
     const od=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id=$1',[oid]);
@@ -121,7 +122,7 @@ module.exports=async(req,res)=>{
     const na=parseInt(req.query.notify,10)||0;
     const nd=await sql(url,'SELECT id,sender FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[na]);
     return res.json({messages:nd.rows});}
-   try{await ensureCore(url);}catch(e){console.error('angi ensureCore',e&&e.message);}
+   stage='core-messages';try{await ensureCore(url);}catch(e){console.error('angi ensureCore',e&&e.message);}
    const after=parseInt((req.query&&req.query.after)||'0',10)||0;
    const lim=Math.min(200,Math.max(20,parseInt((req.query&&req.query.limit)||'200',10)||200));
    // v74: LIMIT as a validated integer literal — a bound LIMIT parameter is
@@ -172,7 +173,7 @@ module.exports=async(req,res)=>{
    }catch(e){capsules=[];}
    return res.json({messages,meta,state,moods,hugs,bios,capsules,counts,pinned:pinRow?String(pinRow.last_seen):null,deleted:del.rows.map(r=>String(r.id))});
   }
-  if(req.method==='POST'){
+  if(req.method==='POST'){stage='post';
    const {sender,body,action,seen}=req.body||{};
    if(action==='draw'||action==='drawClear'||action==='drawUndo'){
     if(!['Zain','Angi'].includes(sender))return res.status(400).json({error:'bad'});
@@ -345,7 +346,7 @@ module.exports=async(req,res)=>{
    return res.json({message:d.rows[0]});
   }
   return res.status(405).json({error:'method'});
- }catch(e){console.error('angi chat error',e&&e.message);return res.status(500).json({error:'chat error'});}
+ }catch(e){console.error('angi chat error',e&&e.message);return res.status(500).json({error:'chat error',stage});}
 };
 module.exports._gpsValidSealed=gpsValidSealed;
 module.exports._cleanDrawStroke=cleanDrawStroke;
