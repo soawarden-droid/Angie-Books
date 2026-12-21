@@ -143,7 +143,7 @@ function resetChatUI(){
  const sp=$('skyPage');if(sp&&!sp.hidden)closeSky();const up=$('universePage');if(up&&!up.hidden)closeUniverse();
  selectMode=false;selected.clear();
  document.querySelectorAll('#chatMsgs .msg.selected').forEach(el=>el.classList.remove('selected'));
- replyTo=null;editId=null;const sb=$('sendBtn');if(sb)sb.textContent='Send';
+ replyTo=null;editId=null;const sb=$('sendBtn');if(sb)sb.textContent='➤';growComposer();
 }
 function exitChat(){closeChatPage();try{if(history.state&&history.state.chat)history.replaceState(null,'','/');}catch(e){}}
 function chatBack(){exitChat();}
@@ -153,7 +153,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v121';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v122';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -186,7 +186,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v121</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v122</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -222,7 +222,7 @@ function msgDayLabel(ts){const d=new Date(ts),now=new Date();const day=x=>x.getF
 function bubbleMeta(m){return '<small><span class="mtime">'+new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</span>'+(m.sender===chatWho?'<span class="ticks">✓</span>':'')+'</small>';}
 let _ticksSeen=-1;function updateTicks(seenUpTo){seenUpTo=parseInt(seenUpTo)||0;if(seenUpTo===_ticksSeen)return;_ticksSeen=seenUpTo;Object.values(msgEls).forEach(el=>{if(!el.classList.contains('me'))return;const t=el.querySelector('.ticks');if(!t)return;const seen=seenUpTo&&parseInt(el.dataset.id)<=seenUpTo;const txt=seen?'✓✓':'✓';if(t.textContent!==txt)t.textContent=txt;t.classList.toggle('seen',!!seen);});}
 function addMsg(m){m=normalizeMsg(m);const _empty=$('chatEmpty');if(_empty)_empty.remove();if(hiddenSet().has(String(m.id)))return;try{const _p=JSON.parse(m.body);if(_p.exp&&Date.now()>_p.exp){const _el=msgEls[m.id];if(_el){_el.remove();delete msgEls[m.id];}return;}}catch(e){}const _prevLast=chatLast;chatLast=Math.max(chatLast,parseInt(m.id));if(msgEls[m.id]){if(!msgStore[m.id]||msgStore[m.id].body!==m.body)refreshMsg(m);return;}if(m.sender===chatWho)lastMyId=m.id;const div=document.createElement('div');div.dataset.sender=m.sender;div.dataset.id=m.id;msgStore[m.id]=m;msgEls[m.id]=div;let pressTimer;div.addEventListener('touchstart',()=>{pressTimer=setTimeout(()=>{div.dataset.longpress=Date.now();showActions(m,div);},450);},{passive:true});div.addEventListener('touchend',()=>clearTimeout(pressTimer));div.addEventListener('touchmove',()=>clearTimeout(pressTimer),{passive:true});div.addEventListener('contextmenu',e=>{e.preventDefault();showActions(m,div);});div.onclick=()=>{if(div.dataset.longpress&&Date.now()-parseInt(div.dataset.longpress)<700)return;if(selectMode){if(m.sender!==chatWho){$('selCount').textContent='Only your own messages can be deleted';return;}const id=parseInt(m.id);if(selected.has(id)){selected.delete(id);div.classList.remove('selected');}else{selected.add(id);div.classList.add('selected');}updSel();}else{try{const pp=JSON.parse(m.body);if(pp.t==='photo'&&pp.d){openViewer(pp.d);return;}}catch(e){}showActions(m,div);}};div.className='msg '+(m.sender===chatWho?'me':'her')+(bulkLoading?' noanim':'');let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=(p.reply?'<div class="quote" dir="auto">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+'<span class="msgtext" dir="auto">'+esc(p.d)+'</span>'+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='photo'||p.t==='voice'){if(p.t==='photo'&&p.d)div.classList.add('photo');inner=mediaInner(p,m.id)+reactHtml(p);}}catch(e){}
- div.innerHTML=inner+bubbleMeta(m);
+ div.innerHTML=inner+bubbleMeta(m);try{const _pw=div.querySelector('.photowrap');if(_pw&&_pw.style.getPropertyValue('--pw'))div.style.setProperty('--pw',_pw.style.getPropertyValue('--pw'));}catch(e){}
  const box=$('chatMsgs');const nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<240;
  let ref=null;
  if(parseInt(m.id)<=_prevLast){for(const el of box.children){if(el.classList.contains('msg')&&parseInt(el.dataset.id)>parseInt(m.id)){ref=el;break;}}}
@@ -241,7 +241,7 @@ async function flushOutbox(){if(outboxBusy||$('chatMain').hidden)return;const q=
   try{localStorage.setItem('angi-outbox',JSON.stringify(rest));}catch(e){}
   if(rest.length<q.length)toast('Queued message sent ✿');}finally{outboxBusy=false;}}
 setInterval(()=>angiSafe(flushOutbox),30000);
-async function sendChat(){restoreIdentity();if(!chatWho){changeWho();return;}const v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';let tmp=null;try{if(editId){const old=msgStore[editId];let payload={t:'text',d:v,edited:true};try{const op=JSON.parse(old.body);if(op.reply)payload.reply=op.reply;}catch(e){}
+async function sendChat(){restoreIdentity();if(!chatWho){changeWho();return;}const v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';growComposer();let tmp=null;try{if(editId){const old=msgStore[editId];let payload={t:'text',d:v,edited:true};try{const op=JSON.parse(old.body);if(op.reply)payload.reply=op.reply;}catch(e){}
  const d=await chatFetch('POST',{sender:chatWho,action:'edit',id:editId,body:JSON.stringify(payload)});refreshMsg(d.message);cancelReply();}
  else{const payload={t:'text',d:v};if(disappearHrs)payload.exp=Date.now()+disappearHrs*3600000;if(replyTo)payload.reply={sender:replyTo.sender,text:msgText(replyTo).slice(0,80)};
  // optimistic bubble: feels instant like Telegram, replaced by the real one
@@ -325,12 +325,12 @@ function startSelect(id){closeActions();if(!selectMode)toggleSelect();
  if(m&&m.sender===chatWho&&el&&!selected.has(parseInt(id))){selected.add(parseInt(id));el.classList.add('selected');}
  updSel();}
 function startReply(id){closeActions();replyTo=msgStore[id];$('replyBar').hidden=false;$('replyText').textContent='↩ '+replyTo.sender+': '+msgText(replyTo).slice(0,60);$('chatInput').focus();}
-function cancelReply(){replyTo=null;editId=null;$('replyBar').hidden=true;$('chatInput').value='';$('sendBtn').textContent='Send';}
-function startEdit(id){closeActions();const m=msgStore[id];try{const p=JSON.parse(m.body);if(p.t!=='text'){toast('Only text messages can be edited.');return;}editId=id;$('chatInput').value=p.d;$('replyBar').hidden=false;$('replyText').textContent='✏️ Editing your message';$('sendBtn').textContent='Save';$('chatInput').focus();}catch(e){}}
+function cancelReply(){replyTo=null;editId=null;$('replyBar').hidden=true;$('chatInput').value='';$('sendBtn').textContent='➤';growComposer();}
+function startEdit(id){closeActions();const m=msgStore[id];try{const p=JSON.parse(m.body);if(p.t!=='text'){toast('Only text messages can be edited.');return;}editId=id;$('chatInput').value=p.d;$('replyBar').hidden=false;$('replyText').textContent='✏️ Editing your message';$('sendBtn').textContent='✓';$('chatInput').focus();growComposer();}catch(e){}}
 
 
 function refreshMsg(m){m=normalizeMsg(m);msgStore[m.id]=m;const el=msgEls[m.id];if(!el)return;let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='text')inner=(p.reply?'<div class="quote" dir="auto">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+'<span class="msgtext" dir="auto">'+esc(p.d)+'</span>'+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='photo'||p.t==='voice'){el.classList.toggle('photo',p.t==='photo'&&!!p.d);inner=mediaInner(p,m.id)+reactHtml(p);}}catch(e){}
- el.innerHTML=inner+bubbleMeta(m);}
+ el.innerHTML=inner+bubbleMeta(m);try{const _pw=el.querySelector('.photowrap');if(_pw&&_pw.style.getPropertyValue('--pw'))el.style.setProperty('--pw',_pw.style.getPropertyValue('--pw'));}catch(e){}}
 
 
 // auto-update: new version takes over, but NEVER reload-loop and never yank
@@ -342,7 +342,7 @@ if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.c
 // v69: fit chat to the VISUAL viewport (Android URL bar / keyboard / nav bar)
 function angiFitViewport(){try{const vv=window.visualViewport;const h=vv?vv.height:window.innerHeight;const t=vv?(vv.offsetTop||0):0;if(h>0){document.documentElement.style.setProperty('--vvh',Math.round(h)+'px');document.documentElement.style.setProperty('--vvt',Math.round(t)+'px');}}catch(e){}}
 angiFitViewport();
-let _fitQueued=false;function angiFitSoon(){if(_fitQueued)return;_fitQueued=true;requestAnimationFrame(()=>{_fitQueued=false;angiFitViewport();});}
+let _fitQueued=false;function angiFitSoon(){if(_fitQueued)return;_fitQueued=true;requestAnimationFrame(()=>{_fitQueued=false;const box=$('chatMsgs');const near=box&&(box.scrollHeight-box.scrollTop-box.clientHeight<320);angiFitViewport();if(near&&document.body.classList.contains('chat-open'))scrollChatBottom();});}
 if(window.visualViewport){visualViewport.addEventListener('resize',angiFitSoon);visualViewport.addEventListener('scroll',angiFitSoon);}
 window.addEventListener('resize',angiFitSoon);window.addEventListener('orientationchange',()=>setTimeout(angiFitViewport,120));
 // notifications + unread badge (works while Angi is open or in background tab)
@@ -2774,7 +2774,7 @@ let lowData=localStorage.getItem('angi-lowdata')==='1';
 let lastCounts=null,hugCooldownUntil=0;
 function pollMs(){return chatDegraded?30000:(lowData?15000:6000);}
 function restartPoll(){clearInterval(chatTimer);chatTimer=setInterval(pollChat,pollMs());}
-function photoMaxDim(){return lowData?800:1280;}
+function photoMaxDim(){return lowData?900:1600;}
 function photoMaxChars(){return lowData?250000:700000;}
 function applyLowDataUI(){const m=$('chatMain');if(m)m.classList.toggle('lowdata',lowData);
  const l=$('lowDataLabel');if(l)l.textContent=lowData?'on':'off';}
@@ -2784,9 +2784,13 @@ function toggleLowData(){lowData=!lowData;localStorage.setItem('angi-lowdata',lo
  toast(lowData?'📉 Low data on — slower sync, photos load when tapped.':'📉 Low data off — full Angi.');}
 // tap-to-load media (low-data lite payloads have no data until tapped)
 const revealedMedia=new Set();
+function photoBox(w,h,vw){vw=vw||390;const ar=(w>0&&h>0)?w/h:4/3;const maxW=Math.min(vw*0.78,340);const width=Math.round(Math.max(110,Math.min(maxW,420*ar)));return{ar,width,height:Math.round(width/ar)};}
 function mediaInner(p,id){
- if(p.d)return p.t==='photo'?'<img loading="lazy" decoding="async" src="'+p.d+'" onload="chatImgLoaded()">':'<audio controls preload="metadata" src="'+p.d+'" onerror="voiceFail(this,'+id+')"></audio>';
+ if(p.d){if(p.t!=='photo')return '<audio controls preload="metadata" src="'+p.d+'" onerror="voiceFail(this,'+id+')"></audio>';
+  const has=p.w>0&&p.h>0,b=photoBox(p.w,p.h,Math.min(innerWidth||390,520));
+  return '<span class="photowrap'+(has?'':' noar')+'" style="--pw:'+b.width+'px;--par:'+b.ar+'"><img loading="lazy" decoding="async" alt="photo" src="'+p.d+'" onload="photoLoaded(this)"></span>';}
  return '<button class="mediatap" onclick="revealMedia('+id+')">'+(p.t==='photo'?'📷 Photo — tap to load':'🎤 Voice — tap to load')+'</button>';}
+function photoLoaded(img){try{const wrap=img.closest('.photowrap'),bub=img.closest('.msg.photo');if(wrap&&img.naturalWidth){const b=photoBox(img.naturalWidth,img.naturalHeight,Math.min(innerWidth||390,520));wrap.classList.remove('noar');wrap.style.setProperty('--par',b.ar);wrap.style.setProperty('--pw',b.width+'px');if(bub)bub.style.setProperty('--pw',b.width+'px');}}catch(e){}chatImgLoaded();}
 function voiceFail(el,id){const d=document.createElement('div');d.className='voicefail';d.innerHTML='🎤 Voice could not play <button>Retry</button>';d.querySelector('button').onclick=()=>revealMedia(id);el.replaceWith(d);}
 async function revealMedia(id){try{const d=await chatFetch('GET',null,'one='+id);
   if(d.message){revealedMedia.add(String(id));refreshMsg(d.message);}}catch(e){toast('Could not load. Check internet.');}}
@@ -2910,7 +2914,7 @@ async function checkPin(){try{const h=localStorage.getItem('angi-pin-hash');if(!
  if(pin===null)return false;if(pin==='')return 'forgot';return true;}catch(e){toast('PIN error: '+e.message);return false;}}
 // gallery
 function openGallery(){const g=$('galleryGrid');const photos=Object.values(msgStore).filter(m=>{try{const p=JSON.parse(m.body);return p.t==='photo'&&p.d;}catch(e){return false;}});
- g.innerHTML=photos.length?photos.slice(-60).map(m=>'<img loading="lazy" decoding="async" src="'+JSON.parse(m.body).d+'" style="width:100%;height:110px;object-fit:cover;border-radius:12px">').join(''):'<p>No photos yet.</p>';
+ g.innerHTML=photos.length?photos.slice(-60).map(m=>'<img loading="lazy" decoding="async" src="'+JSON.parse(m.body).d+'" onclick="openViewer(this.src)" style="width:100%;height:110px;object-fit:cover;border-radius:12px;cursor:pointer">').join(''):'<p>No photos yet.</p>';
  $('galleryPanel').hidden=false;$('chatMenu').hidden=true;}
 // translate + read aloud
 async function translateMsg(id){closeActions();const m=msgStore[id];const text=msgText(m);const isDari=/[\u0600-\u06FF]/.test(text);
@@ -3027,20 +3031,26 @@ function addEmoji(e){try{const r=[e,...emojiRecent().filter(x=>x!==e)].slice(0,2
  const en=(inp.selectionEnd==null?st:inp.selectionEnd);
  inp.value=inp.value.slice(0,st)+e+inp.value.slice(en);
  const pos=st+e.length;try{inp.setSelectionRange(pos,pos);}catch(_){}
- inp.dispatchEvent(new Event('input',{bubbles:true}));}
+ inp.dispatchEvent(new Event('input',{bubbles:true}));growComposer();}
 async function postChat(payload){let lastErr=null;for(let i=0;i<2;i++){try{const d=await chatFetch('POST',{sender:chatWho,body:JSON.stringify(payload)},null,14000);addMsg(d.message);scrollChatBottom(true);return d.message;}catch(e){lastErr=e;if(e.status===400||e.status===401)break;if(i===0)await new Promise(r=>setTimeout(r,900));}}throw lastErr;}
 function shrinkDataUrl(canvas,maxChars){let q=0.82,d=canvas.toDataURL('image/jpeg',q);while(d.length>maxChars&&q>0.45){q-=0.12;d=canvas.toDataURL('image/jpeg',q);}return d;}
 function loadImgEl(f){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(f);img.onload=()=>res(img);img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('photo format not supported on this phone'));};img.src=url;});}
 function loadBitmap(f){if(!window.createImageBitmap)return loadImgEl(f);
  return createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(f)).catch(()=>loadImgEl(f));}
-async function sendPhotoFile(f){toast('Sending photo…');
+function tempPhotoBubble(d,w,h){const box=$('chatMsgs');if(!box)return null;const b=photoBox(w,h,Math.min(innerWidth||390,520));const div=document.createElement('div');div.className='msg me photo sending';div.style.setProperty('--pw',b.width+'px');div.innerHTML='<span class="photowrap" style="--pw:'+b.width+'px;--par:'+b.ar+'"><img alt="photo" src="'+d+'"><span class="phstate"><span class="phspin"></span>Sending…</span></span>';box.appendChild(div);scrollChatBottom(true);return div;}
+async function sendPhotoFile(f){
+ let tmp=null;
  try{const bmp=await loadBitmap(f);const sc=Math.min(1,photoMaxDim()/Math.max(bmp.width,bmp.height));
- const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*sc));c.height=Math.max(1,Math.round(bmp.height*sc));
+ let c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*sc));c.height=Math.max(1,Math.round(bmp.height*sc));
  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);if(bmp.close)bmp.close();
  let d=shrinkDataUrl(c,photoMaxChars());
- if(d.length>photoMaxChars()){const c2=document.createElement('canvas');c2.width=Math.max(1,Math.round(c.width*0.7));c2.height=Math.max(1,Math.round(c.height*0.7));c2.getContext('2d').drawImage(c,0,0,c2.width,c2.height);d=shrinkDataUrl(c2,photoMaxChars());}
- await postChat({t:'photo',d});toast('Photo sent ✿');}
- catch(e){toast('Photo did not send ('+e.message+').','Retry',()=>sendPhotoFile(f));}}
+ if(d.length>photoMaxChars()){const c2=document.createElement('canvas');c2.width=Math.max(1,Math.round(c.width*0.7));c2.height=Math.max(1,Math.round(c.height*0.7));c2.getContext('2d').drawImage(c,0,0,c2.width,c2.height);c=c2;d=shrinkDataUrl(c,photoMaxChars());}
+ const payload={t:'photo',d,w:c.width,h:c.height};
+ tmp=tempPhotoBubble(d,c.width,c.height);
+ try{await postChat(payload);if(tmp)tmp.remove();toast('Photo sent ✿');}
+ catch(e){if(tmp){tmp.classList.remove('sending');tmp.classList.add('failed');const st=tmp.querySelector('.phstate');if(st)st.innerHTML='⚠ Not sent<br><small>tap to retry</small>';tmp.onclick=()=>{tmp.remove();sendPhotoFile(f);};}
+  toast('Photo did not send. Tap the photo to retry.');}}
+ catch(e){if(tmp)tmp.remove();toast('Photo did not send ('+e.message+').','Retry',()=>sendPhotoFile(f));}}
 function sendPhoto(input){const f=input.files[0];input.value='';if(f)sendPhotoFile(f);}
 let recorder=null,chunks=[];
 async function toggleVoice(){const btn=$('voiceBtn');
@@ -3050,7 +3060,9 @@ async function toggleVoice(){const btn=$('voiceBtn');
  recorder.onstop=()=>{btn.classList.remove('rec');btn.textContent='🎤';stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:recorder.mimeType});const r=new FileReader();r.onload=async()=>{try{await postChat({t:'voice',d:r.result});}catch(e){toast('Voice did not send.','Retry',()=>postChat({t:'voice',d:r.result}).catch(()=>toast('Voice still did not send. Check internet.')));}};r.readAsDataURL(blob);};
  recorder.start();btn.classList.add('rec');btn.textContent='⏹';}catch(e){toast('Microphone permission needed for voice.');}}
 
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='chatInput')sendChat();});
+function growComposer(){const inp=$('chatInput');if(!inp)return;inp.style.height='auto';inp.style.height=Math.min(132,inp.scrollHeight)+'px';const sb=$('sendBtn');if(sb&&!editId)sb.disabled=!inp.value.trim();else if(sb)sb.disabled=false;}
+document.addEventListener('input',e=>{if(e.target.id==='chatInput')growComposer();});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='chatInput'&&!e.shiftKey&&!window.matchMedia('(pointer:coarse)').matches){e.preventDefault();sendChat();}});
 document.addEventListener('input',e=>{if(e.target.id==='chatInput'&&Date.now()-typingSent>3000){typingSent=Date.now();chatFetch('POST',{sender:chatWho,action:'typing'}).catch(()=>{});}});
 
 
@@ -3068,9 +3080,21 @@ angiSafe(loadWeather);
 angiSafe(()=>load(false));if(window.__angiChatQueued){window.__angiChatQueued=false;setTimeout(()=>toggleChat(),60);}setTimeout(()=>angiSafe(renderContinue),800);setInterval(()=>angiSafe(()=>load(false)),15*60*1000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(r=>{angiSafe(()=>r.update());setInterval(()=>angiSafe(()=>r.update()),5*60*1000);let _swCheck=0;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-_swCheck>60000){_swCheck=Date.now();angiSafe(()=>r.update());}});}).catch(()=>{});
 function angiFileName(){const d=new Date(),z=n=>String(n).padStart(2,'0');return 'Angi-'+d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.jpg';}
-let pvData='';
-function openViewer(d){pvData=d;document.getElementById('pvImg').src=d;document.getElementById('photoViewer').style.display='flex';}
-function closeViewer(){document.getElementById('photoViewer').style.display='none';}
+let pvData='',pvScale=1,pvX=0,pvY=0;
+function pvApply(){const im=document.getElementById('pvImg');if(im)im.style.transform='translate('+pvX+'px,'+pvY+'px) scale('+pvScale+')';}
+function openViewer(d){pvData=d;pvScale=1;pvX=0;pvY=0;const im=document.getElementById('pvImg');im.src=d;pvApply();document.getElementById('photoViewer').style.display='flex';}
+function closeViewer(){document.getElementById('photoViewer').style.display='none';pvScale=1;pvX=0;pvY=0;pvApply();}
+(function(){const v=document.getElementById('photoViewer');if(!v)return;const pts=new Map();let lastDist=0,lastTap=0,startY=0,moved=false;
+ v.addEventListener('pointerdown',e=>{if(e.target.closest('.pvbar'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;startY=e.clientY;if(pts.size===2){const a=[...pts.values()];lastDist=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}v.setPointerCapture&&v.setPointerCapture(e.pointerId);});
+ v.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);const dx=e.clientX-prev.x,dy=e.clientY-prev.y;if(Math.abs(dx)+Math.abs(dy)>2)moved=true;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2){const a=[...pts.values()];const dist=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(lastDist>0)pvScale=Math.max(1,Math.min(5,pvScale*dist/lastDist));lastDist=dist;if(pvScale===1){pvX=0;pvY=0;}}
+  else if(pts.size===1&&pvScale>1){pvX+=dx;pvY+=dy;}
+  pvApply();});
+ const end=e=>{const wasOne=pts.size===1;pts.delete(e.pointerId);lastDist=0;
+  if(wasOne&&!moved){const now=Date.now();if(now-lastTap<320){pvScale=pvScale>1?1:2.5;pvX=0;pvY=0;pvApply();lastTap=0;}else lastTap=now;}
+  else if(wasOne&&pvScale===1&&e.clientY-startY>90)closeViewer();};
+ v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end);
+ v.addEventListener('wheel',e=>{e.preventDefault();pvScale=Math.max(1,Math.min(5,pvScale*(e.deltaY<0?1.12:0.89)));if(pvScale===1){pvX=0;pvY=0;}pvApply();},{passive:false});})();
 function saveViewer(){const a=document.createElement('a');a.href=pvData;a.download=angiFileName();document.body.appendChild(a);a.click();a.remove();}
 async function shareViewer(){try{const r=await fetch(pvData);const b=await r.blob();const f=new File([b],angiFileName(),{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else saveViewer();}catch(e){}}
 
@@ -3476,7 +3500,7 @@ async function sendHand(){if(handSending)return;if(!handStrokes.length){toast('W
  try{const W=900,H=1200,c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');
  handPaper(ctx,W,H);handStrokes.forEach(st=>paintStroke(ctx,st,W,H,true));
  const d=shrinkDataUrl(c,700000);
- await postChat({t:'photo',d});handStrokes=[];closeHand();toast('Note sent ✿');}
+ await postChat({t:'photo',d,w:c.width,h:c.height});handStrokes=[];closeHand();toast('Note sent ✿');}
  catch(e){toast('Note did not send ('+e.message+'). Your writing is still here.','Retry',sendHand);}
  finally{handSending=false;if(btn){btn.disabled=false;btn.textContent='Send ✿';}}}
 (function(){const cv=$('handCanvas');

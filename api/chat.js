@@ -175,6 +175,8 @@ const PLACEHOLDER="('{\"t\":\"'||(CASE WHEN left(body::text,20) LIKE '%photo%'"
  +"||'\",\"d\":\"\"'"
  +"||COALESCE(',\"react\":'||(regexp_match(right(body::text,2000),'\"react\": ?(\\{[^{}]*\\})'))[1],'')"
  +"||COALESCE(',\"exp\":'||(regexp_match(right(body::text,2000),'\"exp\": ?([0-9]{10,})'))[1],'')"
+ +"||COALESCE(',\"w\":'||(regexp_match(right(body::text,2000),'\"w\": ?([0-9]{1,5})'))[1],'')"
+ +"||COALESCE(',\"h\":'||(regexp_match(right(body::text,2000),'\"h\": ?([0-9]{1,5})'))[1],'')"
  +"||'}')";
 function listQuery(where,order,lim,keep){
  const inner='SELECT id,sender::text AS sender,body::text AS body,created_at,('+HEAVY+') AS heavy FROM angi_chat '+where+' ORDER BY '+order+' LIMIT '+lim;

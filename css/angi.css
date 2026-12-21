@@ -912,3 +912,49 @@ body.dark #rtBar button{background:#2b1d28}
 .composerrow #hugBtn{background:rgba(255,143,184,.22)!important;border-color:rgba(255,170,200,.55)!important}
 .composerrow #hugBtn:active{transform:scale(.88)}
 @media (max-width:380px){.composerrow .iconbtn{width:36px;height:36px;font-size:16px}.composerrow{gap:4px}#sendBtn{padding:11px 12px!important}}
+
+/* --- v122: real photo bubbles like Telegram (Zain: photo was a thin
+   sliver, half cropped). Root: #chatMsgs is a flex column, so a tall
+   photo bubble flex-SHRANK to fit the viewport and overflow:hidden
+   clipped the image. Fix: bubbles never shrink; photo bubble gets an
+   explicit width from the photo ratio (JS sets --pw/--par), image
+   fills it with object-fit:contain, time overlays the corner. --- */
+#chatMsgs .msg{flex:0 0 auto!important}
+#chatMsgs .msg.photo{width:var(--pw,min(78%,300px))!important;max-width:78%!important;padding:0!important;overflow:hidden}
+#chatMsgs .msg.photo .photowrap{position:relative;display:block;width:100%;aspect-ratio:var(--par,4/3);max-height:420px;background:#140a10}
+#chatMsgs .msg.photo .photowrap img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;display:block;border-radius:0!important;cursor:pointer}
+#chatMsgs .msg.photo .photowrap.noar{aspect-ratio:auto;max-height:none}
+#chatMsgs .msg.photo .photowrap.noar img{position:static;height:auto!important;max-height:420px}
+#chatMsgs .msg.photo small{position:absolute!important;right:8px;bottom:8px;z-index:2;margin:0!important;padding:3px 9px;border-radius:999px;background:rgba(8,4,10,.55);color:#fff!important;backdrop-filter:blur(8px);opacity:1!important;float:none!important;display:inline-flex!important}
+#chatMsgs .msg.photo .reactline{position:absolute;left:8px;bottom:8px;z-index:2}
+#chatMsgs .msg.photo.sending .photowrap img{opacity:.55}
+#chatMsgs .msg.photo .phstate{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;text-shadow:0 2px 10px #000}
+#chatMsgs .msg.photo .phspin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:phspin .8s linear infinite}
+@keyframes phspin{to{transform:rotate(360deg)}}
+#chatMsgs .msg.photo.failed{cursor:pointer}
+#photoViewer{touch-action:none;background:rgba(5,3,8,.97)}
+#photoViewer img{width:100%;height:100dvh;object-fit:contain;will-change:transform;user-select:none;-webkit-user-drag:none}
+.pvbar{z-index:5}
+
+/* --- v122 messaging core (Telegram/Instagram/Signal procedure) ---
+   Root of "writing half hidden": single-line input squeezed to ~110px
+   by 4 icon buttons + wide Send. Now: auto-growing textarea gets the
+   space, icons compact 36px, circular send arrow, state dimmed empty. */
+#chatMain{display:flex!important;flex-direction:column!important}
+#chatMain .chathead{flex:0 0 auto!important}
+#chatMsgs{flex:1 1 auto!important;min-height:0!important;overscroll-behavior:contain;scrollbar-width:none}
+#chatMsgs::-webkit-scrollbar{display:none}
+#chatMsgs .msg{max-width:min(82%,520px)!important;line-height:1.45;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
+#chatMsgs .msg .msgtext{white-space:pre-wrap}
+#chatMsgs .msg small{display:flex!important;justify-content:flex-end;gap:3px;float:none!important;clear:both;margin:3px 0 0!important;font-size:11px;line-height:1;opacity:.8}
+#chatMsgs .msg.photo small{position:absolute!important;margin:0!important}
+.chatfoot{flex:0 0 auto!important;margin:0 8px calc(8px + env(safe-area-inset-bottom))!important;padding:6px!important;border-radius:24px!important}
+.composerrow{display:flex!important;align-items:flex-end!important;gap:4px!important;width:100%}
+.composerrow .iconbtn{flex:0 0 36px!important;width:36px!important;height:40px!important;font-size:19px!important;padding:0!important;border-radius:50%!important}
+#chatInput{flex:1 1 auto!important;min-width:0!important;width:auto!important;min-height:40px;max-height:132px;resize:none;overflow-y:auto;border:none!important;background:transparent!important;color:#fff!important;font-size:16px!important;line-height:1.4;padding:9px 6px!important;border-radius:18px!important;outline:none;field-sizing:content}
+#chatInput::placeholder{color:rgba(255,215,232,.55)}
+#sendBtn{flex:0 0 42px!important;width:42px!important;height:42px!important;padding:0!important;border-radius:50%!important;font-size:18px!important;display:flex;align-items:center;justify-content:center;transition:opacity .15s,transform .15s}
+#sendBtn:disabled{opacity:.32;transform:scale(.92)}
+#sendBtn:not(:disabled){opacity:1}
+.replybar{margin:2px 4px 6px}
+@media (max-width:380px){.composerrow .iconbtn{flex-basis:33px!important;width:33px!important;font-size:17px!important}#sendBtn{flex-basis:40px!important;width:40px!important;height:40px!important}}
