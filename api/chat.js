@@ -8,11 +8,34 @@ function dbUrl(code){
  decipher.setAuthTag(ct.subarray(ct.length-16));
  return Buffer.concat([decipher.update(ct.subarray(0,ct.length-16)),decipher.final()]).toString();
 }
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function sql(url,query,params){
  const host=new URL(url).hostname;
- const r=await fetch('https://'+host+'/sql',{method:'POST',headers:{'Neon-Connection-String':url,'Content-Type':'application/json'},body:JSON.stringify({query,params})});
- if(!r.ok)throw new Error('db '+r.status);
- return r.json();
+ let lastErr=null;
+ // v111: Neon compute can be asleep / briefly unavailable on first hit.
+ // Retry transient failures so one cold wake never locks the chat (E500).
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   const r=await fetch('https://'+host+'/sql',{method:'POST',headers:{'Neon-Connection-String':url,'Content-Type':'application/json'},body:JSON.stringify({query,params})});
+   if(r.ok)return r.json();
+   let detail='';try{const j=await r.json();detail=String(j.message||j.error||'').slice(0,160);}catch(e){}
+   lastErr=new Error('db '+r.status+(detail?' '+detail:''));lastErr.status=r.status;
+   if(![429,500,502,503,504].includes(r.status))throw lastErr;
+  }catch(e){lastErr=e;if(e&&e.status&&![429,500,502,503,504].includes(e.status))throw e;}
+  if(attempt<2)await sleep(attempt===0?500:1500);
+ }
+ throw lastErr||new Error('db unavailable');
+}
+let coreReady=false;
+async function ensureCore(url){
+ if(coreReady)return;
+ // v111 self-repair: a missing table/column in an extra must never 500 login.
+ await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,body TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);
+ await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat_state(sender TEXT PRIMARY KEY,last_seen BIGINT DEFAULT 0,typing_until TIMESTAMPTZ,avatar TEXT,status TEXT,last_active TIMESTAMPTZ)',[]);
+ for(const col of ['last_seen BIGINT DEFAULT 0','typing_until TIMESTAMPTZ','avatar TEXT','status TEXT','last_active TIMESTAMPTZ'])
+  await sql(url,'ALTER TABLE angi_chat_state ADD COLUMN IF NOT EXISTS '+col,[]);
+ await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat_deleted(id BIGINT PRIMARY KEY)',[]);
+ coreReady=true;
 }
 let drawReady=false,capsuleReady=false,journalReady=false,skyReady=false,gpsReady=false,readReady=false;
 async function ensureCapsule(url){if(capsuleReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_capsule(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,text TEXT NOT NULL,open_at TIMESTAMPTZ NOT NULL,opened BOOLEAN DEFAULT false,created_at TIMESTAMPTZ DEFAULT now())',[]);capsuleReady=true;}
@@ -98,6 +121,7 @@ module.exports=async(req,res)=>{
     const na=parseInt(req.query.notify,10)||0;
     const nd=await sql(url,'SELECT id,sender FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[na]);
     return res.json({messages:nd.rows});}
+   try{await ensureCore(url);}catch(e){console.error('angi ensureCore',e&&e.message);}
    const after=parseInt((req.query&&req.query.after)||'0',10)||0;
    const lim=Math.min(200,Math.max(20,parseInt((req.query&&req.query.limit)||'200',10)||200));
    // v74: LIMIT as a validated integer literal — a bound LIMIT parameter is
@@ -106,19 +130,21 @@ module.exports=async(req,res)=>{
     ?await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT '+lim,[])
     :await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id>$1::bigint ORDER BY id ASC LIMIT '+lim,[after]);
    if(after===0)d.rows.reverse();
-   const st=await sql(url,'SELECT sender,last_seen,typing_until,avatar,status,last_active FROM angi_chat_state',[]);const pinRow=st.rows.find(r=>r.sender==='__pin__');
+   let st={rows:[]};try{st=await sql(url,'SELECT sender,last_seen,typing_until,avatar,status,last_active FROM angi_chat_state',[]);}catch(e){console.error('angi state optional',e&&e.message);}
+   const pinRow=st.rows.find(r=>r.sender==='__pin__');
    const MOODS=['rose','violet','blue','green','amber','grey','none'];const moods={};const hugs={};const bios={};
    for(const r of st.rows){if(String(r.sender).startsWith('__mood__')){const who=String(r.sender).slice(8);if(['Zain','Angi'].includes(who)&&MOODS.includes(r.status))moods[who]=r.status;}
     if(String(r.sender).startsWith('__hug__')){const who=String(r.sender).slice(7);const at=parseInt(r.status)||0;if(['Zain','Angi'].includes(who)&&at)hugs[who]=at;}
     if(String(r.sender).startsWith('__bio__')){const who=String(r.sender).slice(7);if(['Zain','Angi'].includes(who))bios[who]=String(r.status||'').slice(0,80);}}
-   const del=await sql(url,'SELECT id FROM angi_chat_deleted ORDER BY id DESC LIMIT 500',[]);let meta=null;
-   if(req.query&&req.query.meta){const md=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT 60',[]);meta=md.rows.reverse().map(stripHeavy);}
+   let del={rows:[]};try{del=await sql(url,'SELECT id FROM angi_chat_deleted ORDER BY id DESC LIMIT 500',[]);}catch(e){console.error('angi deleted optional',e&&e.message);}
+   let meta=null;
+   if(req.query&&req.query.meta){try{const md=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat ORDER BY id DESC LIMIT 60',[]);meta=md.rows.reverse().map(stripHeavy);}catch(e){meta=null;}}
    // v72 love counter: real totals from the server, never fake numbers.
    // Only on first load / explicit counts request, not every poll.
    let counts=null;
    if(after===0||(req.query&&req.query.counts)){
-    const cq=await sql(url,"SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE left(body,12)='{\"t\":\"photo\"')::int AS photos,COUNT(*) FILTER (WHERE left(body,12)='{\"t\":\"voice\"')::int AS voices,MIN(created_at) AS first_at FROM angi_chat",[]);
-    counts=cq.rows[0]||null;
+    try{    const cq=await sql(url,"SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE left(body,12)='{\"t\":\"photo\"')::int AS photos,COUNT(*) FILTER (WHERE left(body,12)='{\"t\":\"voice\"')::int AS voices,MIN(created_at) AS first_at FROM angi_chat",[]);
+        counts=cq.rows[0]||null;}catch(e){counts=null;console.error('angi counts optional',e&&e.message);}
     if(counts){try{await ensureDraw(url);const dq=await sql(url,"SELECT COUNT(*)::int AS n FROM angi_draw WHERE created_at>=date_trunc('day',now()) AND stroke LIKE '{\"c\":%'",[]);counts.draw_today=dq.rows[0]?dq.rows[0].n:0;}catch(e){counts.draw_today=0;}}
    }
    // v72 low-data: lite strips photo/voice payloads until tap-to-load.
