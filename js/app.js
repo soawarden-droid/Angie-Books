@@ -153,7 +153,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v114';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v115';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -176,9 +176,20 @@ async function chatFetch(method,body,qs,timeoutMs){const typed=($('chatCode').va
  const ctl=('AbortController' in window)?new AbortController():null;const to=ctl?setTimeout(()=>ctl.abort(),timeoutMs||25000):null;
  try{const r=await fetch('/api/chat'+(method==='GET'?('?'+(qs||('after='+chatLast))):''),{method,cache:'no-store',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','x-angi-code':code},body:body?JSON.stringify(body):undefined});
  if(r.status===500&&method==='GET'&&!window.__angiRetried500){window.__angiRetried500=1;await new Promise(x=>setTimeout(x,1800));try{return await chatFetch(method,body,qs,timeoutMs);}finally{window.__angiRetried500=0;}}
- if(!r.ok){let stage='';try{const j=await r.clone().json();if(j&&j.stage)stage='-'+j.stage;}catch(_){}const e=new Error(r.status===401?'wrong secret code':r.status===400?'too big or invalid':'server '+r.status+stage);e.status=r.status;e.stage=stage;throw e;}
+ if(!r.ok){let stage='',diag='';try{const j=await r.clone().json();if(j&&j.stage)stage='-'+j.stage;if(j&&(j.category||j.dbCode||j.dbStatus))diag=' '+(j.category||'db')+(j.dbStatus?' db'+j.dbStatus:'')+(j.dbCode?' '+j.dbCode:'');}catch(_){}const e=new Error(r.status===401?'wrong secret code':r.status===400?'too big or invalid':'E'+r.status+stage+diag);e.status=r.status;e.stage=stage;e.diag=diag.trim();throw e;}
  return await r.json();}catch(e){if(e&&e.name==='AbortError')throw new Error('internet too slow');throw e;}finally{if(to)clearTimeout(to);}}
 async function enterChat(){if(enterBusy)return;enterBusy=true;try{await enterChatInner();}finally{enterBusy=false;}}
+// v115: degraded-empty is NOT an empty chat. Show loading + safe diag code,
+// poll keeps retrying (after=0) and refills; first-word only when truly empty.
+let chatDegraded=false;
+function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbStatus:'')+(dg.dbCode?' '+dg.dbCode:'')):'';}
+function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
+ box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
+ const div=document.createElement('div');div.id='chatEmpty';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v115</small>':'')+'</p>';
+ box.appendChild(div);}
+function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
+ box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
 async function enterChatInner(){restoreIdentity();if(!chatWho){hideOpenCard();$('chatBox').hidden=false;$('chatSetup').hidden=false;$('chatErr').textContent='Tap Zain or Angi first.';return;}showOpening();try{let d;try{d=await chatFetch('GET',null,'after=0&limit=50'+(lowData?'&lite=1':'&mediaRecent=2'));}
 catch(e1){if(e1&&e1.status===401)throw e1;d=await chatFetch('GET',null,'after=0&limit=20&lite=1');}
  // v114: server degraded (tier fallback) — one quiet retry, then open anyway;
@@ -188,12 +199,18 @@ catch(e1){if(e1&&e1.status===401)throw e1;d=await chatFetch('GET',null,'after=0&
  $('chatSetup').hidden=true;$('chatBox').hidden=false;resetChatUI();angiFitViewport();$('chatMain').hidden=false;document.body.style.overflow='hidden';document.body.classList.add('chat-open');askNotify();const _b=$('chatBadge');if(_b)_b.hidden=true;if(!(history.state&&history.state.chat))history.pushState({chat:1},'','#chat');$('chatErr').textContent='';
  $('chatMsgs').innerHTML='';msgStore={};msgEls={};daySeps=new Set();chatLast=0;lastMyId=0;
  bulkLoading=true;(d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(m=>angiSafe(()=>addMsg(m)));bulkLoading=false;
- if(!$('chatMsgs').querySelector('.msg'))$('chatMsgs').innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';
+ chatDegraded=!!d.degraded;
+ if(!$('chatMsgs').querySelector('.msg')){if(d.degraded)showChatLoading(d.diag);else showChatFirstWord();}
  [()=>handleState(d.state),()=>applyAvatars(d.state),()=>applyMoods(d.moods),()=>applyPresence(d.state),()=>applyPinned(d.pinned),showMyStatus,heartbeat,applyFont,applyLowDataUI,applyWallpaper,loadMyMood,()=>applyMoods(d.moods),applyAura,()=>applyCounts(d.counts),()=>applyHugs(d.hugs),()=>applyBios(d.bios),()=>applyCapsules(d.capsules),updateSky,()=>applyDeleted(d.deleted)].forEach(f=>angiSafe(f));scrollChatBottom();markSeen();restartPoll();hideOpenCard();}catch(e){const code=e&&e.status?('E'+e.status+(e.stage||'')):(/slow/.test(e&&e.message||'')?'E-TIMEOUT':'E-NET');showOpenFail(code,e&&e.status===401?'The saved secret code was not accepted. Tap Secret code and type it once more.':'Check internet, then tap retry. Your messages are safe.');}}
 let pollFails=0,pollBusy=false;
 async function pollChat(){if(pollBusy||$('chatMain').hidden)return;pollBusy=true;
  try{const d=await chatFetch('GET',null,'after='+chatLast+'&meta=1'+(lowData?'&lite=1':'&mediaRecent=2'));pollFails=0;const had=(d.messages||[]).length;
+ chatDegraded=!!d.degraded;
  (d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(m=>angiSafe(()=>addMsg(m)));
+ // v115: degraded poll = still loading (never first-word); recovered poll
+ // with zero messages and no bubbles = truly empty, only then first-word.
+ if(d.degraded)showChatLoading(d.diag);
+ else if(!$('chatMsgs').querySelector('.msg'))showChatFirstWord();
  (d.meta||[]).forEach(m=>{if(msgStore[m.id])angiSafe(()=>addMsg(m));});
  [()=>handleState(d.state),()=>applyAvatars(d.state),()=>applyMoods(d.moods),()=>applyPresence(d.state),()=>applyPinned(d.pinned),()=>applyHugs(d.hugs),()=>applyBios(d.bios),()=>applyCapsules(d.capsules),updateSky,()=>{if(d.counts)applyCounts(d.counts);},()=>applyDeleted(d.deleted)].forEach(f=>angiSafe(f));if(had)markSeen();
  }catch(e){pollFails++;if(pollFails===3)toast('Connection weak — new messages will arrive when internet returns.');}
@@ -219,8 +236,21 @@ async function sendChat(){restoreIdentity();if(!chatWho){changeWho();return;}con
  // optimistic bubble: feels instant like Telegram, replaced by the real one
  tmp=document.createElement('div');tmp.className='msg me sending';tmp.dataset.id='tmp-'+Date.now();
  tmp.innerHTML=(payload.reply?'<div class="quote">'+esc(payload.reply.sender)+': '+esc(payload.reply.text)+'</div>':'')+esc(v)+'<small><span class="mtime">'+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</span></small>';
+ const _empty=$('chatEmpty');if(_empty)_empty.remove();
  $('chatMsgs').appendChild(tmp);scrollChatBottom(true);
- const sent=await postChat(payload);if(tmp)tmp.remove();tmp=null;cancelReply();}}catch(e){if(tmp)tmp.remove();$('chatInput').value=v;toast('Message did not send. Check internet and code, then try again.');}}
+ try{const sent=await postChat(payload);if(tmp)tmp.remove();tmp=null;cancelReply();}
+ catch(e){ // v115: never infinite 'sending…' — failed bubble, tap retries
+  const bubble=tmp;tmp=null;
+  if(bubble){bubble.classList.remove('sending');bubble.classList.add('failed');
+   bubble.title='Tap to retry';
+   bubble.onclick=async()=>{bubble.classList.remove('failed');bubble.classList.add('sending');
+    try{await postChat(payload);bubble.remove();}
+    catch(e2){bubble.classList.remove('sending');bubble.classList.add('failed');
+     toast('Still not sent ('+(e2.message||'error')+'). Tap the message to retry.');}};
+   scrollChatBottom(true);}
+  toast('Message did not send ('+(e.message||'error')+'). Tap it to retry.');
+  return;}
+ }}catch(e){if(tmp)tmp.remove();$('chatInput').value=v;toast('Message did not send ('+(e.message||'error')+').');}}
 
 
 let emojiCloseTimer=null;
@@ -2987,7 +3017,7 @@ function addEmoji(e){try{const r=[e,...emojiRecent().filter(x=>x!==e)].slice(0,2
  inp.value=inp.value.slice(0,st)+e+inp.value.slice(en);
  const pos=st+e.length;try{inp.setSelectionRange(pos,pos);}catch(_){}
  inp.dispatchEvent(new Event('input',{bubbles:true}));}
-async function postChat(payload){let lastErr=null;for(let i=0;i<3;i++){try{const d=await chatFetch('POST',{sender:chatWho,body:JSON.stringify(payload)});addMsg(d.message);scrollChatBottom(true);return d.message;}catch(e){lastErr=e;if(e.status===400||e.status===401)break;await new Promise(r=>setTimeout(r,700*(i+1)));}}throw lastErr;}
+async function postChat(payload){let lastErr=null;for(let i=0;i<2;i++){try{const d=await chatFetch('POST',{sender:chatWho,body:JSON.stringify(payload)},null,14000);addMsg(d.message);scrollChatBottom(true);return d.message;}catch(e){lastErr=e;if(e.status===400||e.status===401)break;if(i===0)await new Promise(r=>setTimeout(r,900));}}throw lastErr;}
 function shrinkDataUrl(canvas,maxChars){let q=0.82,d=canvas.toDataURL('image/jpeg',q);while(d.length>maxChars&&q>0.45){q-=0.12;d=canvas.toDataURL('image/jpeg',q);}return d;}
 function loadImgEl(f){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(f);img.onload=()=>res(img);img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('photo format not supported on this phone'));};img.src=url;});}
 function loadBitmap(f){if(!window.createImageBitmap)return loadImgEl(f);

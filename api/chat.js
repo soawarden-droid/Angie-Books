@@ -9,20 +9,41 @@ function dbUrl(code){
  return Buffer.concat([decipher.update(ct.subarray(0,ct.length-16)),decipher.final()]).toString();
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function sql(url,query,params){
+// v115: safe diagnostic category from a DB error — codes/category ONLY,
+// never raw message/host/connection text in any response.
+function dbCategory(e){
+ const m=String((e&&e.message)||'').toLowerCase(),c=String((e&&e.pgCode)||'');
+ if(/quota|compute.*(limit|exceed)|exceeded.*(quota|limit)|suspend|disabled|inactive/.test(m))return 'quota';
+ if(c==='28P01'||c==='28000'||/password authentication|authentication failed|invalid authorization/.test(m))return 'auth';
+ if(c==='42P01'||/relation .* does not exist/.test(m))return 'no-table';
+ if(c==='42703'||/column .* does not exist/.test(m))return 'no-column';
+ if(c==='53300'||/too many connections|remaining connection slots/.test(m))return 'connections';
+ if(c==='57P03'||/starting up|not yet accepting/.test(m))return 'waking';
+ if(/abort|timeout|timed out/.test(m))return 'timeout';
+ if(/fetch failed|econn|enotfound|network|socket/.test(m))return 'connection';
+ if(e&&e.status===401||e&&e.status===403)return 'auth';
+ if(e&&e.status===404)return 'no-endpoint';
+ if(e&&e.status===429)return 'quota';
+ return 'db';
+}
+function dbDiag(e){return e?{dbStatus:e.status||0,dbCode:e.pgCode||'',category:dbCategory(e)}:{dbStatus:0,dbCode:'',category:'db'};}
+async function sql(url,query,params,opts){
  const host=new URL(url).hostname;
+ const attempts=(opts&&opts.attempts)||2,timeoutMs=(opts&&opts.timeoutMs)||6000;
  let lastErr=null;
- // v111: Neon compute can be asleep / briefly unavailable on first hit.
- // Retry transient failures so one cold wake never locks the chat (E500).
- for(let attempt=0;attempt<3;attempt++){
+ // v111 retry transient; v115 bounded: per-attempt timeout so a hanging
+ // DB can never leave send stuck on 'sending...' or blow the function limit.
+ for(let attempt=0;attempt<attempts;attempt++){
+  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),timeoutMs);
   try{
-   const r=await fetch('https://'+host+'/sql',{method:'POST',headers:{'Neon-Connection-String':url,'Content-Type':'application/json'},body:JSON.stringify({query,params})});
+   const r=await fetch('https://'+host+'/sql',{method:'POST',signal:ctl.signal,headers:{'Neon-Connection-String':url,'Content-Type':'application/json'},body:JSON.stringify({query,params})});
    if(r.ok)return r.json();
-   let detail='';try{const j=await r.json();detail=String((j.code?j.code+' ':'')+(j.message||j.error||'')).slice(0,160);}catch(e){}
-   lastErr=new Error('db '+r.status+(detail?' '+detail:''));lastErr.status=r.status;
+   let detail='',pgCode='';try{const j=await r.json();pgCode=String(j.code||'').slice(0,12);detail=String((j.code?j.code+' ':'')+(j.message||j.error||'')).slice(0,160);}catch(e){}
+   lastErr=new Error('db '+r.status+(detail?' '+detail:''));lastErr.status=r.status;lastErr.pgCode=pgCode;
    if(![429,500,502,503,504].includes(r.status))throw lastErr;
   }catch(e){lastErr=e;if(e&&e.status&&![429,500,502,503,504].includes(e.status))throw e;}
-  if(attempt<2)await sleep(attempt===0?500:1500);
+  finally{clearTimeout(to);}
+  if(attempt<attempts-1)await sleep(600);
  }
  throw lastErr||new Error('db unavailable');
 }
@@ -123,32 +144,54 @@ function bareQuery(after){
 // v114: chat open must NEVER 500. Three query tiers, then degraded empty
 // (client retries, poll refills) instead of an error card.
 async function fetchCoreMessages(sqlFn,url,after,lim,keep,ensureFn){
- const params=after>0?[after]:[];
+ const params=after>0?[after]:[],one={attempts:1,timeoutMs:6000};
+ let lastErr=null;
  try{
-  const d=after===0?await sqlFn(url,listQuery('','id DESC',lim,keep),[])
-   :await sqlFn(url,listQuery('WHERE id>$1::bigint','id ASC',lim,keep),params);
+  const d=after===0?await sqlFn(url,listQuery('','id DESC',lim,keep),[],one)
+   :await sqlFn(url,listQuery('WHERE id>$1::bigint','id ASC',lim,keep),params,one);
   return{rows:d.rows||[],tier:1,degraded:false};
  }catch(e1){
-  console.error('angi core tier1',e1&&e1.message);
+  lastErr=e1;console.error('angi core tier1',e1&&e1.message);
   if(ensureFn&&/42P01|42703|does not exist/i.test(String(e1&&e1.message||''))){
    try{await ensureFn(url);
-    const d=after===0?await sqlFn(url,listQuery('','id DESC',lim,keep),[])
-     :await sqlFn(url,listQuery('WHERE id>$1::bigint','id ASC',lim,keep),params);
+    const d=after===0?await sqlFn(url,listQuery('','id DESC',lim,keep),[],one)
+     :await sqlFn(url,listQuery('WHERE id>$1::bigint','id ASC',lim,keep),params,one);
     return{rows:d.rows||[],tier:1,degraded:false};
-   }catch(e){console.error('angi core tier1-repair',e&&e.message);}
+   }catch(e){lastErr=e;console.error('angi core tier1-repair',e&&e.message);}
   }
  }
+ // v115: DB itself down/rejecting (auth/quota/endpoint/connection) — tiers
+ // 2/3 hit the same DB and only burn the function clock. Fail fast with
+ // a safe diag so the phone shows WHY, not an empty 'first word' chat.
+ if(['auth','quota','no-endpoint','connection','connections'].includes(dbCategory(lastErr)))
+  return{rows:[],tier:0,degraded:true,diag:dbDiag(lastErr)};
  try{
-  const d=await sqlFn(url,simpleQuery(after,lim),params);
+  const d=await sqlFn(url,simpleQuery(after,lim),params,one);
   const rows=d.rows||[];if(after===0)rows.reverse();
-  return{rows,tier:2,degraded:true};
- }catch(e2){console.error('angi core tier2',e2&&e2.message);}
+  return{rows,tier:2,degraded:true,diag:dbDiag(lastErr)};
+ }catch(e2){lastErr=e2;console.error('angi core tier2',e2&&e2.message);}
  try{
-  const d=await sqlFn(url,bareQuery(after),params);
+  const d=await sqlFn(url,bareQuery(after),params,one);
   const rows=d.rows||[];if(after===0)rows.reverse();
-  return{rows,tier:3,degraded:true};
+  return{rows,tier:3,degraded:true,diag:dbDiag(lastErr)};
  }catch(e3){console.error('angi core tier3',e3&&e3.message);
-  return{rows:[],tier:0,degraded:true};}
+  return{rows:[],tier:0,degraded:true,diag:dbDiag(e3)};}
+}
+// v115 send path, exported for harness: insert, and if the table is
+// missing (42P01) self-repair CREATE IF NOT EXISTS then retry ONCE.
+// Never deletes or resets anything.
+async function insertMessage(sqlFn,url,sender,body,ensureFn){
+ try{
+  const d=await sqlFn(url,'INSERT INTO angi_chat(sender,body) VALUES($1,$2) RETURNING id,sender,body,created_at',[sender,String(body)]);
+  return d.rows[0];
+ }catch(e){
+  if(ensureFn&&dbCategory(e)==='no-table'){
+   await ensureFn(url);
+   const d=await sqlFn(url,'INSERT INTO angi_chat(sender,body) VALUES($1,$2) RETURNING id,sender,body,created_at',[sender,String(body)]);
+   return d.rows[0];
+  }
+  throw e;
+ }
 }
 module.exports=async(req,res)=>{
  let stage='auth';
@@ -240,7 +283,7 @@ module.exports=async(req,res)=>{
    // older media arrive as tap-to-load placeholders (chat-open payload cap).
    let messages=d.rows; // SQL-stripped except newest `keep` (tier 1)
    return res.json({messages,meta,state,moods,hugs,bios,capsules,counts,pinned,deleted,
-    degraded:core.degraded,tier:core.tier});
+    degraded:core.degraded,tier:core.tier,diag:core.diag||null});
   }
   if(req.method==='POST'){stage='post';
    const {sender,body,action,seen}=req.body||{};
@@ -411,11 +454,14 @@ module.exports=async(req,res)=>{
     return res.json({ok:true});
    }
    if(!['Zain','Angi'].includes(sender)||!body||String(body).length>1500000)return res.status(400).json({error:'bad message'});
-   const d=await sql(url,'INSERT INTO angi_chat(sender,body) VALUES($1,$2) RETURNING id,sender,body,created_at',[sender,String(body)]);
-   return res.json({message:d.rows[0]});
+   stage='post-insert';
+   const message=await insertMessage(sql,url,sender,body,ensureCore);
+   return res.json({message});
   }
   return res.status(405).json({error:'method'});
- }catch(e){console.error('angi chat error',e&&e.message);return res.status(500).json({error:'chat error',stage,detail:String(e&&e.message||'').slice(0,120)});}
+ }catch(e){console.error('angi chat error',stage,e&&e.message);
+  // v115: safe diag only (status/PG code/category) — no raw DB text out.
+  return res.status(500).json({error:'chat error',stage,...dbDiag(e)});}
 };
 module.exports._gpsValidSealed=gpsValidSealed;
 module.exports._cleanDrawStroke=cleanDrawStroke;
@@ -425,3 +471,6 @@ module.exports._metaQuery=metaQuery;
 module.exports._simpleQuery=simpleQuery;
 module.exports._bareQuery=bareQuery;
 module.exports._fetchCoreMessages=fetchCoreMessages;
+module.exports._insertMessage=insertMessage;
+module.exports._dbCategory=dbCategory;
+module.exports._dbDiag=dbDiag;

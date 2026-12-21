@@ -385,6 +385,8 @@ body.chat-open{background:#180d14}
 .msg.noanim{animation:none}
 .msg.sending{opacity:.62}
 .msg.sending small::after{content:' · sending…'}
+.msg.failed{opacity:.85;outline:1px solid rgba(255,120,120,.65);cursor:pointer}
+.msg.failed small::after{content:' · ⚠ not sent — tap to retry';color:#ffb3b3}
 .chathead{backdrop-filter:blur(10px)}
 .chatfoot{backdrop-filter:blur(10px)}
 .wallpanel,.selectbar,.replybar{backdrop-filter:blur(8px)}
