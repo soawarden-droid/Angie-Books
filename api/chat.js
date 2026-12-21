@@ -61,7 +61,16 @@ async function sql(rawUrl,query,params,opts){
  for(let attempt=0;attempt<attempts;attempt++){
   const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),timeoutMs);
   try{
-   const r=await fetch('https://'+host+'/sql',{method:'POST',signal:ctl.signal,headers:{'Neon-Connection-String':url,'Content-Type':'application/json'},body:JSON.stringify({query,params})});
+   // v119: Neon HTTP endpoint variants — direct host first, then the
+   // regional api. host the official driver derives. 400/404 on one
+   // variant = query never ran, safe to try the next.
+   const hosts=[host];
+   if(host.startsWith('ep-'))hosts.push('api.'+host.split('.').slice(1).join('.'));
+   let r=null;
+   for(const h of hosts){
+    r=await fetch('https://'+h+'/sql',{method:'POST',signal:ctl.signal,headers:{'Neon-Connection-String':url,'Content-Type':'application/json'},body:JSON.stringify({query,params})});
+    if(r.ok||![400,404].includes(r.status))break;
+   }
    if(r.ok)return r.json();
    let detail='',pgCode='';try{const j=await r.json();pgCode=String(j.code||'').slice(0,12);detail=String((j.code?j.code+' ':'')+(j.message||j.error||'')).slice(0,160);}catch(e){}
    lastErr=new Error('db '+r.status+(detail?' '+detail:''));lastErr.status=r.status;lastErr.pgCode=pgCode;
@@ -240,7 +249,7 @@ module.exports=async(req,res)=>{
   // v118 public diag: booleans/categories ONLY — no host/user/pass/messages.
   if(req.method==='GET'&&req.query&&req.query.diag){
    const raw2=process.env.ANGI_DB2_URL||'';
-   const out={version:'v118',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
+   const out={version:'v119',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
    if(raw2){const u2=cleanDbUrl(raw2);
     try{await sql(u2,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
      out.db2Probe={ok:true,category:'ok',dbStatus:200};
