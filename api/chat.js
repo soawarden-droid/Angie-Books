@@ -47,16 +47,30 @@ async function sql(url,query,params,opts){
  }
  throw lastErr||new Error('db unavailable');
 }
-let coreReady=false;
+
+// v116 dual-home: old Neon project quota-suspended (402). If a second free
+// DB is configured (ANGI_DB2_URL env, set once in Vercel), fall back to it
+// while old is down; old messages stay untouched for merge after reset.
+let oldDownUntil=0,oldOkUntil=0;
+async function pickUrl(code){
+ const old=dbUrl(code);const db2=process.env.ANGI_DB2_URL||'';
+ if(!db2)return old;
+ const now=Date.now();
+ if(now<oldDownUntil)return db2;
+ if(now<oldOkUntil)return old;
+ try{await sql(old,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:3500});oldOkUntil=now+300000;return old;}
+ catch(e){if(dbCategory(e)==='quota'||e.status===402){oldDownUntil=now+600000;return db2;}throw e;}
+}
+let coreReadyHosts=new Set();
 async function ensureCore(url){
- if(coreReady)return;
+ const _h=new URL(url).hostname;if(coreReadyHosts.has(_h))return;
  // v111 self-repair: a missing table/column in an extra must never 500 login.
  await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,body TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);
  await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat_state(sender TEXT PRIMARY KEY,last_seen BIGINT DEFAULT 0,typing_until TIMESTAMPTZ,avatar TEXT,status TEXT,last_active TIMESTAMPTZ)',[]);
  for(const col of ['last_seen BIGINT DEFAULT 0','typing_until TIMESTAMPTZ','avatar TEXT','status TEXT','last_active TIMESTAMPTZ'])
   await sql(url,'ALTER TABLE angi_chat_state ADD COLUMN IF NOT EXISTS '+col,[]);
  await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat_deleted(id BIGINT PRIMARY KEY)',[]);
- coreReady=true;
+ coreReadyHosts.add(_h);
 }
 let drawReady=false,capsuleReady=false,journalReady=false,skyReady=false,gpsReady=false,readReady=false;
 async function ensureCapsule(url){if(capsuleReady)return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_capsule(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,text TEXT NOT NULL,open_at TIMESTAMPTZ NOT NULL,opened BOOLEAN DEFAULT false,created_at TIMESTAMPTZ DEFAULT now())',[]);capsuleReady=true;}
@@ -199,7 +213,7 @@ module.exports=async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   const code=String(req.headers['x-angi-code']||'').trim().toLowerCase();
   if(crypto.createHash('sha256').update(code).digest('hex')!==CODE_HASH)return res.status(401).json({error:'wrong code'});
-  const url=dbUrl(code);stage='db-open';
+  const url=await pickUrl(code);stage='db-open';
   if(req.method==='GET'){
    if(req.query&&req.query.one){const oid=parseInt(req.query.one,10)||0;
     const od=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id=$1',[oid]);

@@ -153,7 +153,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v115';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v116';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -186,7 +186,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v115</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v116</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -201,11 +201,11 @@ catch(e1){if(e1&&e1.status===401)throw e1;d=await chatFetch('GET',null,'after=0&
  bulkLoading=true;(d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(m=>angiSafe(()=>addMsg(m)));bulkLoading=false;
  chatDegraded=!!d.degraded;
  if(!$('chatMsgs').querySelector('.msg')){if(d.degraded)showChatLoading(d.diag);else showChatFirstWord();}
- [()=>handleState(d.state),()=>applyAvatars(d.state),()=>applyMoods(d.moods),()=>applyPresence(d.state),()=>applyPinned(d.pinned),showMyStatus,heartbeat,applyFont,applyLowDataUI,applyWallpaper,loadMyMood,()=>applyMoods(d.moods),applyAura,()=>applyCounts(d.counts),()=>applyHugs(d.hugs),()=>applyBios(d.bios),()=>applyCapsules(d.capsules),updateSky,()=>applyDeleted(d.deleted)].forEach(f=>angiSafe(f));scrollChatBottom();markSeen();restartPoll();hideOpenCard();}catch(e){const code=e&&e.status?('E'+e.status+(e.stage||'')):(/slow/.test(e&&e.message||'')?'E-TIMEOUT':'E-NET');showOpenFail(code,e&&e.status===401?'The saved secret code was not accepted. Tap Secret code and type it once more.':'Check internet, then tap retry. Your messages are safe.');}}
+ [()=>handleState(d.state),()=>applyAvatars(d.state),()=>applyMoods(d.moods),()=>applyPresence(d.state),()=>applyPinned(d.pinned),showMyStatus,heartbeat,applyFont,applyLowDataUI,applyWallpaper,loadMyMood,()=>applyMoods(d.moods),applyAura,()=>applyCounts(d.counts),()=>applyHugs(d.hugs),()=>applyBios(d.bios),()=>applyCapsules(d.capsules),updateSky,()=>applyDeleted(d.deleted)].forEach(f=>angiSafe(f));scrollChatBottom();markSeen();restartPoll();angiSafe(flushOutbox);hideOpenCard();}catch(e){const code=e&&e.status?('E'+e.status+(e.stage||'')):(/slow/.test(e&&e.message||'')?'E-TIMEOUT':'E-NET');showOpenFail(code,e&&e.status===401?'The saved secret code was not accepted. Tap Secret code and type it once more.':'Check internet, then tap retry. Your messages are safe.');}}
 let pollFails=0,pollBusy=false;
 async function pollChat(){if(pollBusy||$('chatMain').hidden)return;pollBusy=true;
  try{const d=await chatFetch('GET',null,'after='+chatLast+'&meta=1'+(lowData?'&lite=1':'&mediaRecent=2'));pollFails=0;const had=(d.messages||[]).length;
- chatDegraded=!!d.degraded;
+ const _wasDeg=chatDegraded;chatDegraded=!!d.degraded;if(_wasDeg!==chatDegraded)restartPoll();
  (d.messages||[]).slice().sort((a,b)=>parseInt(a.id)-parseInt(b.id)).forEach(m=>angiSafe(()=>addMsg(m)));
  // v115: degraded poll = still loading (never first-word); recovered poll
  // with zero messages and no bubbles = truly empty, only then first-word.
@@ -230,6 +230,17 @@ function addMsg(m){m=normalizeMsg(m);const _empty=$('chatEmpty');if(_empty)_empt
  if(!daySeps.has(dayKey)){daySeps.add(dayKey);const sep=document.createElement('div');sep.className='datesep';sep.dataset.day=dayKey;sep.textContent=msgDayLabel(m.created_at);if(ref)box.insertBefore(sep,ref);else box.appendChild(sep);}
  if(ref)box.insertBefore(div,ref);else box.appendChild(div);
  if(!bulkLoading&&(m.sender===chatWho||nearBottom))scrollChatBottom(true);}
+
+// v116 phone outbox: failed sends queue on this phone and auto-retry every
+// 30s / on chat open, so no word is lost while the database is down.
+function outboxGet(){try{return JSON.parse(localStorage.getItem('angi-outbox')||'[]');}catch(e){return[];}}
+function outboxAdd(payload){const q=outboxGet();q.push({payload,ts:Date.now()});try{localStorage.setItem('angi-outbox',JSON.stringify(q.slice(-50)));}catch(e){}}
+let outboxBusy=false;
+async function flushOutbox(){if(outboxBusy||$('chatMain').hidden)return;const q=outboxGet();if(!q.length)return;outboxBusy=true;
+ try{const rest=[];for(const item of q){try{await postChat(item.payload);}catch(e){rest.push(item);}}
+  try{localStorage.setItem('angi-outbox',JSON.stringify(rest));}catch(e){}
+  if(rest.length<q.length)toast('Queued message sent ✿');}finally{outboxBusy=false;}}
+setInterval(()=>angiSafe(flushOutbox),30000);
 async function sendChat(){restoreIdentity();if(!chatWho){changeWho();return;}const v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';let tmp=null;try{if(editId){const old=msgStore[editId];let payload={t:'text',d:v,edited:true};try{const op=JSON.parse(old.body);if(op.reply)payload.reply=op.reply;}catch(e){}
  const d=await chatFetch('POST',{sender:chatWho,action:'edit',id:editId,body:JSON.stringify(payload)});refreshMsg(d.message);cancelReply();}
  else{const payload={t:'text',d:v};if(disappearHrs)payload.exp=Date.now()+disappearHrs*3600000;if(replyTo)payload.reply={sender:replyTo.sender,text:msgText(replyTo).slice(0,80)};
@@ -248,7 +259,7 @@ async function sendChat(){restoreIdentity();if(!chatWho){changeWho();return;}con
     catch(e2){bubble.classList.remove('sending');bubble.classList.add('failed');
      toast('Still not sent ('+(e2.message||'error')+'). Tap the message to retry.');}};
    scrollChatBottom(true);}
-  toast('Message did not send ('+(e.message||'error')+'). Tap it to retry.');
+  outboxAdd(payload);toast('Saved on your phone — will send itself when chat is back. Tap bubble to retry now.');
   return;}
  }}catch(e){if(tmp)tmp.remove();$('chatInput').value=v;toast('Message did not send ('+(e.message||'error')+').');}}
 
@@ -2761,7 +2772,7 @@ function drawTexDisc(ctx,img,cx,cy,R,centerLon,centerLat){
 // on this phone from loaded messages; private chat never leaves Angi. ---
 let lowData=localStorage.getItem('angi-lowdata')==='1';
 let lastCounts=null,hugCooldownUntil=0;
-function pollMs(){return lowData?12000:3500;}
+function pollMs(){return chatDegraded?30000:(lowData?15000:6000);}
 function restartPoll(){clearInterval(chatTimer);chatTimer=setInterval(pollChat,pollMs());}
 function photoMaxDim(){return lowData?800:1280;}
 function photoMaxChars(){return lowData?250000:700000;}
