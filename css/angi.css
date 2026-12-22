@@ -977,3 +977,15 @@ body.dark #rtBar button{background:#2b1d28}
 .mediatap{border:0;border-radius:999px;padding:10px 16px;background:rgba(255,143,184,.3);color:#fff;font-weight:700;cursor:pointer;font-size:14px}
 .attachstate{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.9}
 .attachstate .phspin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:phspin .8s linear infinite;display:inline-block}
+
+/* v128 phone-size proof fix: composer writing box was squeezed by five
+   icon buttons at 360/390px (text wrapped half-hidden). Icons/send shrink
+   on phones so the writing box keeps real width; bio row cannot overflow. */
+@media (max-width:430px){
+ .composerrow{gap:4px}
+ .composerrow .iconbtn{width:34px!important;height:34px!important;font-size:16px!important}
+ #sendBtn{width:42px!important;height:42px!important;padding:0!important;flex:0 0 42px}
+ #chatInput{padding:11px 12px!important;min-width:64px}
+ .bioedit input{min-width:0}
+ .bioedit .feel{flex:0 0 auto;white-space:nowrap}
+}
