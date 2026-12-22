@@ -210,7 +210,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v128';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v129';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -1350,7 +1350,7 @@ let globeLat=26,globeLon=58,globeZoom=1,moonLat=0,moonLon=0,moonZoom=1;
 let mapLat=30,mapLon=58,mapZoom=3.4,mapFly=null;
 let earthPointers=new Map(),earthPinch=0,earthMoved=0,earthDownAt=0;
 let earthPin=null,earthPlaceTz=null,liveIss=false,liveQuake=false;
-let issData=null,quakeData=null,earthTimers=[];
+let issData=null,quakeData=null,quakeMeta=null,wxAgeData=null,earthTimers=[];
 const EARTH_ATTRIB={
  globe:'Day: NASA Blue Marble · Night lights: NASA VIIRS (2012) · Sun line: real for this minute',
  mapSat:'Satellite: Esri, Maxar, Earthstar Geographics · Names: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors · Photos are not live — usually a few years old',
@@ -1398,6 +1398,29 @@ function agoStr(ts){const s=Math.max(0,Math.round((Date.now()-ts)/1000));
  if(s<8)return'just now';if(s<60)return s+' seconds ago';
  const m=Math.round(s/60);if(m<90)return m+(m===1?' minute ago':' minutes ago');
  const h=Math.round(m/60);return h+(h===1?' hour ago':' hours ago');}
+// v129 Sirin data age: judged from the timestamp INSIDE the data, never
+// from a successful fetch. Stale/missing/contradicted = old, not live.
+function dataAge(ts,freshMs,checkOk){
+ const now=Date.now();
+ if(!isFinite(ts)||!ts)return{stale:true,cls:'old',text:'time missing — not live'};
+ const age=now-ts;
+ if(age<-5*60000)return{stale:true,cls:'old',text:'time looks wrong — not live'};
+ if(checkOk===false)return{stale:true,cls:'old',text:'sources disagree — not live · '+agoStr(ts)};
+ if(age>freshMs)return{stale:true,cls:'old',text:'old · '+agoStr(ts)+' — not live'};
+ return{stale:false,cls:'new',text:'new · '+agoStr(ts)};
+}
+function agePill(icon,name,ts,freshMs,checkOk){
+ const a=dataAge(ts,freshMs,checkOk);
+ return '<span class="agepill '+a.cls+'">'+icon+' '+name+': '+a.text+'</span>';
+}
+function earthAgeRefresh(){
+ const el=$('earthAge');if(!el)return;
+ const pills=[];
+ if(liveIss)pills.push(agePill('🛰️','Space station',issData&&issData.ts,120000,issData&&issData.checkOk));
+ if(liveQuake)pills.push(agePill('🌋','Earthquakes',quakeMeta&&quakeMeta.generated,15*60000,quakeMeta&&quakeMeta.checkOk));
+ if(wxAgeData)pills.push(agePill('🌤️','Weather',wxAgeData.ts,90*60000,wxAgeData.checkOk));
+ el.innerHTML=pills.join('');el.hidden=!pills.length;
+}
 // Web Mercator (the map math every street map uses)
 function mercX(lon,z){return (lon+180)/360*256*Math.pow(2,z);}
 function mercY(lat,z){const s=Math.sin(earthRad(earthClampLat(lat)));
@@ -1863,6 +1886,7 @@ function openEarth(mode){
  earthTimers.push(setInterval(()=>{if(!$('earthPage').hidden&&liveIss)fetchIss();},10000));
  earthTimers.push(setInterval(()=>{if(!$('earthPage').hidden&&liveRain)fetchRain();},300000));
  earthTimers.push(setInterval(()=>{if(!$('earthPage').hidden)gpsRefreshPanel();},5000));
+ earthTimers.push(setInterval(()=>{if(!$('earthPage').hidden)earthAgeRefresh();},1000));
  gpsPoll();gpsMaybeResume();
  uniSendSync(mode==='moon'?'Moon':'Earth');
 }
@@ -2445,17 +2469,28 @@ async function placeInfo(lat,lon,name,tz){
  const jobs=[(async()=>{details=await fetchPlaceDetails(lat,lon);})()];
  let wx=null,wxSrc='';
  jobs.push((async()=>{
-  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat.toFixed(3)
+  const reads=await Promise.allSettled([
+   (async()=>{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat.toFixed(3)
     +'&longitude='+lon.toFixed(3)+'&current=temperature_2m,wind_speed_10m,weather_code&timezone=auto');
-   const d=await r.json();
-   if(d.current){wx={t:d.current.temperature_2m,w:d.current.wind_speed_10m,c:d.current.weather_code};
-    wxSrc='Open-Meteo';if(!tz&&d.timezone)tz=d.timezone;}
-  }catch(e){}
-  if(!wx){try{const r=await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+lat.toFixed(3)+'&lon='+lon.toFixed(3));
-   const d=await r.json();const now=d.properties.timeseries[0];
-   wx={t:now.data.instant.details.air_temperature,
-       w:now.data.instant.details.wind_speed*3.6,c:null};
-   wxSrc='MET Norway (Yr)';}catch(e){}}
+    const d=await r.json();if(!d.current||!d.current.time)throw new Error('no current');
+    const ts=Date.parse(d.current.time+'Z')-(d.utc_offset_seconds||0)*1000;
+    return{t:d.current.temperature_2m,w:d.current.wind_speed_10m,c:d.current.weather_code,
+     ts:ts,src:'Open-Meteo',tz:d.timezone};})(),
+   (async()=>{const r=await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+lat.toFixed(3)+'&lon='+lon.toFixed(3));
+    const d=await r.json();const now=d.properties.timeseries[0];
+    return{t:now.data.instant.details.air_temperature,
+     w:now.data.instant.details.wind_speed*3.6,c:null,
+     ts:Date.parse(now.time),src:'MET Norway (Yr)'};})()
+  ]);
+  const ok=reads.filter(x=>x.status==='fulfilled').map(x=>x.value)
+   .filter(x=>isFinite(x.ts)).sort((a,b)=>b.ts-a.ts);
+  if(ok.length){
+   wx=ok[0];wxSrc=wx.src;if(!tz&&wx.tz)tz=wx.tz;
+   // cross-check: second source must be near in time and temperature
+   const other=ok[1];
+   wx.checkOk=!other||(Math.abs(other.ts-wx.ts)<=2*3600000&&Math.abs(other.t-wx.t)<=6);
+   wxAgeData={ts:wx.ts,checkOk:wx.checkOk};earthAgeRefresh();
+  }
  })());
  await Promise.all(jobs);
  if($('earthPage').hidden)return;
@@ -2473,7 +2508,7 @@ async function placeInfo(lat,lon,name,tz){
  earthInfoSet('<h3>📍 '+esc(title)+(country&&title!==country?', '+esc(country):'')+'</h3>'
   +'<p>'+(sunHere>0.08?'☀️ It is <b>day</b> there now.':sunHere<-0.08?'🌙 It is <b>night</b> there now.':'🌅 The Sun is rising or setting there now.')
   +(wx?' Weather: <b>'+Math.round(wx.t)+'°C</b>'+(wx.c!=null?', '+weatherWords(wx.c):'')
-    +', wind '+Math.round(wx.w)+' km/h.':' Weather could not load.')
+    +', wind '+Math.round(wx.w)+' km/h ('+dataAge(wx.ts,90*60000,wx.checkOk).text+').':' Weather could not load.')
   +' 🕐 '+timeStr+'.</p>'
   +placeDetailsHtml(details)
   +coordHtml(lat,lon)
@@ -2481,7 +2516,7 @@ async function placeInfo(lat,lon,name,tz){
   +'<button class="ghost" onclick="earthInfoDefault()">← Earth</button></div>'
   +'<p class="src">Place, street &amp; district: OpenStreetMap (Nominatim), general to smallest. '
   +(details&&details.history?'History: Wikipedia, nearest article. ':'')
-  +'Weather: '+(wxSrc||'—')+', live for this hour. '
+  +'Weather: '+(wxSrc||'—')+(wx?', data '+dataAge(wx.ts,90*60000,wx.checkOk).text:'')+'. '
   +'Satellite photos are not live — usually a few years old.</p>'+gpsPanelHtml(),true);
 }
 function earthZoomPlace(lat,lon){
@@ -2491,26 +2526,36 @@ function earthZoomPlace(lat,lon){
 async function fetchIss(){
  try{const r=await fetch('https://api.wheretheiss.at/v1/satellites/25544');
   const d=await r.json();
-  issData={lat:d.latitude,lon:d.longitude,alt:d.altitude,vel:d.velocity,ts:d.timestamp*1000};
-  mlSyncOverlays();
- }catch(e){}
+  const ts=d.timestamp*1000;
+  const daynumTs=isFinite(d.daynum)?(d.daynum-2440587.5)*86400000:NaN;
+  issData={lat:d.latitude,lon:d.longitude,alt:d.altitude,vel:d.velocity,ts:ts,
+   checkOk:isFinite(daynumTs)&&Math.abs(daynumTs-ts)<=120000};
+  earthAgeRefresh();mlSyncOverlays();
+ }catch(e){earthAgeRefresh();}
 }
 async function fetchQuakes(){
- try{const r=await fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson');
-  const d=await r.json();
+ try{
+  const [d,d2]=await Promise.all([
+   fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson').then(r=>r.json()),
+   fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson').then(r=>r.json()).catch(()=>null)
+  ]);
   quakeData=(d.features||[]).map(f=>({mag:f.properties.mag,place:f.properties.place,
-   time:f.properties.time,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],
+   time:f.properties.time,updated:f.properties.updated,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],
    depth:f.geometry.coordinates[2]})).filter(q=>isFinite(q.lat));
-  mlSyncOverlays();
- }catch(e){quakeData=[];}
+  const gen=d.metadata&&d.metadata.generated;
+  const gen2=d2&&d2.metadata&&d2.metadata.generated;
+  quakeMeta={generated:gen,
+   checkOk:isFinite(gen)&&(!isFinite(gen2)||Math.abs(gen-gen2)<=15*60000)};
+  earthAgeRefresh();mlSyncOverlays();
+ }catch(e){quakeData=[];quakeMeta={generated:NaN,checkOk:false};earthAgeRefresh();}
 }
 function earthToggleLive(kind){
  if(kind==='iss'){liveIss=!liveIss;$('liveIssBtn').classList.toggle('on',liveIss);
-  if(liveIss){fetchIss().then(()=>issInfo());}else{mlSyncOverlays();earthInfoDefault();}}
+  earthAgeRefresh();if(liveIss){fetchIss().then(()=>issInfo());}else{mlSyncOverlays();earthInfoDefault();}}
  else if(kind==='rain'){liveRain=!liveRain;$('liveRainBtn').classList.toggle('on',liveRain);
   if(liveRain){fetchRain().then(()=>rainInfo());}else{mlApplyLayer();mapInfo();}}
  else{liveQuake=!liveQuake;$('liveQuakeBtn').classList.toggle('on',liveQuake);
-  if(liveQuake){fetchQuakes().then(()=>quakeSummary());}else{mlSyncOverlays();earthInfoDefault();}}
+  earthAgeRefresh();if(liveQuake){fetchQuakes().then(()=>quakeSummary());}else{mlSyncOverlays();earthInfoDefault();}}
 }
 async function fetchRain(){
  try{const r=await fetch('https://api.rainviewer.com/public/weather-maps.json');
@@ -2538,10 +2583,10 @@ function issInfo(){
   +'about 16 sunrises every day. This dot is its real place, updated every 10 seconds.</p>'
   +'<div class="facts"><span>Height '+Math.round(issData.alt)+' km</span>'
   +'<span>Speed '+Math.round(issData.vel).toLocaleString()+' km/h</span>'
-  +'<span>Updated '+agoStr(issData.ts)+'</span></div>'
+  +'<span>Data: '+dataAge(issData.ts,120000,issData.checkOk).text+'</span></div>'
   +'<div class="uniactions"><button onclick="earthFollowIss()">🗺️ See it on the map</button>'
   +'<button class="ghost" onclick="earthInfoDefault()">← Earth</button></div>'
-  +'<p class="src">Live data: wheretheiss.at. The station is 109 m wide — too small to see in satellite photos.</p>'
+  +'<p class="src">Data: wheretheiss.at, time checked inside the data.  The station is 109 m wide — too small to see in satellite photos.</p>'
   +gpsPanelHtml());
 }
 function earthFollowIss(){if(!issData)return;
@@ -2555,8 +2600,8 @@ function quakeSummary(){
     +'The biggest was <b>'+big.mag.toFixed(1)+'</b> — '+esc(big.place||'')+', '+agoStr(big.time)+'. '
     +'Tap a dot on the map to learn it.'
     :'No earthquakes of size 2.5 or more in the last day. Good and quiet.')
-  +'</p><div class="facts"><span>Yellow = smaller</span><span>Orange = 5+</span><span>Red = 6+</span></div>'
-  +'<p class="src">Live data: USGS (United States Geological Survey), updated every minute. '
+  +'</p><div class="facts"><span>Data: '+dataAge(quakeMeta&&quakeMeta.generated,15*60000,quakeMeta&&quakeMeta.checkOk).text+'</span><span>Yellow = smaller</span><span>Orange = 5+</span><span>Red = 6+</span></div>'
+  +'<p class="src">Data: USGS (United States Geological Survey), feed time checked inside the data. '
   +'Size means magnitude — each +1 is about 32 times more energy.</p>'+gpsPanelHtml());
 }
 function quakeInfo(q){
@@ -2565,8 +2610,8 @@ function quakeInfo(q){
   +Math.round(q.depth)+' km under the ground. '
   +(q.mag>=6?'This is a strong one.':q.mag>=5?'This is a medium one — people near it feel it well.'
     :'This is a small one — most people do not feel it.')+'</p>'
-  +'<div class="facts"><span>Size '+q.mag.toFixed(1)+'</span><span>Depth '+Math.round(q.depth)+' km</span></div>'
-  +'<p class="src">Live data: USGS.</p>'+gpsPanelHtml());
+  +'<div class="facts"><span>Size '+q.mag.toFixed(1)+'</span><span>Depth '+Math.round(q.depth)+' km</span><span>Feed: '+dataAge(quakeMeta&&quakeMeta.generated,15*60000,quakeMeta&&quakeMeta.checkOk).text+'</span></div>'
+  +'<p class="src">Data: USGS, feed time checked inside the data.</p>'+gpsPanelHtml());
 }
 
 // ---------- info panels (simple words, source + date) ----------
@@ -2589,7 +2634,7 @@ function earthInfoDefault(){
   +uniQuran('Al-Anbiya 21:30','…and made from water every living thing.','From space you see it: Earth is the blue water world — oceans cover about 71% of it, and every living thing we know needs water. The day/night line above is real for this minute.')
   +'<p class="src">Day picture: NASA Blue Marble. Night lights: NASA VIIRS, 2012. '
   +'Satellite photos are not live — usually a few years old. Weather, space station '
-  +'and earthquakes are live.</p>');
+  +'and earthquakes show their data age — old data is marked old, never live.</p>');
 }
 function mapInfo(){
  earthInfoKeepHidden=true;

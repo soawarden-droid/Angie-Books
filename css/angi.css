@@ -989,3 +989,11 @@ body.dark #rtBar button{background:#2b1d28}
  .bioedit input{min-width:0}
  .bioedit .feel{flex:0 0 auto;white-space:nowrap}
 }
+
+/* v129 Sirin data-age pills: simple words, old never looks live */
+#earthAge{position:absolute;left:10px;top:calc(244px + env(safe-area-inset-top));z-index:11;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 74px)}
+#earthAge[hidden]{display:none!important}
+#earthAge .agepill{border:1px solid rgba(255,255,255,.28);background:rgba(18,14,42,.82);color:#fff;border-radius:999px;padding:6px 10px;font-weight:800;font-size:12px;backdrop-filter:blur(10px)}
+#earthAge .agepill.new{border-color:rgba(74,222,128,.65)}
+#earthAge .agepill.old{background:rgba(80,20,20,.88);border-color:rgba(248,113,113,.8);color:#fecaca}
+#earthPage.uihidden #earthAge{display:none!important}
