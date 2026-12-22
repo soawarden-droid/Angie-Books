@@ -85,11 +85,11 @@
  // moment a message lands OR the signature changes — no fixed-interval
  // guessing, no 3-4 message burst after a silent gap. last_active and
  // avatar are excluded: heartbeat must not wake the loop every 25s.
- function stateSig(state,deletedCount){
+ function stateSig(state,deletedCount,extra){
   const rows=(Array.isArray(state)?state:[]).slice()
    .sort((a,b)=>String(a.sender)<String(b.sender)?-1:1)
-   .map(r=>[r.sender,r.last_seen||0,r.typing_until||'',r.status||''].join(':'));
-  return rows.join('|')+'#'+(parseInt(deletedCount,10)||0);
+   .map(r=>[r.sender,r.last_seen||0,r.typing_until||'',r.status||'',r.avatar_len||0].join(':'));
+  return rows.join('|')+'#'+(parseInt(deletedCount,10)||0)+'@'+(extra||'');
  }
  // Apply a delta batch: sort by server id, drop ids at/below cursor and
  // duplicates inside the batch, return {fresh,cursor} — cursor only

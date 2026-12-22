@@ -1,12 +1,14 @@
 const crypto=require('crypto');
 const BLOB="/pQf3Q1x/z/FCzwPYsv5S5C34vR3DsBsNyZAZE0DxnA2COv3InwasI0w4GkdpqXuJNvtMqqzmUZ4f1LDvMgjuuO86LIAS0Xn5lzDH4KYaojBDHoian0INi78yhNcI+usWDSh00vUeufEpJnC/iR08UQfZOYvHva9XybbtJy6hGOj5e+HgybQRNWlNIApU2WMb8/0b6glhUs0W64FUzkM+ZdC2VX81SgmS0oPbfaOPkxfJ9qBhYeiNCAWecRxOV3qF+c5Kz1uLLeytWml";
 const CODE_HASH="41769ec600c038324bb55b308db4101ad2b4e913be8ba591e6347627d6fc135d";
+let _dbUrlCache=null;
 function dbUrl(code){
+ if(_dbUrlCache)return _dbUrlCache;
  const raw=Buffer.from(BLOB,'base64');const salt=raw.subarray(0,16),nonce=raw.subarray(16,28),ct=raw.subarray(28);
  const key=crypto.pbkdf2Sync(code,salt,200000,32,'sha256');
  const decipher=crypto.createDecipheriv('aes-256-gcm',key,nonce);
  decipher.setAuthTag(ct.subarray(ct.length-16));
- return Buffer.concat([decipher.update(ct.subarray(0,ct.length-16)),decipher.final()]).toString();
+ _dbUrlCache=Buffer.concat([decipher.update(ct.subarray(0,ct.length-16)),decipher.final()]).toString();return _dbUrlCache;
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // v115: safe diagnostic category from a DB error — codes/category ONLY,
@@ -92,19 +94,24 @@ async function sql(rawUrl,query,params,opts){
 // v116 dual-home: old Neon project quota-suspended (402). If a second free
 // DB is configured (ANGI_DB2_URL env, set once in Vercel), fall back to it
 // while old is down; old messages stay untouched for merge after reset.
-let oldDownUntil=0,oldOkUntil=0;
+// v127 PIN: once DB2 is configured it is THE database until a deliberate
+// merge+cutover. Auto-flip-back when DB1 quota resets would hide every
+// DB2 message/drawing (bare BIGSERIAL cursors collide across DBs) and
+// per-instance probe caches split traffic across both DBs. DB1 old
+// messages stay untouched for the owed merge-read; never auto-return.
 async function pickUrl(code){
- const old=dbUrl(code);const db2=cleanDbUrl(process.env.ANGI_DB2_URL||'');
- if(!db2)return old;
- const now=Date.now();
- if(now<oldDownUntil)return db2;
- if(now<oldOkUntil)return old;
- try{await sql(old,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:3500});oldOkUntil=now+300000;return old;}
- catch(e){if(dbCategory(e)==='quota'||e.status===402){oldDownUntil=now+600000;return db2;}throw e;}
+ const db2=cleanDbUrl(process.env.ANGI_DB2_URL||'');
+ if(db2)return db2;
+ return dbUrl(code);
 }
-let coreReadyHosts=new Set();
+let coreReadyHosts=new Set(),coreEnsureP={};
 async function ensureCore(url){
  const _h=new URL(url).hostname;if(coreReadyHosts.has(_h))return;
+ if(coreEnsureP[_h])return coreEnsureP[_h];
+ coreEnsureP[_h]=ensureCoreInner(url,_h).catch(e=>{delete coreEnsureP[_h];throw e;});
+ return coreEnsureP[_h];
+}
+async function ensureCoreInner(url,_h){
  // v111 self-repair: a missing table/column in an extra must never 500 login.
  await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,body TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);
  await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat_state(sender TEXT PRIMARY KEY,last_seen BIGINT DEFAULT 0,seen_at TIMESTAMPTZ,typing_until TIMESTAMPTZ,avatar TEXT,status TEXT,last_active TIMESTAMPTZ)',[]);
@@ -112,6 +119,7 @@ async function ensureCore(url){
   await sql(url,'ALTER TABLE angi_chat_state ADD COLUMN IF NOT EXISTS '+col,[]);
  await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat_deleted(id BIGINT PRIMARY KEY)',[]);
  // v123 client message id: additive, old rows keep client_id NULL.
+ try{await sql(url,'ALTER TABLE angi_chat ADD COLUMN IF NOT EXISTS rev BIGINT DEFAULT 0',[]);}catch(e){}
  try{await sql(url,'ALTER TABLE angi_chat ADD COLUMN IF NOT EXISTS client_id TEXT',[]);
   await sql(url,'CREATE UNIQUE INDEX IF NOT EXISTS angi_chat_client_id_uniq ON angi_chat(sender,client_id) WHERE client_id IS NOT NULL',[]);}catch(e){console.error('angi cid ensure',e&&e.message);}
  coreReadyHosts.add(_h);
@@ -302,6 +310,50 @@ const SEEN_SQL=`INSERT INTO angi_chat_state(sender,last_seen,seen_at,last_active
   seen_at=CASE WHEN $2::bigint>angi_chat_state.last_seen THEN now() ELSE angi_chat_state.seen_at END,
   last_seen=GREATEST(angi_chat_state.last_seen,$2::bigint),last_active=now()
  RETURNING last_seen,seen_at,last_active`;
+// v127 merge-history (Zain approved): DB1 old + DB2 new = ONE timeline.
+// Writes stay pinned to DB2; DB1 is read-only here, neither DB deleted.
+// Old ids are offset negative (id-1e9) so client id-order = chronology
+// (all DB1 era precedes DB2 era), DB2 cursor/seen stay untouched, and
+// old-message actions route back to DB1 by sign. While DB1 is quota-
+// suspended the read fails fast (cached 5 min) and chat opens on DB2
+// alone; when DB1 is readable again the old timeline auto-includes on
+// next enter. Dedupe by cid, then sender+body+minute (flip-era resends).
+const OLD_OFFSET=1000000000;
+let _oldCache={at:0,rows:null,info:null};
+function mergeTimelines(oldRows,newRows){
+ const seenCid=new Set(),seenKey=new Set(),out=[];
+ const keyOf=m=>{try{const p=JSON.parse(m.body);if(p.cid)return'cid:'+p.cid;}catch(e){}
+  return m.sender+'|'+String(m.body).slice(0,200)+'|'+String(m.created_at||'').slice(0,16);};
+ // new first for dedupe priority, then sort chronologically
+ for(const m of [...(newRows||[]),...(oldRows||[])]){
+  const k=keyOf(m);if(seenKey.has(k))continue;seenKey.add(k);out.push(m);}
+ out.sort((a,b)=>{const ta=Date.parse(a.created_at)||0,tb=Date.parse(b.created_at)||0;
+  return ta-tb||(parseInt(a.id)||0)-(parseInt(b.id)||0);});
+ return out;
+}
+async function fetchOldHistory(sqlFn,oldUrl){
+ const now=Date.now();
+ if(_oldCache.info&&now-_oldCache.at<300000)return _oldCache;
+ let rows=[],info;
+ try{
+  const core=await fetchCoreMessages(sqlFn,oldUrl,0,1000,0,null);
+  if(core.degraded&&core.tier===0){const e=new Error('old '+(core.diag&&core.diag.category||'unreadable'));e.status=core.diag&&core.diag.dbStatus;throw e;}
+  rows=(core.rows||[]).map(r=>({...r,id:(parseInt(r.id)||0)-OLD_OFFSET,src:'old'}));
+  let deleted=[];
+  try{const dd=await sqlFn(oldUrl,'SELECT id FROM angi_chat_deleted ORDER BY id DESC LIMIT 500',[],{attempts:1,timeoutMs:4000});
+   deleted=(dd.rows||[]).map(r=>String((parseInt(r.id)||0)-OLD_OFFSET));}catch(e){}
+  const times=rows.map(r=>r.created_at).filter(Boolean).sort();
+  info={oldStatus:'readable',oldCount:rows.length,
+   oldFirst:times[0]||null,oldLast:times[times.length-1]||null,deleted};
+ }catch(e){
+  info={oldStatus:dbCategory(e),oldCount:0,oldFirst:null,oldLast:null,deleted:[]};rows=[];
+ }
+ _oldCache={at:now,rows,info};return _oldCache;
+}
+function routeId(id,url,oldUrl){
+ const n=parseInt(id,10)||0;
+ return n<0?{url:oldUrl,id:n+OLD_OFFSET,old:true}:{url,id:n,old:false};
+}
 // v126 realtime delta long-poll (Zain 2026-12-22: 'she messages, I cannot
 // see, suddenly 3-4 burst'). ROOT: client poll was schedule-after-finish
 // 2.5/5s, one slow poll (25s client timeout, meta-60 every 6th, stacked
@@ -313,18 +365,20 @@ const SEEN_SQL=`INSERT INTO angi_chat_state(sender,last_seen,seen_at,last_active
 // (function maxDuration 30s), client reconnects immediately. No new
 // service/account; WebSocket/Supabase/Pusher/Ably/Cloudflare all need a
 // new account+keys — long-poll is the reliable free road on Vercel+Neon.
-function stateSigOf(state,deletedCount){
+function stateSigOf(state,deletedCount,extra){
  const rows=(Array.isArray(state)?state:[]).slice()
   .sort((a,b)=>String(a.sender)<String(b.sender)?-1:1)
-  .map(r=>[r.sender,r.last_seen||0,r.typing_until||'',r.status||''].join(':'));
- return rows.join('|')+'#'+(parseInt(deletedCount,10)||0);
+  .map(r=>[r.sender,r.last_seen||0,r.typing_until||'',r.status||'',r.avatar_len||0].join(':'));
+ return rows.join('|')+'#'+(parseInt(deletedCount,10)||0)+'@'+(extra||'');
 }
 function deltaQuery(keep){
  return "SELECT COALESCE((SELECT json_agg(x ORDER BY x.id) FROM ("
   +listQuery('WHERE id>$1::bigint','id ASC',50,keep)
   +") x),'[]'::json) AS messages,"
-  +"COALESCE((SELECT json_agg(s) FROM (SELECT sender,last_seen,seen_at,typing_until,status,last_active FROM angi_chat_state) s),'[]'::json) AS state,"
-  +"(SELECT COUNT(*)::int FROM angi_chat_deleted) AS deleted_count";
+  +"COALESCE((SELECT json_agg(s) FROM (SELECT sender,last_seen,seen_at,typing_until,status,last_active,length(COALESCE(avatar,'')) AS avatar_len FROM angi_chat_state) s),'[]'::json) AS state,"
+  +"(SELECT COUNT(*)::int FROM angi_chat_deleted) AS deleted_count,"
+  +"COALESCE((SELECT MAX(rev) FROM angi_chat),0)::bigint AS rev_max,"
+  +"COALESCE((SELECT MAX(id) FROM angi_capsule),0)::bigint AS capsule_max";
 }
 function deriveExtras(stateRows){
  const moods={},hugs={},bios={};let pinned=null;
@@ -341,7 +395,7 @@ function deriveExtras(stateRows){
 async function waitDelta(sqlFn,url,after,keep,clientSig,opts){
  const o=opts||{};
  const waitMs=Math.min(20000,Math.max(0,o.waitMs==null?18000:o.waitMs));
- const stepMs=Math.min(2000,Math.max(200,o.stepMs||800));
+ const stepMs=Math.min(3000,Math.max(200,o.stepMs||1500)); // v127 quota: 800ms step burned Neon compute; 1.5s still near-instant
  const nowFn=o.now||Date.now,sleepFn=o.sleep||sleep;
  const t0=nowFn();let checks=0;
  while(true){
@@ -357,7 +411,7 @@ async function waitDelta(sqlFn,url,after,keep,clientSig,opts){
   const messages=Array.isArray(row.messages)?row.messages:[];
   const stateRows=Array.isArray(row.state)?row.state:[];
   const deletedCount=parseInt(row.deleted_count,10)||0;
-  const sig=stateSigOf(stateRows,deletedCount);
+  const sig=stateSigOf(stateRows,deletedCount,(row.rev_max||0)+':'+(row.capsule_max||0));
   const elapsed=nowFn()-t0;
   if(messages.length||sig!==(clientSig||'')||elapsed>=waitMs){
    const ex=deriveExtras(stateRows);
@@ -374,8 +428,11 @@ module.exports=async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   // v118 public diag: booleans/categories ONLY — no host/user/pass/messages.
   if(req.method==='GET'&&req.query&&req.query.diag){
+   const _dc0=String(req.headers['x-angi-code']||'').trim().toLowerCase();
+   if(crypto.createHash('sha256').update(_dc0).digest('hex')!==CODE_HASH)
+    return res.json({version:'v127'}); // unauth diag = free DB burn + shape leak; version only
    const raw2=process.env.ANGI_DB2_URL||'';
-   const out={version:'v126',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
+   const out={version:'v127',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
    if(raw2){const u2=cleanDbUrl(raw2);
     try{await sql(u2,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
      out.db2Probe={ok:true,category:'ok',dbStatus:200};
@@ -407,10 +464,11 @@ module.exports=async(req,res)=>{
   try{await ensureCore(url);}catch(e){console.error('angi ensureCore',e&&e.message);
    if(req.method==='POST')throw e;}
   if(req.method==='GET'){
-   if(req.query&&req.query.one){const oid=parseInt(req.query.one,10)||0;
-    const od=await sql(url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id=$1',[oid]);
+   if(req.query&&req.query.one){const r=routeId(req.query.one,url,dbUrl(code));
+    const od=await sql(r.url,'SELECT id,sender,body,created_at FROM angi_chat WHERE id=$1',[r.id]);
     if(!od.rows.length)return res.status(404).json({error:'gone'});
-    return res.json({message:od.rows[0]});}
+    const msg=od.rows[0];if(r.old)msg.id=(parseInt(msg.id)||0)-OLD_OFFSET;
+    return res.json({message:msg});}
    if(req.query&&req.query.journal){await ensureJournal(url);
     const jd=await sql(url,"SELECT id,kind,sender,title,text,mood,created_at FROM angi_journal WHERE kind='dream' ORDER BY id DESC LIMIT 200",[]);
     const jg=await sql(url,"SELECT id,kind,sender,title,text,mood,created_at FROM angi_journal WHERE kind='grat' ORDER BY id ASC LIMIT 500",[]);
@@ -444,7 +502,7 @@ module.exports=async(req,res)=>{
     const nd=await sql(url,'SELECT id,sender FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[na]);
     return res.json({messages:nd.rows});}
    if(req.query&&req.query.wait){
-    stage='wait-delta';
+    stage='wait-delta';await ensureCapsule(url); // deltaQuery reads capsule_max; table must exist
     const wAfter=parseInt(req.query.after||'0',10)||0;
     const wKeep=(req.query.lite)?0:2;
     const wSig=String(req.query.sig||'').slice(0,2000);
@@ -464,7 +522,7 @@ module.exports=async(req,res)=>{
    let state=[],deleted=null,meta=null,capsules=null,pinned=null;
    const moods={},hugs={},bios={};
    try{
-   const opt=async(q,params)=>{try{const r=await sql(url,q,params||[]);return{rows:(r&&r.rows)||[]};}catch(e){console.error('angi optional',e&&e.message);return{rows:[]};}};
+   const opt=async(q,params)=>{if(core.degraded)return{rows:[]};try{const r=await sql(url,q,params||[],{attempts:1});return{rows:(r&&r.rows)||[]};}catch(e){console.error('angi optional',e&&e.message);return{rows:[]};}};
    const [st,del,metaQ,capsuleQ]=await Promise.all([
     opt('SELECT sender,last_seen,seen_at,typing_until,'+(wantAvatar?'avatar':'NULL AS avatar')+',status,last_active FROM angi_chat_state'),
     (req.query&&req.query.full)?opt('SELECT id FROM angi_chat_deleted ORDER BY id DESC LIMIT 500'):Promise.resolve({rows:[]}),
@@ -488,7 +546,7 @@ module.exports=async(req,res)=>{
    // Only on first load / explicit counts request, not every poll.
    let counts=null;
    if(req.query&&req.query.counts){
-    try{    const cq=await sql(url,"SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE left(body::text,20) LIKE '{\"t\":\"photo\"%' OR left(body::text,20) LIKE '{\"t\": \"photo\"%')::int AS photos,COUNT(*) FILTER (WHERE left(body::text,20) LIKE '{\"t\":\"voice\"%' OR left(body::text,20) LIKE '{\"t\": \"voice\"%')::int AS voices,MIN(created_at) AS first_at FROM angi_chat",[]);
+    try{    const cq=await sql(url,"SELECT COUNT(*)::int AS total,COUNT(*) FILTER (WHERE body LIKE '%\"t\":\"photo\"%')::int AS photos,COUNT(*) FILTER (WHERE body LIKE '%\"t\":\"voice\"%')::int AS voices,MIN(created_at) AS first_at FROM angi_chat",[]);
         counts=cq.rows[0]||null;}catch(e){counts=null;console.error('angi counts optional',e&&e.message);}
     if(counts){try{await ensureDraw(url);const dq=await sql(url,"SELECT COUNT(*)::int AS n FROM angi_draw WHERE created_at>=date_trunc('day',now()) AND stroke LIKE '{\"c\":%'",[]);counts.draw_today=dq.rows[0]?dq.rows[0].n:0;}catch(e){counts.draw_today=0;}}
    }
@@ -496,7 +554,15 @@ module.exports=async(req,res)=>{
    // v73: mediaRecent=N keeps only the newest N photo/voice payloads full;
    // older media arrive as tap-to-load placeholders (chat-open payload cap).
    let messages=d.rows; // SQL-stripped except newest `keep` (tier 1)
-   return res.json({messages,meta,state,moods,hugs,bios,capsules,counts,pinned,deleted,
+   let merge=null;
+   if(after===0&&process.env.ANGI_DB2_URL){
+    const old=await fetchOldHistory(sql,dbUrl(code));
+    messages=mergeTimelines(old.rows,messages);
+    if(deleted&&old.info.deleted.length)deleted=[...deleted,...old.info.deleted];
+    merge={oldStatus:old.info.oldStatus,oldCount:old.info.oldCount,
+     oldFirst:old.info.oldFirst,oldLast:old.info.oldLast,newCount:d.rows.length};
+   }
+   return res.json({messages,meta,state,moods,hugs,bios,capsules,counts,pinned,deleted,merge,
     degraded:core.degraded,tier:core.tier,diag:core.diag||null});
   }
   if(req.method==='POST'){stage='post';
@@ -562,9 +628,11 @@ module.exports=async(req,res)=>{
      await sql(url,'DELETE FROM angi_read WHERE sender=$1',[sender]);
      return res.json({ok:true});}
    if(action==='edit'){
-    const mid=parseInt(req.body.id,10);
-    const d=await sql(url,'UPDATE angi_chat SET body=$1 WHERE id=$2 AND sender=$3 RETURNING id,sender,body,created_at',[String(body).slice(0,1500000),mid,sender]);
+    const _r=routeId(req.body.id,url,dbUrl(code));const mid=_r.id;
+    if(!mid||String(body||'').length>3900000)return res.status(400).json({error:'bad edit'});
+    let d;try{d=await sql(_r.url,'UPDATE angi_chat SET body=$1,rev=EXTRACT(EPOCH FROM now())*1000 WHERE id=$2 AND sender=$3 RETURNING id,sender,body,created_at',[String(body),mid,sender]);}catch(e){if(_r.old&&/rev|42703/.test(String(e.message||'')))d=await sql(_r.url,'UPDATE angi_chat SET body=$1 WHERE id=$2 AND sender=$3 RETURNING id,sender,body,created_at',[String(body),mid,sender]);else throw e;}
     if(!d.rows.length)return res.status(403).json({error:'not yours'});
+    if(_r.old){_oldCache={at:0,rows:null,info:null};d.rows[0].id=(parseInt(d.rows[0].id)||0)-OLD_OFFSET;}
     return res.json({message:d.rows[0]});
    }
    if(action==='pin'){
@@ -574,12 +642,13 @@ module.exports=async(req,res)=>{
     return res.json({ok:true});
    }
    if(action==='react'){
-    const mid=parseInt(req.body.id,10);const emoji=String(req.body.emoji||'').slice(0,8);
-    const cur=await sql(url,'SELECT body FROM angi_chat WHERE id=$1',[mid]);
+    const _r=routeId(req.body.id,url,dbUrl(code));const mid=_r.id;const emoji=String(req.body.emoji||'').slice(0,8);
+    const cur=await sql(_r.url,'SELECT body FROM angi_chat WHERE id=$1',[mid]);
     if(!cur.rows.length)return res.status(404).json({error:'gone'});
     let payload;try{payload=JSON.parse(cur.rows[0].body);}catch(e){payload={t:'text',d:cur.rows[0].body};}
     payload.react=payload.react||{};if(payload.react[sender]===emoji)delete payload.react[sender];else payload.react[sender]=emoji;
-    const d=await sql(url,'UPDATE angi_chat SET body=$1 WHERE id=$2 RETURNING id,sender,body,created_at',[JSON.stringify(payload),mid]);
+    let d;try{d=await sql(_r.url,'UPDATE angi_chat SET body=$1,rev=EXTRACT(EPOCH FROM now())*1000 WHERE id=$2 RETURNING id,sender,body,created_at',[JSON.stringify(payload),mid]);}catch(e){if(_r.old&&/rev|42703/.test(String(e.message||'')))d=await sql(_r.url,'UPDATE angi_chat SET body=$1 WHERE id=$2 RETURNING id,sender,body,created_at',[JSON.stringify(payload),mid]);else throw e;}
+    if(_r.old){_oldCache={at:0,rows:null,info:null};d.rows[0].id=(parseInt(d.rows[0].id)||0)-OLD_OFFSET;}
     return res.json({message:d.rows[0]});
    }
    if(action==='presence'){
@@ -651,25 +720,34 @@ module.exports=async(req,res)=>{
    if(action==='deleteMany'){
     const ids=(req.body.ids||[]).map(x=>parseInt(x,10)).filter(Boolean).slice(0,500);
     if(!ids.length)return res.status(400).json({error:'none'});
-    const own=await sql(url,'SELECT id FROM angi_chat WHERE sender=$1 AND id=ANY($2)',[sender,ids]);
-    const ownIds=own.rows.map(r=>parseInt(r.id));
-    if(ownIds.length){await sql(url,'DELETE FROM angi_chat WHERE id=ANY($1)',[ownIds]);
-     for(const id of ownIds)await sql(url,'INSERT INTO angi_chat_deleted(id) VALUES($1) ON CONFLICT DO NOTHING',[id]);}
-    return res.json({ok:true,deleted:ownIds.length});
+    let total=0;
+    for(const part of [{u:url,ids:ids.filter(x=>x>0)},{u:dbUrl(code),ids:ids.filter(x=>x<0).map(x=>x+OLD_OFFSET)}]){
+     if(!part.ids.length)continue;
+     const del=await sql(part.u,'DELETE FROM angi_chat WHERE sender=$1 AND id=ANY($2::bigint[]) RETURNING id',[sender,'{'+part.ids.join(',')+'}']);
+     const ownIds=del.rows.map(r=>parseInt(r.id));total+=ownIds.length;
+     if(ownIds.length)try{await sql(part.u,'INSERT INTO angi_chat_deleted(id) SELECT unnest($1::bigint[]) ON CONFLICT DO NOTHING',['{'+ownIds.join(',')+'}']);}catch(e){}
+    }
+    _oldCache={at:0,rows:null,info:null};
+    return res.json({ok:true,deleted:total});
    }
    if(action==='clearMine'){
-    const own=await sql(url,'SELECT id FROM angi_chat WHERE sender=$1',[sender]);
-    const ownIds=own.rows.map(r=>parseInt(r.id));
-    if(ownIds.length){await sql(url,'DELETE FROM angi_chat WHERE sender=$1',[sender]);
-     for(const id of ownIds)await sql(url,'INSERT INTO angi_chat_deleted(id) VALUES($1) ON CONFLICT DO NOTHING',[id]);}
-    return res.json({ok:true,deleted:ownIds.length});
+    let total=0;
+    for(const u of [url,dbUrl(code)]){
+     try{const del=await sql(u,'DELETE FROM angi_chat WHERE sender=$1 RETURNING id',[sender]);
+      const ownIds=del.rows.map(r=>parseInt(r.id));total+=ownIds.length;
+      if(ownIds.length)try{await sql(u,'INSERT INTO angi_chat_deleted(id) SELECT unnest($1::bigint[]) ON CONFLICT DO NOTHING',['{'+ownIds.join(',')+'}']);}catch(e){}
+     }catch(e){if(u===url)throw e;/* DB1 suspended: clear new now, old clears when readable */}
+    }
+    _oldCache={at:0,rows:null,info:null};
+    return res.json({ok:true,deleted:total});
    }
    if(action==='delete'){
-    const mid=parseInt(req.body.id,10);
-    const own=await sql(url,'SELECT id FROM angi_chat WHERE id=$1 AND sender=$2',[mid,sender]);
+    const _r=routeId(req.body.id,url,dbUrl(code));const mid=_r.id;
+    const own=await sql(_r.url,'SELECT id FROM angi_chat WHERE id=$1 AND sender=$2',[mid,sender]);
     if(!own.rows.length)return res.status(403).json({error:'not yours'});
-    await sql(url,'DELETE FROM angi_chat WHERE id=$1',[mid]);
-    await sql(url,'INSERT INTO angi_chat_deleted(id) VALUES($1) ON CONFLICT DO NOTHING',[mid]);
+    await sql(_r.url,'DELETE FROM angi_chat WHERE id=$1',[mid]);
+    try{await sql(_r.url,'INSERT INTO angi_chat_deleted(id) VALUES($1) ON CONFLICT DO NOTHING',[mid]);}catch(e){}
+    if(_r.old)_oldCache={at:0,rows:null,info:null};
     return res.json({ok:true});
    }
    if(action==='seen'||action==='typing'){
@@ -685,6 +763,7 @@ module.exports=async(req,res)=>{
     await sql(url,"INSERT INTO angi_chat_state(sender,typing_until,last_active) VALUES($1,now()+interval '6 seconds',now()) ON CONFLICT(sender) DO UPDATE SET typing_until=now()+interval '6 seconds',last_active=now()",[sender]);
     return res.json({ok:true});
    }
+   if(action)return res.status(400).json({error:'unknown action'});
    if(!['Zain','Angi'].includes(sender)||!body||String(body).length>3900000)return res.status(400).json({error:'too big — max about 2.8 MB file'});
    stage='post-insert';
    const message=await insertMessage(sql,url,sender,body,ensureCore);
@@ -716,3 +795,7 @@ module.exports._waitDelta=waitDelta;
 module.exports._deltaQuery=deltaQuery;
 module.exports._stateSigOf=stateSigOf;
 module.exports._deriveExtras=deriveExtras;
+module.exports._mergeTimelines=mergeTimelines;
+module.exports._fetchOldHistory=fetchOldHistory;
+module.exports._routeId=routeId;
+module.exports._OLD_OFFSET=OLD_OFFSET;
