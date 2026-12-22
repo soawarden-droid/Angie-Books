@@ -118,8 +118,16 @@ async function ensureCore(url){
 }
 const _readyHosts={draw:new Set(),capsule:new Set(),journal:new Set(),sky:new Set(),gps:new Set(),read:new Set()};
 function _hostOf(u){try{return new URL(cleanDbUrl(u)).hostname;}catch(e){return '';}}
-async function ensureCapsule(url){const _h=_hostOf(url);if(_readyHosts.capsule.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_capsule(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,text TEXT NOT NULL,open_at TIMESTAMPTZ NOT NULL,opened BOOLEAN DEFAULT false,created_at TIMESTAMPTZ DEFAULT now())',[]);_readyHosts.capsule.add(_h);}
-async function ensureDraw(url){const _h=_hostOf(url);if(_readyHosts.draw.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_draw(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,stroke TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);_readyHosts.draw.add(_h);}
+async function ensureCapsule(url){const _h=_hostOf(url);if(_readyHosts.capsule.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_capsule(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,text TEXT NOT NULL,open_at TIMESTAMPTZ NOT NULL,opened BOOLEAN DEFAULT false,created_at TIMESTAMPTZ DEFAULT now())',[]);
+ try{await sql(url,'ALTER TABLE angi_capsule ADD COLUMN IF NOT EXISTS cid TEXT',[]);
+  await sql(url,'CREATE UNIQUE INDEX IF NOT EXISTS angi_capsule_cid_uniq ON angi_capsule(sender,cid) WHERE cid IS NOT NULL',[]);}catch(e){console.error('angi capsule cid ensure',e&&e.message);}
+ _readyHosts.capsule.add(_h);}
+async function ensureDraw(url){const _h=_hostOf(url);if(_readyHosts.draw.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_draw(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,stroke TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);
+ // v125 chunk client-id dedupe: retry after timeout-after-insert returns
+ // the original row instead of duplicating chunk points on the board.
+ try{await sql(url,'ALTER TABLE angi_draw ADD COLUMN IF NOT EXISTS stroke_cid TEXT',[]);
+  await sql(url,'CREATE UNIQUE INDEX IF NOT EXISTS angi_draw_cid_uniq ON angi_draw(sender,stroke_cid) WHERE stroke_cid IS NOT NULL',[]);}catch(e){console.error('angi draw cid ensure',e&&e.message);}
+ _readyHosts.draw.add(_h);}
 async function ensureJournal(url){const _h=_hostOf(url);if(_readyHosts.journal.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_journal(id BIGSERIAL PRIMARY KEY,kind TEXT NOT NULL,sender TEXT NOT NULL,title TEXT DEFAULT \'\',text TEXT NOT NULL,mood TEXT DEFAULT \'\',created_at TIMESTAMPTZ DEFAULT now())',[]);_readyHosts.journal.add(_h);}
 async function ensureSky(url){const _h=_hostOf(url);if(_readyHosts.sky.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_sky(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,x REAL NOT NULL,y REAL NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);await sql(url,"ALTER TABLE angi_sky ADD COLUMN IF NOT EXISTS obj TEXT DEFAULT ''",[]);_readyHosts.sky.add(_h);}
 // v87 Sirin GPS: server stores ONLY locked text (AES-GCM ciphertext made on
@@ -155,6 +163,7 @@ function cleanDrawStroke(st){
    w:Math.min(0.05,Math.max(0.002,parseFloat(st.w)||0.012)),pts};
  }
  if(typeof st.gid==='string'&&/^[a-zA-Z0-9-]{1,64}$/.test(st.gid))clean.gid=st.gid;
+ if(typeof st.cid==='string'&&/^[a-zA-Z0-9-]{1,80}$/.test(st.cid))clean.cid=st.cid;
  return clean;
 }
 function stripHeavy(row){try{const p=JSON.parse(row.body);if((p.t==='photo'||p.t==='voice')&&p.d){delete p.d;return{...row,body:JSON.stringify(p)};}}catch(e){}return row;}
@@ -300,7 +309,7 @@ module.exports=async(req,res)=>{
   // v118 public diag: booleans/categories ONLY — no host/user/pass/messages.
   if(req.method==='GET'&&req.query&&req.query.diag){
    const raw2=process.env.ANGI_DB2_URL||'';
-   const out={version:'v124',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
+   const out={version:'v125',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
    if(raw2){const u2=cleanDbUrl(raw2);
     try{await sql(u2,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
      out.db2Probe={ok:true,category:'ok',dbStatus:200};
@@ -449,6 +458,11 @@ module.exports=async(req,res)=>{
      const clearId=clr.rows.length?parseInt(clr.rows[0].id)||0:0;
      const base=parseInt(req.body.base,10)||0;
      if(clearId>base)return res.json({ok:true,stale:true,clearId,clearAt:Math.round(parseFloat(clr.rows[0].at)||0)});}
+    if(clean.cid){
+     const d=await sql(url,'INSERT INTO angi_draw(sender,stroke,stroke_cid) VALUES($1,$2,$3) ON CONFLICT (sender,stroke_cid) WHERE stroke_cid IS NOT NULL DO NOTHING RETURNING id',[sender,JSON.stringify(clean),clean.cid]);
+     if(d.rows.length)return res.json({ok:true,id:d.rows[0].id});
+     const ex=await sql(url,'SELECT id FROM angi_draw WHERE sender=$1 AND stroke_cid=$2 LIMIT 1',[sender,clean.cid]);
+     return res.json({ok:true,id:ex.rows.length?ex.rows[0].id:null,deduped:true});}
     const d=await sql(url,'INSERT INTO angi_draw(sender,stroke) VALUES($1,$2) RETURNING id',[sender,JSON.stringify(clean)]);
     return res.json({ok:true,id:d.rows[0].id});
    }
@@ -546,6 +560,12 @@ module.exports=async(req,res)=>{
     const openAt=parseInt(req.body.openAt,10)||0;
     if(!text||openAt<=Date.now()||openAt>Date.now()+366*86400000)return res.status(400).json({error:'bad capsule'});
     await ensureCapsule(url);
+    const ccid=(typeof req.body.cid==='string'&&/^[a-zA-Z0-9-]{1,80}$/.test(req.body.cid))?req.body.cid:null;
+    if(ccid){
+     const d=await sql(url,'INSERT INTO angi_capsule(sender,text,open_at,cid) VALUES($1,$2,to_timestamp($3/1000.0),$4) ON CONFLICT (sender,cid) WHERE cid IS NOT NULL DO NOTHING RETURNING id,sender,open_at,opened,created_at',[sender,text,openAt,ccid]);
+     if(d.rows.length)return res.json({ok:true,capsule:{...d.rows[0],text:null}});
+     const ex=await sql(url,'SELECT id,sender,open_at,opened,created_at FROM angi_capsule WHERE sender=$1 AND cid=$2 LIMIT 1',[sender,ccid]);
+     return res.json({ok:true,capsule:ex.rows.length?{...ex.rows[0],text:null}:null,deduped:true});}
     const d=await sql(url,'INSERT INTO angi_capsule(sender,text,open_at) VALUES($1,$2,to_timestamp($3/1000.0)) RETURNING id,sender,open_at,opened,created_at',[sender,text,openAt]);
     return res.json({ok:true,capsule:{...d.rows[0],text:null}});
    }

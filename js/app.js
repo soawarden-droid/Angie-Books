@@ -203,7 +203,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v124';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v125';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -236,7 +236,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v124</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v125</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -498,7 +498,7 @@ function applyWallpaper(){const w=localStorage.getItem('angi-wall-'+chatWho);con
  layer.style.backgroundSize='cover';layer.style.backgroundPosition='center';
  layer.style.filter=(b===100&&bl===0)?'none':'brightness('+(b/100)+') blur('+bl+'px)';}
 function setWallpaper(input){const f=input.files[0];if(!f)return;shrink(f,1200,.78,d=>{try{localStorage.setItem('angi-wall-'+chatWho,d);}catch(e){toast('Picture too big for this phone.');return;}applyWallpaper();});input.value='';}
-function setAvatar(input){const f=input.files[0];if(!f)return;shrink(f,256,.8,async d=>{localStorage.setItem('angi-avatar-'+chatWho,d);$('chatAvatar').src=d;const _ta=$('topAvatar');if(_ta)_ta.src=d;try{await chatFetch('POST',{sender:chatWho,action:'avatar',avatar:d});}catch(e){}});input.value='';}
+function setAvatar(input){const f=input.files[0];if(!f)return;shrink(f,256,.8,async d=>{localStorage.setItem('angi-avatar-'+chatWho,d);$('chatAvatar').src=d;const _ta=$('topAvatar');if(_ta)_ta.src=d;try{await chatFetch('POST',{sender:chatWho,action:'avatar',avatar:d});}catch(e){toast('Picture saved here — '+otherWho()+' will see it when internet is back.','Retry',()=>chatFetch('POST',{sender:chatWho,action:'avatar',avatar:localStorage.getItem('angi-avatar-'+chatWho)}));}});input.value='';}
 function applyAvatars(state){const other=chatWho==='Zain'?'Angi':'Zain';const o=(state||[]).find(x=>x.sender===other);const mine=localStorage.getItem('angi-avatar-'+chatWho);
  // header shows the other person's picture, like Telegram; tap it to change yours
  const want=(o&&o.avatar)||mine;const av=$('chatAvatar');if(want&&av&&av.src!==want)av.src=want;
@@ -629,13 +629,15 @@ function toggleCapsule(){const p=$('capsulePanel');p.hidden=!p.hidden;
 function capPick(btn,days){capDays=days;const w=$('capsuleWhen');if(w)w.value='';
  document.querySelectorAll('.capchip').forEach(b=>b.classList.toggle('on',b===btn));}
 function capCustom(){capDays=0;document.querySelectorAll('.capchip').forEach(b=>b.classList.remove('on'));}
+let capsuleCid=null;
 async function sealCapsule(){const ta=$('capsuleText');const text=(ta?ta.value:'').trim();
  if(!text){toast('Write something for the future first ✿');return;}
  let openAt;
  if(capDays>0)openAt=Date.now()+capDays*86400000;
  else{const w=$('capsuleWhen');openAt=w&&w.value?new Date(w.value).getTime():0;}
  if(!openAt||openAt<=Date.now()){toast('Choose a future day for the capsule 🕰️');return;}
- try{const d=await chatFetch('POST',{sender:chatWho,action:'capsule',text:text.slice(0,500),openAt});
+ if(!capsuleCid)capsuleCid='cap-'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+ try{const d=await chatFetch('POST',{sender:chatWho,action:'capsule',text:text.slice(0,500),openAt,cid:capsuleCid});capsuleCid=null;
   if(ta)ta.value='';$('capsulePanel').hidden=true;
   toast('🕰️ Sealed ✿ It opens '+new Date(openAt).toLocaleDateString([],{day:'numeric',month:'long'})+'.');
   if(d.capsule)applyCapsules([{...d.capsule,created_at:new Date().toISOString()}]);
@@ -711,7 +713,7 @@ async function saveDream(){const ta=$('dreamText'),ti=$('dreamName');
  try{const d=await chatFetch('POST',{sender:chatWho,action:'journalAdd',kind:'dream',title:(ti?ti.value:'').trim().slice(0,80),text:text.slice(0,1000),mood:dreamMood});
   if(ta)ta.value='';if(ti)ti.value='';dreamMood='';
   document.querySelectorAll('#dreamMoods button').forEach(b=>b.classList.toggle('on',!b.dataset.mood));
-  if(d.entry)journalData.dream.unshift(d.entry);renderDreams();
+  if(d.entry&&!journalData.dream.some(e=>String(e.id)===String(d.entry.id)))journalData.dream.unshift(d.entry);renderDreams();
   toast('🌙 Dream kept, for both of you ✿');}
  catch(e){toast('Dream did not save. Check internet.','Retry',saveDream);}
  finally{btn.disabled=false;}}
@@ -739,7 +741,7 @@ async function saveJarNote(){const ta=$('jarText');const text=(ta?ta.value:'').t
  const btn=$('jarSave');btn.disabled=true;
  try{const d=await chatFetch('POST',{sender:chatWho,action:'journalAdd',kind:'grat',text:text.slice(0,280)});
   if(ta)ta.value='';
-  if(d.entry){journalData.grat.push(d.entry);jarLastAdded=d.entry.id;}
+  if(d.entry){if(!journalData.grat.some(e=>String(e.id)===String(d.entry.id)))journalData.grat.push(d.entry);jarLastAdded=d.entry.id;}
   renderJar();toast('🫙 In the jar it goes ✿');
   setTimeout(()=>{jarLastAdded=null;},1200);}
  catch(e){toast('Note did not save. Check internet.','Retry',saveJarNote);}
@@ -807,9 +809,10 @@ function skyShineAt(x,y,who,quiet){const box=$('skyShines');if(!box)return;
   ?'✨ Your star is shining on '+otherWho()+'’s sky too'
   :'✨ '+who+' touched a star, just now ✿';}
 async function skySend(x,y){skyShineAt(x,y,chatWho);
- try{const d=await chatFetch('POST',{sender:chatWho,action:'skyShine',x:x,y:y},null,8000);
-  if(d&&d.id){skySeen.add(String(d.id));skyLastId=Math.max(skyLastId,parseInt(d.id)||0);}}
- catch(e){const last=$('skyLast');if(last)last.textContent='Star shone here — internet is weak, tap again ✿';}}
+ for(let i=0;i<3;i++){try{const d=await chatFetch('POST',{sender:chatWho,action:'skyShine',x:x,y:y},null,8000);
+  if(d&&d.id){skySeen.add(String(d.id));skyLastId=Math.max(skyLastId,parseInt(d.id)||0);}return;}
+ catch(e){await new Promise(r=>setTimeout(r,700*(i+1)));}}
+ const last=$('skyLast');if(last)last.textContent='Star shone here — internet is weak, tap again ✿';}
 function skyTap(ev){const b=$('skyBoard');if(!b)return;const r=b.getBoundingClientRect();
  const x=Math.min(.98,Math.max(.02,(ev.clientX-r.left)/r.width));
  const y=Math.min(.94,Math.max(.03,(ev.clientY-r.top)/r.height));
@@ -3084,23 +3087,40 @@ async function checkPin(){try{const h=localStorage.getItem('angi-pin-hash');if(!
  const pin=await pinAsk('🔐 Enter PIN for Our chat','Forgot PIN?',{verify:async p=>(await hashPin(p))===h,wrong:'Wrong PIN — try again ✿'});
  if(pin===null)return false;if(pin==='')return 'forgot';return true;}catch(e){toast('PIN error: '+e.message);return false;}}
 // gallery
-function openGallery(){const g=$('galleryGrid');const photos=Object.values(msgStore).filter(m=>{try{const p=JSON.parse(m.body);return p.t==='photo'&&p.d;}catch(e){return false;}});
- g.innerHTML=photos.length?photos.slice(-60).map(m=>'<img loading="lazy" decoding="async" src="'+JSON.parse(m.body).d+'" onclick="openViewer(this.src)" style="width:100%;height:110px;object-fit:cover;border-radius:12px;cursor:pointer">').join(''):'<p>No photos yet.</p>';
- $('galleryPanel').hidden=false;$('chatMenu').hidden=true;}
+function galleryRender(){const g=$('galleryGrid');if(!g)return;
+ const photos=Object.values(msgStore).filter(m=>{try{const p=JSON.parse(m.body);return p.t==='photo'&&(p.d||p.th);}catch(e){return false;}})
+  .sort((a,b)=>parseInt(a.id)-parseInt(b.id));
+ g.innerHTML=photos.length?photos.slice(-60).map(m=>{const p=JSON.parse(m.body);
+  return '<img loading="lazy" decoding="async" src="'+(p.th||p.d)+'" onclick="galleryTap('+m.id+')" style="width:100%;height:110px;object-fit:cover;border-radius:12px;cursor:pointer">';}).join(''):'<p>No photos yet.</p>';}
+async function galleryTap(id){const m=msgStore[id];if(!m)return;
+ try{const p=JSON.parse(m.body);if(p.d){openViewer(p.d);return;}
+  const mm=await revealMedia(id);openViewer(JSON.parse(mm.body).d);}catch(e){toast('Photo did not load. Check internet.');}}
+async function openGallery(){$('galleryPanel').hidden=false;$('chatMenu').hidden=true;galleryRender();
+ // v125: gallery must not depend on which messages happen to be loaded —
+ // fetch a wider window (thumbnails travel, full photo loads on tap).
+ try{const d=await chatFetch('GET',null,'after=0&limit=200&mediaRecent=8',15000);
+  (d.messages||[]).forEach(m=>{msgStore[m.id]=normalizeMsg(m);});galleryRender();}catch(e){}}
 // translate + read aloud
 async function translateMsg(id){closeActions();const m=msgStore[id];const text=msgText(m);const isDari=/[\u0600-\u06FF]/.test(text);
  try{const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+(isDari?'fa|en':'en|fa'));const d=await r.json();
  toast((isDari?'English: ':'Dari: ')+(d.responseData&&d.responseData.translatedText||'could not translate'));}catch(e){toast('Translate needs internet.');}}
 function readAloud(id){closeActions();const text=msgText(msgStore[id]);const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0600-\u06FF]/.test(text)?'fa-IR':'en-US';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u);}
 // pinned
-async function pinMsg(id){closeActions();try{await chatFetch('POST',{sender:chatWho,action:'pin',id});toast('📌 Pinned for both.');pollChat();}catch(e){}}
+async function pinMsg(id){closeActions();try{await chatFetch('POST',{sender:chatWho,action:'pin',id});toast('📌 Pinned for both.');pollChat();}catch(e){toast('Pin did not save. Check internet.','Retry',()=>pinMsg(id));}}
 // disappearing
 let disappearHrs=parseInt(localStorage.getItem('angi-disappear')||'0');
 function toggleDisappear(){const opts=[0,1,24,168];disappearHrs=opts[(opts.indexOf(disappearHrs)+1)%opts.length];localStorage.setItem('angi-disappear',String(disappearHrs));updDis();}
 function updDis(){const el=$('disLabel');if(el)el.textContent=disappearHrs===0?'off':disappearHrs===1?'1 hour':disappearHrs===24?'1 day':'7 days';}
 
 
-function applyPinned(id){const bar=$('pinnedBar');if(!id||!msgStore[id]){bar.hidden=true;return;}bar.hidden=false;$('pinnedText').textContent=msgStore[id].sender+': '+msgText(msgStore[id]).slice(0,80);}
+let pinnedFetchId=null;
+function applyPinned(id){const bar=$('pinnedBar');if(!id){bar.hidden=true;return;}
+ if(!msgStore[id]){bar.hidden=true;
+  // v125: pinned message may be older than the loaded window — fetch it.
+  if(pinnedFetchId!==String(id)){pinnedFetchId=String(id);
+   chatFetch('GET',null,'one='+id,10000).then(d=>{if(d.message){msgStore[d.message.id]=normalizeMsg(d.message);applyPinned(id);}}).catch(()=>{});}
+  return;}
+ bar.hidden=false;$('pinnedText').textContent=msgStore[id].sender+': '+msgText(msgStore[id]).slice(0,80);}
 
 
 ['pinPad','toast','askBox','chatOpenCard'].forEach(id=>{const el=document.getElementById(id);if(el)document.body.appendChild(el);});
@@ -3289,7 +3309,7 @@ async function shareViewer(){try{const r=await fetch(pvData);const b=await r.blo
 const DRAW_COLORS=['#ff8fb8','#ff5f8f','#e63946','#ff7b54','#ffb703','#ffd166','#f9f871','#8fe3c0','#2ec4b6','#06d6a0','#8fc7ff','#4cc9f0','#4361ee','#7209b7','#c39bff','#f72585','#ffffff','#e0e0e0','#9d9d9d','#5a4a5a','#8a5a2b','#ffe5d9','#caffbf','#bdb2ff'];
 const DRAW_STAMPS=[['earth','🌍'],['moon','🌙'],['jupiter','🪐'],['saturn','💫'],['sun','☀️'],['star','⭐'],['heart','💗'],['rocket','🚀']];
 const HAND_COLORS=['#4a2c3a','#c24d74','#7a4a9a','#2b4a8a','#1a1a1a','#b8862f'];
-let drawColor=DRAW_COLORS[0],drawBrush=0.012,drawStrokes=[],drawLastId=0,drawTimer=null,drawSeen=new Set(),drawQueue=Promise.resolve(),drawPending=[],drawOverlapOnly=false,drawDrawing=false,drawLastPt=null,drawFlushAt=0,drawFails=0,drawClearSeen=0,drawGid=null,drawRedoStack=[],drawUndoBusy=false,drawEpoch=0,drawPointerId=null,drawStyle=null,drawFlushTimer=null,drawLastActivity=0,drawReady=false,drawBase=0,drawStartedAt=0,drawTool='pen',drawStamp='earth',drawCurrent=null,drawSynced=false,drawClearAt=0,drawNeedsPaint=true,drawResync=false;
+let drawColor=DRAW_COLORS[0],drawBrush=0.012,drawStrokes=[],drawLastId=0,drawTimer=null,drawSeen=new Set(),drawQueue=Promise.resolve(),drawPending=[],drawOverlapOnly=false,drawDrawing=false,drawLastPt=null,drawFlushAt=0,drawFails=0,drawClearSeen=0,drawGid=null,drawRedoStack=[],drawUndoBusy=false,drawEpoch=0,drawPointerId=null,drawStyle=null,drawFlushTimer=null,drawLastActivity=0,drawReady=false,drawBase=0,drawStartedAt=0,drawTool='pen',drawStamp='earth',drawCurrent=null,drawSynced=false,drawClearAt=0,drawNeedsPaint=true,drawResync=false,drawOutbox=[],drawOutboxBusy=false,drawChunkSeq=0,drawCacheLoaded=false,drawSnapshotNeeded=true,drawCacheTimer=null;
 function newGid(){return 'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
 let handColor=HAND_COLORS[0],handBrush=0.012,handStrokes=[],handCurrent=null,handPointerId=null,handLastActivity=0;
 function artTools(el,colors,getColor,setColor,getBrush,setBrush,extra){
@@ -3300,7 +3320,7 @@ function artTools(el,colors,getColor,setColor,getBrush,setBrush,extra){
  el.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{setColor(b.dataset.c);artTools(el,colors,getColor,setColor,getBrush,setBrush,extra);});
  el.querySelectorAll('.brush').forEach(b=>b.onclick=()=>{setBrush(parseFloat(b.dataset.w));artTools(el,colors,getColor,setColor,getBrush,setBrush,extra);});
  const u=el.querySelector('[data-act="undo"]');if(u)u.onclick=handUndo;
- const c=el.querySelector('[data-act="clear"]');if(c)c.onclick=()=>{handStrokes=[];redrawHand();};
+ const c=el.querySelector('[data-act="clear"]');if(c)c.onclick=()=>{handStrokes=[];handSave();redrawHand();};
 }
 function drawToolsRender(){
  const el=$('drawTools');if(!el)return;
@@ -3451,21 +3471,60 @@ function cleanDrawClient(st){
   pts.push([Math.min(1,Math.max(0,+pt[0])),Math.min(1,Math.max(0,+pt[1]))]);}
  if(!pts.length)return null;
  const gid=(typeof st.gid==='string'&&/^[a-zA-Z0-9-]{1,64}$/.test(st.gid))?st.gid:null;
+ const cid=(typeof st.cid==='string'&&/^[a-zA-Z0-9-]{1,80}$/.test(st.cid))?st.cid:null;
  if(DRAW_STAMPS.some(x=>x[0]===st.stamp))
-  return{stamp:st.stamp,s:Math.min(0.3,Math.max(0.05,parseFloat(st.s)||0.16)),pts:[pts[0]],gid};
+  return{stamp:st.stamp,s:Math.min(0.3,Math.max(0.05,parseFloat(st.s)||0.16)),pts:[pts[0]],gid,cid};
  return{c:/^#[0-9a-fA-F]{6}$/.test(st.c||'')?st.c:'#ff8fb8',
-  w:Math.min(0.05,Math.max(0.002,parseFloat(st.w)||0.012)),pts,gid};
+  w:Math.min(0.05,Math.max(0.002,parseFloat(st.w)||0.012)),pts,gid,cid};
 }
 // Pure helpers (harness-tested): merge a wire chunk into the stroke list.
 function mergeDrawStroke(list,st,sender,id){
  if(st.gid){const ex=list.find(x=>x.gid===st.gid&&x._sender===sender);
-  if(ex){if(id&&!ex._id)ex._id=id;
+  if(ex){if(!Array.isArray(ex._ids))ex._ids=ex._id?[String(ex._id)]:[];
+   // v125: snapshot-on-open replays every chunk row; a row already merged
+   // must never append its points a second time.
+   if(id&&ex._ids.includes(String(id)))return ex;
+   if(id){ex._ids.push(String(id));if(!ex._id)ex._id=id;}
    if(st.pts&&ex.pts){const last=ex.pts[ex.pts.length-1];
     const add=(last&&st.pts.length&&last[0]===st.pts[0][0]&&last[1]===st.pts[0][1])?st.pts.slice(1):st.pts;
     ex.pts.push(...add);}
    return ex;}}
- const copy={...st,pts:st.pts?st.pts.slice():[],_sender:sender,_id:id};list.push(copy);return copy;
+ const copy={...st,pts:st.pts?st.pts.slice():[],_sender:sender,_id:id,_ids:id?[String(id)]:[]};list.push(copy);return copy;
 }
+// v125 (Zain: close -> chat -> reopen = drawing gone, again): durability.
+// Root holes: (1) a stroke POST retried only twice then was DROPPED — the
+// stroke lived only in page memory, and closeDraw can trigger the SW
+// update reload, so it vanished forever; (2) no board cache across reload;
+// (3) reopen polled only incrementally, so any cursor/seen poisoning hid
+// the board; (4) chunk retries had no client id, so a timeout-after-insert
+// duplicated chunk points. Now: persistent outbox (retry until ACK, same
+// cid, server dedupes), board+outbox cached in localStorage, and every
+// open loads a full post-clear snapshot before incremental polling.
+function drawStore(){try{return (typeof localStorage!=='undefined')?localStorage:null;}catch(e){return null;}}
+function drawSerializeStroke(x){return{c:x.c,w:x.w,stamp:x.stamp,s:x.s,gid:x.gid,
+ pts:(x.pts||[]).map(q=>[Math.round(q[0]*10000)/10000,Math.round(q[1]*10000)/10000]),
+ _sender:x._sender,_id:x._id||null,_ids:Array.isArray(x._ids)?x._ids.slice(-40):(x._id?[String(x._id)]:[]),_at:x._at||0};}
+function drawCacheSaveNow(){const ls=drawStore();if(!ls)return;
+ const payload=keep=>JSON.stringify({v:1,strokes:drawStrokes.slice(-keep).map(drawSerializeStroke),
+  lastId:drawLastId,clearSeen:drawClearSeen,clearAt:drawClearAt,outbox:drawOutbox.slice(-120)});
+ try{ls.setItem('angi-draw-v1',payload(400));}
+ catch(e){try{ls.setItem('angi-draw-v1',payload(140));}catch(_){}}}
+function drawCacheSave(){if(drawCacheTimer)return;
+ drawCacheTimer=setTimeout(()=>{drawCacheTimer=null;drawCacheSaveNow();},250);}
+function drawCacheLoad(){if(drawCacheLoaded)return;drawCacheLoaded=true;
+ const ls=drawStore();if(!ls)return;
+ try{const d=JSON.parse(ls.getItem('angi-draw-v1')||'null');if(!d)return;
+  if(!drawStrokes.length&&Array.isArray(d.strokes)){
+   for(const raw of d.strokes.slice(-400)){const clean=cleanDrawClient(raw);if(!clean)continue;
+    drawStrokes.push({...clean,_sender:(raw._sender==='Zain'||raw._sender==='Angi')?raw._sender:chatWho,
+     _id:raw._id||null,_ids:Array.isArray(raw._ids)?raw._ids.map(String):(raw._id?[String(raw._id)]:[]),_at:raw._at||0});}}
+  drawLastId=Math.max(drawLastId,parseInt(d.lastId)||0);
+  drawClearSeen=Math.max(drawClearSeen,parseInt(d.clearSeen)||0);
+  drawClearAt=Math.max(drawClearAt,parseInt(d.clearAt)||0);
+  if(Array.isArray(d.outbox))for(const it of d.outbox.slice(-120)){
+   if(it&&it.st&&cleanDrawClient(it.st)&&!drawOutbox.some(o=>o.st.cid&&o.st.cid===it.st.cid))
+    drawOutbox.push({st:it.st,base:parseInt(it.base)||0,ready:it.ready?1:0,startedAt:it.startedAt||0,tries:0});}
+ }catch(e){}}
 function chunkDrawPts(pts,size){const out=[];if(!pts||!pts.length)return out;
  for(let i=0;i<pts.length;i+=size-1){out.push(pts.slice(i,i+size));if(i+size>=pts.length)break;}return out;}
 // v101 (Zain: close + reopen = drawing crashed/broken): the board is KEPT
@@ -3477,6 +3536,7 @@ function chunkDrawPts(pts,size){const out=[];if(!pts||!pts.length)return out;
 // clear/undo done while closed arrive as rows and are applied by pollDraw.
 function openDraw(){$('chatMenu').hidden=true;const _pp=$('profilePanel');if(_pp)_pp.hidden=true;$('drawPage').hidden=false;
  drawDrawing=false;drawPointerId=null;drawCurrent=null;drawFails=0;
+ drawCacheLoad();drawSnapshotNeeded=true; // v125: cache paints instantly, snapshot heals
  // v110: an EMPTY board on reopen full-resyncs from the server. If a bad
  // clear-filter/clock race ever emptied the list, drawLastId+drawSeen had
  // already advanced past the real strokes, so incremental polls returned
@@ -3489,78 +3549,110 @@ function openDraw(){$('chatMenu').hidden=true;const _pp=$('profilePanel');if(_pp
  else setDrawLive(true);
  drawNeedsPaint=true;scheduleDrawPaint();
  clearInterval(drawTimer);drawTimer=setInterval(pollDraw,700);
- pollDraw();}
-function closeDraw(){try{flushDraw(true);}catch(e){}drawDrawing=false;drawPointerId=null;drawCurrent=null;drawPending=[];drawOverlapOnly=false;drawStyle=null;toggleMorse(false);$('drawPage').hidden=true;clearInterval(drawTimer);drawTimer=null;clearTimeout(drawFlushTimer);
+ pollDraw();drainDrawOutbox();}
+function closeDraw(){try{flushDraw(true);}catch(e){}drawDrawing=false;drawPointerId=null;drawCurrent=null;drawPending=[];drawOverlapOnly=false;drawStyle=null;toggleMorse(false);drawCacheSaveNow();drainDrawOutbox();$('drawPage').hidden=true;clearInterval(drawTimer);drawTimer=null;clearTimeout(drawFlushTimer);
  if(window.__angiUpdatePending){window.__angiUpdatePending=false;setTimeout(angiUpdateReload,60);}}
-function resetDrawState(){drawEpoch++;drawStrokes=[];drawSeen=new Set();drawLastId=0;drawClearSeen=0;drawBase=0;drawRedoStack=[];drawPending=[];drawCurrent=null;drawDrawing=false;drawPointerId=null;drawReady=false;drawSynced=false;drawClearAt=0;drawNeedsPaint=true;drawResync=false;}
+function resetDrawState(){drawEpoch++;drawOutbox=[];drawCacheLoaded=false;try{const ls=drawStore();if(ls)ls.removeItem('angi-draw-v1');}catch(e){}drawStrokes=[];drawSeen=new Set();drawLastId=0;drawClearSeen=0;drawBase=0;drawRedoStack=[];drawPending=[];drawCurrent=null;drawDrawing=false;drawPointerId=null;drawReady=false;drawSynced=false;drawClearAt=0;drawNeedsPaint=true;drawResync=false;}
 let drawPollBusy=false,drawPollQueued=false,drawSyncWaiters=[];
 function drawWaitSync(){if(!drawPollBusy&&!drawPollQueued)return Promise.resolve();
  return new Promise(r=>{drawSyncWaiters.push(r);setTimeout(r,4000);});}
 async function pollDraw(){if($('drawPage').hidden)return;
  if(drawPollBusy){drawPollQueued=true;return;} // a poll from before close/reopen
  // must not swallow this open's sync: queue one more right after it.
- drawPollBusy=true;let again=false;
- try{const d=await chatFetch('GET',null,'draw=1&drawAfter='+drawLastId,8000);drawFails=0;drawReady=true;drawSynced=true;setDrawLive(true);
-  const clearId=parseInt(d.clearId||'0')||0;let changed=false;
-  if(clearId>drawClearSeen){const firstSync=drawResync||(drawLastId===0&&!drawStrokes.length);
-   drawClearSeen=clearId;if(d.clearAt)drawClearAt=d.clearAt;
-   if(!firstSync){ // a clear happened: drop everything from before it,
-    // including my unsent pre-clear stroke, keep only post-clear rows.
-    drawStrokes=drawStrokes.filter(x=>(x._id&&parseInt(x._id)>clearId)||(x._at&&drawClearAt&&x._at>drawClearAt));
+ drawPollBusy=true;
+ try{
+  // v125: first poll after open is a FULL post-clear snapshot (paged),
+  // merged into the kept/cached board — cursor poisoning can no longer
+  // hide strokes. Later polls are incremental from drawLastId.
+  let after=drawSnapshotNeeded?0:drawLastId;
+  for(let page=0;page<12;page++){
+   const d=await chatFetch('GET',null,'draw=1&drawAfter='+after,8000);drawFails=0;drawReady=true;drawSynced=true;setDrawLive(true);
+   const clearId=parseInt(d.clearId||'0')||0;let changed=false;
+   if(clearId>drawClearSeen){
+    drawClearSeen=clearId;if(d.clearAt)drawClearAt=d.clearAt;
+    // a clear happened: drop synced strokes from before it. No-id local
+    // strokes stay until the server stale-ACK decides (phone-clock proof).
+    drawStrokes=drawStrokes.filter(x=>!x._id||parseInt(x._id)>clearId);
     if(drawDrawing&&drawBase<clearId){drawDrawing=false;drawPointerId=null;drawPending=[];drawCurrent=null;drawEpoch++;}
-    drawRedoStack=[];changed=true;}}
-  (Array.isArray(d.draw)?d.draw:[]).forEach(row=>{try{const rid=parseInt(row.id);if(!isFinite(rid))return;drawLastId=Math.max(drawLastId,rid);
-   if(rid<=drawClearSeen)return;
-   let st;try{st=JSON.parse(row.stroke);}catch(e){drawSeen.add(String(row.id));return;}
-   // v110 un-poison: "seen" must not skip a stroke that is NOT on the
-   // board (a clear-filter/clock race removed it after its POST marked it
-   // seen). Tombstones are idempotent, so apply them even if seen; a real
-   // stroke already present is skipped, a missing one is merged back.
-   const seenBefore=drawSeen.has(String(row.id));drawSeen.add(String(row.id));
-   if(seenBefore&&!st.clear&&!st.undo&&!st.undoId&&drawStrokes.some(x=>String(x._id)===String(row.id)||(st.gid&&x.gid===st.gid&&x._sender===row.sender)))return;
-   if(st.clear){drawStrokes=drawStrokes.filter(x=>(x._id&&parseInt(x._id)>rid)||(x._at&&drawClearAt&&x._at>drawClearAt));drawRedoStack=[];changed=true;return;}
-   if(st.undo){drawStrokes=drawStrokes.filter(x=>x.gid!==st.undo);changed=true;return;}
-   if(st.undoId){drawStrokes=drawStrokes.filter(x=>String(x._id)!==String(st.undoId));changed=true;return;}
-   const clean=cleanDrawClient(st);if(!clean)return;
-   const mine=row.sender===chatWho&&clean.gid&&drawStrokes.some(x=>x.gid===clean.gid);
-   if(mine){drawStrokes.forEach(x=>{if(x.gid===clean.gid&&!x._id)x._id=row.id;});return;}
-   mergeDrawStroke(drawStrokes,clean,row.sender,row.id);changed=true;
-  }catch(e){}}); // one bad row never kills the sync
-  if(clearId>drawLastId)drawLastId=clearId;
-  if(!drawDrawing)drawBase=drawClearSeen;
-  drawResync=false;
-  if(changed||drawNeedsPaint)redrawDraw();
-  if((d.draw||[]).length>=1000)again=true;
+    drawRedoStack=[];changed=true;}
+   const rows=Array.isArray(d.draw)?d.draw:[];
+   rows.forEach(row=>{try{const rid=parseInt(row.id);if(!isFinite(rid))return;drawLastId=Math.max(drawLastId,rid);
+    if(rid<=drawClearSeen)return;
+    let st;try{st=JSON.parse(row.stroke);}catch(e){drawSeen.add(String(row.id));return;}
+    if(st.clear){drawStrokes=drawStrokes.filter(x=>!x._id||parseInt(x._id)>rid);drawRedoStack=[];changed=true;return;}
+    if(st.undo){drawStrokes=drawStrokes.filter(x=>x.gid!==st.undo);changed=true;return;}
+    if(st.undoId){drawStrokes=drawStrokes.filter(x=>String(x._id)!==String(st.undoId));changed=true;return;}
+    const clean=cleanDrawClient(st);if(!clean)return;
+    // merge even own echo: row-id dedupe inside mergeDrawStroke makes
+    // snapshot replay exact, and a missing chunk is filled back in.
+    const before=drawStrokes.length;
+    const ex=clean.gid?drawStrokes.find(x=>x.gid===clean.gid&&x._sender===row.sender):null;
+    const ptsBefore=ex&&ex.pts?ex.pts.length:0;
+    mergeDrawStroke(drawStrokes,clean,row.sender,row.id);
+    if(drawStrokes.length!==before||(ex&&ex.pts&&ex.pts.length!==ptsBefore))changed=true;
+    drawSeen.add(String(row.id));
+   }catch(e){}}); // one bad row never kills the sync
+   if(clearId>drawLastId)drawLastId=clearId;
+   if(!drawDrawing)drawBase=drawClearSeen;
+   drawResync=false;
+   if(changed||drawNeedsPaint)redrawDraw();
+   drawCacheSave();
+   if(rows.length<1000)break;
+   after=parseInt(rows[rows.length-1].id)||after;
+   if($('drawPage').hidden)break;
+  }
+  drawSnapshotNeeded=false;
  }catch(e){drawFails++;if(drawFails>=3)setDrawLive(false);}
  finally{drawPollBusy=false;
+  if(drawNeedsPaint&&!$('drawPage').hidden)redrawDraw();
   const queued=drawPollQueued;drawPollQueued=false;
-  if((again||queued)&&!$('drawPage').hidden){pollDraw().then(()=>{const w=drawSyncWaiters;drawSyncWaiters=[];w.forEach(r=>r());});}
+  if(queued&&!$('drawPage').hidden){pollDraw().then(()=>{const w=drawSyncWaiters;drawSyncWaiters=[];w.forEach(r=>r());});}
   else{const w=drawSyncWaiters;drawSyncWaiters=[];w.forEach(r=>r());}}}
 // v110: an own stroke MUST carry its server id. Before, POST only marked
 // the id "seen" and never set _id, so the clear filter judged own strokes
 // by phone-clock _at vs server clearAt — a phone clock behind the server
 // deleted post-clear strokes, and "seen" stopped them ever coming back.
 function drawMarkPosted(st,id){if(!id)return;drawSeen.add(String(id));
- const ex=drawStrokes.find(x=>x.gid===st.gid);
- if(ex){if(!ex._id)ex._id=id;}
- else{mergeDrawStroke(drawStrokes,{...st,pts:st.pts?st.pts.slice():[]},chatWho,id);redrawDraw();}}
+ const ex=drawStrokes.find(x=>x.gid===st.gid&&x._sender===chatWho);
+ if(ex){if(!ex._id)ex._id=id;if(!Array.isArray(ex._ids))ex._ids=[];if(!ex._ids.includes(String(id)))ex._ids.push(String(id));}
+ else{mergeDrawStroke(drawStrokes,{...st,pts:st.pts?st.pts.slice():[]},chatWho,id);redrawDraw();}
+ drawCacheSave();}
 function postDrawStroke(st,epoch,startedAt){
- drawQueue=drawQueue.then(async()=>{if(epoch!==drawEpoch)return;
-  await drawWaitSync();if(epoch!==drawEpoch)return;
-  for(let i=0;i<2;i++){try{
-   const d=await chatFetch('POST',{sender:chatWho,action:'draw',stroke:JSON.stringify(st),base:drawBase,ready:drawReady?1:0},null,8000);
+ // v125: every chunk gets a client id and a PERSISTENT outbox seat. It is
+ // removed only on server ACK (or definitive stale-clear), never dropped
+ // after N tries, and survives close/reload/SW-update via localStorage.
+ if(!st.cid)st.cid=(st.gid||newGid())+'-'+(++drawChunkSeq)+'-'+Date.now().toString(36);
+ if(!drawOutbox.some(o=>o.st.cid===st.cid))
+  drawOutbox.push({st,base:drawBase,ready:drawReady?1:0,startedAt:startedAt||Date.now(),tries:0});
+ drawCacheSaveNow();drainDrawOutbox();}
+async function drainDrawOutbox(){
+ if(drawOutboxBusy||!drawOutbox.length)return;drawOutboxBusy=true;
+ try{while(drawOutbox.length){
+  const item=drawOutbox[0];
+  await drawWaitSync();
+  try{
+   const d=await chatFetch('POST',{sender:chatWho,action:'draw',stroke:JSON.stringify(item.st),base:item.base,ready:item.ready},null,8000);
    if(d&&d.stale){ // board was cleared while this stroke was in flight
     const clearAt=parseInt(d.clearAt||'0')||0;
-    if(startedAt&&clearAt&&startedAt>clearAt+2500&&epoch===drawEpoch){
+    if(item.startedAt&&clearAt&&item.startedAt>clearAt+2500&&item.base<(parseInt(d.clearId||'0')||0)){
      // fresh stroke that only raced the clear news: repost in new epoch
      drawClearSeen=Math.max(drawClearSeen,parseInt(d.clearId||'0')||0);drawBase=drawClearSeen;
-     const d2=await chatFetch('POST',{sender:chatWho,action:'draw',stroke:JSON.stringify(st),base:drawBase,ready:1},null,8000);
-     if(d2&&d2.id)drawMarkPosted(st,d2.id);}
-    else{drawStrokes=drawStrokes.filter(x=>x.gid!==st.gid);redrawDraw();}
-    pollDraw();return;}
-   if(d&&d.id)drawMarkPosted(st,d.id);setDrawLive(true);return;
-  }catch(e){await new Promise(r=>setTimeout(r,500*(i+1)));}}
-  setDrawLive(false);toast('Drawing connection weak — a stroke may not reach.');});}
+     item.base=drawClearSeen;item.ready=1;drawCacheSaveNow();continue;}
+    drawOutbox.shift();
+    if(!drawOutbox.some(o=>o.st.gid===item.st.gid))
+     drawStrokes=drawStrokes.filter(x=>!(x.gid===item.st.gid&&x._sender===chatWho));
+    redrawDraw();drawCacheSaveNow();pollDraw();continue;}
+   if(d&&d.id)drawMarkPosted(item.st,d.id);
+   drawOutbox.shift();drawCacheSaveNow();setDrawLive(true);
+  }catch(e){
+   item.tries=(item.tries||0)+1;drawCacheSaveNow();
+   if(item.tries===3){setDrawLive(false);toast('Drawing connection weak — your stroke is saved on this phone and will send itself.');}
+   await new Promise(r=>setTimeout(r,Math.min(15000,600*Math.pow(2,Math.min(5,item.tries)))));
+   if(!$('drawPage').hidden)pollDraw();
+  }
+ }}finally{drawOutboxBusy=false;}}
+if(typeof window!=='undefined'&&window.addEventListener)
+ window.addEventListener('online',()=>{drainDrawOutbox();if(!$('drawPage').hidden)pollDraw();});
 function flushDraw(force){if(!drawPending.length||(drawPending.length<2&&drawOverlapOnly))return;
  if(!force&&Date.now()-drawFlushAt<180&&drawPending.length<40){clearTimeout(drawFlushTimer);drawFlushTimer=setTimeout(()=>flushDraw(true),200);return;}
  clearTimeout(drawFlushTimer);drawFlushAt=Date.now();
@@ -3569,18 +3661,21 @@ function flushDraw(force){if(!drawPending.length||(drawPending.length<2&&drawOve
  postDrawStroke({c:sty.c,w:sty.w,pts,gid:drawGid},drawEpoch,drawStartedAt);}
 async function clearDraw(){if(!(await askBox('Clear the whole drawing for both of you?')))return;
  drawEpoch++;drawPending=[];drawDrawing=false;drawPointerId=null;drawCurrent=null;clearTimeout(drawFlushTimer);
+ drawOutbox=[];drawCacheSaveNow();
  const keepEpoch=drawEpoch;
- try{await drawQueue;const d=await chatFetch('POST',{sender:chatWho,action:'drawClear'},null,8000);
+ try{const d=await chatFetch('POST',{sender:chatWho,action:'drawClear'},null,8000);
   if(keepEpoch!==drawEpoch)return;
-  drawStrokes=[];drawRedoStack=[];redrawDraw();
+  drawStrokes=[];drawRedoStack=[];redrawDraw();drawCacheSaveNow();
   if(d&&d.id){drawSeen.add(String(d.id));drawClearSeen=Math.max(drawClearSeen,parseInt(d.id));drawBase=drawClearSeen;drawLastId=Math.max(drawLastId,parseInt(d.id));}
-  toast('Board cleared for both ✿');
+  drawCacheSaveNow();toast('Board cleared for both ✿');
  }catch(e){setDrawLive(false);toast('Clear did not reach. Check internet.','Retry',clearDraw);pollDraw();}}
 async function drawUndo(){if(drawUndoBusy)return;drawUndoBusy=true;
  // Snapshot MY latest stroke BEFORE the server round-trip: the poll may
  // apply the undo tombstone first, and redo must still remember the line.
  const mine=[...drawStrokes].reverse().find(x=>x._sender===chatWho);
- try{flushDraw(true);await drawQueue;
+ try{flushDraw(true);
+  for(let i=0;i<40&&drawOutbox.length;i++)await new Promise(r=>setTimeout(r,200));
+  if(drawOutbox.length){toast('Your line is still sending — undo in a moment ✿');return;}
   const d=await chatFetch('POST',{sender:chatWho,action:'drawUndo'},null,8000);
   if(!d||!d.undone){toast('Nothing of yours to undo ✿');return;}
   if(d.id)drawSeen.add(String(d.id));
@@ -3590,7 +3685,7 @@ async function drawUndo(){if(drawUndoBusy)return;drawUndoBusy=true;
   else if(d.undoId){removed=(mine&&String(mine._id)===String(d.undoId))?mine:drawStrokes.find(x=>String(x._id)===String(d.undoId));
    drawStrokes=drawStrokes.filter(x=>String(x._id)!==String(d.undoId));}
   if(removed)drawRedoStack.push({c:removed.c,w:removed.w,pts:removed.pts?removed.pts.slice():[],stamp:removed.stamp,s:removed.s});
-  redrawDraw();toast('Your last line is undone ↩');
+  redrawDraw();drawCacheSaveNow();toast('Your last line is undone ↩');
  }catch(e){toast('Undo did not reach. Check internet.','Retry',drawUndo);}
  finally{drawUndoBusy=false;}}
 async function drawRedo(){if(drawUndoBusy)return;const item=drawRedoStack.pop();
@@ -3598,11 +3693,9 @@ async function drawRedo(){if(drawUndoBusy)return;const item=drawRedoStack.pop();
  drawUndoBusy=true;const gid=newGid();drawBase=drawClearSeen;
  try{const chunks=item.stamp?[item.pts]:chunkDrawPts(item.pts,200);
   for(const pts of chunks){const st=item.stamp?{stamp:item.stamp,s:item.s,pts,gid}:{c:item.c,w:item.w,pts,gid};
-   const d=await chatFetch('POST',{sender:chatWho,action:'draw',stroke:JSON.stringify(st),base:drawBase,ready:drawReady?1:0},null,8000);
-   if(d&&d.stale)throw new Error('stale');
-   if(d&&d.id)drawSeen.add(String(d.id));
-   mergeDrawStroke(drawStrokes,st,chatWho,d&&d.id);}
-  redrawDraw();toast('Line is back ↪');
+   mergeDrawStroke(drawStrokes,{...st,pts:pts.slice()},chatWho,null);
+   postDrawStroke(st,drawEpoch,Date.now());}
+  redrawDraw();drawCacheSaveNow();toast('Line is back ↪');
  }catch(e){drawRedoStack.push(item);toast('Redo did not reach. Check internet.','Retry',drawRedo);}
  finally{drawUndoBusy=false;}}
 function saveDraw(){try{const W=900,H=1200,c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');
@@ -3663,20 +3756,25 @@ function handPaper(ctx,w,h){const g=ctx.createLinearGradient(0,0,0,h);g.addColor
  ctx.strokeStyle='rgba(194,77,116,.16)';ctx.lineWidth=1;for(let y=h*0.10;y<h;y+=h*0.075){ctx.beginPath();ctx.moveTo(w*0.07,y);ctx.lineTo(w*0.93,y);ctx.stroke();}
  ctx.fillStyle='rgba(194,77,116,.35)';ctx.font=(w*0.045)+'px Georgia';ctx.textAlign='center';ctx.fillText('✿',w/2,h*0.055);}
 function redrawHand(){const cv=$('handCanvas');const{w,h,dpr}=fitCanvas(cv);const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);handPaper(ctx,w,h);handStrokes.forEach(st=>paintStroke(ctx,st,w,h,true));if(handCurrent)paintStroke(ctx,handCurrent,w,h,true);}
-function openHand(){$('chatMenu').hidden=true;const _pp=$('profilePanel');if(_pp)_pp.hidden=true;$('handPage').hidden=false;handCurrent=null;handPointerId=null;
+let handLoaded=false;
+function handSave(){try{localStorage.setItem('angi-hand-v1',JSON.stringify(handStrokes.slice(-300)));}catch(e){}}
+function handLoad(){if(handLoaded)return;handLoaded=true;
+ try{const d=JSON.parse(localStorage.getItem('angi-hand-v1')||'[]');
+  if(Array.isArray(d))handStrokes=d.filter(st=>st&&Array.isArray(st.pts)&&st.pts.length).slice(-300);}catch(e){}}
+function openHand(){$('chatMenu').hidden=true;const _pp=$('profilePanel');if(_pp)_pp.hidden=true;$('handPage').hidden=false;handCurrent=null;handPointerId=null;handLoad();
  artTools($('handTools'),HAND_COLORS,()=>handColor,c=>handColor=c,()=>handBrush,w=>handBrush=w,
   '<span class="sep"></span><button class="artbtn wide" data-act="undo">↩ Undo</button><button class="artbtn wide" data-act="clear">Clear</button>');
  redrawHand();requestAnimationFrame(()=>{if(!$('handPage').hidden)redrawHand();});}
 function closeHand(){$('handPage').hidden=true;handCurrent=null;
  if(window.__angiUpdatePending){window.__angiUpdatePending=false;setTimeout(angiUpdateReload,60);}}
-function handUndo(){handStrokes.pop();redrawHand();}
+function handUndo(){handStrokes.pop();handSave();redrawHand();}
 let handSending=false;
 async function sendHand(){if(handSending)return;if(!handStrokes.length){toast('Write something first ✿');return;}
  handSending=true;const btn=$('handSendBtn');if(btn){btn.disabled=true;btn.textContent='Sending…';}
  try{const W=900,H=1200,c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');
  handPaper(ctx,W,H);handStrokes.forEach(st=>paintStroke(ctx,st,W,H,true));
  const d=shrinkDataUrl(c,700000);
- await postChat({t:'photo',d,w:c.width,h:c.height});handStrokes=[];closeHand();toast('Note sent ✿');}
+ await postChat({t:'photo',d,w:c.width,h:c.height});handStrokes=[];handSave();closeHand();toast('Note sent ✿');}
  catch(e){toast('Note did not send ('+e.message+'). Your writing is still here.','Retry',sendHand);}
  finally{handSending=false;if(btn){btn.disabled=false;btn.textContent='Send ✿';}}}
 (function(){const cv=$('handCanvas');
@@ -3688,7 +3786,7 @@ async function sendHand(){if(handSending)return;if(!handStrokes.length){toast('W
   e=>{if(!handCurrent)return;if(handPointerId!==null&&e.pointerId!==undefined&&e.pointerId!==handPointerId)return;handLastActivity=Date.now();const pt=artPoint(e,cv);const prev=handCurrent.pts[handCurrent.pts.length-1];handCurrent.pts.push(pt);
    const r=cv.parentElement.getBoundingClientRect();const ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);ctx.setTransform(dpr,0,0,dpr,0,0);
    paintStroke(ctx,{c:handCurrent.c,w:handCurrent.w,pts:[prev,pt]},r.width,r.height,false);},
-  e=>{if(!handCurrent)return;if(e&&handPointerId!==null&&e.pointerId!==undefined&&e.pointerId!==handPointerId)return;handStrokes.push(handCurrent);handCurrent=null;handPointerId=null;redrawHand();});
+  e=>{if(!handCurrent)return;if(e&&handPointerId!==null&&e.pointerId!==undefined&&e.pointerId!==handPointerId)return;handStrokes.push(handCurrent);handCurrent=null;handPointerId=null;handSave();redrawHand();});
 })();
 window.addEventListener('resize',()=>{if(!$('drawPage').hidden)redrawDraw();if(!$('handPage').hidden)redrawHand();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(!$('drawPage').hidden)pollDraw();if(document.body.classList.contains('chat-open'))pollChat();});
