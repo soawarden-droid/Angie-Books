@@ -1,4 +1,4 @@
-// Angi chat core helpers (v123) — pure, testable, no DOM.
+// Angi chat core helpers (v124) — pure, testable, no DOM.
 // Procedure learned from Telegram random_id / Signal ticks / WhatsApp
 // client_msg_id + offline outbox research (see CHAT-CORE.md).
 (function(root){
@@ -40,7 +40,46 @@
   for(const it of queue||[]){if(!it||!it.cid||seen.has(it.cid))continue;seen.add(it.cid);out.push(it);}
   return out;
  }
- const api={newCid,validCid,backoffMs,advanceState,nextItem,dedupeQueue};
+ // v124 seen receipts: a read cursor is a max_id (Telegram readHistory
+ // procedure). It only ever moves forward — an empty/degraded poll, a
+ // DB switch, or a reopen can never un-see a message.
+ function mergeSeen(current,incoming){
+  const a=Math.max(0,parseInt(current,10)||0),b=Math.max(0,parseInt(incoming,10)||0);
+  return Math.max(a,b);
+ }
+ function tickFor(id,seenUpTo){
+  const i=parseInt(id,10)||0,s=parseInt(seenUpTo,10)||0;
+  return (i>0&&s>=i)?'✓✓':'✓';
+ }
+ // Highest OTHER-person message actually inside the viewport counts as
+ // seen; messages below the fold do not. rects: [{id,sender,top,bottom}]
+ function visibleSeenUpTo(rects,me,viewTop,viewBottom){
+  let best=0;
+  for(const r of rects||[]){
+   if(!r||r.sender===me)continue;
+   if(r.bottom>viewTop&&r.top<viewBottom)best=Math.max(best,parseInt(r.id,10)||0);
+  }
+  return best;
+ }
+ // v124 attachments: honest limits. Payload travels base64 in the DB
+ // row; server cap 3.9M chars, Vercel request cap ~4.5MB, so a file
+ // must stay <=2.8MB binary. No fake 'unlimited' promise.
+ const ATTACH_MAX_BYTES=2800000;
+ function attachmentKind(mime,name){
+  const m=String(mime||'').toLowerCase(),n=String(name||'').toLowerCase();
+  if(m.startsWith('audio/')||/\.(mp3|m4a|aac|ogg|wav|flac)$/.test(n))return 'audio';
+  if(m.startsWith('video/')||/\.(mp4|mov|webm|mkv)$/.test(n))return 'video';
+  if(m.startsWith('image/'))return 'photo';
+  return 'file';
+ }
+ function attachmentOk(bytes){const b=parseInt(bytes,10)||0;return b>0&&b<=ATTACH_MAX_BYTES;}
+ function formatBytes(b){b=parseInt(b,10)||0;
+  if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(0)+' KB';
+  return (b/1048576).toFixed(1)+' MB';}
+ function formatDuration(sec){sec=Math.round(parseFloat(sec)||0);
+  if(!sec)return '';const m=Math.floor(sec/60),s2=sec%60;
+  return m+':'+String(s2).padStart(2,'0');}
+ const api={newCid,validCid,backoffMs,advanceState,nextItem,dedupeQueue,mergeSeen,tickFor,visibleSeenUpTo,ATTACH_MAX_BYTES,attachmentKind,attachmentOk,formatBytes,formatDuration};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  root.AngiCore=api;
 })(typeof window!=='undefined'?window:globalThis);

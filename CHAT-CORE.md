@@ -76,3 +76,17 @@ and jitters within bounds; photo portrait/landscape geometry; long Dari
 composer guards; placeholder keeps cid/w/h/th, drops full payload.
 Honest limit: no secret code, their messages never read; authenticated
 two-phone send is Zain + Angi's test, not claimed here.
+
+## v124 seen receipts + attachments (Zain 2026-12-22 21:42)
+Research: Telegram readHistory max_id cursor (core.telegram.org/method/messages.readHistory);
+WhatsApp blue ticks = opened+shown (faq.whatsapp.com read receipts).
+ROOT seen-disappears-on-rejoin: bubbles rebuilt with ✓ while updateTicks
+early-returned on unchanged seen value; empty/degraded poll regressed
+ticks; failed seen POST never retried; seen marked for below-fold msgs.
+Fix: monotonic persisted otherSeenUpTo merged never replaced, first-paint
+ticks, viewport-only marking, retry+60s heartbeat heal, server seen_at
++ last_active + ACK return. Proof seen-harness.test.js.
+Attachments 📎: audio/video/file inline player/download, FIFO cid queue,
+lazy placeholder (metadata only in poll). HONEST LIMIT 2.8MB per file
+(base64 DB row + Vercel cap); no browser transcoding — long music/video
+must be shortened first. Proof attachment-harness.test.js.

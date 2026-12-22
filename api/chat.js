@@ -107,8 +107,8 @@ async function ensureCore(url){
  const _h=new URL(url).hostname;if(coreReadyHosts.has(_h))return;
  // v111 self-repair: a missing table/column in an extra must never 500 login.
  await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,body TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);
- await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat_state(sender TEXT PRIMARY KEY,last_seen BIGINT DEFAULT 0,typing_until TIMESTAMPTZ,avatar TEXT,status TEXT,last_active TIMESTAMPTZ)',[]);
- for(const col of ['last_seen BIGINT DEFAULT 0','typing_until TIMESTAMPTZ','avatar TEXT','status TEXT','last_active TIMESTAMPTZ'])
+ await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat_state(sender TEXT PRIMARY KEY,last_seen BIGINT DEFAULT 0,seen_at TIMESTAMPTZ,typing_until TIMESTAMPTZ,avatar TEXT,status TEXT,last_active TIMESTAMPTZ)',[]);
+ for(const col of ['last_seen BIGINT DEFAULT 0','seen_at TIMESTAMPTZ','typing_until TIMESTAMPTZ','avatar TEXT','status TEXT','last_active TIMESTAMPTZ'])
   await sql(url,'ALTER TABLE angi_chat_state ADD COLUMN IF NOT EXISTS '+col,[]);
  await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat_deleted(id BIGINT PRIMARY KEY)',[]);
  // v123 client message id: additive, old rows keep client_id NULL.
@@ -168,21 +168,35 @@ function stripHeavy(row){try{const p=JSON.parse(row.body);if((p.t==='photo'||p.t
 // NO bare left(body) anywhere on the open path. Stripped heavy rows get a
 // synthetic placeholder body built by string ops only, preserving react/
 // exp extracted by regex from the last 2000 chars (they sit after `d`).
+const HEAVY_TYPES=['photo','voice','audio','video','file'];
 const HEAVY="((left(body::text,20) LIKE '{\"t\":\"photo\"%' OR left(body::text,20) LIKE '{\"t\": \"photo\"%'"
  +" OR left(body::text,20) LIKE '{\"t\":\"voice\"%' OR left(body::text,20) LIKE '{\"t\": \"voice\"%'"
- +" OR (left(body::text,8)='{\"cid\":\"' AND (left(body::text,200) LIKE '%\"t\":\"photo\"%' OR left(body::text,200) LIKE '%\"t\":\"voice\"%')))"
+ +" OR left(body::text,20) LIKE '{\"t\":\"audio\"%' OR left(body::text,20) LIKE '{\"t\":\"video\"%'"
+ +" OR left(body::text,20) LIKE '{\"t\":\"file\"%'"
+ +" OR (left(body::text,8)='{\"cid\":\"' AND (left(body::text,200) LIKE '%\"t\":\"photo\"%' OR left(body::text,200) LIKE '%\"t\":\"voice\"%'" 
+ +" OR left(body::text,200) LIKE '%\"t\":\"audio\"%' OR left(body::text,200) LIKE '%\"t\":\"video\"%'"
+ +" OR left(body::text,200) LIKE '%\"t\":\"file\"%')))"
  // jsonb column: keys reordered, {"d": "data:...", "t": "photo"} — t near end
- +" OR (left(body::text,9)='{\"d\": \"da' AND (right(body::text,2000) LIKE '%\"t\": \"photo\"%'"
- +" OR right(body::text,2000) LIKE '%\"t\": \"voice\"%' OR right(body::text,2000) LIKE '%\"th\":%')))";
+ +" OR (left(body::text,9)='{\"d\": \"da' AND (right(body::text,3000) LIKE '%\"t\": \"photo\"%'"
+ +" OR right(body::text,3000) LIKE '%\"t\": \"voice\"%' OR right(body::text,3000) LIKE '%\"t\": \"audio\"%'" 
+ +" OR right(body::text,3000) LIKE '%\"t\": \"video\"%' OR right(body::text,3000) LIKE '%\"t\": \"file\"%'" 
+ +" OR right(body::text,3000) LIKE '%\"th\":%')))";
 function placeholder(withThumb){
- return "('{\"t\":\"'||(CASE WHEN left(body::text,200) LIKE '%photo%'"
- +" OR right(body::text,2000) LIKE '%\"t\": \"photo\"%' THEN 'photo' ELSE 'voice' END)"
+ return "('{\"t\":\"'||(CASE"
+ +" WHEN left(body::text,200) LIKE '%\"t\":\"audio\"%' OR right(body::text,3000) LIKE '%\"t\": \"audio\"%' THEN 'audio'"
+ +" WHEN left(body::text,200) LIKE '%\"t\":\"video\"%' OR right(body::text,3000) LIKE '%\"t\": \"video\"%' THEN 'video'"
+ +" WHEN left(body::text,200) LIKE '%\"t\":\"file\"%' OR right(body::text,3000) LIKE '%\"t\": \"file\"%' THEN 'file'"
+ +" WHEN left(body::text,200) LIKE '%photo%' OR right(body::text,3000) LIKE '%\"t\": \"photo\"%' THEN 'photo' ELSE 'voice' END)"
  +"||'\",\"d\":\"\"'"
  +"||COALESCE(',\"cid\":\"'||(regexp_match(left(body::text,300),'\"cid\": ?\"([a-zA-Z0-9-]{8,64})\"'))[1]||'\"','')"
  +"||COALESCE(',\"react\":'||(regexp_match(right(body::text,2000),'\"react\": ?(\\{[^{}]*\\})'))[1],'')"
  +"||COALESCE(',\"exp\":'||(regexp_match(right(body::text,2000),'\"exp\": ?([0-9]{10,})'))[1],'')"
  +"||COALESCE(',\"w\":'||(regexp_match(right(body::text,2000),'\"w\": ?([0-9]{1,5})'))[1],'')"
  +"||COALESCE(',\"h\":'||(regexp_match(right(body::text,2000),'\"h\": ?([0-9]{1,5})'))[1],'')"
+ +"||COALESCE(',\"n\":\"'||(regexp_match(right(body::text,3000),'\"n\": ?\"([^\"]{1,120})\"'))[1]||'\"','')"
+ +"||COALESCE(',\"sz\":'||(regexp_match(right(body::text,3000),'\"sz\": ?([0-9]{1,9})'))[1],'')"
+ +"||COALESCE(',\"dur\":'||(regexp_match(right(body::text,3000),'\"dur\": ?([0-9]{1,6})'))[1],'')"
+ +"||COALESCE(',\"mime\":\"'||(regexp_match(right(body::text,3000),'\"mime\": ?\"([a-z0-9.+-]+/[a-z0-9.+-]+)\"'))[1]||'\"','')"
  +(withThumb?"||COALESCE(',\"th\":\"'||(regexp_match(body::text,'\"th\": ?\"(data:image/[a-z]+;base64,[A-Za-z0-9+/=]+)\"'))[1]||'\"','')":"")
  +"||'}')";
 }
@@ -273,6 +287,12 @@ async function insertMessage(sqlFn,url,sender,body,ensureFn){
   throw e;
  }
 }
+const SEEN_SQL=`INSERT INTO angi_chat_state(sender,last_seen,seen_at,last_active)
+ VALUES($1,$2::bigint,CASE WHEN $2::bigint>0 THEN now() END,now())
+ ON CONFLICT(sender) DO UPDATE SET
+  seen_at=CASE WHEN $2::bigint>angi_chat_state.last_seen THEN now() ELSE angi_chat_state.seen_at END,
+  last_seen=GREATEST(angi_chat_state.last_seen,$2::bigint),last_active=now()
+ RETURNING last_seen,seen_at,last_active`;
 module.exports=async(req,res)=>{
  let stage='auth';
  try{
@@ -280,7 +300,7 @@ module.exports=async(req,res)=>{
   // v118 public diag: booleans/categories ONLY — no host/user/pass/messages.
   if(req.method==='GET'&&req.query&&req.query.diag){
    const raw2=process.env.ANGI_DB2_URL||'';
-   const out={version:'v123',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
+   const out={version:'v124',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
    if(raw2){const u2=cleanDbUrl(raw2);
     try{await sql(u2,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
      out.db2Probe={ok:true,category:'ok',dbStatus:200};
@@ -363,7 +383,7 @@ module.exports=async(req,res)=>{
    try{
    const opt=async(q,params)=>{try{const r=await sql(url,q,params||[]);return{rows:(r&&r.rows)||[]};}catch(e){console.error('angi optional',e&&e.message);return{rows:[]};}};
    const [st,del,metaQ,capsuleQ]=await Promise.all([
-    opt('SELECT sender,last_seen,typing_until,'+(wantAvatar?'avatar':'NULL AS avatar')+',status,last_active FROM angi_chat_state'),
+    opt('SELECT sender,last_seen,seen_at,typing_until,'+(wantAvatar?'avatar':'NULL AS avatar')+',status,last_active FROM angi_chat_state'),
     (req.query&&req.query.full)?opt('SELECT id FROM angi_chat_deleted ORDER BY id DESC LIMIT 500'):Promise.resolve({rows:[]}),
     (req.query&&req.query.meta)?opt(metaQuery()):Promise.resolve({rows:[]}),
     (req.query&&(req.query.full||after===0))?opt('SELECT id,sender,text,open_at,opened,created_at FROM angi_capsule ORDER BY id DESC LIMIT 50'):Promise.resolve({rows:[]}),
@@ -560,11 +580,18 @@ module.exports=async(req,res)=>{
    }
    if(action==='seen'||action==='typing'){
     if(!['Zain','Angi'].includes(sender))return res.status(400).json({error:'bad'});
-    if(action==='seen')await sql(url,'INSERT INTO angi_chat_state(sender,last_seen) VALUES($1,$2) ON CONFLICT(sender) DO UPDATE SET last_seen=GREATEST(angi_chat_state.last_seen,$2)',[sender,parseInt(seen,10)||0]);
-    else await sql(url,"INSERT INTO angi_chat_state(sender,typing_until) VALUES($1,now()+interval '6 seconds') ON CONFLICT(sender) DO UPDATE SET typing_until=now()+interval '6 seconds'",[sender]);
+    if(action==='seen'){
+     // v124: monotonic cursor + seen_at + honest last_active, and the
+     // persisted value is returned so the phone can confirm the ACK.
+     const sv=Math.max(0,parseInt(seen,10)||0);
+     const d=await sql(url,SEEN_SQL,[sender,sv]);
+     const row=(d.rows&&d.rows[0])||{};
+     return res.json({ok:true,last_seen:parseInt(row.last_seen)||sv,seen_at:row.seen_at||null,last_active:row.last_active||null});
+    }
+    await sql(url,"INSERT INTO angi_chat_state(sender,typing_until,last_active) VALUES($1,now()+interval '6 seconds',now()) ON CONFLICT(sender) DO UPDATE SET typing_until=now()+interval '6 seconds',last_active=now()",[sender]);
     return res.json({ok:true});
    }
-   if(!['Zain','Angi'].includes(sender)||!body||String(body).length>1500000)return res.status(400).json({error:'bad message'});
+   if(!['Zain','Angi'].includes(sender)||!body||String(body).length>3900000)return res.status(400).json({error:'too big — max about 2.8 MB file'});
    stage='post-insert';
    const message=await insertMessage(sql,url,sender,body,ensureCore);
    return res.json({message});
@@ -589,3 +616,4 @@ module.exports._cleanDbUrl=cleanDbUrl;
 module.exports._dbUrlShape=dbUrlShape;
 module.exports._cleanCid=cleanCid;
 module.exports._placeholder=placeholder;
+module.exports._seenSql=SEEN_SQL;

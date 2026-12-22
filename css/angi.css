@@ -963,3 +963,17 @@ body.dark #rtBar button{background:#2b1d28}
 #chatMsgs .msg.tmp .ticks{letter-spacing:0;font-size:11px}
 #chatMsgs .msg.failed .ticks{color:#ffb3b3}
 #chatMsgs .msg.sending{opacity:.78}
+
+/* v124 attachments: music/video/file cards like Telegram */
+#chatMsgs .msg.attach{min-width:min(72vw,280px)}
+.attachhead{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.attachico{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;background:rgba(255,143,184,.28);border:1px solid rgba(255,170,200,.5)}
+.attachname{flex:1;min-width:0;font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attachmeta{flex:0 0 auto;font-size:11.5px;opacity:.75}
+.attachplayer{width:100%;max-width:300px;height:42px;display:block}
+.attachvideo{width:100%;max-width:320px;max-height:380px;border-radius:14px;display:block;background:#000}
+.attachposter{width:100%;max-width:320px;border-radius:14px;display:block;margin-bottom:7px}
+.attachdl{display:inline-flex;padding:9px 16px;border-radius:999px;background:rgba(255,143,184,.3);border:1px solid rgba(255,170,200,.55);color:#fff!important;font-weight:700;text-decoration:none;font-size:14px}
+.mediatap{border:0;border-radius:999px;padding:10px 16px;background:rgba(255,143,184,.3);color:#fff;font-weight:700;cursor:pointer;font-size:14px}
+.attachstate{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.9}
+.attachstate .phspin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:phspin .8s linear infinite;display:inline-block}

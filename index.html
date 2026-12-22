@@ -136,10 +136,10 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="chatmsgs" id="chatMsgs"></div>
 <div class="chatfoot"><div id="typingLine"></div><div id="seenLine"></div>
 <div id="emojiBar" hidden><div id="emojiTabs"></div><div id="emojiGrid"></div></div>
-<div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" id="hugBtn" onclick="sendHug()" title="Send hug" aria-label="Send hug">🤗</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><textarea id="chatInput" placeholder="Message…" maxlength="2000" rows="1" dir="auto" autocomplete="off" enterkeyhint="send" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"></textarea><button id="sendBtn" onclick="sendChat()" aria-label="Send" disabled>➤</button></div></div>
+<div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" id="hugBtn" onclick="sendHug()" title="Send hug" aria-label="Send hug">🤗</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="attachBtn" onclick="document.getElementById('chatAttach').click()" title="Music, video or file" aria-label="Attach music video or file">📎</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input type="file" id="chatAttach" accept="audio/*,video/*,.pdf,.zip,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.mp3,.m4a,.aac,.ogg,.wav,.mp4,.mov,.webm" hidden onchange="sendAttachment(this)"><textarea id="chatInput" placeholder="Message…" maxlength="2000" rows="1" dir="auto" autocomplete="off" enterkeyhint="send" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"></textarea><button id="sendBtn" onclick="sendChat()" aria-label="Send" disabled>➤</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v123</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v124</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -252,8 +252,8 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <p class="feellabel">How was this book?</p><div class="feelrow" id="feelRow"></div><button class="bigdone" id="bigDone" onclick="toggleRead(currentId)">✓ I read this — done</button><button class="back" onclick="closeReader()">← Back to library</button>
 </article>
 
-<script src="/js/boot.js?v=123"></script>
-<script src="/js/chat-core.js?v=123"></script>
-<script src="/js/app.js?v=123"></script>
-<script src="/js/yalda.js?v=123"></script>
+<script src="/js/boot.js?v=124"></script>
+<script src="/js/chat-core.js?v=124"></script>
+<script src="/js/app.js?v=124"></script>
+<script src="/js/yalda.js?v=124"></script>
 </body></html>
