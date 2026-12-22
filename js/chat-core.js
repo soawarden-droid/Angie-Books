@@ -79,7 +79,50 @@
  function formatDuration(sec){sec=Math.round(parseFloat(sec)||0);
   if(!sec)return '';const m=Math.floor(sec/60),s2=sec%60;
   return m+':'+String(s2).padStart(2,'0');}
- const api={newCid,validCid,backoffMs,advanceState,nextItem,dedupeQueue,mergeSeen,tickFor,visibleSeenUpTo,ATTACH_MAX_BYTES,attachmentKind,attachmentOk,formatBytes,formatDuration};
+ // v126 realtime delta (Telegram pts/seq procedure): the client holds a
+ // cursor (last server id applied) + a state signature (seen/typing/
+ // status/mood/hug/bio/pin rows). The server long-polls and answers the
+ // moment a message lands OR the signature changes — no fixed-interval
+ // guessing, no 3-4 message burst after a silent gap. last_active and
+ // avatar are excluded: heartbeat must not wake the loop every 25s.
+ function stateSig(state,deletedCount){
+  const rows=(Array.isArray(state)?state:[]).slice()
+   .sort((a,b)=>String(a.sender)<String(b.sender)?-1:1)
+   .map(r=>[r.sender,r.last_seen||0,r.typing_until||'',r.status||''].join(':'));
+  return rows.join('|')+'#'+(parseInt(deletedCount,10)||0);
+ }
+ // Apply a delta batch: sort by server id, drop ids at/below cursor and
+ // duplicates inside the batch, return {fresh,cursor} — cursor only
+ // moves forward, a replayed batch applies nothing twice.
+ function mergeDelta(cursor,messages){
+  let cur=Math.max(0,parseInt(cursor,10)||0);
+  const seen=new Set(),fresh=[];
+  const sorted=(Array.isArray(messages)?messages:[]).slice()
+   .sort((a,b)=>(parseInt(a.id,10)||0)-(parseInt(b.id,10)||0));
+  for(const m of sorted){
+   const id=parseInt(m&&m.id,10)||0;
+   if(!id||id<=cur||seen.has(id))continue;
+   seen.add(id);fresh.push(m);cur=Math.max(cur,id);
+  }
+  return{fresh,cursor:cur};
+ }
+ // Next poll delay. Long-poll success = reconnect almost immediately
+ // (the wait already happened server-side). Failure = jittered backoff
+ // capped 15s, never the old silent 30s. Hidden tab = slow badge check.
+ function pollDelayMs(opts){
+  const o=opts||{};
+  if(o.hidden)return 20000;
+  if(o.degraded)return 5000;
+  const fails=parseInt(o.fails,10)||0;
+  if(fails>0){
+   const ceil=Math.min(15000,1000*Math.pow(2,fails-1));
+   const r=(typeof o.rand==='number')?o.rand:Math.random();
+   return Math.round(ceil*(0.6+0.4*Math.min(1,Math.max(0,r))));
+  }
+  if(o.lowData)return 4000;
+  return 120; // long-poll reconnect gap
+ }
+ const api={newCid,validCid,backoffMs,advanceState,nextItem,dedupeQueue,mergeSeen,tickFor,visibleSeenUpTo,ATTACH_MAX_BYTES,attachmentKind,attachmentOk,formatBytes,formatDuration,stateSig,mergeDelta,pollDelayMs};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  root.AngiCore=api;
 })(typeof window!=='undefined'?window:globalThis);

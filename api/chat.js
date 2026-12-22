@@ -302,6 +302,72 @@ const SEEN_SQL=`INSERT INTO angi_chat_state(sender,last_seen,seen_at,last_active
   seen_at=CASE WHEN $2::bigint>angi_chat_state.last_seen THEN now() ELSE angi_chat_state.seen_at END,
   last_seen=GREATEST(angi_chat_state.last_seen,$2::bigint),last_active=now()
  RETURNING last_seen,seen_at,last_active`;
+// v126 realtime delta long-poll (Zain 2026-12-22: 'she messages, I cannot
+// see, suddenly 3-4 burst'). ROOT: client poll was schedule-after-finish
+// 2.5/5s, one slow poll (25s client timeout, meta-60 every 6th, stacked
+// DB retries) blocked every later poll (pollBusy), so messages piled up
+// server-side and rendered as one burst. Telegram procedure instead:
+// cursor + state signature, server holds the request and answers the
+// moment a message/seen/typing change lands. One combined query per
+// check (messages delta + state + deleted count), 800ms step, 18s hold
+// (function maxDuration 30s), client reconnects immediately. No new
+// service/account; WebSocket/Supabase/Pusher/Ably/Cloudflare all need a
+// new account+keys — long-poll is the reliable free road on Vercel+Neon.
+function stateSigOf(state,deletedCount){
+ const rows=(Array.isArray(state)?state:[]).slice()
+  .sort((a,b)=>String(a.sender)<String(b.sender)?-1:1)
+  .map(r=>[r.sender,r.last_seen||0,r.typing_until||'',r.status||''].join(':'));
+ return rows.join('|')+'#'+(parseInt(deletedCount,10)||0);
+}
+function deltaQuery(keep){
+ return "SELECT COALESCE((SELECT json_agg(x ORDER BY x.id) FROM ("
+  +listQuery('WHERE id>$1::bigint','id ASC',50,keep)
+  +") x),'[]'::json) AS messages,"
+  +"COALESCE((SELECT json_agg(s) FROM (SELECT sender,last_seen,seen_at,typing_until,status,last_active FROM angi_chat_state) s),'[]'::json) AS state,"
+  +"(SELECT COUNT(*)::int FROM angi_chat_deleted) AS deleted_count";
+}
+function deriveExtras(stateRows){
+ const moods={},hugs={},bios={};let pinned=null;
+ const MOODS=['rose','violet','blue','green','amber','grey','none'];
+ for(const r of stateRows||[]){
+  if(r.sender==='__pin__')pinned=String(r.last_seen);
+  if(String(r.sender).startsWith('__mood__')){const who=String(r.sender).slice(8);if(['Zain','Angi'].includes(who)&&MOODS.includes(r.status))moods[who]=r.status;}
+  if(String(r.sender).startsWith('__hug__')){const who=String(r.sender).slice(7);const at=parseInt(r.status)||0;if(['Zain','Angi'].includes(who)&&at)hugs[who]=at;}
+  if(String(r.sender).startsWith('__bio__')){const who=String(r.sender).slice(7);if(['Zain','Angi'].includes(who))bios[who]=String(r.status||'').slice(0,80);}
+ }
+ return{moods,hugs,bios,pinned,
+  state:(stateRows||[]).filter(r=>!String(r.sender).startsWith('__'))};
+}
+async function waitDelta(sqlFn,url,after,keep,clientSig,opts){
+ const o=opts||{};
+ const waitMs=Math.min(20000,Math.max(0,o.waitMs==null?18000:o.waitMs));
+ const stepMs=Math.min(2000,Math.max(200,o.stepMs||800));
+ const nowFn=o.now||Date.now,sleepFn=o.sleep||sleep;
+ const t0=nowFn();let checks=0;
+ while(true){
+  checks++;
+  let row;
+  try{
+   const d=await sqlFn(url,deltaQuery(keep),[after],{attempts:1,timeoutMs:4000});
+   row=(d.rows&&d.rows[0])||{};
+  }catch(e){
+   return{messages:[],state:[],stateSig:clientSig||'',deletedCount:0,
+    degraded:true,diag:dbDiag(e),waitedMs:nowFn()-t0,checks};
+  }
+  const messages=Array.isArray(row.messages)?row.messages:[];
+  const stateRows=Array.isArray(row.state)?row.state:[];
+  const deletedCount=parseInt(row.deleted_count,10)||0;
+  const sig=stateSigOf(stateRows,deletedCount);
+  const elapsed=nowFn()-t0;
+  if(messages.length||sig!==(clientSig||'')||elapsed>=waitMs){
+   const ex=deriveExtras(stateRows);
+   return{messages,state:ex.state,moods:ex.moods,hugs:ex.hugs,bios:ex.bios,
+    pinned:ex.pinned,stateSig:sig,deletedCount,degraded:false,
+    waitedMs:elapsed,checks};
+  }
+  await sleepFn(Math.min(stepMs,Math.max(0,waitMs-elapsed)));
+ }
+}
 module.exports=async(req,res)=>{
  let stage='auth';
  try{
@@ -309,7 +375,7 @@ module.exports=async(req,res)=>{
   // v118 public diag: booleans/categories ONLY — no host/user/pass/messages.
   if(req.method==='GET'&&req.query&&req.query.diag){
    const raw2=process.env.ANGI_DB2_URL||'';
-   const out={version:'v125',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
+   const out={version:'v126',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
    if(raw2){const u2=cleanDbUrl(raw2);
     try{await sql(u2,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
      out.db2Probe={ok:true,category:'ok',dbStatus:200};
@@ -377,6 +443,14 @@ module.exports=async(req,res)=>{
     const na=parseInt(req.query.notify,10)||0;
     const nd=await sql(url,'SELECT id,sender FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[na]);
     return res.json({messages:nd.rows});}
+   if(req.query&&req.query.wait){
+    stage='wait-delta';
+    const wAfter=parseInt(req.query.after||'0',10)||0;
+    const wKeep=(req.query.lite)?0:2;
+    const wSig=String(req.query.sig||'').slice(0,2000);
+    const out=await waitDelta(sql,url,wAfter,wKeep,wSig,{});
+    return res.json({...out,wait:true,serverNow:new Date().toISOString()});
+   }
    stage='core-messages';
    const after=parseInt((req.query&&req.query.after)||'0',10)||0;
    const lim=Math.min(200,Math.max(20,parseInt((req.query&&req.query.limit)||'200',10)||200));
@@ -637,3 +711,8 @@ module.exports._dbUrlShape=dbUrlShape;
 module.exports._cleanCid=cleanCid;
 module.exports._placeholder=placeholder;
 module.exports._seenSql=SEEN_SQL;
+
+module.exports._waitDelta=waitDelta;
+module.exports._deltaQuery=deltaQuery;
+module.exports._stateSigOf=stateSigOf;
+module.exports._deriveExtras=deriveExtras;

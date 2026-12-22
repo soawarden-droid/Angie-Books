@@ -90,3 +90,38 @@ Attachments 📎: audio/video/file inline player/download, FIFO cid queue,
 lazy placeholder (metadata only in poll). HONEST LIMIT 2.8MB per file
 (base64 DB row + Vercel cap); no browser transcoding — long music/video
 must be shortened first. Proof attachment-harness.test.js.
+
+## v126 realtime delta long-poll (Zain 2026-12-22 21:51)
+'She messages, I cannot see, suddenly 3-4 burst. Check WebSockets/live,
+Telegram/Instagram algorithm step by step. Free/cheap is no excuse.'
+Research: Vercel functions cap duration (maxDuration 30s here) and pin
+connections to an instance; Supabase Realtime free 200 conn/2M msgs but
+pauses after 7d idle + new account; Pusher Sandbox 100 conn/200k/day +
+new account/keys; Ably free 500 MAU + new account; Cloudflare Durable
+Objects free 100k req/day + new account/deploy. All true-WebSocket
+roads need a NEW account Zain must create. Chosen: no-new-account
+long-poll delta on existing Vercel+Neon (Telegram pts/cursor procedure).
+ROOT burst: schedule-after-finish 2.5/5s poll; one slow poll (25s
+client timeout, meta-60 every 6th, stacked DB retries, DB1 quota probe)
+blocked all later polls via pollBusy; messages piled server-side and
+rendered as one burst. Hidden-tab timer throttling added silent gaps.
+Algorithm: client cursor (last server id) + stateSig (seen/typing/
+status/mood/hug/bio/pin/delete-count; heartbeat excluded). Server
+?wait=1 holds 18s, one combined query (delta messages placeholder-
+stripped + state + deleted count) every 800ms, answers instantly on
+new message or sig change, heartbeat at hold end, degraded fail-fast.
+Client reconnects ~120ms, bounded 24s wait timeout, focus/visibility/
+online/pageshow queue instant catch-up, failure backoff 1s->15s cap,
+degraded 5s, hidden 20s badge check (8s visible, unread accumulates).
+Meta lane (edit/react/delete/capsule/avatar) separate 40s, never blocks
+delivery; delete-count change wakes meta sooner. Catch-up batch renders
+in id order staggered 55ms. Typing throttle 2.5s vs 6s expiry.
+Proof realtime-harness.test.js: sig parity, mergeDelta dedupe/order,
+two-client wake latency measured, typing/seen wake, heartbeat,
+quota fail-fast, reopen delta, PGlite real deltaQuery SQL.
+Honest limit: expected delivery ~0.4-1.2s while chat open+visible
+(800ms server step + query), not true WebSocket instant; closed app =
+badge/notification only while Angi open in background, no push server.
+If Zain wants true socket later: one free Ably/Pusher/Cloudflare
+account creation is the exact tap needed; delta cursor stays as the
+catch-up truth underneath any socket.
