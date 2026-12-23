@@ -1055,7 +1055,7 @@ body.dark #rtBar button{background:#2b1d28}
 .readcats b{color:var(--rose)}
 .readcard small{display:block;margin-top:10px;color:var(--muted);font-size:12px}
 
-/* v137 Angi Movie World: Zain's snow photo behind the section, dark veil for reading */
+/* v138 Angi Movie World (under Improvement) + v137 snow: Zain's snow photo behind the section, dark veil for reading */
 #movieToday .moviecard,#movieRows .moviecard{margin-top:14px}
 .moviecard{background:linear-gradient(165deg,rgba(16,18,38,.58),rgba(43,22,34,.52) 55%,rgba(20,24,48,.68)),url('/assets/movie-world-snow.jpg') center 42%/cover no-repeat;
  color:#ffeef5;border:1px solid rgba(255,170,200,.35);text-shadow:0 1px 10px rgba(0,0,0,.55);
