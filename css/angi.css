@@ -1055,10 +1055,18 @@ body.dark #rtBar button{background:#2b1d28}
 .readcats b{color:var(--rose)}
 .readcard small{display:block;margin-top:10px;color:var(--muted);font-size:12px}
 
-/* v134 Angi Movie World: dark cinema rose, genre label, facts grid */
+/* v135 Angi Movie World: Zain's snow photo behind the section, dark veil for reading */
 #movieToday .moviecard,#movieRows .moviecard{margin-top:14px}
-.moviecard{background:linear-gradient(150deg,#2b1622,#4a1e35 70%,#5c2440);color:#ffeef5;border:1px solid rgba(255,170,200,.35);
+.moviecard{background:linear-gradient(165deg,rgba(16,18,38,.78),rgba(43,22,34,.72) 55%,rgba(20,24,48,.84)),url('/assets/movie-world-snow.jpg') center 42%/cover no-repeat;
+ color:#ffeef5;border:1px solid rgba(255,170,200,.35);text-shadow:0 1px 10px rgba(0,0,0,.55);
  border-radius:26px;padding:24px;cursor:pointer;box-shadow:0 18px 44px rgba(74,30,53,.35)}
+.moviehero{background:linear-gradient(180deg,rgba(13,16,36,.62),rgba(35,18,34,.78) 72%,rgba(24,20,44,.88)),url('/assets/movie-world-snow.jpg') center 40%/cover no-repeat;
+ color:#fff7fa;border:1px solid rgba(255,170,200,.35);border-radius:28px;padding:20px 22px 26px;margin:0 0 22px;
+ box-shadow:0 18px 44px rgba(35,18,34,.35);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.moviehero .back{background:rgba(255,247,249,.92)}
+.moviehero .tools{margin:16px 0 0}
+.moviehero h1{color:#fff}
+#moviePage .moviehero #mSub{color:#ffe3ee;margin-bottom:0}
 .moviegenre{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;
  color:#ffd7e8;background:rgba(255,143,184,.20);border:1px solid rgba(255,170,200,.45);border-radius:999px;padding:5px 12px}
 .moviecard h3{font-family:'Playfair Display',serif;font-size:29px;margin:13px 0 7px;line-height:1.2}
