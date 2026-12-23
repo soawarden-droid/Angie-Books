@@ -210,7 +210,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v131';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v132';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}

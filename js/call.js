@@ -219,11 +219,12 @@ function resetCall(){
 }
 function historyEntry(kind,dur){
  if(C.entrySent||C.caller!==me())return;C.entrySent=true;
+ if(kind==='missed'&&!C.inviteSent&&C.state!=='incoming')return;
  var label=kind==='missed'?'📞 Missed voice call':kind==='declined'?'📞 Voice call declined'
   :kind==='busy'?'📞 Voice call — busy':'📞 Voice call · '+fmtDur(dur||0);
- try{var payload={t:'call',kind:kind,dur:Math.round(dur||0),d:label};
-  if(typeof makeTmpBubble==='function'&&!el('chatMain').hidden)makeTmpBubble(
-   Object.assign({cid:(window.AngiCore?AngiCore.newCid():'call-'+Date.now())},payload));
+ try{var payload={t:'call',kind:kind,dur:Math.round(dur||0),d:label,
+   cid:(window.AngiCore?AngiCore.newCid():'call-'+Date.now())};
+  if(typeof makeTmpBubble==='function'&&!el('chatMain').hidden)makeTmpBubble(payload);
   queueSend(payload);}catch(e){}
 }
 async function postEnd(reason){
@@ -244,7 +245,7 @@ window.startVoiceCall=async function(){
  if(active()){showCall(el('callStatus').textContent);return;}
  if(!me()){toast('Open Our chat first, then tap call.');return;}
  C.state='outgoing';C.caller=me();C.callee=other();C.callId=newCallId();
- C.seq=1;C.handledSeq=1;C.startedAt=Date.now();C.iceAfter=0;
+ C.seq=1;C.handledSeq=1;C.startedAt=Date.now();C.iceAfter=0;C.inviteSent=false;
  showCall('Calling '+other()+'…');startRing(false);
  try{
   await ensureIceConfig();
@@ -255,6 +256,7 @@ window.startVoiceCall=async function(){
   await C.pc.setLocalDescription(offer);
   var d=await chatFetch('POST',{sender:me(),action:'callInvite',callId:C.callId,
    offer:C.pc.localDescription},null,12000);
+  C.inviteSent=true;
   if(d&&d.busy){
    var theirs=d.call;
    await finishLocal('busy',other()+' is busy on a call.');
