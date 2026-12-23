@@ -1054,3 +1054,29 @@ body.dark #rtBar button{background:#2b1d28}
 .readcats{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:13px}
 .readcats b{color:var(--rose)}
 .readcard small{display:block;margin-top:10px;color:var(--muted);font-size:12px}
+
+/* v134 Angi Movie World: dark cinema rose, genre label, facts grid */
+#movieToday .moviecard,#movieRows .moviecard{margin-top:14px}
+.moviecard{background:linear-gradient(150deg,#2b1622,#4a1e35 70%,#5c2440);color:#ffeef5;border:1px solid rgba(255,170,200,.35);
+ border-radius:26px;padding:24px;cursor:pointer;box-shadow:0 18px 44px rgba(74,30,53,.35)}
+.moviegenre{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;
+ color:#ffd7e8;background:rgba(255,143,184,.20);border:1px solid rgba(255,170,200,.45);border-radius:999px;padding:5px 12px}
+.moviecard h3{font-family:'Playfair Display',serif;font-size:29px;margin:13px 0 7px;line-height:1.2}
+.movieyear{font-size:18px;color:#ffb9d2}
+.moviecard p{color:#f3d3e0;line-height:1.65;font-size:15.5px;margin:0 0 12px}
+.moviefacts{display:flex;flex-wrap:wrap;gap:6px 16px;color:#ffd7e8;font-size:13.5px;font-weight:600}
+.moviecard .read{color:#ff9ec4;font-weight:800;margin-top:13px}
+#movieCount{margin-top:14px}
+#moviePage{max-width:780px;margin:0 auto;padding:22px 20px 90px}
+#moviePage[hidden]{display:none!important}
+#moviePage h1{font-family:'Playfair Display',serif;font-size:40px;line-height:1.15;margin:16px 0 6px}
+#mSub{color:var(--muted);font-size:16px;margin:0 0 18px}
+.mfacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 26px}
+.mfact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.mfact.wide{grid-column:1/-1}
+.mfact span{display:block;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--rose);margin-bottom:5px}
+.mfact b{font-size:15.5px;line-height:1.55;font-weight:600}
+#mBody h2{font-family:'Playfair Display',serif;font-size:27px;margin:38px 0 12px;line-height:1.25}
+#mBody h3{font-size:19px;margin:26px 0 8px;color:var(--rose)}
+#mBody p{font-size:var(--fs,18.5px);line-height:1.85;margin:0 0 16px}
+@media(max-width:560px){.mfacts{grid-template-columns:1fr}#moviePage h1{font-size:33px}.moviecard{padding:20px}}
