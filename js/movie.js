@@ -1,4 +1,4 @@
-// Angi Movie World (v135): one best movie a day beside the books.
+// Angi Movie World (v136): one best movie a day beside the books.
 // Genre label, whole story behind it + full plot, cast, budget, box
 // office, ranking, moral/pain — simple words, no shortcut.
 // Watched marks counted on this phone only (angi-movie-watched).
@@ -19,6 +19,8 @@ function movieCard(m,i){const done=watchedSet().includes(m.id);
   <div class="moviegenre">${esc(m.genreEmoji||'🎬')} ${esc(m.genre||'Movie')}</div>
   <h3>${esc(m.title)} <span class="movieyear">(${esc(String(m.year||''))})</span></h3>
   <p>${esc(m.summary||'')}</p>
+  ${m.point?`<div class="moviepoint"><b>🎯 The point</b><span>${esc(m.point)}</span></div>`:''}
+  ${m.moral?`<div class="moviemoral"><b>🌱 Moral</b><span>${esc(m.moral)}</span></div>`:''}
   <div class="moviefacts"><span>🎥 ${esc(m.director||'')}</span><span>💰 Budget ${esc(m.budget||'')}</span><span>🎟️ Box office ${esc(m.boxOffice||'')}</span></div>
   <div class="read">${done?'✓ Watched':'Read the whole story →'}</div></div>`;}
 function renderMovies(){const box=$('movieRows');if(!box)return;
@@ -49,6 +51,10 @@ function openMovie(i){const m=movies[i];if(!m)return;currentMovie=m;
  $('bottomNav').style.visibility='hidden';$('installBar').style.visibility='hidden';window.scrollTo(0,0);
  $('mGenre').textContent=(m.genreEmoji||'🎬')+' '+(m.genre||'Movie');
  $('mTitle').textContent=m.title;$('mSub').textContent=[m.year,m.country,m.language,m.runtime].filter(Boolean).join(' · ');
+ $('mPoint').innerHTML=m.point?('<b>🎯 The point — what this movie is all about</b><span>'+esc(m.point)+'</span>'):'';
+ $('mPoint').hidden=!m.point;
+ $('mMoral').innerHTML=m.moral?('<b>🌱 Moral — the lesson of this movie</b><span>'+esc(m.moral)+'</span>'):'';
+ $('mMoral').hidden=!m.moral;
  const facts=[['Director',m.director],['Budget',m.budget],['Box office',m.boxOffice],['Ranking',m.ranking]];
  $('mFacts').innerHTML=facts.filter(f=>f[1]).map(f=>`<div class="mfact"><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('')
   +((m.cast&&m.cast.length)?`<div class="mfact wide"><span>The few cast</span><b>${m.cast.map(c=>esc(c[0])+' — '+esc(c[1])).join('<br>')}</b></div>`:'');

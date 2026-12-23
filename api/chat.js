@@ -495,9 +495,9 @@ module.exports=async(req,res)=>{
   if(req.method==='GET'&&req.query&&req.query.diag){
    const _dc0=String(req.headers['x-angi-code']||'').trim().toLowerCase();
    if(crypto.createHash('sha256').update(_dc0).digest('hex')!==CODE_HASH)
-    return res.json({version:'v135'}); // unauth diag = free DB burn + shape leak; version only
+    return res.json({version:'v136'}); // unauth diag = free DB burn + shape leak; version only
    const raw2=process.env.ANGI_DB2_URL||'';
-   const out={version:'v135',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
+   const out={version:'v136',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
    if(raw2){const u2=cleanDbUrl(raw2);
     try{await sql(u2,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
      out.db2Probe={ok:true,category:'ok',dbStatus:200};
