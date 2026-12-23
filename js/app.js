@@ -210,7 +210,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v129';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v130';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -358,7 +358,7 @@ function outboxGet(){if(outboxMem)return outboxMem;
   return{cid,payload:Object.assign({cid},it.payload),ts:it.ts||Date.now(),attempts:it.attempts||0,nextAt:0};
  }).filter(Boolean));
  return outboxMem;}
-function outboxSave(){try{localStorage.setItem('angi-outbox',JSON.stringify(outboxGet().slice(-50)));}catch(e){/* big photo: memory queue still sends */}}
+function outboxSave(){const q=outboxGet().slice(-50);try{localStorage.setItem('angi-outbox',JSON.stringify(q));}catch(e){try{localStorage.setItem('angi-outbox',JSON.stringify(q.filter(it=>it.payload&&it.payload.t==='text')));}catch(_){}/* big voice/photo: stays in memory queue, text still saved */}}
 function tmpBubble(cid){return document.querySelector('#chatMsgs .msg.tmp[data-cid="'+cid+'"]');}
 function removeTmpBubble(cid){const el=tmpBubble(cid);if(el)el.remove();}
 function setBubbleState(cid,state){
@@ -366,8 +366,10 @@ function setBubbleState(cid,state){
  el.classList.toggle('sending',state==='sending');el.classList.toggle('failed',state==='failed');
  const t=el.querySelector('.ticks');if(t)t.textContent=state==='failed'?'⚠':'🕐';
  const st=el.querySelector('.phstate');
- if(st)st.innerHTML=state==='failed'?'⚠ Not sent<br><small>tap to retry</small>':'<span class="phspin"></span>Sending…';
- if(state==='failed')el.onclick=()=>retryQueued(cid);else el.onclick=null;}
+ if(st)st.innerHTML=state==='failed'?'⚠ Not sent <button class="qretry">Retry</button> <button class="qdel">Delete</button>':'<span class="phspin"></span>Sending…';
+ el.onclick=null;
+ if(state==='failed'){const rb=el.querySelector('.qretry'),db=el.querySelector('.qdel');if(rb)rb.onclick=e=>{e.stopPropagation();retryQueued(cid);};if(db)db.onclick=e=>{e.stopPropagation();deleteQueued(cid);};}}
+function deleteQueued(cid){outboxMem=outboxGet().filter(x=>x.cid!==cid);outboxSave();removeTmpBubble(cid);toast('Removed. Chat is free again.');flushOutbox();}
 function retryQueued(cid){const it=outboxGet().find(x=>x.cid===cid);if(it){it.nextAt=0;it.attempts=0;delete it.dead;outboxSave();}setBubbleState(cid,'sending');flushOutbox();}
 function makeTmpBubble(payload){
  if(tmpBubble(payload.cid))return tmpBubble(payload.cid);
@@ -390,7 +392,7 @@ function makeTmpBubble(payload){
  }
  const _empty=$('chatEmpty');if(_empty)_empty.remove();
  box.appendChild(div);scrollChatBottom(true);return div;}
-function renderQueued(){outboxGet().forEach(it=>{makeTmpBubble(it.payload);if(it.attempts>0)setBubbleState(it.cid,'failed');});}
+function renderQueued(){outboxGet().forEach(it=>angiSafe(()=>{makeTmpBubble(it.payload);if(it.attempts>0||it.dead)setBubbleState(it.cid,'failed');}));}
 function queueSend(payload){
  const cid=payload.cid||AngiCore.newCid();
  const ordered=Object.assign({cid},payload);ordered.cid=cid;
@@ -415,8 +417,9 @@ async function flushOutbox(){
     if(e&&(e.status===400||e.status===401)){item.dead=true;item.nextAt=Number.MAX_SAFE_INTEGER;outboxSave();setBubbleState(item.cid,'failed');toast('One message cannot send ('+(e.message||'error')+'). Others still send. Tap it to retry.');continue;}
     item.attempts=(item.attempts||0)+1;
     item.nextAt=Date.now()+AngiCore.backoffMs(item.attempts);outboxSave();
-    setBubbleState(item.cid,'failed');scheduleOutbox(item.nextAt-Date.now());
-    break; // head-of-line: later messages wait, order preserved
+    setBubbleState(item.cid,'failed');
+    if(!outboxGet().some(x=>!x.dead&&x.cid!==item.cid&&(x.nextAt||0)<=Date.now())){scheduleOutbox(item.nextAt-Date.now());break;}
+    continue; // v130: stuck media never blocks text behind it
    }
   }
  }finally{outboxBusy=false;}}
@@ -3363,9 +3366,9 @@ function sendPhoto(input){const f=input.files[0];input.value='';if(f)sendPhotoFi
 let recorder=null,chunks=[];
 async function toggleVoice(){const btn=$('voiceBtn');
  if(recorder&&recorder.state==='recording'){recorder.stop();return;}
- try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];const _mt=['audio/mp4','audio/aac','audio/webm;codecs=opus','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));recorder=_mt?new MediaRecorder(stream,{mimeType:_mt}):new MediaRecorder(stream);
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];const _mt=['audio/mp4','audio/aac','audio/webm;codecs=opus','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));const _opts={audioBitsPerSecond:32000};if(_mt)_opts.mimeType=_mt;try{recorder=new MediaRecorder(stream,_opts);}catch(e){recorder=new MediaRecorder(stream);}
  recorder.ondataavailable=e=>chunks.push(e.data);
- recorder.onstop=()=>{btn.classList.remove('rec');btn.textContent='🎤';stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:recorder.mimeType});if(blob.size>2600000){toast('Voice too long — max about 2 minutes here. Send a shorter one.');return;}const r=new FileReader();r.onload=()=>{const payload={cid:AngiCore.newCid(),t:'voice',d:r.result};makeTmpBubble(payload);queueSend(payload);};r.readAsDataURL(blob);};
+ recorder.onstop=()=>{btn.classList.remove('rec');btn.textContent='🎤';stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:recorder.mimeType});if(blob.size>900000){toast('Voice too long for this internet — send a shorter one (under about 2 minutes).');return;}const r=new FileReader();r.onload=()=>{const payload={cid:AngiCore.newCid(),t:'voice',d:r.result,sz:blob.size};makeTmpBubble(payload);queueSend(payload);};r.onerror=()=>toast('Voice could not be read. Try again.');r.readAsDataURL(blob);};
  setTimeout(()=>{if(recorder&&recorder.state==='recording')recorder.stop();},120000);
  recorder.start();btn.classList.add('rec');btn.textContent='⏹';}catch(e){toast('Microphone permission needed for voice.');}}
 

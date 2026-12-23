@@ -28,12 +28,19 @@
   if(cur==='sent'&&(next==='sending'||next==='failed'))return 'sent';
   return RANK[next]>=RANK[cur||'sending']?next:cur;
  }
- // FIFO: head blocks the queue (order Zain wrote = order she receives).
+ // v130 queue isolation: a stuck voice/photo must NEVER block text.
+ // Dead items are skipped; ready text goes first, then ready media in
+ // order; if nothing is ready, wait for the earliest retry time.
  function nextItem(queue,now){
-  if(!queue||!queue.length)return null;
-  const head=queue[0];
-  if((head.nextAt||0)>now)return{wait:(head.nextAt||0)-now,item:head};
-  return{wait:0,item:head};
+  const q=(queue||[]).filter(it=>it&&!it.dead);
+  if(!q.length)return null;
+  const ready=q.filter(it=>(it.nextAt||0)<=now);
+  if(ready.length){
+   const text=ready.find(it=>it.payload&&it.payload.t==='text');
+   return{wait:0,item:text||ready[0]};
+  }
+  const soon=q.reduce((a,b)=>((a.nextAt||0)<=(b.nextAt||0)?a:b));
+  return{wait:Math.max(0,(soon.nextAt||0)-now),item:soon};
  }
  function dedupeQueue(queue){
   const seen=new Set(),out=[];
