@@ -11,8 +11,10 @@ function setFeel(f){const m=feelMap();if(m[currentId]===f)delete m[currentId];el
 function syncFeel(){const cur=feelMap()[currentId];const html=FEELS.map(([k,label])=>`<button class="feel${cur===k?' on':''}" onclick="setFeel('${k}')">${label}</button>`).join('');$('feelRow').innerHTML=html;const t=$('feelRowTop');if(t)t.innerHTML=html;}
 function feelBadge(it){const f=feelMap()[idOf(it)];const found=FEELS.find(x=>x[0]===f);return found?`<span class="feelbadge">${found[1]}</span>`:'';}
 
-function toggleRead(id){let r=readSet();r=r.includes(id)?r.filter(x=>x!==id):[...r,id];localStorage.setItem('angi-read',JSON.stringify(r));render();syncRead();}
-function syncRead(){const done=readSet().includes(currentId);$('rRead').textContent=done?'✓ Read':'○ Mark read';$('rRead').classList.toggle('done',done);$('bigDone').textContent=done?'✓ Read — done ✿':'✓ I read this — done';$('bigDone').classList.toggle('done',done);}
+function toggleRead(id){let r=readSet();r=r.includes(id)?r.filter(x=>x!==id):[...r,id];localStorage.setItem('angi-read',JSON.stringify(r));render();syncRead();renderReadCount();renderRoads();}
+function readStats(){const seen=new Set(),read=new Set(readSet());let total=0,done=0;const cats={};for(const it of library){const id=idOf(it);if(seen.has(id))continue;seen.add(id);total++;const c=it.category||'Book';if(!cats[c])cats[c]={total:0,done:0};cats[c].total++;if(read.has(id)){done++;cats[c].done++;}}return{total,done,left:total-done,pct:total?Math.round(done/total*100):0,cats};}
+function renderReadCount(){const el=$('readCard');if(!el)return;const s=readStats();if(!s.total){el.hidden=true;return;}el.hidden=false;$('readBig').textContent=s.done+' of '+s.total+' read';$('readLeft').textContent=s.left===0?'All read \u271f Beautiful.':s.left+' left to read';$('readPct').textContent=s.pct+'%';$('readBar').style.width=s.pct+'%';$('readCats').innerHTML=['Novel','Science','Medical','Improvement'].filter(c=>s.cats[c]).map(c=>'<span>'+c+' <b>'+s.cats[c].done+'/'+s.cats[c].total+'</b></span>').join('');const ls=$('libReadSub');if(ls)ls.textContent=s.done+' of '+s.total+' read \u00b7 '+s.left+' left';}
+function syncRead(){const done=readSet().includes(currentId);$('rRead').textContent=done?'✓ Read':'○ Mark read';$('rRead').classList.toggle('done',done);const _rs=library.length?readStats():null;$('bigDone').textContent=done?('✓ Read — done ✿'+(_rs?' · '+_rs.done+' of '+_rs.total+' read, '+_rs.left+' left':'')):'✓ I read this — done';$('bigDone').classList.toggle('done',done);}
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const idOf=it=>(it.date||'today')+'|'+it.title;
 function toggleSave(id){let s=saved();s=s.includes(id)?s.filter(x=>x!==id):[...s,id];localStorage.setItem('angi-saved',JSON.stringify(s));render();syncSave();}
@@ -39,7 +41,7 @@ async function load(force){
 function renderRoads(){
  const roads=[['Novel','Stories that stay in the heart'],['Science','The universe, simply'],['Medical','Your body, simply'],['Improvement','A better life, step by step']];
  $('roads').innerHTML=roads.map(([c,sub])=>{const n=library.filter(i=>i.category===c).length;
- return `<div class="tile" onclick="setFilter('${c}')"><img loading="lazy" decoding="async" src="/assets/section-${c.toLowerCase()}.jpg" alt=""><div class="shade"><h3>${c}</h3><span>${sub} · ${n} books</span></div></div>`}).join('');
+ const rd=library.filter(i=>i.category===c&&readSet().includes(idOf(i))).length;return `<div class="tile" onclick="setFilter('${c}')"><img loading="lazy" decoding="async" src="/assets/section-${c.toLowerCase()}.jpg" alt=""><div class="shade"><h3>${c}</h3><span>${sub} · ${rd}/${n} read</span></div></div>`}).join('');
 }
 function setFilter(f){if(f!=='today'){const r=$('libRows');if(r.hidden)toggleDoor('lib');}else closeDoors();if($('reader').style.display==='block')closeReader();filter=f;document.querySelectorAll('#nav button,#bottomNav button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
  $('todaySec').style.display=(f==='today')?'':'none';
@@ -56,7 +58,7 @@ function visible(){
  if(filter.startsWith('search:')){const q=filter.slice(7);return library.filter(i=>(i.title+' '+i.category+' '+(i.subtitle||'')).toLowerCase().includes(q));}
  return library.filter(i=>i.category===filter);
 }
-function render(){
+function render(){renderReadCount();
  $('todayGrid').innerHTML=today.map((it,i)=>`<div class="tcard" onclick="openToday(${i})"><span class="tag">${esc(it.category)}</span><h3>${esc(it.title)}</h3><p>${esc(it.summary||it.subtitle||'')}</p><div class="read">${readSet().includes(idOf(it))?'✓ Read':'Read the full book →'}</div></div>`).join('');
  if($('libRows').hidden&&filter==='today'){$('empty').hidden=true;return;}
  const list=visible();
@@ -210,7 +212,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v132';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v133';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
