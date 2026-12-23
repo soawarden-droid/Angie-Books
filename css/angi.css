@@ -997,3 +997,48 @@ body.dark #rtBar button{background:#2b1d28}
 #earthAge .agepill.new{border-color:rgba(74,222,128,.65)}
 #earthAge .agepill.old{background:rgba(80,20,20,.88);border-color:rgba(248,113,113,.8);color:#fecaca}
 #earthPage.uihidden #earthAge{display:none!important}
+
+/* v131 voice call screen: dark rose glass, pulsing avatar, big touch
+   targets like Telegram/WhatsApp, modern rounded controls only. */
+#callScreen{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:14px;padding:calc(24px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+ background:radial-gradient(120% 90% at 50% 0%,#4a1e35 0%,#241019 55%,#120810 100%);color:#ffeef5;text-align:center}
+#callScreen[hidden]{display:none!important}
+#callScreen .callglow{position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(55% 38% at 50% 34%,rgba(255,143,184,.30),transparent 70%)}
+#callScreen .calltop{position:absolute;top:calc(16px + env(safe-area-inset-top));left:0;right:0;
+ display:flex;gap:8px;justify-content:center;align-items:center;color:#ffd7e8;font-size:13px}
+#callQuality{letter-spacing:2px;color:#8be9b0;font-size:15px}
+#callAvatarRing{width:148px;height:148px;border-radius:50%;padding:5px;position:relative;
+ background:linear-gradient(145deg,rgba(255,190,215,.85),rgba(255,120,170,.25));
+ box-shadow:0 0 0 10px rgba(255,143,184,.12),0 0 55px rgba(255,120,170,.45);
+ transition:transform .12s ease;animation:callPulse 2.2s ease-in-out infinite}
+#callAvatarRing img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+@keyframes callPulse{0%,100%{box-shadow:0 0 0 8px rgba(255,143,184,.10),0 0 45px rgba(255,120,170,.40)}
+ 50%{box-shadow:0 0 0 20px rgba(255,143,184,.05),0 0 70px rgba(255,120,170,.55)}}
+#callName{font-size:30px;font-weight:800;letter-spacing:.2px}
+#callStatus{font-size:17px;color:#ffd7e8;min-height:24px;font-variant-numeric:tabular-nums}
+#callScreen .callnote{font-size:12.5px;color:rgba(255,215,232,.62);max-width:320px;line-height:1.45}
+#callIncomingBtns,#callLiveBtns{display:flex;gap:16px;justify-content:center;align-items:flex-end;margin-top:18px;flex-wrap:wrap}
+#callIncomingBtns[hidden],#callLiveBtns[hidden]{display:none!important}
+.callbig,.callctl{border:1px solid rgba(255,170,200,.35);background:rgba(255,255,255,.09);color:#ffeef5;
+ border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+ cursor:pointer;backdrop-filter:blur(12px);transition:transform .14s ease,background .2s ease}
+.callbig{width:84px;height:84px}.callbig b{font-size:30px;line-height:1}
+.callbig span{font-size:12px;font-weight:700}
+.callbig.accept{background:linear-gradient(145deg,#35c759,#1d9e4b);border-color:rgba(140,255,180,.6);
+ box-shadow:0 10px 34px rgba(53,199,89,.45);animation:callBounce 1.1s ease-in-out infinite}
+.callbig.decline{background:linear-gradient(145deg,#ff5a5a,#d92b2b);border-color:rgba(255,170,170,.6);
+ box-shadow:0 10px 34px rgba(255,70,70,.40)}
+.callbig.decline b{transform:rotate(135deg)}
+@keyframes callBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.callctl{width:68px;height:68px}.callctl b{font-size:24px;line-height:1.1}
+.callctl span{font-size:11px;font-weight:700;color:#ffd7e8}
+.callctl:active,.callbig:active{transform:scale(.92)}
+.callctl.on{background:rgba(255,143,184,.38);border-color:rgba(255,190,215,.8)}
+.callctl.end{background:linear-gradient(145deg,#ff5a5a,#d92b2b);border-color:rgba(255,170,170,.6);
+ box-shadow:0 10px 30px rgba(255,70,70,.40)}
+.callctl.end b{transform:rotate(135deg)}
+#chatMsgs .msg .callentry{font-weight:700}
+@media (max-width:380px){#callAvatarRing{width:124px;height:124px}.callctl{width:60px;height:60px}
+ #callLiveBtns{gap:10px}#callName{font-size:26px}}

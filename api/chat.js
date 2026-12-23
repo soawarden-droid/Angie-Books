@@ -124,7 +124,7 @@ async function ensureCoreInner(url,_h){
   await sql(url,'CREATE UNIQUE INDEX IF NOT EXISTS angi_chat_client_id_uniq ON angi_chat(sender,client_id) WHERE client_id IS NOT NULL',[]);}catch(e){console.error('angi cid ensure',e&&e.message);}
  coreReadyHosts.add(_h);
 }
-const _readyHosts={draw:new Set(),capsule:new Set(),journal:new Set(),sky:new Set(),gps:new Set(),read:new Set()};
+const _readyHosts={draw:new Set(),capsule:new Set(),journal:new Set(),sky:new Set(),gps:new Set(),read:new Set(),call:new Set()};
 function _hostOf(u){try{return new URL(cleanDbUrl(u)).hostname;}catch(e){return '';}}
 async function ensureCapsule(url){const _h=_hostOf(url);if(_readyHosts.capsule.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_capsule(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,text TEXT NOT NULL,open_at TIMESTAMPTZ NOT NULL,opened BOOLEAN DEFAULT false,created_at TIMESTAMPTZ DEFAULT now())',[]);
  try{await sql(url,'ALTER TABLE angi_capsule ADD COLUMN IF NOT EXISTS cid TEXT',[]);
@@ -145,6 +145,70 @@ async function ensureSky(url){const _h=_hostOf(url);if(_readyHosts.sky.has(_h))r
 async function ensureGps(url){const _h=_hostOf(url);if(_readyHosts.gps.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_gps(sender TEXT PRIMARY KEY,iv TEXT NOT NULL,ct TEXT NOT NULL,updated_at TIMESTAMPTZ DEFAULT now())',[]);_readyHosts.gps.add(_h);}
 // v108 Read Together: one live row per person — book id, paragraph, leader.
 async function ensureRead(url){const _h=_hostOf(url);if(_readyHosts.read.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_read(sender TEXT PRIMARY KEY,book TEXT NOT NULL,para INT DEFAULT 0,frac REAL DEFAULT 0,leader BOOLEAN DEFAULT false,updated_at TIMESTAMPTZ DEFAULT now())',[]);_readyHosts.read.add(_h);}
+
+// v131 voice call (Zain order 2026-12-23): WebRTC audio only, two people.
+// Signaling rides the existing authenticated chat API + DB2 — offer /
+// answer / trickle ICE rows, call state ringing/accepted/declined/ended/
+// missed/busy. Media is peer-to-peer DTLS-SRTP (encrypted by WebRTC);
+// the server never sees audio. STUN always; TURN from env if Zain ever
+// adds his own, else the public OpenRelay TURN as best-effort fallback
+// (shared public credentials can be rate-limited/revoked — honest limit,
+// direct/STUN paths are tried first by ICE anyway).
+async function ensureCall(url){const _h=_hostOf(url);if(_readyHosts.call.has(_h))return;
+ await sql(url,'CREATE TABLE IF NOT EXISTS angi_call(id TEXT PRIMARY KEY,caller TEXT NOT NULL,callee TEXT NOT NULL,state TEXT NOT NULL,offer TEXT,answer TEXT,seq INT DEFAULT 1,end_reason TEXT DEFAULT \'\',duration_sec INT DEFAULT 0,created_at TIMESTAMPTZ DEFAULT now(),updated_at TIMESTAMPTZ DEFAULT now(),answered_at TIMESTAMPTZ,ended_at TIMESTAMPTZ)',[]);
+ try{await sql(url,"ALTER TABLE angi_call ADD COLUMN IF NOT EXISTS hold_by TEXT DEFAULT ''",[]);}catch(e){}
+ await sql(url,'CREATE TABLE IF NOT EXISTS angi_call_ice(id BIGSERIAL PRIMARY KEY,call_id TEXT NOT NULL,sender TEXT NOT NULL,seq INT DEFAULT 1,candidate TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);
+ try{await sql(url,'CREATE INDEX IF NOT EXISTS angi_call_ice_idx ON angi_call_ice(call_id,id)',[]);}catch(e){}
+ _readyHosts.call.add(_h);}
+function cleanCallId(v){return (typeof v==='string'&&/^[a-zA-Z0-9-]{8,64}$/.test(v))?v:null;}
+function cleanSdp(v,wantType){
+ if(!v||typeof v!=='object'||v.type!==wantType||typeof v.sdp!=='string')return null;
+ const sdp=v.sdp.slice(0,30000);
+ if(!sdp.startsWith('v=0')||!/(^|\n)m=audio /.test(sdp)||/(^|\n)m=video /.test(sdp))return null;
+ return {type:wantType,sdp};}
+function cleanIce(v){
+ if(!v||typeof v!=='object'||typeof v.candidate!=='string')return null;
+ const c=v.candidate.slice(0,1000);
+ if(c&&!/^candidate:/.test(c))return null;
+ return {candidate:c,sdpMid:typeof v.sdpMid==='string'?v.sdpMid.slice(0,32):null,
+  sdpMLineIndex:Number.isInteger(v.sdpMLineIndex)?v.sdpMLineIndex:0,
+  usernameFragment:typeof v.usernameFragment==='string'?v.usernameFragment.slice(0,64):null};}
+function callIceServers(){
+ const servers=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
+ const tu=String(process.env.ANGI_TURN_URLS||'').split(',').map(x=>x.trim()).filter(x=>/^turns?:/.test(x));
+ if(tu.length&&process.env.ANGI_TURN_USERNAME&&process.env.ANGI_TURN_CREDENTIAL){
+  servers.push({urls:tu,username:process.env.ANGI_TURN_USERNAME,credential:process.env.ANGI_TURN_CREDENTIAL});
+  return{iceServers:servers,turn:'own'};}
+ servers.push({urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turns:openrelay.metered.ca:443?transport=tcp'],
+  username:'openrelayproject',credential:'openrelayproject'});
+ return{iceServers:servers,turn:'public-best-effort'};}
+// Pure state machine (harness-tested): returns next state or null = reject.
+function nextCallState(cur,event,actor,caller,callee){
+ const terminal=['declined','ended','missed','busy','failed'];
+ if(terminal.includes(cur))return null;
+ if(event==='accept')return(cur==='ringing'&&actor===callee)?'accepted':null;
+ if(event==='decline')return(cur==='ringing'&&actor===callee)?'declined':null;
+ if(event==='busy')return(cur==='ringing'&&actor===callee)?'busy':null;
+ if(event==='timeout')return(cur==='ringing')?'missed':null;
+ if(event==='end'){
+  if(cur==='accepted'&&(actor===caller||actor===callee))return'ended';
+  if(cur==='ringing'&&actor===caller)return'missed'; // caller cancelled
+  if(cur==='ringing'&&actor===callee)return'declined';
+  return null;}
+ if(event==='fail')return'failed';
+ return null;}
+async function expireStaleCalls(url){
+ try{await sql(url,"UPDATE angi_call SET state='missed',end_reason='timeout',ended_at=now(),updated_at=now() WHERE state='ringing' AND updated_at<now()-interval '45 seconds'",[]);
+ await sql(url,"UPDATE angi_call SET state='ended',end_reason='lost',ended_at=now(),updated_at=now() WHERE state='accepted' AND updated_at<now()-interval '120 seconds'",[]);}catch(e){}}
+function publicCall(r,me){
+ if(!r)return null;
+ return{id:r.id,caller:r.caller,callee:r.callee,state:r.state,seq:parseInt(r.seq)||1,
+  offer:(me===r.callee&&r.offer)?safeJson(r.offer):null,
+  answer:(me===r.caller&&r.answer)?safeJson(r.answer):null,
+  endReason:r.end_reason||'',holdBy:r.hold_by||'',durationSec:parseInt(r.duration_sec)||0,
+  createdAt:r.created_at,updatedAt:r.updated_at,answeredAt:r.answered_at,endedAt:r.ended_at};}
+function safeJson(t){try{return JSON.parse(t);}catch(e){return null;}}
+
 function cleanReadState(b){
  if(!b||typeof b.book!=='string')return null;
  const book=b.book.replace(/[\u0000-\u001f\u007f<>]/g,'').trim().slice(0,160);
@@ -378,7 +442,8 @@ function deltaQuery(keep){
   +"COALESCE((SELECT json_agg(s) FROM (SELECT sender,last_seen,seen_at,typing_until,status,last_active,length(COALESCE(avatar,'')) AS avatar_len FROM angi_chat_state) s),'[]'::json) AS state,"
   +"(SELECT COUNT(*)::int FROM angi_chat_deleted) AS deleted_count,"
   +"COALESCE((SELECT MAX(rev) FROM angi_chat),0)::bigint AS rev_max,"
-  +"COALESCE((SELECT MAX(id) FROM angi_capsule),0)::bigint AS capsule_max";
+  +"COALESCE((SELECT MAX(id) FROM angi_capsule),0)::bigint AS capsule_max,"
+  +"COALESCE((SELECT id||':'||state||':'||seq||':'||EXTRACT(EPOCH FROM updated_at)::bigint FROM angi_call ORDER BY updated_at DESC LIMIT 1),'') AS call_sig";
 }
 function deriveExtras(stateRows){
  const moods={},hugs={},bios={};let pinned=null;
@@ -411,12 +476,12 @@ async function waitDelta(sqlFn,url,after,keep,clientSig,opts){
   const messages=Array.isArray(row.messages)?row.messages:[];
   const stateRows=Array.isArray(row.state)?row.state:[];
   const deletedCount=parseInt(row.deleted_count,10)||0;
-  const sig=stateSigOf(stateRows,deletedCount,(row.rev_max||0)+':'+(row.capsule_max||0));
+  const sig=stateSigOf(stateRows,deletedCount,(row.rev_max||0)+':'+(row.capsule_max||0)+':'+(row.call_sig||''));
   const elapsed=nowFn()-t0;
   if(messages.length||sig!==(clientSig||'')||elapsed>=waitMs){
    const ex=deriveExtras(stateRows);
    return{messages,state:ex.state,moods:ex.moods,hugs:ex.hugs,bios:ex.bios,
-    pinned:ex.pinned,stateSig:sig,deletedCount,degraded:false,
+    pinned:ex.pinned,stateSig:sig,callSig:row.call_sig||'',deletedCount,degraded:false,
     waitedMs:elapsed,checks};
   }
   await sleepFn(Math.min(stepMs,Math.max(0,waitMs-elapsed)));
@@ -430,9 +495,9 @@ module.exports=async(req,res)=>{
   if(req.method==='GET'&&req.query&&req.query.diag){
    const _dc0=String(req.headers['x-angi-code']||'').trim().toLowerCase();
    if(crypto.createHash('sha256').update(_dc0).digest('hex')!==CODE_HASH)
-    return res.json({version:'v130'}); // unauth diag = free DB burn + shape leak; version only
+    return res.json({version:'v131'}); // unauth diag = free DB burn + shape leak; version only
    const raw2=process.env.ANGI_DB2_URL||'';
-   const out={version:'v130',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
+   const out={version:'v131',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
    if(raw2){const u2=cleanDbUrl(raw2);
     try{await sql(u2,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
      out.db2Probe={ok:true,category:'ok',dbStatus:200};
@@ -497,12 +562,29 @@ module.exports=async(req,res)=>{
     await sql(url,"DELETE FROM angi_read WHERE updated_at<now()-interval '2 minutes'",[]);
     const rr=await sql(url,'SELECT sender,book,para,frac,leader,EXTRACT(EPOCH FROM (now()-updated_at)) AS age FROM angi_read',[]);
     return res.json({read:rr.rows.map(r=>({sender:r.sender,book:r.book,para:parseInt(r.para)||0,frac:parseFloat(r.frac)||0,leader:!!r.leader,age:Math.max(0,parseFloat(r.age)||0)}))});}
+
+   if(req.query&&req.query.call){
+    const me=['Zain','Angi'].includes(req.query.sender)?req.query.sender:null;
+    if(!me)return res.status(400).json({error:'bad sender'});
+    await ensureCall(url);await expireStaleCalls(url);
+    const cd=await sql(url,"SELECT * FROM angi_call WHERE (caller=$1 OR callee=$1) AND (state IN ('ringing','accepted') OR updated_at>now()-interval '3 minutes') ORDER BY updated_at DESC LIMIT 1",[me]);
+    const call=cd.rows[0]||null;
+    let ice=[];
+    if(call){
+     const iceAfter=parseInt(req.query.iceAfter||'0',10)||0;
+     const id2=await sql(url,'SELECT id,sender,candidate FROM angi_call_ice WHERE call_id=$1 AND sender<>$2 AND seq=$3 AND id>$4 ORDER BY id ASC LIMIT 100',
+      [call.id,me,parseInt(call.seq)||1,iceAfter]);
+     ice=id2.rows.map(r=>({id:parseInt(r.id),sender:r.sender,candidate:safeJson(r.candidate)}));
+    }
+    const iceCfg=callIceServers();
+    return res.json({call:publicCall(call,me),ice,iceServers:iceCfg.iceServers,turn:iceCfg.turn,serverNow:new Date().toISOString()});
+   }
    if(req.query&&req.query.notify!=null){
     const na=parseInt(req.query.notify,10)||0;
     const nd=await sql(url,'SELECT id,sender FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[na]);
     return res.json({messages:nd.rows});}
    if(req.query&&req.query.wait){
-    stage='wait-delta';await ensureCapsule(url); // deltaQuery reads capsule_max; table must exist
+    stage='wait-delta';await ensureCapsule(url);await ensureCall(url); // deltaQuery reads capsule_max + call_sig; tables must exist
     const wAfter=parseInt(req.query.after||'0',10)||0;
     const wKeep=(req.query.lite)?0:2;
     const wSig=String(req.query.sig||'').slice(0,2000);
@@ -750,6 +832,79 @@ module.exports=async(req,res)=>{
     if(_r.old)_oldCache={at:0,rows:null,info:null};
     return res.json({ok:true});
    }
+
+   if(typeof action==='string'&&action.startsWith('call')){
+    await ensureCall(url);await expireStaleCalls(url);
+    const other=sender==='Zain'?'Angi':'Zain';
+    const callId=cleanCallId(req.body.callId);
+    if(action==='callInvite'){
+     const offer=cleanSdp(req.body.offer,'offer');
+     if(!callId||!offer)return res.status(400).json({error:'bad call'});
+     const ex=await sql(url,'SELECT * FROM angi_call WHERE id=$1',[callId]);
+     if(ex.rows.length)return res.json({ok:true,call:publicCall(ex.rows[0],sender),deduped:true});
+     const active=await sql(url,"SELECT * FROM angi_call WHERE state IN ('ringing','accepted') AND updated_at>now()-interval '60 seconds' ORDER BY updated_at DESC LIMIT 1",[]);
+     if(active.rows.length)return res.json({ok:false,busy:true,call:publicCall(active.rows[0],sender)});
+     try{await sql(url,"DELETE FROM angi_call_ice WHERE created_at<now()-interval '7 days'",[]);
+         await sql(url,"DELETE FROM angi_call WHERE updated_at<now()-interval '30 days'",[]);}catch(e){}
+     const ins=await sql(url,"INSERT INTO angi_call(id,caller,callee,state,offer,seq) VALUES($1,$2,$3,'ringing',$4,1) RETURNING *",
+      [callId,sender,other,JSON.stringify(offer)]);
+     return res.json({ok:true,call:publicCall(ins.rows[0],sender)});
+    }
+    if(!callId)return res.status(400).json({error:'bad call id'});
+    const curD=await sql(url,'SELECT * FROM angi_call WHERE id=$1',[callId]);
+    const cur=curD.rows[0];
+    if(!cur)return res.status(404).json({error:'call gone'});
+    if(sender!==cur.caller&&sender!==cur.callee)return res.status(403).json({error:'not your call'});
+    if(action==='callHeartbeat'){
+     if(['ringing','accepted'].includes(cur.state))
+      await sql(url,'UPDATE angi_call SET updated_at=now() WHERE id=$1',[callId]);
+     return res.json({ok:true,call:publicCall(cur,sender)});}
+    if(action==='callHold'){
+     if(cur.state!=='accepted')return res.json({ok:false,call:publicCall(cur,sender)});
+     const up=await sql(url,'UPDATE angi_call SET hold_by=$2,updated_at=now() WHERE id=$1 RETURNING *',
+      [callId,req.body.hold?sender:'']);
+     return res.json({ok:true,call:publicCall(up.rows[0],sender)});}
+    if(action==='callIce'){
+     const seq=Math.max(1,parseInt(req.body.seq,10)||1);
+     const list=(Array.isArray(req.body.candidates)?req.body.candidates:[]).slice(0,40)
+       .map(cleanIce).filter(Boolean);
+     for(const c of list)
+      await sql(url,'INSERT INTO angi_call_ice(call_id,sender,seq,candidate) VALUES($1,$2,$3,$4)',
+       [callId,sender,seq,JSON.stringify(c)]);
+     return res.json({ok:true,added:list.length});}
+    if(action==='callAccept'||action==='callAnswer'){
+     const answer=cleanSdp(req.body.answer,'answer');
+     if(!answer)return res.status(400).json({error:'bad answer'});
+     if(action==='callAccept'){
+      const nx=nextCallState(cur.state,'accept',sender,cur.caller,cur.callee);
+      if(!nx)return res.json({ok:false,call:publicCall(cur,sender)});
+      const up=await sql(url,"UPDATE angi_call SET state='accepted',answer=$2,answered_at=now(),updated_at=now() WHERE id=$1 AND state='ringing' RETURNING *",
+       [callId,JSON.stringify(answer)]);
+      return res.json({ok:!!up.rows.length,call:publicCall(up.rows[0]||cur,sender)});}
+     // ICE-restart answer (callee answers caller's restart offer, same seq)
+     if(sender!==cur.callee||cur.state!=='accepted'||(parseInt(req.body.seq,10)||0)!==(parseInt(cur.seq)||1))
+      return res.json({ok:false,call:publicCall(cur,sender)});
+     const up2=await sql(url,'UPDATE angi_call SET answer=$2,updated_at=now() WHERE id=$1 RETURNING *',
+      [callId,JSON.stringify(answer)]);
+     return res.json({ok:true,call:publicCall(up2.rows[0],sender)});}
+    if(action==='callRestart'){
+     if(sender!==cur.caller||cur.state!=='accepted')return res.json({ok:false,call:publicCall(cur,sender)});
+     const offer=cleanSdp(req.body.offer,'offer');
+     if(!offer)return res.status(400).json({error:'bad offer'});
+     const up=await sql(url,'UPDATE angi_call SET offer=$2,answer=NULL,seq=seq+1,updated_at=now() WHERE id=$1 RETURNING *',
+      [callId,JSON.stringify(offer)]);
+     return res.json({ok:true,call:publicCall(up.rows[0],sender)});}
+    if(action==='callDecline'||action==='callEnd'){
+     const reason=String(req.body.reason||'').replace(/[^a-z-]/g,'').slice(0,24);
+     const ev=action==='callDecline'?(reason==='busy'?'busy':'decline'):(reason==='timeout'?'timeout':reason==='failed'?'fail':'end');
+     const nx=nextCallState(cur.state,ev,sender,cur.caller,cur.callee);
+     if(!nx)return res.json({ok:true,call:publicCall(cur,sender),already:cur.state});
+     const dur=Math.min(86400,Math.max(0,parseInt(req.body.durationSec,10)||0));
+     const up=await sql(url,'UPDATE angi_call SET state=$2,end_reason=$3,duration_sec=GREATEST(duration_sec,$4),ended_at=now(),updated_at=now() WHERE id=$1 RETURNING *',
+      [callId,nx,reason||ev,dur]);
+     return res.json({ok:true,call:publicCall(up.rows[0],sender)});}
+    return res.status(400).json({error:'unknown call action'});
+   }
    if(action==='seen'||action==='typing'){
     if(!['Zain','Angi'].includes(sender))return res.status(400).json({error:'bad'});
     if(action==='seen'){
@@ -798,4 +953,10 @@ module.exports._deriveExtras=deriveExtras;
 module.exports._mergeTimelines=mergeTimelines;
 module.exports._fetchOldHistory=fetchOldHistory;
 module.exports._routeId=routeId;
+module.exports._cleanCallId=cleanCallId;
+module.exports._cleanSdp=cleanSdp;
+module.exports._cleanIce=cleanIce;
+module.exports._nextCallState=nextCallState;
+module.exports._callIceServers=callIceServers;
+module.exports._publicCall=publicCall;
 module.exports._OLD_OFFSET=OLD_OFFSET;
