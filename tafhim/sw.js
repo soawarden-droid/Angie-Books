@@ -1,3 +1,3 @@
-const C='tq-v1';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['.','index.html','data/daily.json','data/archive.json','manifest.webmanifest','assets/icon-192.png'])));self.skipWaiting()});
+const C='tq-v2';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['.','index.html','data/daily.json','data/archive.json','manifest.webmanifest','assets/icon-192.png','assets/hero-lake.jpg','assets/sec-quran.jpg','assets/sec-hadith.jpg','assets/sec-book.jpg','assets/sec-science.jpg','assets/sec-seerah.jpg','assets/sec-dua.jpg'])));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request)))});

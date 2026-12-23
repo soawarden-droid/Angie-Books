@@ -4,13 +4,21 @@
 header{text-align:center;padding:28px 10px 8px}
 .logo{font-size:52px}.title{font-family:Georgia,serif;font-size:44px;margin:4px 0;color:#e8cf96}.sub{color:#b9c9bd}
 .date{color:#c9a45c;font-weight:700}
-.hero{background:linear-gradient(160deg,#0b3529,#07201a 60%,#1a2a12);border:1px solid #c9a45c55;border-radius:26px;padding:22px;margin:16px 0;box-shadow:0 18px 50px #0008}
+.hero{background:linear-gradient(180deg,#05161266,#051612b8 78%),url('assets/hero-lake.jpg') center 38%/cover;border:1px solid #c9a45c55;border-radius:26px;padding:110px 22px 22px;margin:16px 0;box-shadow:0 18px 50px #0008;text-shadow:0 2px 14px #000}
 .hero .arabic{font-size:27px;line-height:2.2;text-align:center;color:#f6e7bd;font-family:'Traditional Arabic',Georgia,serif}
-.hero p{text-align:center;color:#d8e2d4}
-.card{background:#0a2a21;border:1px solid #ffffff1c;border-radius:22px;padding:18px;margin:14px 0;cursor:pointer;transition:.2s}
+.hero p{text-align:center;color:#eef3e6}
+.card{background:#0a2a21;border:1px solid #c9a45c33;border-radius:22px;padding:18px;margin:14px 0;cursor:pointer;transition:.2s;background-size:cover;background-position:center;text-shadow:0 1px 10px #000c}
+.bg-quran{background-image:linear-gradient(180deg,#05161259,#051612d9 82%),url('assets/sec-quran.jpg')}
+.bg-hadith{background-image:linear-gradient(180deg,#05161273,#051612e0 82%),url('assets/sec-hadith.jpg')}
+.bg-book{background-image:linear-gradient(180deg,#05161266,#051612d9 82%),url('assets/sec-book.jpg')}
+.bg-science{background-image:linear-gradient(180deg,#05161259,#051612d9 82%),url('assets/sec-science.jpg')}
+.bg-seerah{background-image:linear-gradient(180deg,#05161266,#051612d9 82%),url('assets/sec-seerah.jpg')}
+.bg-dua{background-image:linear-gradient(180deg,#05161266,#051612e0 82%),url('assets/sec-dua.jpg')}
+.rhero{height:210px;border-radius:24px;border:1px solid #c9a45c44;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:16px;margin:14px 0 6px;text-shadow:0 2px 12px #000}
+.rhero span{color:#e8cf96;font-weight:700;font-size:17px}
 .card:active{transform:scale(.99)}
 .sec{color:#c9a45c;font-weight:700;font-size:14px}.card h2{margin:4px 0;font-size:24px;color:#fff6df}.muted{color:#aebfb2;font-size:14px}
-.point{background:#ffffff10;border-radius:14px;padding:10px 14px;margin-top:10px}
+.point{background:#051612b3;backdrop-filter:blur(3px);border:1px solid #ffffff14;border-radius:14px;padding:10px 14px;margin-top:10px}
 .bar{height:10px;background:#ffffff1c;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a45c,#7fc98f)}
 input{width:100%;padding:14px;border-radius:16px;border:1px solid #ffffff2a;background:#0a2a21;color:#fff;font:inherit}
 nav{position:fixed;bottom:12px;left:12px;right:12px;max-width:756px;margin:auto;background:#07201ae8;backdrop-filter:blur(14px);border:1px solid #c9a45c44;border-radius:22px;display:flex;overflow-x:auto;padding:8px;gap:6px;z-index:9}
@@ -42,14 +50,14 @@ document.getElementById('left').textContent=(t-r)+' درس مانده · '+Math.
 document.getElementById('bar').style.width=(t?r/t*100:0)+'%';}
 function render(){const q=document.getElementById('q').value.trim();
 let items=ALL.filter(x=>(filter==='today'||filter==='library'||x.section===filter)&&(!q||(x.title+x.subtitle+x.point).includes(q)));
-document.getElementById('list').innerHTML=items.map(x=>`<article class="card" onclick="openItem('${x.id}')">
+document.getElementById('list').innerHTML=items.map(x=>`<article class="card bg-${x.section}" onclick="openItem('${x.id}')">
 <div class="sec">${x.icon} ${x.sectionName} ${read().includes(x.id)?'· ✓ خوانده شد':''}</div><h2>${x.title}</h2>
 <div class="muted">${x.subtitle}</div><div class="point">🎯 ${x.point}</div>
 <div class="point">🌱 ${x.moral}</div></article>`).join('')||'<p class="muted">چیزی پیدا نشد.</p>';counter();}
 function openItem(id){const x=ALL.find(y=>y.id===id);const done=read().includes(id);
 document.getElementById('reader').innerHTML=`<div class="reader"><div class="in">
 <button class="btn ghost" onclick="closeR()">→ برگشت</button>
-<div class="sec" style="margin-top:14px">${x.icon} ${x.sectionName}</div><h1>${x.title}</h1><div class="muted">${x.subtitle}</div>
+<div class="rhero bg-${x.section}"><span>${x.icon} ${x.sectionName}</span></div><h1>${x.title}</h1><div class="muted">${x.subtitle}</div>
 ${x.arabic?`<div class="arabic">${x.arabic}</div>`:''}
 <div class="point">🎯 <b>نکتهٔ اصلی:</b> ${x.point}</div><div class="point">🌱 <b>درس اخلاقی:</b> ${x.moral}</div>
 ${x.body.map(p=>`<p>${p}</p>`).join('')}
