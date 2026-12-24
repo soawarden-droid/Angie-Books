@@ -1,235 +1,400 @@
 {
- "items": [
-  {
-   "id": "in-the-mood-for-love-2000",
-   "date": "2026-12-23",
-   "title": "In the Mood for Love",
-   "year": 2000,
-   "genre": "Romantic · Tragedy",
-   "genreEmoji": "💔",
-   "country": "Hong Kong",
-   "language": "Cantonese",
-   "runtime": "98 minutes",
-   "director": "Wong Kar-wai",
-   "cast": [
-    [
-     "Maggie Cheung",
-     "Su Li-zhen, Mrs. Chan"
-    ],
-    [
-     "Tony Leung Chiu-wai",
-     "Chow Mo-wan, Mr. Chow"
-    ],
-    [
-     "Rebecca Pan",
-     "Mrs. Suen, the landlady"
-    ],
-    [
-     "Siu Ping-lam",
-     "Ah Ping, Chow's friend"
-    ]
-   ],
-   "budget": "About $3 million",
-   "boxOffice": "About $15.9–17 million worldwide (sources differ a little)",
-   "ranking": "Sight and Sound critics 2022: #5 film of all time · BBC 21st century: #2",
-   "summary": "Two neighbours learn their husband and wife are cheating — with each other. Slowly they fall in love too, but they refuse to become like the people who hurt them. A quiet film about love that is never taken.",
-   "point": "This movie is all about two hurt neighbours who slowly fall in love, but choose not to cheat. Nothing big happens outside — everything big happens inside their hearts: small looks, stairs, rain, and words they never say.",
-   "moral": "Real love is not only taking what you want. Sometimes love means stopping yourself, keeping your honour, and carrying the pain quietly — even when your heart wants the opposite.",
-   "note": "Angi — some love is loud. Some love only passes you on the stairs, and stays in your heart forever. ✿",
-   "sections": [
+  "items": [
     {
-     "h": "First, the heart of the film",
-     "paras": [
-      "A man and a woman live next door to each other. Their husband and wife are cheating on them — with each other. Slowly, the man and the woman fall in love too. But they do not do what their partners did. They stop. They hold back. They let the love live inside them, and never let it out.",
-      "That is the whole film. And also, that is not the whole film at all. Because this film is not about big events. Nothing explodes. Nobody runs. Nobody even kisses. The film is about small things: a hand that almost touches. A look that stays one second too long. A bowl of noodles carried home alone at night. Rain on a narrow street. A clock on a wall. A dress. A song that comes back again and again, like a memory that will not leave.",
-      "Many love films ask: will they be together? This film asks a harder question: what does love become when two good people refuse to take it? The answer hurts. It becomes a secret. It becomes a whole life carried quietly inside one heart.",
-      "The Chinese name of the film is 花樣年華 — Fa yeung nin wa in Cantonese. It means something like “the flower-like years,” the most beautiful time of youth, the years when a person is in full bloom. Already the name is sad. Flowers are beautiful because they do not last. The film knows this. Its two people are not young teenagers. They are grown, married, tired, polite. Their flower years are passing while they stand still.",
-      "The English name came later, from the song “I’m in the Mood for Love.” Before that, Wong Kar-wai thought of calling the film Secrets . Honestly, both names are true. It is a film about being in the mood for love — ready for it, full of it — and a film about a secret that can never be told."
-     ]
+      "id": "children-of-heaven-1997",
+      "date": "2026-12-24",
+      "title": "Children of Heaven",
+      "year": 1997,
+      "genre": "Family · Drama",
+      "genreEmoji": "👟",
+      "country": "Iran",
+      "language": "Persian",
+      "runtime": "88 minutes",
+      "director": "Majid Majidi",
+      "cast": [
+        [
+          "Amir Farrokh Hashemian",
+          "Ali, the nine-year-old brother"
+        ],
+        [
+          "Bahare Seddiqi",
+          "Zahra, his little sister"
+        ],
+        [
+          "Mohammad Amir Naji",
+          "the father"
+        ],
+        [
+          "Fereshte Sarabandi",
+          "the mother"
+        ],
+        [
+          "Nafise Jafar-Mohammadi",
+          "Roya, the girl with the pink shoes"
+        ]
+      ],
+      "budget": "About $180,000 (estimated)",
+      "boxOffice": "About $1.63 million worldwide; about $933,933 in the US (some databases count less)",
+      "ranking": "First Iranian film nominated for the Oscar for Best Foreign Language Film · Fajr Best Film & Director · Montreal Grand Prix",
+      "summary": "A poor boy in Tehran loses his little sister's only shoes, so the two children secretly share his old sneakers — she in the morning, he in the afternoon — running every day so neither misses school.",
+      "point": "This movie is all about a brother and sister who share one pair of shoes in secret so both can go to school. A lost pair of pink shoes becomes a daily race, a kept secret, and a test of how far a small boy will run for his sister.",
+      "moral": "Love is not only words — love is what your feet do for someone. Even with almost nothing, a clean heart can be rich: Ali and Zahra protect their parents, refuse to steal, and carry each other.",
+      "note": "Angi — some hearts are known by what they carry for others, quietly, every day, without being asked. ✿",
+      "sections": [
+        {
+          "h": "First, the heart of the film",
+          "paras": [
+            "A nine-year-old boy loses his little sister's only pair of shoes. That is all. No war. No king. No magic. No great hero with a sword. Only a small boy, a small girl, and one lost pair of pink shoes in a poor part of Tehran.",
+            "And yet people all over the world have cried over this film for almost thirty years. Why? Because the film understands something very deep: for a poor child, a small thing is not small. A pair of shoes can mean school. It can mean honour. It can mean not being ashamed in front of other children. It can mean your mother and father will not have to carry one more pain.",
+            "Ali, the boy, knows his family has almost no money. His father works hard and still cannot pay the rent on time. His mother is sick. So when the shoes are lost, Ali does not tell his parents. He makes a secret plan with his sister Zahra. They will share his own old sneakers. Zahra wears them to school in the morning. Then she runs home at midday, Ali puts them on, and he runs to his school in the afternoon. One pair of shoes. Two children. Two schools. Every day a race against the clock.",
+            "This secret is the heart of the film. It is love, but not the loud love of songs. It is quiet love. A brother who runs until his feet bleed. A sister who waits, and runs, and keeps the secret even when she is angry and sad. They are children, but they carry a weight that many grown people could not carry.",
+            "The Persian name of the film is Bacheha-ye Aseman. It means Children of Heaven. Heaven here does not mean the children are angels with wings. It means their hearts are clean. They have almost nothing, and still they think first of each other. The film asks us a simple question: if a child with nothing can love like this, what is our excuse?"
+          ]
+        },
+        {
+          "h": "Why the world remembers it — ranking, awards, and money",
+          "paras": [
+            "Children of Heaven was made in Iran in 1997, in the Persian language. It is only about 88 minutes long. Some lists say 89 minutes; the difference is only in how people count. It cost very little to make. The production cost is usually estimated at about 180,000 US dollars. For a film, that is almost nothing. Big films can cost a hundred million dollars or more. This film cost less than one house in many cities.",
+            "It earned much more than it cost. The commonly reported worldwide total is about 1.63 million US dollars, with about 933,933 dollars of that from the United States alone. Some newer databases show smaller numbers because they count only some countries and some years, so the honest way to say it is this: sources differ a little, but the film earned around one and a half million dollars worldwide, many times its small budget. And money is the smallest part of its success.",
+            "In 1998 it became the first Iranian film ever nominated for the Academy Award — the Oscar — for Best Foreign Language Film. It did not win; the Italian film Life Is Beautiful won that year. But the nomination itself was history. Before this film, no Iranian film had reached that place. After it, the whole world looked at Iranian cinema with new eyes. Most of its American earnings came after the Oscar nomination was announced, because suddenly everyone wanted to see the little film from Tehran.",
+            "At home in Iran, at the Fajr Film Festival in Tehran in February 1997, it won Best Film, Best Director, Best Screenplay, and Best Editing. In Canada, at the Montreal World Film Festival, it won the Grand Prix des Amériques, the festival's great prize, and also the People's Choice Award, which means ordinary viewers loved it too, not only judges. It won more awards at festivals in Newport, Warsaw, and Singapore, and it competed for the Grand Prize at the American Film Institute's festival.",
+            "Critics still give it high marks. On Rotten Tomatoes, 83 percent of critics' reviews are positive. Metacritic gives it 77 out of 100. The famous American critic Roger Ebert gave it four stars, his highest mark, and called it very nearly a perfect movie for children. Ordinary viewers rate it even higher than critics, around 8.2 out of 10 on IMDb, from tens of thousands of votes. It sits again and again on lists of the best Iranian films and the best family films ever made. A film about a lost pair of shoes, made for almost no money, is still standing beside giants. That tells you the power was never in the money. The power was in the truth."
+          ]
+        },
+        {
+          "h": "The man who made it, and how it was made",
+          "paras": [
+            "The writer and director is Majid Majidi, born in Tehran in 1959. Before this film he had made Father, a film about a boy and his stepfather. After Children of Heaven he made The Color of Paradise, about a blind boy, and Baran, about Afghan workers in Iran, and The Song of Sparrows. Again and again Majidi returns to the same people: the poor, the children, the workers, the ones the world does not look at. He does not film them with pity. He films them with respect, as if to say: look closer. There is a whole heaven inside these small lives.",
+            "The film was produced with the help of the Institute for the Intellectual Development of Children and Young Adults, known in Iran as Kanoon. For many years Kanoon helped make books and films for children, and some of Iran's greatest artists began there. So this film came from a place that truly believed children matter.",
+            "It was shot in real streets in Tehran. The makers tried to keep the filming quiet and almost secret, so the city would look real and not like a stage. That is why the alleys feel true. The bread shop is a real bread shop. The vegetable stand, the narrow lanes, the water running in the street channels, the courtyard with the little pool — these are the real south of Tehran, where poor families live in small rooms around shared courtyards.",
+            "The two children were not famous stars. Amir Farrokh Hashemian plays Ali, and Bahare Seddiqi plays Zahra. Their faces do the work that big speeches do in other films. When Ali is afraid, you see it in his eyes before he says a word. When Zahra is angry at her brother and still loves him, you see both feelings at the same time, the way real children feel. Critics compared the film to Bicycle Thieves, the great Italian film of 1948 about a poor father who loses his bicycle. Both films take one small lost thing and show a whole world inside it. That is a very high family to belong to.",
+            "The film also travelled far after it was made. It opened in the United States on 22 January 1999. Later it was shown across Europe, South America, and Asia. In Britain, a hundred thousand people watched it on television in 2008, making it the most-watched foreign-language film on that channel that year, and another hundred thousand watched in 2009. In Singapore, the filmmaker Jack Neo watched it with his wife, holding hands and crying, and it pushed him to make films about the pain of young people in his own country. Later, other countries remade the story: India made Bumm Bumm Bole, inspired by it, and a Tamil film, Akka Kuruvi, is an official remake. A small story from one poor street in Tehran kept being born again in other lands, because every land has its own Ali and Zahra."
+          ]
+        },
+        {
+          "h": "The world of the film — two Tehrans",
+          "paras": [
+            "There are two cities inside this film, and both are called Tehran. The first is the Tehran of Ali and Zahra: south Tehran, poor and crowded. Families live in one or two small rooms. The landlord knocks and asks for rent. The mother argues with him while she is sick and tired. Sugar is bought in small amounts, and the father worries about the price of everything. Children are sent on errands like little grown-ups: buy potatoes, buy bread, take the shoes to be repaired. In this Tehran, nothing is thrown away. A torn shoe is mended. An old bicycle is fixed again and again. A gold pen from school is a treasure.",
+            "The second Tehran appears later, when Ali's father takes him to the rich north of the city to look for gardening work. There the houses are big and quiet, with gardens, trees, and swimming pools. A rich little boy, Alireza, has toys and space and a grandfather who can pay generously. Ali looks at this world with wide eyes. He is not jealous in a dirty way. He is a child seeing another planet inside his own city.",
+            "Majidi does not make the rich people into monsters, and he does not make the poor people into saints. The rich grandfather is kind. The poor father sometimes shouts because he is tired and ashamed. This honesty is why the film hurts in a clean way. The enemy is not a person. The enemy is a life where a good father works all day and still cannot buy shoes for his children.",
+            "School is the third world of the film. For these children, school is not a boring duty. School is hope. Ali is a very good student. Zahra runs to school even in shoes that are too big for her feet. When the principal threatens Ali for being late, it is not a small thing. To be sent home from school would be to lose the one road out of poverty. That is why the children run so hard. They are not running only for shoes. They are running for their future."
+          ]
+        },
+        {
+          "h": "The people",
+          "paras": [
+            "Ali is nine years old, thin, serious, and older inside than his years. He is the kind of boy who carries his family's pain on his small shoulders and thinks it is his job. When he loses the shoes, his first feeling is not anger. It is shame. He believes he has failed his sister and his parents. Everything he does after that — the sharing, the running, the race — is his way of paying back a debt that nobody asked him to pay.",
+            "Zahra is his younger sister, small and strong-willed. She is not a quiet angel. She cries. She complains. She tells Ali the shoes are too big and the other girls laugh. She wants her own pink shoes back. And still, every day, she runs home at midday so her brother can go to school. Her love is real because it costs her something. A love that costs nothing is easy to say. Zahra's love has blisters.",
+            "The father, played by Mohammad Amir Naji, is a poor worker with a bad temper and a good heart. He worries about rent, about sugar, about his sick wife. He shouts, then he is sorry. When he gets gardening work in the rich part of the city, you see his pride wake up. He wants to provide. That word — provide — is the whole honour of his life. The mother, played by Fereshte Sarabandi, is ill and tired, washing clothes, cooking, arguing with the landlord, holding the home together with almost nothing. She does not know the children's secret. The children hide it precisely because they love her and do not want to add to her pain.",
+            "There are smaller people who matter. Roya is the girl who ends up wearing Zahra's pink shoes; her father is blind, and that one fact changes everything, as you will see. Ali's teacher is a kind man who sees the boy's worth and speaks for him. The principal is strict, but he is not evil; he is a man of rules who does not know the secret. And Alireza, the rich boy, is lonely in his big house, which teaches us that money can buy a garden but not always a friend."
+          ]
+        },
+        {
+          "h": "The whole story, part one — the lost shoes and the secret",
+          "paras": [
+            "The film begins with hands. A cobbler's hands repair a small pink shoe. Ali has brought his sister Zahra's shoes to be mended, because the family cannot buy new ones. He picks up the repaired shoes and goes to buy potatoes for his mother, as she asked. Outside the grocer's shop, he puts the bag with the shoes down beside a vegetable stand, where nobody will see it, and goes in to choose the potatoes carefully, the way poor children are taught to choose.",
+            "While he is inside, an old homeless man comes by, collecting rubbish. He sees the black bag, thinks it is garbage, and takes it away. He is not a thief. He does not even know what he has taken. That is the cruelty of the film: nobody is guilty, and still everything is broken. Ali comes out, the bag is gone, and his world falls. He searches frantically, knocks over the vegetable stand, and the angry grocer chases him away. He runs through the alleys looking for the man, but the man and the shoes are gone.",
+            "At home, Ali hears his mother arguing with the landlord about rent. He hears his father worrying about money. And he understands, with a child's clear heart, that he cannot tell them. One more problem might break them. So that night he tells only Zahra. She cries. She says she cannot go to school without shoes. Ali begs her not to tell their parents, and he makes his plan: she will wear his sneakers in the morning for her school, run home at midday, and he will wear them in the afternoon for his school. She agrees. The secret begins.",
+            "From then on, the film becomes a daily race. Zahra's school ends, and she runs through the alleys in shoes too big for her feet. Ali waits in a lane, barefoot or in slippers, watching for her. She arrives, kicks the shoes off, he steps in, and he is gone, running, while she walks home. The camera runs with them. You feel the minutes in your own chest. If she is late, he is late. If he is late too many times, the principal will punish him. Every day the shoes get more worn. One rainy day they are soaked, and one shoe even falls into the water channel in the street and is swept away, and Zahra runs after it in terror until a shopkeeper helps her get it back. The children are always one small accident away from disaster, and still they keep going."
+          ]
+        },
+        {
+          "h": "The whole story, part two — the gold pen, Roya, and the rich houses",
+          "paras": [
+            "Ali is a good student, and one day he scores among the highest in a test. His teacher gives him a gold-coloured pen as a prize. For a rich child, a pen is nothing. For Ali, it is gold. And what does he do with his treasure? He gives it to Zahra, to say sorry for losing her shoes. He cannot give her shoes, so he gives her the best thing he owns. Zahra accepts it, and for a moment the secret feels lighter. This small scene tells you everything about Ali. His love is not words. His love is giving away his only gold.",
+            "But the lateness catches up with him. The principal notices that Ali is late again and again, and orders him to come back with his father. Ali is terrified. If his father comes to school, the secret may come out, and his father will be shamed in front of the principal. Ali cries and begs. His teacher, who knows Ali is one of his best students, speaks for him and persuades the principal to give the boy another chance. Ali is saved — this time. But we understand the rope is getting thinner.",
+            "Then Zahra sees something that stops her heart. Another girl at school, Roya, is wearing pink shoes. Her pink shoes. Zahra follows Roya home after school to learn where she lives, then brings Ali, and the two children go to take back what is theirs. They reach the house. And then they see Roya's father. He is blind. He is poor too, working with his hands, and Roya is his little girl. Ali and Zahra stand there, and they cannot do it. To take the shoes would be to hurt another poor child with a blind father. They leave without a word. Think about that. Two children who desperately need those shoes walk away from them because their hearts will not let them steal from someone as poor as themselves. That is why the film is called Children of Heaven.",
+            "Sadly, the shoes do not come back. Roya's father, proud of her good schoolwork, buys her brand-new shoes, and the old pink ones are thrown away. Zahra learns this and is crushed. The last hope of simply finding the shoes is gone.",
+            "Meanwhile, the father tries to earn more. He borrows gardening tools and takes Ali with him to the rich areas of Tehran, knocking on doors, offering to work in gardens. At first nobody opens. Then an old man with a big house hires him, partly because his grandson Alireza wants company. The father works in the garden, Ali plays with the lonely rich boy, and the grandfather pays generously. For one day, hope is alive. The father even promises that with this money they will buy new shoes. But on the way home, the bicycle's brakes fail on a hill. They crash. The father is hurt and cannot work. The hope crashes with the bicycle. The children keep sharing the old, torn sneakers, and the shoes are now almost destroyed."
+          ]
+        },
+        {
+          "h": "The whole story, part three — the race, and the ending",
+          "paras": [
+            "Then Ali hears news at school. There will be a long-distance running race for children of his age from schools across the region. The prizes are announced. And Ali hears the one detail that sets his heart on fire: the boy who finishes third will win a week at a vacation camp — and a pair of sneakers. New sneakers. Ali does not dream of being first. First place means nothing to him. He needs third place, exactly third, so he can give the shoes to Zahra.",
+            "Registration is already closed, and Ali begs the coach to let him enter. The coach sees the fire in the boy and lets him run a test. Ali runs like his life depends on it, because in his mind it does. He is accepted into the race.",
+            "The race is the great scene of the film. Hundreds of boys run through the streets and paths. Ali runs in his ruined shoes. He is pushed, he falls, he gets up. He keeps counting the boys in front of him, trying to stay in third place. But near the end, the crowd, the noise, the other boys sprinting — everything pushes him forward. His legs, trained by weeks of running to school every day, will not slow down. In the final metres there is a wild lunge at the finish line, and Ali crosses it first. First. The officials smile. The coach is proud. Everyone celebrates. And Ali stands there crying, because he has won the wrong prize. He needed third. He got first. In his mind, he has failed his sister at the very moment of victory.",
+            "He goes home and will not tell Zahra where he finished. He sits by the little pool in the courtyard, takes off his torn shoes, and puts his bare, blistered feet into the water. Goldfish swim around his feet, touching the raw skin gently. He says nothing. The camera stays with him. It is one of the most beautiful and painful endings in cinema: a boy who gave everything, sitting quietly with his failure.",
+            "But we, the viewers, are shown what Ali does not yet know. His father has repaired the bicycle and is riding home with a package. Inside it are two new pairs of shoes: white ones for Ali and pink ones for Zahra. The father earned the money, and he remembered. The problem is already solved; the children just have not seen it yet. The film ends before their joy, in the quiet moment before it. Some versions of the film add a small epilogue showing that Ali later becomes a successful long-distance runner, but the true ending is the pool, the goldfish, and the father's bicycle coming home. Heaven was watching over these children the whole time. They just could not see it yet."
+          ]
+        },
+        {
+          "h": "Symbols — shoes, the pen, water, and goldfish",
+          "paras": [
+            "In this film, shoes mean dignity. To walk to school in your own shoes is to walk like everyone else, with your head up. To have no shoes is to be marked as poor in front of the whole school. That is why Zahra cries, and why Ali runs. They are not chasing leather and rubber. They are chasing the right to be ordinary, to not be pitied.",
+            "The gold pen means apology and sacrifice. It is the only beautiful thing Ali owns, and he gives it away. Majidi is teaching us that a gift is measured not by its price but by what it costs the giver. The pen cost Ali everything he had. That is why it is truly gold.",
+            "Water runs through the film: the street channels, the rain that soaks the shoes, the rich family's pool, and finally the little courtyard pool where Ali rests his feet. Water is life and washing and mercy. At the end, the water receives his pain the way a mother receives a crying child. The goldfish are small, bright, and gentle. They do not judge him. They circle his wounded feet like tiny angels. After all the running and noise, heaven answers Ali not with a speech, but with silence and small golden fish.",
+            "Running itself is a symbol. Ali runs to school, Zahra runs home, Ali runs the race. Their whole life is running to stay in the same place. And yet their running is also their strength. The weeks of running made Ali the fastest boy in the race. The very hardship that hurt him also trained him. The film quietly says: the road that wounds you may also be the road that makes you strong."
+          ]
+        },
+        {
+          "h": "Music, camera, and style — why it feels so real",
+          "paras": [
+            "The music is by Kayvan Jahanshahi, and it is gentle and sparse. Majidi does not use music to force your tears. Often you hear only real sounds: footsteps in alleys, school bells, bread being slapped in ovens, water in the channels, children shouting, the father's bicycle. When music does come, it feels like a hand on your shoulder, not a push.",
+            "The camera, by Parviz Malekzaade, stays close to the children's height. We see the world as they see it: doors are tall, adults are big, alleys are long. In the running scenes, the camera runs with them, sometimes ahead, sometimes behind, so your own heart beats faster. In the quiet scenes, the camera does not move much. It waits. It lets a face speak.",
+            "There are no special effects, no famous stars, no big sets. The editing by Hassan Hassandoost won an award at Fajr, and you can feel why: the midday shoe exchange is cut like a heartbeat, Zahra running, Ali waiting, Zahra running, Ali waiting, until the shoes change feet and the race begins again. The style is simple, but simple is not easy. To make a whole world out of alleys, shoes, and two children's faces, and to hold the hearts of people in every country — that is mastery.",
+            "Notice also what the film refuses to do. It refuses to make poverty beautiful for tourists. It refuses to give a speech about society. It refuses a cheap happy ending where Ali wins the shoes by himself. Instead, help comes quietly, through the father's work, the way help usually comes in real life: late, unseen, and just in time. The film trusts the viewer. It shows, and lets you feel."
+          ]
+        },
+        {
+          "h": "The moral, the pain, and the love",
+          "paras": [
+            "The moral of Children of Heaven is clear and deep. First: love is action. Ali never makes a speech about loving his sister. He runs. He gives his pen. He enters a race for third place. Zahra never makes a speech either. She runs home every midday in shoes that hurt her feet. If you want to know if you love someone, do not listen to your words. Look at what your feet do for them.",
+            "Second: honesty and honour matter even when you are poor. The children could have stolen the pink shoes back from Roya. Many people would say they had the right. But they saw a blind father and walked away. Poverty did not make them dirty inside. The film says a poor person can be richer in honour than a rich person, and that inner richness is the real treasure.",
+            "Third: do not judge a child's problem by its size. To adults, shoes are small. To Ali and Zahra, shoes were the whole world. Every person you meet is carrying something that looks small from outside and feels enormous from inside. Be gentle. You do not know what race they are running.",
+            "Fourth: failure is not always failure. Ali thought he failed because he came first instead of third. But we saw the truth: he had already won the only prize that mattered. He had loved his sister with his whole strength. And while he sat crying by the pool, his father's bicycle was already coming home with new shoes. Sometimes, when you think everything is lost, help is already on the road. You just cannot see it yet.",
+            "The pain of the film is the pain of good people with too little. The father working and still failing to provide. The mother sick and still holding the home. The children hiding their trouble to protect their parents, when children should be protected, not protectors. And the love of the film is that nobody in this family stops trying for the others. That circle of trying is their heaven on earth."
+          ]
+        },
+        {
+          "h": "Why people cry, and why they never forget it",
+          "paras": [
+            "People cry at this film because it finds the child inside every adult. Everyone remembers a time when a small thing felt like the end of the world: a lost toy, a torn shirt before school, shame in front of other children, a secret kept from parents out of love or fear. Ali and Zahra wake that memory in us, wherever we were born. That is why a Persian film about Tehran alleys made audiences cry in Montreal, Singapore, Warsaw, London, and New York. The language was foreign. The childhood was not.",
+            "People also cry because the film is fair. Nobody is a villain, so there is nowhere to put your anger. You cannot hate the homeless man; he did not know. You cannot hate Roya; she is a child too. You cannot hate the father; he is trying. All you can do is feel the weight of a world where good people suffer from small accidents. And then, at the end, the goldfish and the father's bicycle release that weight gently, like a hand opening.",
+            "It is also a film parents watch and then hug their children. And children watch it and understand, maybe for the first time, what their parents carry. Few films speak to both at once without lying to either. Roger Ebert was right: it is very nearly perfect for children, and that is exactly why adults love it too.",
+            "If you watch it, watch the feet. Watch Zahra's small feet in big shoes. Watch Ali waiting barefoot in the lane. Watch the torn sneakers at the end, and the blistered feet in the water. The whole story of love, poverty, honour, and hope is written on those feet. And when the film ends, you may find yourself grateful for simple things you never thanked heaven for: shoes that fit, a sister or brother, a father coming home, and help that is already on its way."
+          ]
+        },
+        {
+          "h": "Words in simple meaning",
+          "paras": [
+            "Cobbler: a man who repairs shoes. Sneakers: soft sports shoes for running. Grocer: a man who sells food in a small shop. Landlord: the owner of the house who takes rent money. Rent: money paid every month to live in a house that is not yours.",
+            "Principal: the head of the school, the boss of the teachers. Dignity: honour; walking with your head up, not ashamed. Sacrifice: giving up something you love for someone else. Epilogue: a small extra part at the very end of a story. Nomination: being chosen as one of the few who may win a prize. Budget: the money spent to make the film. Box office: the money earned from selling tickets.",
+            "Symbol: a thing that stands for a deeper meaning, like shoes standing for dignity. Blister: a painful bubble on the skin from rubbing, like on Ali's feet. Courtyard: an open space inside or beside houses, shared by families. Heaven: in this film, not only the place after death, but also a clean and loving heart on earth."
+          ]
+        }
+      ]
     },
     {
-     "h": "The ranking — how the world judges it",
-     "paras": [
-      "Some films are loved for a year. This film keeps rising, year after year, like a slow tide. Film critics all over the world vote in big lists. Here are the true numbers, checked from the sources.",
-      "It also won Best Foreign Film at the César Awards in France and the European Film Awards, and Best Actor and Best Actress at the Hong Kong Film Awards in 2001. Maggie Cheung won Best Actress at the Golden Horse Awards. Hong Kong sent it to the Academy Awards as its choice for Best International Feature Film, though it was not nominated in the end.",
-      "Think about what this means in simple words. A quiet film, with almost no plot, in Cantonese, about two people who do not kiss — and the whole world slowly agreed: this is one of the five greatest films ever made. Not because it is loud. Because it is true. Everyone who has loved and stayed silent sees themselves in it."
-     ]
-    },
-    {
-     "h": "The whole history behind the film",
-     "paras": [
-      "— The director: a boy from Shanghai",
-      "Wong Kar-wai was born in Shanghai in 1958. When he was five years old, his family moved to Hong Kong. He could not speak Cantonese, the language of Hong Kong, and he could not speak English. He was a quiet, lonely child. His mother took him to the cinema very often. In the dark of the cinema, the boy who had no words learned to feel with his eyes.",
-      "This matters. Almost all his films are about people who cannot say what they feel. About a city full of people who came from somewhere else and never fully belong. About time passing. About love that arrives at the wrong moment. In the Mood for Love is set in 1962 — the Hong Kong of his own childhood, among families who had come from Shanghai, like his family. The songs in the film are the songs he heard on the radio as a child: Shanghai pop songs, opera, Latin music, Nat King Cole.",
-      "Before this film he made Days of Being Wild (1990), Chungking Express (1994), Fallen Angels (1995) and Happy Together (1997), for which he won Best Director at Cannes. He was already famous. But this film made him a legend.",
-      "— How the film began",
-      "The film did not begin as this film. At first it was a small, cheap idea — some called it A Story of Food — to help his company after the expensive Happy Together . The early plan was to jump between the 1960s and the 1990s. One seed of the story was a short work by the Hong Kong writer Liu Yichang, called Duidao — “Intersection.” Its idea is two people whose lives cross, like two stamps printed head-to-tail, one upside down against the other. You can feel that shape in the film: two lives, side by side, mirror images, never joining.",
-      "Wong Kar-wai does not work like other directors. There was no full script. The actors often got their lines on the same day they filmed them. He would shoot a scene many times, in many places, until it felt right. He finds the film while making it, the way a person finds a road in fog.",
-      "So the small cheap film grew. And grew. The shooting took about fifteen months , with long stops. Money became a problem — the Asian financial crisis had hurt everyone. Much of “1962 Hong Kong” was actually filmed in Bangkok, Thailand , because old Hong Kong streets like that no longer existed in Hong Kong itself. They rebuilt the lost city in another country. Think about that: even the city in the film is a memory of a place that is gone.",
-      "— The two actors",
-      "Maggie Cheung plays Su Li-zhen, Mrs. Chan. She had played a woman with the same name, Su Li-zhen, in Wong’s Days of Being Wild ten years before. Tony Leung Chiu-wai plays Chow Mo-wan, Mr. Chow. He too had appeared, briefly and mysteriously, at the end of Days of Being Wild , in a scene that promised a sequel that never came. So this film quietly picks up two loose threads from ten years earlier. It is the middle part of an informal trilogy: Days of Being Wild (1990), In the Mood for Love (2000), and 2046 (2004), where Mr. Chow returns, older and colder.",
-      "Both actors worked with almost no script, for month after month, not knowing where the story would go. Maggie Cheung later spoke about how hard and tiring it was — the same scenes again and again, the tight dresses, the waiting. But look at the result. Her performance is almost all in her back, her walk, her eyes looking down. Tony Leung won Best Actor at Cannes for a performance where he mostly… stands. Smokes. Looks. Waits. His eyes do the talking. It is one of the great quiet performances in cinema.",
-      "— The eyes of the film: Doyle and Lee",
-      "The camera work is by two great cinematographers — the people who decide how light and image feel. Christopher Doyle , the Australian who shot most of Wong’s famous films, began the film. But the shooting went on so long, with so many repeats in so many places, that Doyle left in the middle. Mark Lee Ping-bin (also written Lee Ping-bing), known for calm, patient, beautiful images, took over. Together with William Chang — who designed the sets, the costumes, and even edited the film — they won the Technical Grand Prize at Cannes.",
-      "William Chang is a hidden hero of this film. The rooms, the wallpaper, the dresses, the rhythm of the cutting — his hand is everywhere. When people say the film looks like a painting, they are also praising him.",
-      "— Cannes, and after",
-      "The film first showed at the Cannes Film Festival on 20 May 2000 , in the main competition. It is said the film was finished in a great rush, almost at the last moment — that is the Wong Kar-wai way. It opened in Hong Kong on 29 September 2000 and in France that November. The budget was about three million US dollars — small money for a film that would conquer the world.",
-      "At first, some people were confused. “Nothing happens,” they said. But slowly the film entered people’s hearts and never left. It is now taught in film schools, copied by young directors, and loved by people who were not born when it was made. Every ten years, when the critics vote again, it climbs higher."
-     ]
-    },
-    {
-     "h": "Hong Kong, 1962 — the world of the film",
-     "paras": [
-      "To feel this film, you must feel its time. Hong Kong in 1962 was a British colony, crowded and poor and full of life. Many families had run from mainland China after 1949, especially from Shanghai. They lived packed together, several families in one flat, each family renting one small room, sharing one kitchen, one bathroom, one corridor. The landlady in the film, Mrs. Suen, rents rooms to both our heroes. In such a house, there is no privacy. Everyone hears everyone. Everyone watches everyone. Gossip travels faster than footsteps.",
-      "And the rules of that world were hard, especially for women. A married woman must be seen as good, clean, faithful. If people talk about you, your name is ruined. A man had more freedom, but he too had face to keep — honour in the eyes of others. Divorce was rare and shameful. So two married people falling in love was not a small thing. It was danger. It could destroy their names, their work, their whole life.",
-      "That is why the film is full of doors, corridors, stairs, walls. The two of them are always almost meeting. They pass on the stairs. They stand in doorways. The camera watches them through curtains, through mirrors, through half-open doors — the way a neighbour watches. We, the viewers, become the neighbours. We spy. And we understand why they are afraid.",
-      "Also remember: this world is gone. The Hong Kong of 1962 — the Shanghai families, the radios, the mahjong games, the noodle stalls, the dresses — has vanished. Wong Kar-wai filmed his childhood before it disappeared from memory. The film glows like something kept in amber. It is beautiful, and it is already lost. That double feeling — beauty and loss at the same time — is in every frame."
-     ]
-    },
-    {
-     "h": "The people",
-     "paras": [
-      "— Su Li-zhen — Mrs. Chan (Maggie Cheung)",
-      "She works as a secretary in a shipping company. She is elegant, quiet, controlled. Her husband travels for work — or so he says. She keeps the home, answers the phone, buys noodles at night, and waits. She is the kind of woman that world calls “good.” But inside her there is a whole ocean. She is lonely, she is proud, and she is slowly breaking. Her pain shows in tiny things: how she holds her bag, how she looks down when she passes Mr. Chow, how her voice stays polite when her heart is not polite at all.",
-      "— Chow Mo-wan — Mr. Chow (Tony Leung)",
-      "He is a journalist, a newspaper man. He writes, he smokes, he is gentle and a little sad from the first minute. His wife is often away too. He is not a hero who fights. He is a man who feels deeply and says little. When he falls in love, he does not grab. He waits. He hopes. And when hope dies, he carries it alone for years, across countries, to an ancient temple.",
-      "— The husband and the wife we never see",
-      "Here is a genius choice of the film: we almost never see the cheating partners. We hear a voice on a phone. We see a back, a shoulder, a shadow. They have no faces. Why? Because the film is not about them. They are the wound, not the story. Also, by hiding them, Wong makes us feel what our two heroes feel: the betrayal is a ghost in the house. It is everywhere and nowhere.",
-      "— The neighbours",
-      "Mrs. Suen the landlady, the mahjong players, the boss at the office, the friend Ah Ping. They are the eyes of society. They are not evil. Some are even kind. But their watching is a cage. In this film, “what will people say?” is a stronger wall than any real wall."
-     ]
-    },
-    {
-     "h": "The whole story, beginning to end",
-     "paras": [
-      "Warning, with love: this tells everything, including the ending. If you have not seen the film, you may want to watch it first — then come back and read this slowly.",
-      "— Two rooms, one day",
-      "Hong Kong, 1962. On the same day, two strangers rent rooms next to each other in the same crowded flat. Mrs. Chan rents one room. Mr. Chow rents the room beside hers. They are polite. They say hello. Their things get mixed up in the moving — his furniture in her room, her things in his. It is a small, funny confusion. But it is also the film’s first quiet sign: their lives are already crossing, already mixing, before they know it.",
-      "Life settles into a pattern. Her husband is away on business trips, often to Japan. His wife works late, travels, is away. Both of them eat alone. Both of them come home to empty rooms. In the evenings, Mrs. Chan walks down to the noodle stall with her thermos flask to buy noodles, in her beautiful dress, in slow motion, while the music plays. Mr. Chow goes down too. They pass each other on the stairs, in the alley, again and again. Polite nods. Nothing more. But the film makes us feel every passing like a heartbeat.",
-      "— The small clues",
-      "Slowly, small things begin to hurt. Mrs. Chan notices her husband’s gifts and stories do not match. Mr. Chow notices his wife’s late nights. One day, they talk — really talk — and compare two objects. Her husband brought her a handbag from Japan, a special one. Mr. Chow’s wife has the same handbag. His wife bought him a tie abroad. Mrs. Chan’s husband has the same tie.",
-      "Do you see? The gifts tell the truth. Her husband and his wife are together. They bought matching gifts for the two people they were betraying. It is one of the most painful scenes in cinema, and nobody shouts. Two quiet people sit with two objects, and their marriages end in silence.",
-      "They begin to meet to understand. How did it start? When? They ask each other questions. And then they do something strange and heartbreaking: they act it out. She plays his wife. He plays her husband. They rehearse how the affair may have begun — the first dinner, the first kind words. “I wonder how it started,” they say, and they try to imagine it, step by step.",
-      "But acting is dangerous. When you play at love, your heart does not know it is a game. When he holds her hand as “her husband,” it is really his hand. When she smiles at him as “his wife,” it is really her smile. The rehearsal becomes the real thing, slowly, the way rain slowly fills a cup.",
-      "— “We will not be like them”",
-      "They make their promise: they will not be like their partners. They will not cheat. This promise is their honour. It is also, if we are honest, their pride. Part of them wants to prove they are better than the two who betrayed them. The film is wise enough to show both: their restraint is beautiful, and it is also a kind of vanity. Human hearts are never only one thing.",
-      "Still, they keep meeting. They go to restaurants. He helps her, she helps him. He is writing a martial-arts serial story for a newspaper, and she helps him with ideas; they work together in his room, late, laughing a little — and then the neighbours’ eyes force them to be careful. Once, she must stay hidden in his room for a whole day and night because the neighbours are playing mahjong outside the door and she cannot be seen leaving. Nothing happens between them. They just wait, trapped, polite, aching. It is funny and unbearable at the same time.",
-      "To escape the watching eyes, Mr. Chow rents a hotel room — room 2046 — where they can write and talk in peace. (That number later became the name of Wong’s next film, and it is also the year Hong Kong’s special arrangement with China was promised to last until. Time and politics hide inside the love story.) In that room, the air is thick with everything unsaid. The film never shows us anything improper. It shows a curtain moving. A cigarette with lipstick. Time passing on a clock. We understand: love is in the room, and they are holding it back with both hands.",
-      "— The confession",
-      "At last, Mr. Chow says the truth, in his quiet way. He tells her he has feelings for her. He knows she may not leave her husband. He knows the world will talk. But he cannot keep pretending it is only friendship and work. He decides to leave Hong Kong for a job in Singapore. And he asks her the question the whole film has been holding back: will she come with him?",
-      "She is torn in two. Her heart says yes. Her whole life — her name, her marriage, her fear, her pride — says no, or says wait, or says nothing. She does not answer in time. He waits for her. She comes… too late. He is gone.",
-      "There is a rehearsal scene before this that breaks every viewer. They practice saying goodbye. She acts the part, he acts the part, and then she cries — real tears, not acting. The game and the truth have become one. When people ask why this film hurts so much, point to that scene. They were only rehearsing. That is the lie they told themselves. Their hearts were never rehearsing.",
-      "— Singapore: the empty room",
-      "Time passes. Mr. Chow is in Singapore. One day Mrs. Chan comes to his room there while he is out. She does not wait for him. She just… is there for a while. She sits in his space. She smokes a cigarette and leaves the end of it in his ashtray, with her lipstick on it. Then she leaves. When he returns, he finds it. He knows she was there. She knows he will know. It is a message with no words: I came. I still feel it. And I still cannot stay.",
-      "Another time, she telephones him. He answers. She says nothing. Silence on the line. He waits. She hangs up. If you have ever held a phone and could not speak, this scene will find you.",
-      "In Singapore, Mr. Chow tells a friend an old story. In ancient times, he says, when a person had a secret too heavy to carry, they would go up a mountain, find a tree, carve a hole in it, whisper the secret into the hole, and seal it with mud. The tree would keep the secret forever. Remember this story. The film is saving it for the end, like a key.",
-      "— Almost meeting, again",
-      "Years pass. Around 1966, Mr. Chow returns to Hong Kong and visits the old flat, hoping to see Mrs. Suen, the landlady. But she has moved away. A new family lives there now. He asks about the neighbours, and learns little. What he does not know: Mrs. Chan has come back too, and now lives in that same building again, with her child. They are metres apart. They do not meet. The film shows us what they cannot see, and it is cruel and perfect: life is full of doors we walk past, not knowing who is behind them."
-     ]
-    },
-    {
-     "h": "The ending — the secret in the stone",
-     "paras": [
-      "The last part of the film leaves Hong Kong. We see news film of 1966: the French president Charles de Gaulle visiting Cambodia, crowds waiting in the streets. Mr. Chow, the journalist, is there to cover the story. And then the film takes us to Angkor Wat , the great ancient temple in the jungle of Cambodia — one of the largest religious buildings ever built by human hands, now quiet, broken, and eternal.",
-      "Mr. Chow walks alone among the stones. A young monk watches from far away. He finds a small hole in an old wall. He leans close. He whispers his secret into the hole. We cannot hear the words. The camera does not let us. Then he seals the hole with mud and earth, stands, and walks away. The film ends with the temple, the sky, and words on the screen about a vanished time that can be looked back on, but never touched again.",
-      "What did he whisper? The film never tells us. It is probably his love for Mrs. Chan. Her name. Everything he never said. But the not-knowing is the point. The secret was never for us. It was never even for her. It was a weight he carried for years, and at last he gave it to the stone, because stone can keep it forever and never gossip, never judge, never leave.",
-      "Wong Kar-wai has said he always wanted to see Angkor, and that its stones are silent but remember thousands of years of history. The ruins show a glorious time that cannot return — just like the two lovers’ time, just like 1962 Hong Kong itself. The ending is not “sad” in a simple way. It is peaceful and devastating together. He finally speaks. And the only listener is eternity.",
-      "Some love stories end with a wedding. This one ends with a whisper into a wall. And somehow, that whisper is louder than any wedding."
-     ]
-    },
-    {
-     "h": "The symbols — small things that carry big feelings",
-     "paras": [
-      "Clocks are everywhere — on walls, in offices, in the hotel. Time is the real enemy of the film. Their moment comes, and passes. The clocks say: too late, too late , very quietly.",
-      "She carries her thermos to the noodle stall, night after night, alone. Noodles are humble food for lonely people. The walk to buy them becomes a ritual of longing — and the place where they keep passing each other.",
-      "Mrs. Chan wears a different cheongsam — the tight, high-collared Chinese dress — in almost every scene. Reports differ on the count: around twenty to twenty-five appear in the film, and many more were made by designer William Chang. The dresses are beautiful, and they are also a cage: tight, correct, proper. Her body is dressed by society’s rules while her heart breaks them.",
-      "Rain falls on the alley where they meet and part. Rain hides tears. Rain makes the city shine. In the famous scene, they stand under cover, close, saying goodbye-ish things, while the rain says what they cannot.",
-      "Narrow corridors, stairs, half-open doors. They are always near and never together. The building itself is their situation: one wall between them, always.",
-      "Acting as each other’s partners lets them say true things inside a game. It is the film’s saddest invention: the only way they can touch the truth is by pretending.",
-      "Her lipstick on a cigarette end in his Singapore ashtray. Proof she came. A kiss left on an object, because it could not be left on him.",
-      "The final symbol. A secret too heavy for a person is given to a tree, to a temple, to time itself. Love that could not live in the world is buried with honour.",
-      "We often see them in mirrors, not directly. Their love itself is a reflection — of the affair that betrayed them, of the life they did not live.",
-      "The hotel room number. A room outside normal life, and a year in Hong Kong’s future. A place and a time that both mean: not now, maybe never ."
-     ]
-    },
-    {
-     "h": "The music — the voice of the unsaid",
-     "paras": [
-      "If the actors cannot speak their feelings, the music speaks for them. Three sounds rule the film.",
-      "— “Yumeji’s Theme” — Shigeru Umebayashi",
-      "A slow, circling waltz for strings, written by the Japanese composer Shigeru Umebayashi. It returns again and again when they pass on the stairs or walk for noodles, usually in slow motion. It does not push. It sways, like two people dancing without touching. After the film, this music lives in your head for weeks. It is the feeling of almost.",
-      "— Nat King Cole — “Quizás, Quizás, Quizás”",
-      "The American singer Nat King Cole sings in Spanish: quizás means “perhaps.” Perhaps, perhaps, perhaps. The song asks: do you love me? And the answer is always “perhaps.” Could there be a better song for this film? Every scene between them is a “perhaps.” He also sings “Aquellos Ojos Verdes” (Those Green Eyes) and “Te Quiero Dijiste” in the film — warm Latin songs that were truly heard in 1960s Hong Kong, where Filipino musicians played Latin music in clubs and on the radio.",
-      "— Shanghai songs and opera",
-      "Old Shanghai pop songs, like Zhou Xuan singing, and pieces of Chinese opera drift from radios. These are the sounds of the lost home, of Wong’s childhood, of a generation that carried Shanghai in their ears while living in Hong Kong. The music tells us: these people are exiles twice — from their city, and from their own hearts.",
-      "Michael Galasso also contributed original music. But it is the returning waltz and Cole’s “perhaps” that people remember forever."
-     ]
-    },
-    {
-     "h": "The style — how it looks and moves",
-     "paras": [
-      "The film is shot like a memory. Deep reds and greens. Golden light in small rooms. Smoke. Curtains. Wallpaper with flowers. Everything is rich and a little too beautiful, the way the past looks when we miss it. Wong himself said memory makes things more beautiful than they were.",
-      "Slow motion: when they pass each other, time stretches. A two-second passing becomes a whole world. That is how longing feels in real life — the smallest moment with the beloved person becomes huge.",
-      "Frames inside frames: doorways, windows, mirrors, bars. We watch them the way society watches them — partly, secretly.",
-      "Repetition: the same stairs, the same noodle walk, the same music. Life in that building is a circle. Their love grows inside the circle, and the circle never breaks.",
-      "What is not shown: the cheating partners’ faces, any kiss, the whispered secret. The film trusts us. The empty spaces are full of feeling.",
-      "Colour as emotion: her dresses change colour with her heart — bright flowers, deep reds, cool greens. He is in dark suits, smoke and shadow. She is the flower; he is the night around it.",
-      "Young filmmakers everywhere copied this style — the slow passing, the waltz, the corridors of longing. But copies are easy. The soul under the style is the hard part, and that is why this film remains the master."
-     ]
-    },
-    {
-     "h": "The moral, the pain, the love, the cheating, the restraint",
-     "paras": [
-      "Let us speak plainly, human to human.",
-      "— About cheating",
-      "The film never excuses the husband and wife who cheated. Their affair is shown as careless and cruel — matching gifts, lies, empty rooms. Betrayal here is not exciting. It is a slow poison in two homes. The film honours the betrayed ones: their dignity, their quiet suffering.",
-      "— About restraint",
-      "Restraint means holding back when you want something with all your heart. Mr. Chow and Mrs. Chan hold back. Is that noble? Yes — they refuse to become what hurt them. Is it also painful and maybe wrong? The film is honest enough to let us feel that too. Their pride plays a part. Their fear of gossip plays a part. The rules of their time play a part. They keep their honour and lose their happiness. The film does not give a simple answer, because life does not give simple answers.",
-      "The deep moral is this: love is not only what we take. Sometimes love is what we refuse to take, to protect another person’s name, or our own soul. But refusal has a price, and the price can be a whole life. Both things are true at once. That is why the film is great — it holds two truths in two hands and does not drop either.",
-      "— About pain",
-      "The pain in this film is not loud. Nobody screams. It is the pain of eating alone. Of dressing beautifully for a husband who is with another woman. Of rehearsing a goodbye and crying for real. Of a phone call with no words. Of coming to a man’s room in another country and leaving only a cigarette. This is the pain most people actually live. Not tragedy with trumpets — quiet pain, carried politely, for years.",
-      "— About love",
-      "And yet, the film is not hopeless. Their love was real. It changed them. It was perhaps the truest thing in both their lives, even though it never became a life together. The film suggests that a love does not need to “win” to be real. Some loves live as a secret in stone, and still they are love. That idea comforts many people who carry such a secret themselves."
-     ]
-    },
-    {
-     "h": "Why people cry",
-     "paras": [
-      "People cry at this film for simple reasons, and the reasons are their own lives.",
-      "Because everyone has had a moment that passed — a person, a chance, a word not said in time.",
-      "Because the film respects silence. It does not force feelings with big speeches. It lets a look, a dress, a song do the work, and our own hearts rush in to fill the space.",
-      "Because the beauty hurts. The more beautiful the image, the more we feel that this world and this love are already gone.",
-      "Because of the rehearsal goodbye, the silent phone call, the cigarette in the ashtray, the too-late arrival. Small scenes, enormous feelings.",
-      "Because of the ending. A man whispering to a wall in an ancient temple, sealing it with mud. We understand: he loved her his whole life, and this is all he could do with that love. Many viewers carry a secret like that. The film gives their secret a temple too.",
-      "It is a film you do not finish when it ends. It finishes inside you, days later, when a song or a rainy street brings it back."
-     ]
-    },
-    {
-     "h": "Lessons for life, in simple words",
-     "paras": [
-      "Say it in time. The film is a warning: the right words, too late, become a whisper to stone.",
-      "Do not become what hurt you. They were betrayed, and they refused to betray. That refusal is their dignity.",
-      "Pride can cost happiness. Honour is good. But ask honestly: is it honour, or is it fear of people’s tongues?",
-      "Small moments are the real life. Noodles, stairs, rain, a passing look. We remember these, not the big speeches.",
-      "Love that does not win is still love. It can live quietly and still be the truest thing in a life.",
-      "Every person carries a secret. Be gentle with people. You do not know what they whisper to the stone.",
-      "Time does not wait. Clocks are everywhere in the film for a reason. The flower years pass. Use them with courage and kindness."
-     ]
-    },
-    {
-     "h": "Words in simple meaning",
-     "paras": []
-    },
-    {
-     "h": "Sources — where the facts were checked",
-     "paras": [
-      "BFI / Sight and Sound 2022 poll results: bfi.org.uk BBC lists, production, Cannes, cast, dates: Wikipedia, In the Mood for Love and Cinémathèque québécoise Criterion essays on history, Liu Yichang, Bangkok filming, childhood music: criterion.com and Haunted Heart Ending and Angkor Wat: livingcambodia.asia Soundtrack (Yumeji’s Theme, Nat King Cole): Discogs soundtrack listing Cheongsam counts differ between reports; this page says so honestly instead of choosing one number.",
-      "He whispered his secret into the stone, and sealed it with mud, and walked away into the rest of his life.",
-      "Somewhere in that wall, two people are still passing each other on the stairs, forever, in slow motion, while the music plays.",
-      "花樣年華 — the flower-like years."
-     ]
+      "id": "in-the-mood-for-love-2000",
+      "date": "2026-12-23",
+      "title": "In the Mood for Love",
+      "year": 2000,
+      "genre": "Romantic · Tragedy",
+      "genreEmoji": "💔",
+      "country": "Hong Kong",
+      "language": "Cantonese",
+      "runtime": "98 minutes",
+      "director": "Wong Kar-wai",
+      "cast": [
+        [
+          "Maggie Cheung",
+          "Su Li-zhen, Mrs. Chan"
+        ],
+        [
+          "Tony Leung Chiu-wai",
+          "Chow Mo-wan, Mr. Chow"
+        ],
+        [
+          "Rebecca Pan",
+          "Mrs. Suen, the landlady"
+        ],
+        [
+          "Siu Ping-lam",
+          "Ah Ping, Chow's friend"
+        ]
+      ],
+      "budget": "About $3 million",
+      "boxOffice": "About $15.9–17 million worldwide (sources differ a little)",
+      "ranking": "Sight and Sound critics 2022: #5 film of all time · BBC 21st century: #2",
+      "summary": "Two neighbours learn their husband and wife are cheating — with each other. Slowly they fall in love too, but they refuse to become like the people who hurt them. A quiet film about love that is never taken.",
+      "point": "This movie is all about two hurt neighbours who slowly fall in love, but choose not to cheat. Nothing big happens outside — everything big happens inside their hearts: small looks, stairs, rain, and words they never say.",
+      "moral": "Real love is not only taking what you want. Sometimes love means stopping yourself, keeping your honour, and carrying the pain quietly — even when your heart wants the opposite.",
+      "note": "Angi — some love is loud. Some love only passes you on the stairs, and stays in your heart forever. ✿",
+      "sections": [
+        {
+          "h": "First, the heart of the film",
+          "paras": [
+            "A man and a woman live next door to each other. Their husband and wife are cheating on them — with each other. Slowly, the man and the woman fall in love too. But they do not do what their partners did. They stop. They hold back. They let the love live inside them, and never let it out.",
+            "That is the whole film. And also, that is not the whole film at all. Because this film is not about big events. Nothing explodes. Nobody runs. Nobody even kisses. The film is about small things: a hand that almost touches. A look that stays one second too long. A bowl of noodles carried home alone at night. Rain on a narrow street. A clock on a wall. A dress. A song that comes back again and again, like a memory that will not leave.",
+            "Many love films ask: will they be together? This film asks a harder question: what does love become when two good people refuse to take it? The answer hurts. It becomes a secret. It becomes a whole life carried quietly inside one heart.",
+            "The Chinese name of the film is 花樣年華 — Fa yeung nin wa in Cantonese. It means something like “the flower-like years,” the most beautiful time of youth, the years when a person is in full bloom. Already the name is sad. Flowers are beautiful because they do not last. The film knows this. Its two people are not young teenagers. They are grown, married, tired, polite. Their flower years are passing while they stand still.",
+            "The English name came later, from the song “I’m in the Mood for Love.” Before that, Wong Kar-wai thought of calling the film Secrets . Honestly, both names are true. It is a film about being in the mood for love — ready for it, full of it — and a film about a secret that can never be told."
+          ]
+        },
+        {
+          "h": "The ranking — how the world judges it",
+          "paras": [
+            "Some films are loved for a year. This film keeps rising, year after year, like a slow tide. Film critics all over the world vote in big lists. Here are the true numbers, checked from the sources.",
+            "It also won Best Foreign Film at the César Awards in France and the European Film Awards, and Best Actor and Best Actress at the Hong Kong Film Awards in 2001. Maggie Cheung won Best Actress at the Golden Horse Awards. Hong Kong sent it to the Academy Awards as its choice for Best International Feature Film, though it was not nominated in the end.",
+            "Think about what this means in simple words. A quiet film, with almost no plot, in Cantonese, about two people who do not kiss — and the whole world slowly agreed: this is one of the five greatest films ever made. Not because it is loud. Because it is true. Everyone who has loved and stayed silent sees themselves in it."
+          ]
+        },
+        {
+          "h": "The whole history behind the film",
+          "paras": [
+            "— The director: a boy from Shanghai",
+            "Wong Kar-wai was born in Shanghai in 1958. When he was five years old, his family moved to Hong Kong. He could not speak Cantonese, the language of Hong Kong, and he could not speak English. He was a quiet, lonely child. His mother took him to the cinema very often. In the dark of the cinema, the boy who had no words learned to feel with his eyes.",
+            "This matters. Almost all his films are about people who cannot say what they feel. About a city full of people who came from somewhere else and never fully belong. About time passing. About love that arrives at the wrong moment. In the Mood for Love is set in 1962 — the Hong Kong of his own childhood, among families who had come from Shanghai, like his family. The songs in the film are the songs he heard on the radio as a child: Shanghai pop songs, opera, Latin music, Nat King Cole.",
+            "Before this film he made Days of Being Wild (1990), Chungking Express (1994), Fallen Angels (1995) and Happy Together (1997), for which he won Best Director at Cannes. He was already famous. But this film made him a legend.",
+            "— How the film began",
+            "The film did not begin as this film. At first it was a small, cheap idea — some called it A Story of Food — to help his company after the expensive Happy Together . The early plan was to jump between the 1960s and the 1990s. One seed of the story was a short work by the Hong Kong writer Liu Yichang, called Duidao — “Intersection.” Its idea is two people whose lives cross, like two stamps printed head-to-tail, one upside down against the other. You can feel that shape in the film: two lives, side by side, mirror images, never joining.",
+            "Wong Kar-wai does not work like other directors. There was no full script. The actors often got their lines on the same day they filmed them. He would shoot a scene many times, in many places, until it felt right. He finds the film while making it, the way a person finds a road in fog.",
+            "So the small cheap film grew. And grew. The shooting took about fifteen months , with long stops. Money became a problem — the Asian financial crisis had hurt everyone. Much of “1962 Hong Kong” was actually filmed in Bangkok, Thailand , because old Hong Kong streets like that no longer existed in Hong Kong itself. They rebuilt the lost city in another country. Think about that: even the city in the film is a memory of a place that is gone.",
+            "— The two actors",
+            "Maggie Cheung plays Su Li-zhen, Mrs. Chan. She had played a woman with the same name, Su Li-zhen, in Wong’s Days of Being Wild ten years before. Tony Leung Chiu-wai plays Chow Mo-wan, Mr. Chow. He too had appeared, briefly and mysteriously, at the end of Days of Being Wild , in a scene that promised a sequel that never came. So this film quietly picks up two loose threads from ten years earlier. It is the middle part of an informal trilogy: Days of Being Wild (1990), In the Mood for Love (2000), and 2046 (2004), where Mr. Chow returns, older and colder.",
+            "Both actors worked with almost no script, for month after month, not knowing where the story would go. Maggie Cheung later spoke about how hard and tiring it was — the same scenes again and again, the tight dresses, the waiting. But look at the result. Her performance is almost all in her back, her walk, her eyes looking down. Tony Leung won Best Actor at Cannes for a performance where he mostly… stands. Smokes. Looks. Waits. His eyes do the talking. It is one of the great quiet performances in cinema.",
+            "— The eyes of the film: Doyle and Lee",
+            "The camera work is by two great cinematographers — the people who decide how light and image feel. Christopher Doyle , the Australian who shot most of Wong’s famous films, began the film. But the shooting went on so long, with so many repeats in so many places, that Doyle left in the middle. Mark Lee Ping-bin (also written Lee Ping-bing), known for calm, patient, beautiful images, took over. Together with William Chang — who designed the sets, the costumes, and even edited the film — they won the Technical Grand Prize at Cannes.",
+            "William Chang is a hidden hero of this film. The rooms, the wallpaper, the dresses, the rhythm of the cutting — his hand is everywhere. When people say the film looks like a painting, they are also praising him.",
+            "— Cannes, and after",
+            "The film first showed at the Cannes Film Festival on 20 May 2000 , in the main competition. It is said the film was finished in a great rush, almost at the last moment — that is the Wong Kar-wai way. It opened in Hong Kong on 29 September 2000 and in France that November. The budget was about three million US dollars — small money for a film that would conquer the world.",
+            "At first, some people were confused. “Nothing happens,” they said. But slowly the film entered people’s hearts and never left. It is now taught in film schools, copied by young directors, and loved by people who were not born when it was made. Every ten years, when the critics vote again, it climbs higher."
+          ]
+        },
+        {
+          "h": "Hong Kong, 1962 — the world of the film",
+          "paras": [
+            "To feel this film, you must feel its time. Hong Kong in 1962 was a British colony, crowded and poor and full of life. Many families had run from mainland China after 1949, especially from Shanghai. They lived packed together, several families in one flat, each family renting one small room, sharing one kitchen, one bathroom, one corridor. The landlady in the film, Mrs. Suen, rents rooms to both our heroes. In such a house, there is no privacy. Everyone hears everyone. Everyone watches everyone. Gossip travels faster than footsteps.",
+            "And the rules of that world were hard, especially for women. A married woman must be seen as good, clean, faithful. If people talk about you, your name is ruined. A man had more freedom, but he too had face to keep — honour in the eyes of others. Divorce was rare and shameful. So two married people falling in love was not a small thing. It was danger. It could destroy their names, their work, their whole life.",
+            "That is why the film is full of doors, corridors, stairs, walls. The two of them are always almost meeting. They pass on the stairs. They stand in doorways. The camera watches them through curtains, through mirrors, through half-open doors — the way a neighbour watches. We, the viewers, become the neighbours. We spy. And we understand why they are afraid.",
+            "Also remember: this world is gone. The Hong Kong of 1962 — the Shanghai families, the radios, the mahjong games, the noodle stalls, the dresses — has vanished. Wong Kar-wai filmed his childhood before it disappeared from memory. The film glows like something kept in amber. It is beautiful, and it is already lost. That double feeling — beauty and loss at the same time — is in every frame."
+          ]
+        },
+        {
+          "h": "The people",
+          "paras": [
+            "— Su Li-zhen — Mrs. Chan (Maggie Cheung)",
+            "She works as a secretary in a shipping company. She is elegant, quiet, controlled. Her husband travels for work — or so he says. She keeps the home, answers the phone, buys noodles at night, and waits. She is the kind of woman that world calls “good.” But inside her there is a whole ocean. She is lonely, she is proud, and she is slowly breaking. Her pain shows in tiny things: how she holds her bag, how she looks down when she passes Mr. Chow, how her voice stays polite when her heart is not polite at all.",
+            "— Chow Mo-wan — Mr. Chow (Tony Leung)",
+            "He is a journalist, a newspaper man. He writes, he smokes, he is gentle and a little sad from the first minute. His wife is often away too. He is not a hero who fights. He is a man who feels deeply and says little. When he falls in love, he does not grab. He waits. He hopes. And when hope dies, he carries it alone for years, across countries, to an ancient temple.",
+            "— The husband and the wife we never see",
+            "Here is a genius choice of the film: we almost never see the cheating partners. We hear a voice on a phone. We see a back, a shoulder, a shadow. They have no faces. Why? Because the film is not about them. They are the wound, not the story. Also, by hiding them, Wong makes us feel what our two heroes feel: the betrayal is a ghost in the house. It is everywhere and nowhere.",
+            "— The neighbours",
+            "Mrs. Suen the landlady, the mahjong players, the boss at the office, the friend Ah Ping. They are the eyes of society. They are not evil. Some are even kind. But their watching is a cage. In this film, “what will people say?” is a stronger wall than any real wall."
+          ]
+        },
+        {
+          "h": "The whole story, beginning to end",
+          "paras": [
+            "Warning, with love: this tells everything, including the ending. If you have not seen the film, you may want to watch it first — then come back and read this slowly.",
+            "— Two rooms, one day",
+            "Hong Kong, 1962. On the same day, two strangers rent rooms next to each other in the same crowded flat. Mrs. Chan rents one room. Mr. Chow rents the room beside hers. They are polite. They say hello. Their things get mixed up in the moving — his furniture in her room, her things in his. It is a small, funny confusion. But it is also the film’s first quiet sign: their lives are already crossing, already mixing, before they know it.",
+            "Life settles into a pattern. Her husband is away on business trips, often to Japan. His wife works late, travels, is away. Both of them eat alone. Both of them come home to empty rooms. In the evenings, Mrs. Chan walks down to the noodle stall with her thermos flask to buy noodles, in her beautiful dress, in slow motion, while the music plays. Mr. Chow goes down too. They pass each other on the stairs, in the alley, again and again. Polite nods. Nothing more. But the film makes us feel every passing like a heartbeat.",
+            "— The small clues",
+            "Slowly, small things begin to hurt. Mrs. Chan notices her husband’s gifts and stories do not match. Mr. Chow notices his wife’s late nights. One day, they talk — really talk — and compare two objects. Her husband brought her a handbag from Japan, a special one. Mr. Chow’s wife has the same handbag. His wife bought him a tie abroad. Mrs. Chan’s husband has the same tie.",
+            "Do you see? The gifts tell the truth. Her husband and his wife are together. They bought matching gifts for the two people they were betraying. It is one of the most painful scenes in cinema, and nobody shouts. Two quiet people sit with two objects, and their marriages end in silence.",
+            "They begin to meet to understand. How did it start? When? They ask each other questions. And then they do something strange and heartbreaking: they act it out. She plays his wife. He plays her husband. They rehearse how the affair may have begun — the first dinner, the first kind words. “I wonder how it started,” they say, and they try to imagine it, step by step.",
+            "But acting is dangerous. When you play at love, your heart does not know it is a game. When he holds her hand as “her husband,” it is really his hand. When she smiles at him as “his wife,” it is really her smile. The rehearsal becomes the real thing, slowly, the way rain slowly fills a cup.",
+            "— “We will not be like them”",
+            "They make their promise: they will not be like their partners. They will not cheat. This promise is their honour. It is also, if we are honest, their pride. Part of them wants to prove they are better than the two who betrayed them. The film is wise enough to show both: their restraint is beautiful, and it is also a kind of vanity. Human hearts are never only one thing.",
+            "Still, they keep meeting. They go to restaurants. He helps her, she helps him. He is writing a martial-arts serial story for a newspaper, and she helps him with ideas; they work together in his room, late, laughing a little — and then the neighbours’ eyes force them to be careful. Once, she must stay hidden in his room for a whole day and night because the neighbours are playing mahjong outside the door and she cannot be seen leaving. Nothing happens between them. They just wait, trapped, polite, aching. It is funny and unbearable at the same time.",
+            "To escape the watching eyes, Mr. Chow rents a hotel room — room 2046 — where they can write and talk in peace. (That number later became the name of Wong’s next film, and it is also the year Hong Kong’s special arrangement with China was promised to last until. Time and politics hide inside the love story.) In that room, the air is thick with everything unsaid. The film never shows us anything improper. It shows a curtain moving. A cigarette with lipstick. Time passing on a clock. We understand: love is in the room, and they are holding it back with both hands.",
+            "— The confession",
+            "At last, Mr. Chow says the truth, in his quiet way. He tells her he has feelings for her. He knows she may not leave her husband. He knows the world will talk. But he cannot keep pretending it is only friendship and work. He decides to leave Hong Kong for a job in Singapore. And he asks her the question the whole film has been holding back: will she come with him?",
+            "She is torn in two. Her heart says yes. Her whole life — her name, her marriage, her fear, her pride — says no, or says wait, or says nothing. She does not answer in time. He waits for her. She comes… too late. He is gone.",
+            "There is a rehearsal scene before this that breaks every viewer. They practice saying goodbye. She acts the part, he acts the part, and then she cries — real tears, not acting. The game and the truth have become one. When people ask why this film hurts so much, point to that scene. They were only rehearsing. That is the lie they told themselves. Their hearts were never rehearsing.",
+            "— Singapore: the empty room",
+            "Time passes. Mr. Chow is in Singapore. One day Mrs. Chan comes to his room there while he is out. She does not wait for him. She just… is there for a while. She sits in his space. She smokes a cigarette and leaves the end of it in his ashtray, with her lipstick on it. Then she leaves. When he returns, he finds it. He knows she was there. She knows he will know. It is a message with no words: I came. I still feel it. And I still cannot stay.",
+            "Another time, she telephones him. He answers. She says nothing. Silence on the line. He waits. She hangs up. If you have ever held a phone and could not speak, this scene will find you.",
+            "In Singapore, Mr. Chow tells a friend an old story. In ancient times, he says, when a person had a secret too heavy to carry, they would go up a mountain, find a tree, carve a hole in it, whisper the secret into the hole, and seal it with mud. The tree would keep the secret forever. Remember this story. The film is saving it for the end, like a key.",
+            "— Almost meeting, again",
+            "Years pass. Around 1966, Mr. Chow returns to Hong Kong and visits the old flat, hoping to see Mrs. Suen, the landlady. But she has moved away. A new family lives there now. He asks about the neighbours, and learns little. What he does not know: Mrs. Chan has come back too, and now lives in that same building again, with her child. They are metres apart. They do not meet. The film shows us what they cannot see, and it is cruel and perfect: life is full of doors we walk past, not knowing who is behind them."
+          ]
+        },
+        {
+          "h": "The ending — the secret in the stone",
+          "paras": [
+            "The last part of the film leaves Hong Kong. We see news film of 1966: the French president Charles de Gaulle visiting Cambodia, crowds waiting in the streets. Mr. Chow, the journalist, is there to cover the story. And then the film takes us to Angkor Wat , the great ancient temple in the jungle of Cambodia — one of the largest religious buildings ever built by human hands, now quiet, broken, and eternal.",
+            "Mr. Chow walks alone among the stones. A young monk watches from far away. He finds a small hole in an old wall. He leans close. He whispers his secret into the hole. We cannot hear the words. The camera does not let us. Then he seals the hole with mud and earth, stands, and walks away. The film ends with the temple, the sky, and words on the screen about a vanished time that can be looked back on, but never touched again.",
+            "What did he whisper? The film never tells us. It is probably his love for Mrs. Chan. Her name. Everything he never said. But the not-knowing is the point. The secret was never for us. It was never even for her. It was a weight he carried for years, and at last he gave it to the stone, because stone can keep it forever and never gossip, never judge, never leave.",
+            "Wong Kar-wai has said he always wanted to see Angkor, and that its stones are silent but remember thousands of years of history. The ruins show a glorious time that cannot return — just like the two lovers’ time, just like 1962 Hong Kong itself. The ending is not “sad” in a simple way. It is peaceful and devastating together. He finally speaks. And the only listener is eternity.",
+            "Some love stories end with a wedding. This one ends with a whisper into a wall. And somehow, that whisper is louder than any wedding."
+          ]
+        },
+        {
+          "h": "The symbols — small things that carry big feelings",
+          "paras": [
+            "Clocks are everywhere — on walls, in offices, in the hotel. Time is the real enemy of the film. Their moment comes, and passes. The clocks say: too late, too late , very quietly.",
+            "She carries her thermos to the noodle stall, night after night, alone. Noodles are humble food for lonely people. The walk to buy them becomes a ritual of longing — and the place where they keep passing each other.",
+            "Mrs. Chan wears a different cheongsam — the tight, high-collared Chinese dress — in almost every scene. Reports differ on the count: around twenty to twenty-five appear in the film, and many more were made by designer William Chang. The dresses are beautiful, and they are also a cage: tight, correct, proper. Her body is dressed by society’s rules while her heart breaks them.",
+            "Rain falls on the alley where they meet and part. Rain hides tears. Rain makes the city shine. In the famous scene, they stand under cover, close, saying goodbye-ish things, while the rain says what they cannot.",
+            "Narrow corridors, stairs, half-open doors. They are always near and never together. The building itself is their situation: one wall between them, always.",
+            "Acting as each other’s partners lets them say true things inside a game. It is the film’s saddest invention: the only way they can touch the truth is by pretending.",
+            "Her lipstick on a cigarette end in his Singapore ashtray. Proof she came. A kiss left on an object, because it could not be left on him.",
+            "The final symbol. A secret too heavy for a person is given to a tree, to a temple, to time itself. Love that could not live in the world is buried with honour.",
+            "We often see them in mirrors, not directly. Their love itself is a reflection — of the affair that betrayed them, of the life they did not live.",
+            "The hotel room number. A room outside normal life, and a year in Hong Kong’s future. A place and a time that both mean: not now, maybe never ."
+          ]
+        },
+        {
+          "h": "The music — the voice of the unsaid",
+          "paras": [
+            "If the actors cannot speak their feelings, the music speaks for them. Three sounds rule the film.",
+            "— “Yumeji’s Theme” — Shigeru Umebayashi",
+            "A slow, circling waltz for strings, written by the Japanese composer Shigeru Umebayashi. It returns again and again when they pass on the stairs or walk for noodles, usually in slow motion. It does not push. It sways, like two people dancing without touching. After the film, this music lives in your head for weeks. It is the feeling of almost.",
+            "— Nat King Cole — “Quizás, Quizás, Quizás”",
+            "The American singer Nat King Cole sings in Spanish: quizás means “perhaps.” Perhaps, perhaps, perhaps. The song asks: do you love me? And the answer is always “perhaps.” Could there be a better song for this film? Every scene between them is a “perhaps.” He also sings “Aquellos Ojos Verdes” (Those Green Eyes) and “Te Quiero Dijiste” in the film — warm Latin songs that were truly heard in 1960s Hong Kong, where Filipino musicians played Latin music in clubs and on the radio.",
+            "— Shanghai songs and opera",
+            "Old Shanghai pop songs, like Zhou Xuan singing, and pieces of Chinese opera drift from radios. These are the sounds of the lost home, of Wong’s childhood, of a generation that carried Shanghai in their ears while living in Hong Kong. The music tells us: these people are exiles twice — from their city, and from their own hearts.",
+            "Michael Galasso also contributed original music. But it is the returning waltz and Cole’s “perhaps” that people remember forever."
+          ]
+        },
+        {
+          "h": "The style — how it looks and moves",
+          "paras": [
+            "The film is shot like a memory. Deep reds and greens. Golden light in small rooms. Smoke. Curtains. Wallpaper with flowers. Everything is rich and a little too beautiful, the way the past looks when we miss it. Wong himself said memory makes things more beautiful than they were.",
+            "Slow motion: when they pass each other, time stretches. A two-second passing becomes a whole world. That is how longing feels in real life — the smallest moment with the beloved person becomes huge.",
+            "Frames inside frames: doorways, windows, mirrors, bars. We watch them the way society watches them — partly, secretly.",
+            "Repetition: the same stairs, the same noodle walk, the same music. Life in that building is a circle. Their love grows inside the circle, and the circle never breaks.",
+            "What is not shown: the cheating partners’ faces, any kiss, the whispered secret. The film trusts us. The empty spaces are full of feeling.",
+            "Colour as emotion: her dresses change colour with her heart — bright flowers, deep reds, cool greens. He is in dark suits, smoke and shadow. She is the flower; he is the night around it.",
+            "Young filmmakers everywhere copied this style — the slow passing, the waltz, the corridors of longing. But copies are easy. The soul under the style is the hard part, and that is why this film remains the master."
+          ]
+        },
+        {
+          "h": "The moral, the pain, the love, the cheating, the restraint",
+          "paras": [
+            "Let us speak plainly, human to human.",
+            "— About cheating",
+            "The film never excuses the husband and wife who cheated. Their affair is shown as careless and cruel — matching gifts, lies, empty rooms. Betrayal here is not exciting. It is a slow poison in two homes. The film honours the betrayed ones: their dignity, their quiet suffering.",
+            "— About restraint",
+            "Restraint means holding back when you want something with all your heart. Mr. Chow and Mrs. Chan hold back. Is that noble? Yes — they refuse to become what hurt them. Is it also painful and maybe wrong? The film is honest enough to let us feel that too. Their pride plays a part. Their fear of gossip plays a part. The rules of their time play a part. They keep their honour and lose their happiness. The film does not give a simple answer, because life does not give simple answers.",
+            "The deep moral is this: love is not only what we take. Sometimes love is what we refuse to take, to protect another person’s name, or our own soul. But refusal has a price, and the price can be a whole life. Both things are true at once. That is why the film is great — it holds two truths in two hands and does not drop either.",
+            "— About pain",
+            "The pain in this film is not loud. Nobody screams. It is the pain of eating alone. Of dressing beautifully for a husband who is with another woman. Of rehearsing a goodbye and crying for real. Of a phone call with no words. Of coming to a man’s room in another country and leaving only a cigarette. This is the pain most people actually live. Not tragedy with trumpets — quiet pain, carried politely, for years.",
+            "— About love",
+            "And yet, the film is not hopeless. Their love was real. It changed them. It was perhaps the truest thing in both their lives, even though it never became a life together. The film suggests that a love does not need to “win” to be real. Some loves live as a secret in stone, and still they are love. That idea comforts many people who carry such a secret themselves."
+          ]
+        },
+        {
+          "h": "Why people cry",
+          "paras": [
+            "People cry at this film for simple reasons, and the reasons are their own lives.",
+            "Because everyone has had a moment that passed — a person, a chance, a word not said in time.",
+            "Because the film respects silence. It does not force feelings with big speeches. It lets a look, a dress, a song do the work, and our own hearts rush in to fill the space.",
+            "Because the beauty hurts. The more beautiful the image, the more we feel that this world and this love are already gone.",
+            "Because of the rehearsal goodbye, the silent phone call, the cigarette in the ashtray, the too-late arrival. Small scenes, enormous feelings.",
+            "Because of the ending. A man whispering to a wall in an ancient temple, sealing it with mud. We understand: he loved her his whole life, and this is all he could do with that love. Many viewers carry a secret like that. The film gives their secret a temple too.",
+            "It is a film you do not finish when it ends. It finishes inside you, days later, when a song or a rainy street brings it back."
+          ]
+        },
+        {
+          "h": "Lessons for life, in simple words",
+          "paras": [
+            "Say it in time. The film is a warning: the right words, too late, become a whisper to stone.",
+            "Do not become what hurt you. They were betrayed, and they refused to betray. That refusal is their dignity.",
+            "Pride can cost happiness. Honour is good. But ask honestly: is it honour, or is it fear of people’s tongues?",
+            "Small moments are the real life. Noodles, stairs, rain, a passing look. We remember these, not the big speeches.",
+            "Love that does not win is still love. It can live quietly and still be the truest thing in a life.",
+            "Every person carries a secret. Be gentle with people. You do not know what they whisper to the stone.",
+            "Time does not wait. Clocks are everywhere in the film for a reason. The flower years pass. Use them with courage and kindness."
+          ]
+        },
+        {
+          "h": "Words in simple meaning",
+          "paras": []
+        },
+        {
+          "h": "Sources — where the facts were checked",
+          "paras": [
+            "BFI / Sight and Sound 2022 poll results: bfi.org.uk BBC lists, production, Cannes, cast, dates: Wikipedia, In the Mood for Love and Cinémathèque québécoise Criterion essays on history, Liu Yichang, Bangkok filming, childhood music: criterion.com and Haunted Heart Ending and Angkor Wat: livingcambodia.asia Soundtrack (Yumeji’s Theme, Nat King Cole): Discogs soundtrack listing Cheongsam counts differ between reports; this page says so honestly instead of choosing one number.",
+            "He whispered his secret into the stone, and sealed it with mud, and walked away into the rest of his life.",
+            "Somewhere in that wall, two people are still passing each other on the stairs, forever, in slow motion, while the music plays.",
+            "花樣年華 — the flower-like years."
+          ]
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }
