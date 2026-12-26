@@ -182,3 +182,33 @@ Dropped after checking (never faked):
   ✕/i/tap-away. Results cached per ~11 m cell; lookups only on tap.
   Switch labels stay only 🍎 Apple / 🍊 Orange. Proof: harness 10/10
   (hierarchy order, street/house, history pick, DMS, dedupe, cache).
+
+- **v146 worldwide deep-zoom fix + Earth Today (2026-12-26)** — Zain: zooming
+  Germany to ~100 m froze/crushed, slow open. Root causes in code: auto-pitch
+  `easeTo` inside the map `move` handler restarted tilt on every move event
+  and fought the fingers at high zoom; terrain + hillshade always on;
+  antialias + uncapped DPR (3M px/frame with 3D buildings); 30 fps canvas
+  loop running behind MapLibre; map engine preload competing with globe
+  textures on open; no load timeout/watchdog (stuck loading possible);
+  version tags skewed (footer v139 / app v142 / sw v145). Fixes: pitch once
+  on moveend, DPR cap 1.5, antialias off, terrain/hillshade/3D pruned by
+  zoom+layer+pitch, no RAF burn in map mode, idle-deferred preload, instant
+  local Earth picture then NASA upgrade, 9 s CDN/style timeouts + 15 s
+  watchdog to canvas fallback with one-tap retry, versions synced v146.
+  Germany close photos: Berlin Geoportal TrueDOP summer 2025 20 cm
+  (dl-de/zero-2.0) + Bavaria DOP20 20 cm (CC BY 4.0) WMS layers inside
+  bounds at close zoom, date credited on screen; Esri World Imagery z18/19
+  verified worldwide (Berlin, Munich, Kabul, Tehran, New York, Dubai,
+  Tokyo, Sydney; ocean/jungle tiles honestly near-blank). EOX Sentinel-2
+  cloudless rejected for close zoom: 10 m, max ~z14, 2018+ CC BY-NC-SA.
+  **🌍 Earth Today** (info hidden until tap, auto-fetch, no manual update):
+  NASA EPIC/DSCOVR newest full-Earth picture + real date/age (red if old),
+  NASA EONET open fires/storms/volcanoes (tap flies map there), NASA GIBS
+  VIIRS NOAA-20 yesterday true-colour clouds layer (☁️ Yesterday; MODIS
+  Terra/SNPP daily tiles 404 from here, NOAA-20 + Aqua verified 200).
+  Cached by date on phone, last-good fallback with age. No new cron:
+  in-app auto-fetch; existing angi-health-watch can check the door.
+  Proof: sirin-earth harness 32/32 + earth-today checks, sirin-age 12/12,
+  chat-core 33/33, contracts 46 pass (1 pre-existing fail: daily pause set
+  has 2 books, test expects 4). No headless Chrome in VM (policy-blocked),
+  so no phone screenshots — Zain's real-phone verdict owed.
