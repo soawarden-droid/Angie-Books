@@ -124,7 +124,7 @@ async function ensureCoreInner(url,_h){
   await sql(url,'CREATE UNIQUE INDEX IF NOT EXISTS angi_chat_client_id_uniq ON angi_chat(sender,client_id) WHERE client_id IS NOT NULL',[]);}catch(e){console.error('angi cid ensure',e&&e.message);}
  coreReadyHosts.add(_h);
 }
-const _readyHosts={draw:new Set(),capsule:new Set(),journal:new Set(),sky:new Set(),gps:new Set(),read:new Set(),call:new Set()};
+const _readyHosts={draw:new Set(),capsule:new Set(),journal:new Set(),sky:new Set(),gps:new Set(),read:new Set(),call:new Set(),push:new Set()};
 function _hostOf(u){try{return new URL(cleanDbUrl(u)).hostname;}catch(e){return '';}}
 async function ensureCapsule(url){const _h=_hostOf(url);if(_readyHosts.capsule.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_capsule(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,text TEXT NOT NULL,open_at TIMESTAMPTZ NOT NULL,opened BOOLEAN DEFAULT false,created_at TIMESTAMPTZ DEFAULT now())',[]);
  try{await sql(url,'ALTER TABLE angi_capsule ADD COLUMN IF NOT EXISTS cid TEXT',[]);
@@ -487,6 +487,91 @@ async function waitDelta(sqlFn,url,after,keep,clientSig,opts){
   await sleepFn(Math.min(stepMs,Math.max(0,waitMs-elapsed)));
  }
 }
+
+// v139 closed-app Web Push (Zain Idea 2026-12-26): opt-in only, generic
+// lock-screen text (never message content/sender), dedupe per message id.
+// VAPID: env ANGI_VAPID_PUBLIC/PRIVATE wins; else keypair derived server-side
+// from the shared code in the authenticated request (private never stored,
+// never sent to any client; only the public key goes to an authenticated
+// phone). Rotating the code invalidates old subscriptions -> Allow again.
+const b64u=b=>Buffer.from(b).toString('base64url');
+const unb64u=s=>Buffer.from(String(s),'base64url');
+function vapidKeys(code){
+ const ep=process.env.ANGI_VAPID_PUBLIC,ev=process.env.ANGI_VAPID_PRIVATE;
+ if(ep&&ev)return{pub:unb64u(ep),priv:unb64u(ev)};
+ const seed=crypto.hkdfSync('sha256',Buffer.from(String(code)),Buffer.from('angi-vapid-v1'),Buffer.from('vapid'),32);
+ const ecdh=crypto.createECDH('prime256v1');
+ // keep scalar in [1,n-1]
+ const n=BigInt('0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551');
+ let d=BigInt('0x'+Buffer.from(seed).toString('hex'))%(n-1n)+1n;
+ const priv=Buffer.from(d.toString(16).padStart(64,'0'),'hex');
+ ecdh.setPrivateKey(priv);
+ return{pub:ecdh.getPublicKey(null,'uncompressed'),priv};
+}
+function vapidJwt(endpoint,keys){
+ const aud=new URL(endpoint).origin;
+ const head=b64u(JSON.stringify({typ:'JWT',alg:'ES256'}));
+ const body=b64u(JSON.stringify({aud,exp:Math.floor(Date.now()/1000)+12*3600,sub:'https://angie-books.vercel.app'}));
+ const data=head+'.'+body;
+ const keyObj=crypto.createPrivateKey({key:{kty:'EC',crv:'P-256',d:b64u(keys.priv),
+  x:b64u(keys.pub.subarray(1,33)),y:b64u(keys.pub.subarray(33,65))},format:'jwk'});
+ const sig=crypto.sign('sha256',Buffer.from(data),{key:keyObj,dsaEncoding:'ieee-p1363'});
+ return data+'.'+b64u(sig);
+}
+function hkdf(salt,ikm,info,len){return Buffer.from(crypto.hkdfSync('sha256',ikm,salt,info,len));}
+// RFC 8291 aes128gcm encryption of the generic payload.
+function encryptPush(sub,payload){
+ const uaPub=unb64u(sub.p256dh),auth=unb64u(sub.auth);
+ if(uaPub.length!==65||uaPub[0]!==4||auth.length<16)throw new Error('bad sub keys');
+ const eph=crypto.createECDH('prime256v1');eph.generateKeys();
+ const asPub=eph.getPublicKey(null,'uncompressed');
+ const secret=eph.computeSecret(uaPub);
+ const ikm=hkdf(auth,secret,Buffer.concat([Buffer.from('WebPush: info\0'),uaPub,asPub]),32);
+ const salt=crypto.randomBytes(16);
+ const cek=hkdf(salt,ikm,Buffer.from('Content-Encoding: aes128gcm\0'),16);
+ const nonce=hkdf(salt,ikm,Buffer.from('Content-Encoding: nonce\0'),12);
+ const cipher=crypto.createCipheriv('aes-128-gcm',cek,nonce);
+ const ct=Buffer.concat([cipher.update(Buffer.concat([Buffer.from(payload),Buffer.from([2])])),cipher.final(),cipher.getAuthTag()]);
+ const rs=Buffer.alloc(4);rs.writeUInt32BE(4096);
+ return Buffer.concat([salt,rs,Buffer.from([65]),asPub,ct]);
+}
+const PUSH_PAYLOAD=JSON.stringify({title:'Angi ✿',body:'New message in Our chat',tag:'angi-chat',url:'/?chat=1'});
+async function ensurePush(url){const _h=_hostOf(url);if(_readyHosts.push&&_readyHosts.push.has(_h))return;
+ await sql(url,'CREATE TABLE IF NOT EXISTS angi_push(endpoint TEXT PRIMARY KEY,sender TEXT NOT NULL,p256dh TEXT NOT NULL,auth TEXT NOT NULL,last_notified BIGINT DEFAULT 0,created_at TIMESTAMPTZ DEFAULT now(),updated_at TIMESTAMPTZ DEFAULT now())',[]);
+ (_readyHosts.push=_readyHosts.push||new Set()).add(_h);}
+function cleanSubscription(sub){
+ if(!sub||typeof sub!=='object')return null;
+ const ep=String(sub.endpoint||'');
+ let u;try{u=new URL(ep);}catch(e){return null;}
+ if(u.protocol!=='https:'||ep.length>2000)return null;
+ const k=sub.keys||{};const p256dh=String(k.p256dh||''),auth=String(k.auth||'');
+ try{if(unb64u(p256dh).length!==65||unb64u(auth).length<16)return null;}catch(e){return null;}
+ return{endpoint:ep,p256dh,auth};}
+async function sendPushToOther(url,code,fromSender,messageId,fetchFn){
+ const other=fromSender==='Zain'?'Angi':'Zain';
+ const mid=parseInt(messageId)||0;if(!mid)return{sent:0};
+ await ensurePush(url);
+ const rows=(await sql(url,'SELECT endpoint,p256dh,auth,last_notified FROM angi_push WHERE sender=$1',[other])).rows||[];
+ const keys=vapidKeys(code);let sent=0;
+ for(const row of rows){
+  // claim this message for this phone first: retries never double-notify
+  const claim=await sql(url,'UPDATE angi_push SET last_notified=$2,updated_at=now() WHERE endpoint=$1 AND last_notified<$2 RETURNING endpoint',[row.endpoint,mid]);
+  if(!claim.rows||!claim.rows.length)continue;
+  try{
+   const body=encryptPush(row,PUSH_PAYLOAD);
+   const r=await (fetchFn||fetch)(row.endpoint,{method:'POST',headers:{
+    'Content-Encoding':'aes128gcm','Content-Type':'application/octet-stream',TTL:'86400',Urgency:'high',
+    Authorization:'vapid t='+vapidJwt(row.endpoint,keys)+', k='+b64u(keys.pub)},body});
+   if(r.status===404||r.status===410){await sql(url,'DELETE FROM angi_push WHERE endpoint=$1',[row.endpoint]);continue;}
+   if(!r.ok)throw new Error('push '+r.status);
+   sent++;
+  }catch(e){ // release claim so a later message/retry can still notify
+   try{await sql(url,'UPDATE angi_push SET last_notified=$2 WHERE endpoint=$1 AND last_notified=$3',[row.endpoint,parseInt(row.last_notified)||0,mid]);}catch(_){}
+   console.error('angi push send',e&&e.message);}
+ }
+ return{sent,phones:rows.length};
+}
+
 module.exports=async(req,res)=>{
  let stage='auth';
  try{
@@ -579,6 +664,13 @@ module.exports=async(req,res)=>{
     const iceCfg=callIceServers();
     return res.json({call:publicCall(call,me),ice,iceServers:iceCfg.iceServers,turn:iceCfg.turn,serverNow:new Date().toISOString()});
    }
+   if(req.query&&req.query.push){
+    const me=['Zain','Angi'].includes(req.query.sender)?req.query.sender:null;
+    if(!me)return res.status(400).json({error:'bad sender'});
+    await ensurePush(url);
+    const pc=await sql(url,'SELECT sender,COUNT(*)::int AS n FROM angi_push GROUP BY sender',[]);
+    const counts={Zain:0,Angi:0};for(const r of pc.rows||[])if(r.sender in counts)counts[r.sender]=r.n;
+    return res.json({publicKey:b64u(vapidKeys(code).pub),mine:counts[me],other:counts[me==='Zain'?'Angi':'Zain']});}
    if(req.query&&req.query.notify!=null){
     const na=parseInt(req.query.notify,10)||0;
     const nd=await sql(url,'SELECT id,sender FROM angi_chat WHERE id>$1 ORDER BY id ASC LIMIT 200',[na]);
@@ -905,6 +997,17 @@ module.exports=async(req,res)=>{
      return res.json({ok:true,call:publicCall(up.rows[0],sender)});}
     return res.status(400).json({error:'unknown call action'});
    }
+   if(action==='pushSubscribe'||action==='pushUnsubscribe'){
+    if(!['Zain','Angi'].includes(sender))return res.status(400).json({error:'bad'});
+    await ensurePush(url);
+    if(action==='pushUnsubscribe'){
+     const ep=String(req.body.endpoint||'').slice(0,2000);
+     if(ep)await sql(url,'DELETE FROM angi_push WHERE endpoint=$1 AND sender=$2',[ep,sender]);
+     return res.json({ok:true});}
+    const sub=cleanSubscription(req.body.subscription);
+    if(!sub)return res.status(400).json({error:'bad subscription'});
+    await sql(url,'INSERT INTO angi_push(endpoint,sender,p256dh,auth,updated_at) VALUES($1,$2,$3,$4,now()) ON CONFLICT(endpoint) DO UPDATE SET sender=$2,p256dh=$3,auth=$4,updated_at=now()',[sub.endpoint,sender,sub.p256dh,sub.auth]);
+    return res.json({ok:true,publicKey:b64u(vapidKeys(code).pub)});}
    if(action==='seen'||action==='typing'){
     if(!['Zain','Angi'].includes(sender))return res.status(400).json({error:'bad'});
     if(action==='seen'){
@@ -922,7 +1025,10 @@ module.exports=async(req,res)=>{
    if(!['Zain','Angi'].includes(sender)||!body||String(body).length>3900000)return res.status(400).json({error:'too big — max about 2.8 MB file'});
    stage='post-insert';
    const message=await insertMessage(sql,url,sender,body,ensureCore);
-   return res.json({message});
+   // v139: notify the other phone even if Angi is closed. Generic text
+   // only; failure never fails the send (message waits inside Angi).
+   let push=null;try{push=await sendPushToOther(url,code,sender,message&&message.id);}catch(e){console.error('angi push',e&&e.message);}
+   return res.json({message,push});
   }
   return res.status(405).json({error:'method'});
  }catch(e){console.error('angi chat error',stage,e&&e.message);
@@ -960,3 +1066,10 @@ module.exports._nextCallState=nextCallState;
 module.exports._callIceServers=callIceServers;
 module.exports._publicCall=publicCall;
 module.exports._OLD_OFFSET=OLD_OFFSET;
+
+module.exports._vapidKeys=vapidKeys;
+module.exports._vapidJwt=vapidJwt;
+module.exports._encryptPush=encryptPush;
+module.exports._cleanSubscription=cleanSubscription;
+module.exports._sendPushToOther=sendPushToOther;
+module.exports._PUSH_PAYLOAD=PUSH_PAYLOAD;

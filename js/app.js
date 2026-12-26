@@ -212,7 +212,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v138';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v139';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -543,7 +543,60 @@ async function checkNotify(){if(document.hidden)return;const code=localStorage.g
  else if(d.messages.length){notifyLast=Math.max(notifyLast,...d.messages.map(m=>parseInt(m.id)));localStorage.setItem('angi-notify-last',String(notifyLast));}
  }catch(e){}finally{notifyBusy=false;}}
 setInterval(()=>angiSafe(checkNotify),8000);setTimeout(()=>angiSafe(checkNotify),3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)angiSafe(checkNotify);});
-function askNotify(){if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();}
+function askNotify(){/* v139: permission only from the clear Allow button in ⋯ menu, never surprise-asked */}
+
+// v139 closed-app notifications (opt-in): Allow -> subscribe -> server sends
+// a generic alert to this phone for the other person's new messages, even
+// when Angi is closed. No message text ever leaves in the alert.
+function pushSupported(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;}
+function pushIsIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent);}
+function isStandalone(){return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;}
+function b64uToBytes(s){const pad='='.repeat((4-s.length%4)%4);const raw=atob((s+pad).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(raw,c=>c.charCodeAt(0));}
+async function pushRefresh(){
+ const line=$('pushLine'),btn=$('pushBtn');if(!line||!btn)return;
+ try{
+  if(pushIsIOS()&&!isStandalone()){line.textContent='🔔 Notifications: waiting — on iPhone first Safari → Share → Add to Home Screen, open Angi from the Home Screen, then Allow here.';btn.textContent='🔔 How to allow on iPhone';return;}
+  if(!pushSupported()){line.textContent='🔔 Notifications: not supported on this browser.';btn.hidden=true;return;}
+  btn.hidden=false;
+  const reg=await navigator.serviceWorker.ready;
+  const sub=await reg.pushManager.getSubscription();
+  let other=null;try{const d=await chatFetch('GET',null,'push=1&sender='+encodeURIComponent(chatWho));other=d.other;}catch(e){}
+  if(Notification.permission==='granted'&&sub){line.textContent='🔔 Notifications: ON for this phone'+(other===0?' · waiting: '+otherWho()+' has not allowed yet on their phone.':other>0?' · '+otherWho()+' allowed too ✿':'');btn.textContent='🔕 Turn off notifications';}
+  else if(Notification.permission==='denied'){line.textContent='🔔 Notifications: OFF — blocked in phone settings. Allow Angi notifications in Settings, then tap here.';btn.textContent='🔔 Allow notifications';}
+  else{line.textContent='🔔 Notifications: waiting for your Allow — then a new message can reach this phone even when Angi is closed. No message text is shown.';btn.textContent='🔔 Allow notifications';}
+ }catch(e){line.textContent='🔔 Notifications: could not check on this phone.';}
+}
+async function togglePush(){
+ try{
+  if(pushIsIOS()&&!isStandalone()){toast('iPhone: Safari → Share → Add to Home Screen. Open Angi from Home Screen, open Our chat, ⋯ menu, Allow notifications.');return;}
+  if(!pushSupported()){toast('This browser cannot do closed-app notifications.');return;}
+  const reg=await navigator.serviceWorker.ready;
+  const existing=await reg.pushManager.getSubscription();
+  if(existing&&Notification.permission==='granted'){
+   await chatFetch('POST',{sender:chatWho,action:'pushUnsubscribe',endpoint:existing.endpoint}).catch(()=>{});
+   await existing.unsubscribe().catch(()=>{});
+   toast('Notifications off for this phone.');pushRefresh();return;}
+  const perm=await Notification.requestPermission();
+  if(perm!=='granted'){toast('Notifications not allowed. You can allow later in phone Settings.');pushRefresh();return;}
+  const d=await chatFetch('GET',null,'push=1&sender='+encodeURIComponent(chatWho));
+  const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToBytes(d.publicKey)});
+  await chatFetch('POST',{sender:chatWho,action:'pushSubscribe',subscription:sub.toJSON()});
+  toast('🔔 Notifications ON — new messages can reach this phone when Angi is closed ✿');
+  pushRefresh();
+ }catch(e){toast('Could not turn notifications on. Check internet and try again.');pushRefresh();}
+}
+if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('message',e=>{
+ if(e.data&&e.data.type==='angi-push-rotate'&&Notification.permission==='granted'){
+  // silent re-subscribe after browser rotation, only if already allowed
+  (async()=>{try{const reg=await navigator.serviceWorker.ready;
+   const d=await chatFetch('GET',null,'push=1&sender='+encodeURIComponent(chatWho));
+   const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToBytes(d.publicKey)});
+   await chatFetch('POST',{sender:chatWho,action:'pushSubscribe',subscription:sub.toJSON()});}catch(_){}})();
+ }});}
+// tap on a notification opens straight into Our chat
+try{if(new URLSearchParams(location.search).has('chat')){history.replaceState(null,'','/');
+ setTimeout(()=>{angiSafe(()=>{if(typeof toggleChat==='function'&&$('chatMain').hidden)toggleChat();});},600);}}catch(e){}
+
 
 
 let selectMode=false,selected=new Set();
@@ -578,7 +631,7 @@ function applyAvatars(state){const other=chatWho==='Zain'?'Angi':'Zain';const o=
 
 let myStatus=localStorage.getItem('angi-status')||'online';
 function openOnlyPanel(id){['chatMenu','statusPanel','moodPanel','wallPanel','galleryPanel','profilePanel','capsulePanel','summaryPanel','fontPanel'].forEach(x=>{const el=$(x);if(el&&x!==id)el.hidden=true;});const p=$(id);if(p)p.hidden=!p.hidden;return p;}
-function toggleChatMenu(){const m=openOnlyPanel('chatMenu');if(m&&!m.hidden)refreshLove();}
+function toggleChatMenu(){const m=openOnlyPanel('chatMenu');if(m&&!m.hidden){refreshLove();angiSafe(pushRefresh);}}
 function toggleStatus(){openOnlyPanel('statusPanel');}
 async function setStatus(st){myStatus=st;localStorage.setItem('angi-status',st);showMyStatus();$('statusPanel').hidden=true;try{await chatFetch('POST',{sender:chatWho,action:'presence',status:st});}catch(e){}}
 async function heartbeat(){if(!chatWho||!localStorage.getItem('angi-chat-code'))return;if($('chatMain').hidden||document.hidden)return;try{await chatFetch('POST',{sender:chatWho,action:'presence',status:myStatus});}catch(e){}angiSafe(()=>markSeen(true));}

@@ -1,4 +1,4 @@
-const C='angi-v138';
+const C='angi-v139';
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim()));});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
@@ -14,3 +14,21 @@ if(u.pathname.startsWith('/data/')){ // stale-while-revalidate: instant books, f
 e.respondWith(caches.open(C).then(async c=>{const hit=await c.match(e.request);
  const net=fetch(e.request).then(res=>{if(res.ok)c.put(e.request,res.clone()).catch(()=>{});return res;}).catch(()=>hit);
  return hit||net;}));});
+
+// v139 closed-app notifications: generic text only, tap opens Our chat.
+self.addEventListener('push',e=>{
+ let d={title:'Angi ✿',body:'New message in Our chat',tag:'angi-chat',url:'/?chat=1'};
+ try{const j=e.data&&e.data.json();if(j&&j.title)d={title:String(j.title).slice(0,60),body:String(j.body||d.body).slice(0,120),tag:'angi-chat',url:'/?chat=1'};}catch(_){}
+ e.waitUntil(self.registration.showNotification(d.title,{body:d.body,tag:d.tag,icon:'/assets/icon-192.png',badge:'/assets/icon-192.png',data:{url:d.url}}));
+});
+self.addEventListener('notificationclick',e=>{
+ e.notification.close();
+ e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
+  for(const c of cs){if('focus' in c){try{c.navigate('/?chat=1');}catch(_){}return c.focus();}}
+  return clients.openWindow('/?chat=1');
+ }));
+});
+self.addEventListener('pushsubscriptionchange',e=>{
+ // browser rotated the subscription: tell open pages to re-subscribe
+ e.waitUntil(clients.matchAll({type:'window'}).then(cs=>cs.forEach(c=>c.postMessage({type:'angi-push-rotate'}))));
+});
