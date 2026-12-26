@@ -1552,7 +1552,7 @@ let earthPin=null,earthPlaceTz=null,liveIss=false,liveQuake=false;
 let issData=null,quakeData=null,quakeMeta=null,wxAgeData=null,earthTimers=[];
 const EARTH_ATTRIB={
  globe:'Day: NASA Blue Marble · Night lights: NASA VIIRS (2012) · Sun line: real for this minute',
- mapSat:'Satellite: Esri, Maxar, Earthstar Geographics · Names: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors · Photos are not live — usually a few years old',
+ mapSat:'Powered by Esri · Satellite: Esri, Maxar, Earthstar Geographics · Names/buildings: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors · Terrain: AWS Terrain Tiles · Photos are not live — usually a few years old',
  mapStreets:'OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors',
  mapNight:'OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors',
  moon:'Moon photo map: NASA Lunar Reconnaissance Orbiter (LRO) WAC mosaic · NASA Moon Trek'};
@@ -1638,7 +1638,7 @@ async function loadImgRetry(src,cors){
 async function stitchGibs(layer,time,z){
  const span=z===0?180:144/Math.pow(2,z-1);
  const cols=Math.ceil(360/span),rows=Math.ceil(180/span);
- const W=2048,H=1024,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ const W=z>=3?4096:2048,H=W/2,cv=document.createElement('canvas');cv.width=W;cv.height=H;
  const ctx=cv.getContext('2d');ctx.fillStyle='#06121f';ctx.fillRect(0,0,W,H);
  const jobs=[];let got=0;
  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
@@ -1668,7 +1668,7 @@ let earthTex={day:null,night:null,moon:null,loading:false,moonLoading:false,src:
 async function earthLoadTextures(){
  if(earthTex.day||earthTex.loading)return;earthTex.loading=true;
  earthLoading(true,'Loading real NASA Earth pictures…');
- const z=(typeof lowData!=='undefined'&&lowData)?1:2;
+ const z=(typeof lowData!=='undefined'&&lowData)?2:3;
  try{
   const[day,night]=await Promise.all([
    stitchGibs('BlueMarble_NextGeneration','default',z),
@@ -1915,7 +1915,7 @@ function earthDraw(){
  if(earthMode==='map'){
   $('glCanvas').style.display='none';
   $('earthCanvas').style.display='block';
-  drawMap(ctx,W,H);
+  drawMap(ctx,W,H);earthScaleSync();
   const P=(lat,lon)=>mapProject(lat,lon,W,H);
   if(liveQuake&&quakeData)for(const q of quakeData){
    const p=P(q.lat,q.lon);if(p.x<-30||p.x>W+30||p.y<-30||p.y>H+30)continue;
@@ -2025,6 +2025,8 @@ function earthSetMode(m){
  ['Globe','Map','Moon'].forEach(k=>{const b=$('echip'+k);
   if(b)b.classList.toggle('on',k.toLowerCase()===m);});
  $('earthLayers').hidden=m!=='map';
+ const ep=$('earthPlaces');if(ep)ep.hidden=m!=='map';
+ const es=$('earthScale');if(es)es.hidden=m!=='map';
  $('earthSearchRow').style.display=m==='moon'?'none':'flex';
  $('earthLive').style.display=m==='moon'?'none':'flex';
  $('earthTitle').textContent=m==='moon'?'Moon 🌙':m==='map'?'Earth map 🗺️':'Earth 🌍';
@@ -2037,8 +2039,8 @@ function earthSetMode(m){
  if(m!=='map'){const sm=$('sirinMap');if(sm)sm.hidden=true;
   if(mlMap)mlMap.stop();mlSyncOverlays();}
  if(m==='moon'){moonLoadTexture();moonInfo();}
- else if(m==='map'){mapInfo();mlEnsure();}
- else{earthLoadTextures();earthInfoDefault();}
+ else if(m==='map'){mapInfo();mlEnsure();earthScaleSync();}
+ else{earthLoadTextures();earthInfoDefault();mlEnsure();} // preload streets so pinch-down never waits
 }
 function earthSetLayer(l){
  earthLayer=l;
@@ -2058,7 +2060,7 @@ function earthZoomBtn(f){
   if(mapZoom<=2.35&&f<1)earthSetMode('globe');}
  else if(earthMode==='moon')moonZoom=Math.max(.55,Math.min(3,moonZoom*f));
  else{globeZoom=Math.max(.5,Math.min(2.8,globeZoom*f));
-  if(globeZoom>=2.55){mapLat=globeLat;mapLon=globeLon;mapZoom=3.4;globeZoom=1.6;earthSetMode('map');}}
+  if(globeZoom>=2.35){mapLat=globeLat;mapLon=globeLon;mapZoom=3.2;globeZoom=1.6;earthSetMode('map');}}
 }
 function earthHome(){
  if(earthMode==='map'&&mlReady){mlMap.flyTo({center:[58,30],zoom:2.4,pitch:0,bearing:0,duration:1300,essential:true});}
@@ -2140,6 +2142,28 @@ function earthBind(){
   earthPinchZoom(e.deltaY<0?1.13:.885,e.clientX,e.clientY,cv.clientWidth,cv.clientHeight);
  },{passive:false});
 }
+function earthGlobePoint(px,py,W,H){
+ const R=Math.min(W,H)*.36*globeZoom,cx=W/2,cy=earthCenterY(H);
+ const dx=(px-cx)/R,dy=(cy-py)/R;
+ if(dx*dx+dy*dy>1)return{lat:globeLat,lon:globeLon};
+ const rho=Math.hypot(dx,dy),cAng=Math.asin(Math.min(1,rho)),lat0=earthRad(globeLat);
+ const lat=earthDeg(Math.asin(Math.cos(cAng)*Math.sin(lat0)+(rho?dy*Math.sin(cAng)*Math.cos(lat0)/rho:0)));
+ const lon=globeLon+earthDeg(Math.atan2(dx*Math.sin(cAng),rho*Math.cos(lat0)*Math.cos(cAng)-dy*Math.sin(lat0)*Math.sin(cAng)));
+ return{lat:earthClampLat(lat),lon:earthNormLon(lon)};
+}
+function earthFlyPlace(lat,lon,zoom){
+ if(earthMode!=='map')earthSetMode('map');
+ earthPin={lat:lat,lon:lon,name:''};earthInfoHide();
+ earthFlyMap(lat,lon,zoom);
+}
+function earthScaleSync(){
+ const el=$('earthScale');if(!el||earthMode!=='map')return;
+ const z=mapZoom;
+ const stage=z<4.5?'🌍 Planet — oceans & continents':z<7?'🗺️ Country — land, jungle, lakes':z<10?'🏙️ Region — cities appear':z<13?'🌆 City — roads & rivers':z<15.5?'🛣️ Streets — neighbourhoods':z<17.5?'🏢 Buildings — tap one for height':'🏠 Rooftops — closest real photos';
+ const km=40075*Math.cos(earthRad(mapLat))/Math.pow(2,z-1);
+ const wide=km>=100?Math.round(km).toLocaleString()+' km across':km>=1?km.toFixed(1)+' km across':Math.round(km*1000)+' m across';
+ el.textContent=stage+' · about '+wide;
+}
 function earthPinchZoom(f,px,py,W,H){
  if(earthMode==='map'){
   const before=mapUnproject(px,py,W,H);
@@ -2151,8 +2175,12 @@ function earthPinchZoom(f,px,py,W,H){
  }else if(earthMode==='moon'){
   moonZoom=Math.max(.55,Math.min(3,moonZoom*f));
  }else{
+  const fp=earthGlobePoint(px,py,W,H);
   globeZoom=Math.max(.5,Math.min(2.8,globeZoom*f));
-  if(globeZoom>=2.55){mapLat=globeLat;mapLon=globeLon;mapZoom=3.4;globeZoom=1.6;earthSetMode('map');}
+  if(globeZoom>=2.35&&f>1){mapLat=fp.lat;mapLon=fp.lon;mapZoom=3.2;globeZoom=1.6;
+   earthSetMode('map');
+   if(mlReady)mlMap.jumpTo({center:[mapLon,mapLat],zoom:2.2,pitch:0});
+  }
  }
 }
 function earthTap(px,py){
@@ -2200,7 +2228,7 @@ function earthTap(px,py){
 // map above takes over — the map never dies.
 let mlMap=null,mlReady=false,mlLoading=false,mlFailed=false;
 let mlLibertyIds=[],mlOrigPaint={},liveRain=false,rainTime=null;
-let mlMarkers={},mlOverlaySig='',issTrail=[],mlEnterAt=0;
+let mlMarkers={},mlOverlaySig='',issTrail=[],mlEnterAt=0,mlUserTilted=false;
 const ML_LIB=[
  ['https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css',
   'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'],
@@ -2233,6 +2261,9 @@ async function mlBuildStyle(){
  for(const l of style.layers)mlOrigPaint[l.id]=JSON.parse(JSON.stringify(l.paint||{}));
  style.sources['sirin-sat']={type:'raster',tileSize:256,maxzoom:19,
   tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}']};
+ style.sources['sirin-dem']={type:'raster-dem',tileSize:256,maxzoom:15,encoding:'terrarium',
+  tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+  attribution:'Terrain: AWS Terrain Tiles'};
  style.sources['sirin-rain']={type:'raster',tileSize:256,maxzoom:12,
   tiles:['https://tilecache.rainviewer.com/v2/radar/0/256/{z}/{x}/{y}/2/1_1.png']};
  const empty={type:'FeatureCollection',features:[]};
@@ -2244,6 +2275,9 @@ async function mlBuildStyle(){
  style.layers.splice(satIdx+1,0,{id:'sirin-sat-layer',type:'raster',
   source:'sirin-sat',layout:{visibility:'none'},
   paint:{'raster-fade-duration':120}});
+ style.layers.splice(satIdx+2,0,{id:'sirin-hillshade',type:'hillshade',source:'sirin-dem',
+  paint:{'hillshade-shadow-color':'#06101f','hillshade-highlight-color':'#ffffff',
+   'hillshade-accent-color':'#2c4a2c','hillshade-exaggeration':0.45}});
  const firstSymbol=style.layers.findIndex(l=>l.type==='symbol');
  style.layers.splice(firstSymbol,0,{id:'sirin-rain-layer',type:'raster',
   source:'sirin-rain',layout:{visibility:'none'},
@@ -2294,18 +2328,20 @@ function mlInit(style){
  mlMap=new maplibregl.Map({
   container:'sirinMap',style:style,
   center:[mapLon,mapLat],zoom:Math.max(1.15,mapZoom-1),
-  minZoom:1.15,maxZoom:19,maxPitch:70,
+  minZoom:1.15,maxZoom:19.5,maxPitch:70,
   attributionControl:false,antialias:true,fadeDuration:120,
   dragRotate:true,touchPitch:true,pitchWithRotate:true,
   localIdeographFontFamily:'system-ui, sans-serif'});
  mlMap.touchZoomRotate.enableRotation();
+ mlMap.on('pitchstart',e=>{if(e&&e.originalEvent)mlUserTilted=true;});
  mlMap.addControl(new maplibregl.ScaleControl({maxWidth:90,unit:'metric'}),'bottom-left');
  mlMap.on('load',()=>{
   mlReady=true;mlLoading=false;earthLoading(false);
   if(earthMode==='map'){sm.hidden=false;$('earthCanvas').style.display='none';
    mlMap.jumpTo({center:[mapLon,mapLat],zoom:Math.max(1.15,mapZoom-1)});
    mlMap.resize();}
-  mlApplyLayer();mlSyncOverlays(true);
+  try{mlMap.setTerrain({source:'sirin-dem',exaggeration:1.15});}catch(e){}
+  mlApplyLayer();mlSyncOverlays(true);earthScaleSync();
   if(liveRain)fetchRain();
  });
  mlMap.on('move',()=>{
@@ -2315,6 +2351,10 @@ function mlInit(style){
   const b=$('ml3dBtn');if(b)b.classList.toggle('on',mlMap.getPitch()>12);
   const nb=$('mlNorthBtn');
   if(nb)nb.style.transform='rotate('+(-mlMap.getBearing())+'deg)';
+  earthScaleSync();
+  // buildings rise by themselves as you come close (only if user has not tilted)
+  const zz=mlMap.getZoom();
+  if(zz>14.5&&mlMap.getPitch()<8&&!mlUserTilted)mlMap.easeTo({pitch:Math.min(55,18+(zz-14.5)*9),duration:700});
  });
  mlMap.on('zoomend',()=>{
   if(earthMode==='map'&&mlMap.getZoom()<=1.22&&Date.now()-mlEnterAt>2500){
@@ -2342,6 +2382,7 @@ function mlInit(style){
   }catch(err){}
   earthPin={lat:lat,lon:lon,name:name};earthPlaceTz=null;
   mlSyncOverlays(true);
+  if(mlBuildingInfo(e.point,lat,lon,name))return;
   placeInfo(lat,lon,name||null);
  });
  mlMap.on('error',e=>{
@@ -2357,6 +2398,41 @@ function mlInit(style){
   if(sm)sm.hidden=true;
   if(earthMode==='map'){$('earthCanvas').style.display='block';mapInfo();}
  });
+}
+const EARTH_LANDMARKS=[
+ ['Burj Khalifa',25.1972,55.2744,828,163,'Tallest building on Earth. Finished in 2010.'],
+ ['Empire State Building',40.7484,-73.9857,443,102,'Roof 381 m; with its antenna 443 m. Finished in 1931.'],
+ ['One World Trade Center',40.7127,-74.0134,541,94,'Tallest building in the Western Hemisphere.'],
+ ['Merdeka 118',3.1418,101.7007,679,118,'Second-tallest building on Earth, in Kuala Lumpur.'],
+ ['Shanghai Tower',31.2335,121.5055,632,128,'Tallest building in China; it twists as it rises.'],
+ ['Abraj Al-Bait Clock Tower',21.4188,39.8257,601,120,'Beside the Grand Mosque in Makkah; its clock faces are among the largest on Earth.']];
+function mlBuildingInfo(point,lat,lon,name){
+ let f=null;
+ try{
+  const layers=['building-3d','building'].filter(id=>mlMap.getLayer(id));
+  const feats=layers.length?mlMap.queryRenderedFeatures(point,{layers:layers}):[];
+  if(feats&&feats.length)f=feats[0];
+ }catch(e){}
+ const lm=EARTH_LANDMARKS.find(x=>haversineKm(lat,lon,x[1],x[2])<0.45);
+ if(!f&&!lm)return false;
+ const pr=(f&&f.properties)||{};
+ let h=lm?lm[3]:parseFloat(pr.render_height||pr.height||0);
+ if(!isFinite(h)||h<=0)h=0;
+ const floors=lm?lm[4]:(h?Math.max(1,Math.round(h/3.2)):0);
+ const title=lm?lm[0]:(name||pr['name:en']||pr.name||'This building');
+ earthInfoSet('<h3>🏢 '+esc(title)+'</h3>'
+  +(lm?'<p>'+esc(lm[5])+'</p>':'<p>A real building, drawn from OpenStreetMap and raised in 3D by its mapped height. Tilt with two fingers to walk around it.</p>')
+  +'<div class="facts">'
+  +(h?'<span>📏 About '+Math.round(h)+' m tall</span>':'<span>📏 Height not mapped</span>')
+  +(floors?'<span>🏢 About '+floors+' floors</span>':'')
+  +(h?'<span>🧍 '+Math.round(h/1.7)+' people tall</span>':'')
+  +'</div>'
+  +'<div class="uniactions"><button onclick="placeInfo('+lat+','+lon+',null)">📍 Place, time & weather</button>'
+  +'<button class="ghost" onclick="mapInfo()">← Map</button></div>'
+  +'<p class="src">Building shape/height: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. '
+  +(lm?'Landmark height/floors: published building facts. ':'Floors are estimated from height (about 3.2 m per floor) when the map has no floor count. ')
+  +'Satellite photo: Powered by Esri — not live, usually a few years old.</p>'+gpsPanelHtml(),true);
+ return true;
 }
 function mlNightPaint(id,type){
  if(id==='background')return{'background-color':'#0b1026'};
@@ -2409,7 +2485,7 @@ function mlApplyLayer(){
     try{mlMap.setPaintProperty(id,k,(k in orig)?orig[k]:null);}catch(e){}
    }
    if(id==='building-3d'&&mode==='sat'){
-    try{mlMap.setPaintProperty(id,'fill-extrusion-opacity',0.38);
+    try{mlMap.setPaintProperty(id,'fill-extrusion-opacity',0.55);
         mlMap.setPaintProperty(id,'fill-extrusion-color','#ffffff');}catch(e){}
    }
   }
@@ -2845,12 +2921,12 @@ function mapInfo(){
   :'You see streets, houses and buildings — as close as the photos go.';
  earthInfoSet('<h3>🗺️ Earth map — '+(earthLayer==='sat'?'satellite photos':earthLayer==='streets'?'streets':'night')+'</h3>'
   +'<p>'+what+' Drag to move. Pinch to zoom. Two fingers tilt the world — '
-  +'zoom close and buildings stand up in <b>3D</b>. <b>Tap any place</b> to learn its name, time and weather. '
+  +'zoom close and buildings stand up in <b>3D</b> by themselves. <b>Tap a building</b> for its height and floors. <b>Tap any place</b> for name, time and weather. Try Dubai or New York above. '
   +'Tap ⛶ to hide everything and see the whole map. Tap the map to bring it back.</p>'
   +'<div class="facts"><span>Zoom '+z.toFixed(0)+' / '+TILE_MAXZ[earthLayer]+'</span>'
   +(mlReady?'<span>🏙️ 3D buildings</span><span>✨ Sharp names</span>':'')+'</div>'
   +'<p class="src">'+(earthLayer==='sat'
-    ?'Photos: Esri / Maxar. They are not live — usually a few years old, and some places are newer than others. Names: OpenFreeMap, data © OpenStreetMap contributors.'
+    ?'Photos: Powered by Esri / Maxar. They are not live — usually a few years old, and some places are newer than others. Names: OpenFreeMap, data © OpenStreetMap contributors.'
     :earthLayer==='streets'
     ?'Live vector map: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. New map data comes every week.'
     :'Night vector map: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors.')

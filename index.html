@@ -229,6 +229,17 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <button id="echipMoon" onclick="earthSetMode('moon')">🌙 Moon close</button>
 <button onclick="earthGoSaturn()">🪐 Saturn close</button>
 </div>
+<div class="earthplaces" id="earthPlaces" hidden>
+<button onclick="earthFlyPlace(25.1972,55.2744,16.5)">🏙️ Dubai · Burj Khalifa</button>
+<button onclick="earthFlyPlace(40.7128,-74.0060,15.5)">🗽 New York</button>
+<button onclick="earthFlyPlace(34.5553,69.2075,13)">🏔️ Kabul</button>
+<button onclick="earthFlyPlace(35.6892,51.3890,12.5)">🌆 Tehran</button>
+<button onclick="earthFlyPlace(-3.4653,-62.2159,8)">🌳 Amazon jungle</button>
+<button onclick="earthFlyPlace(-18.5,-155,6)">🌊 Pacific Ocean</button>
+<button onclick="earthFlyPlace(27.9881,86.9250,12)">🏔️ Everest</button>
+<button onclick="earthFlyPlace(21.4225,39.8262,16)">🕋 Makkah</button>
+</div>
+<div id="earthScale" hidden></div>
 <div class="earthsearch" id="earthSearchRow"><input id="earthSearch" placeholder="Search a city or place…" autocomplete="off" enterkeyhint="search" onkeydown="if(event.key==='Enter')earthDoSearch()"><button onclick="earthDoSearch()">Search</button></div>
 <div id="earthResults" hidden></div>
 <div class="earthlayers" id="earthLayers" hidden>
