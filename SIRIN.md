@@ -237,3 +237,21 @@ Dropped after checking (never faked):
   photos exist; clouds minutes/1 km, Sentinel days/10 m, streets
   sharpest/oldest. Daily hunt cron `sirin-source-hunt-daily` checks
   for newer free roads + broken layers, quiet unless real change.
+
+- **v148 speed (2026-12-26, Zain phone screenshots)** — grey "Map data
+  not yet available" tiles were Esri z19 placeholder tiles where no
+  photo exists (measured: rural Afghanistan z19 = 2.5 KB placeholder,
+  z18 = real photo). Satellite source capped z18 + overzoom stretch,
+  DOP z19, Recent z14, canvas caps matched, canvas streets/night back
+  to 256px tiles. Service-worker tile cache (photo/vector/label hosts,
+  cache-first 7 days, bounded ~900, survives version updates; live
+  clouds/rain never cached). Idle low-priority prefetch of next zoom
+  ring (satellite 3x3 + vector 2x2, skipped on save-data/2G).
+  Adaptive pixels: fps watch during pinch, drop to DPR 1.0 if <24fps,
+  restore when idle. 3D buildings hidden mid-pinch, rise on settle.
+  Label diet: tiny POI/street names only when close. Eye becomes
+  "👁 Tools" pill when tools hidden. Measured tile bytes: Esri photo
+  16-28 KB, OpenFreeMap vector Berlin z14 238 KB / Kabul 112 KB
+  (the real bottleneck — tile bytes, not language; MapLibre is GPU).
+  No API key used or stolen; a free MapTiler key Zain creates himself
+  and pastes inside Angi remains an option, not done.
