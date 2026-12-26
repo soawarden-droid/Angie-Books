@@ -212,3 +212,28 @@ Dropped after checking (never faked):
   chat-core 33/33, contracts 46 pass (1 pre-existing fail: daily pause set
   has 2 books, test expects 4). No headless Chrome in VM (policy-blocked),
   so no phone screenshots — Zain's real-phone verdict owed.
+
+- **v147 newest pictures (2026-12-26, Zain: be so new, big companies/AI
+  data centres, recent month of 2026)** — verified live that night:
+  Clouds now = five weather satellites every 10–15 min (~1 km):
+  GOES-East/West GeoColor + Himawari IR via NASA GIBS (actual picture
+  2026-12-26T17:50Z, ~48 min old, layer-time-actual header read for
+  honest age), Meteosat MTG GeoColour + Indian Ocean natural colour via
+  EUMETView WMS (CC BY 4.0, CORS *; Kabul/Tehran = Indian Ocean sat),
+  over NASA VIIRS today (default time = 2026-12-26, no longer
+  yesterday). Recent = Copernicus Sentinel-2 10 m, clearest scene of
+  last 30 days, keyless mosaic via Microsoft Planetary Computer
+  (register POST CORS * verified; newest Kabul scene 2026-12-23).
+  Night lights: daily Black Marble gap-filled (actual 2026-11-02)
+  replaces 2012 City Lights (fallback only), labelled Nov 2026.
+  Esri Wayback newest release 2026-12-17 (release date ≠ photo date;
+  per-place capture dates vary, often years) — satellite layer stays
+  Esri current. Paid-only roads (no signup/spend without Zain):
+  Planet from $110/mo (3 m daily, 50 cm tasking $6–12/km²), Vantor/
+  Maxar + Airbus 30 cm ~$10–25/km², SkyFi single images from $15,
+  Umbra/ICEYE/Capella radar ~$675+/scene, Google Earth Engine free
+  noncommercial + AlphaEarth embeddings (account + code, annual 10 m
+  AI vectors, not pictures). Truth kept: no free Dec-2026 street
+  photos exist; clouds minutes/1 km, Sentinel days/10 m, streets
+  sharpest/oldest. Daily hunt cron `sirin-source-hunt-daily` checks
+  for newer free roads + broken layers, quiet unless real change.
