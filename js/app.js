@@ -4196,3 +4196,37 @@ window.addEventListener('scroll',()=>{if(!rtOn||$('reader').style.display!=='blo
 document.addEventListener('click',e=>{if(!rtOn)return;const el=e.target.closest&&e.target.closest('#rbody p[data-i]');
  if(!el)return;rtMyPara=parseInt(el.dataset.i)||0;rtLeader=true;rtProgUntil=Date.now()+400;rtSend(true);rtHighlight();rtBarText();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&rtOn)rtSend(true);});
+
+// Quadrantid peak scene (inside Sirin, whole-screen sky, tap to reveal)
+let quadRAF=null,quadTimer=null,quadMeteors=[],quadStars=null;
+function quadCountdownText(){const peak=Date.UTC(2027,0,4,3,30,0),now=Date.now(),end=Date.UTC(2027,0,12,23,59,0);
+ if(now>end)return 'This shower has passed. The next Quadrantids come next January.';
+ if(now>=peak-6*3600000&&now<=peak+6*3600000)return '✨ Peak time is now — look up tonight.';
+ const ms=peak-now,d=Math.floor(ms/86400000),hh=Math.floor(ms%86400000/3600000),mm=Math.floor(ms%3600000/60000),ss=Math.floor(ms%60000/1000);
+ return '⏳ '+d+' days '+hh+' hours '+mm+' min '+ss+' sec to the peak';}
+function openQuadrantids(){const s=$('quadScene');if(!s)return;s.hidden=false;$('quadInfo').hidden=true;$('quadHint').hidden=false;
+ const tick=()=>{const c=$('quadCount');if(c)c.textContent=quadCountdownText();};tick();clearInterval(quadTimer);quadTimer=setInterval(tick,1000);
+ cancelAnimationFrame(quadRAF);quadMeteors=[];quadStars=null;const frame=t=>{if($('quadScene').hidden)return;quadDraw(t);quadRAF=requestAnimationFrame(frame);};quadRAF=requestAnimationFrame(frame);}
+function closeQuadrantids(){$('quadScene').hidden=true;cancelAnimationFrame(quadRAF);quadRAF=null;clearInterval(quadTimer);quadTimer=null;}
+function quadTap(e){const info=$('quadInfo');info.hidden=!info.hidden;$('quadHint').hidden=!info.hidden;}
+function quadDraw(t){const cv=$('quadCanvas');if(!cv)return;const dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;
+ if(cv.width!==Math.round(W*dpr)){cv.width=W*dpr;cv.height=H*dpr;}
+ const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#02041a');g.addColorStop(.55,'#07102e');g.addColorStop(1,'#0b1230');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ if(!quadStars){const r=skySeedRand(20270104);quadStars=Array.from({length:340},()=>({x:r(),y:r(),s:r()<.05?1.9:1,a:.3+r()*.7,p:r()*6.28}));}
+ for(const st of quadStars){ctx.globalAlpha=st.a*(0.75+0.25*Math.sin(t/700+st.p));ctx.fillStyle='#fff';ctx.fillRect(st.x*W,st.y*H,st.s,st.s);}
+ ctx.globalAlpha=1;
+ // Big Dipper handle hint, upper right (radiant near its end, in Boötes)
+ const dip=[[0.58,0.30],[0.64,0.27],[0.70,0.25],[0.76,0.20],[0.83,0.17],[0.89,0.12],[0.94,0.08]];
+ ctx.strokeStyle='rgba(190,210,255,.35)';ctx.lineWidth=1;ctx.beginPath();dip.forEach((p,i)=>i?ctx.lineTo(p[0]*W,p[1]*H):ctx.moveTo(p[0]*W,p[1]*H));ctx.stroke();
+ for(const p of dip){ctx.fillStyle='#eaf2ff';ctx.beginPath();ctx.arc(p[0]*W,p[1]*H,2.2,0,6.29);ctx.fill();}
+ ctx.fillStyle='rgba(255,215,106,.9)';ctx.beginPath();ctx.arc(0.90*W,0.22*H,3,0,6.29);ctx.fill();
+ // meteors radiating outward from near the radiant
+ if(Math.random()<0.035&&quadMeteors.length<7){const a=Math.random()*6.28;quadMeteors.push({x:0.90*W+(Math.random()-0.5)*40,y:0.22*H+(Math.random()-0.5)*40,vx:Math.cos(a)*(4+Math.random()*5),vy:Math.abs(Math.sin(a))*(3+Math.random()*4)+1.5,life:1});}
+ quadMeteors=quadMeteors.filter(m=>m.life>0&&m.x>-160&&m.x<W+160&&m.y<H+80);
+ for(const m of quadMeteors){const tail=90;m.x+=m.vx;m.y+=m.vy;m.life-=0.012;
+  const tg=ctx.createLinearGradient(m.x,m.y,m.x-m.vx*tail/6,m.y-m.vy*tail/6);tg.addColorStop(0,'rgba(255,255,255,'+(0.95*m.life)+')');tg.addColorStop(1,'rgba(255,215,150,0)');
+  ctx.strokeStyle=tg;ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(m.x-m.vx*tail/6,m.y-m.vy*tail/6);ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,'+m.life+')';ctx.beginPath();ctx.arc(m.x,m.y,2,0,6.29);ctx.fill();}
+ // dark horizon
+ ctx.fillStyle='#010208';ctx.beginPath();ctx.moveTo(0,H);ctx.quadraticCurveTo(W*0.3,H*0.93,W*0.55,H*0.965);ctx.quadraticCurveTo(W*0.8,H*0.99,W,H*0.95);ctx.lineTo(W,H);ctx.closePath();ctx.fill();}
