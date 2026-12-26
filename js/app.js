@@ -992,7 +992,7 @@ const UNI_STARS=[ // name, RA hours, Dec deg, distance ly, colour, fact
 ['Polaris',2.53,89.26,447,'#fff6da','The North Star — almost exactly above Earth’s north pole.']];
 let uniMode='solar',uniYaw=-0.6,uniPitch=0.85,uniZoomVal=1,uniRAF=null,uniSimDays=0,uniSpeed=0,uniLastT=0;
 let uniTrail=false,uniJourneyDays=0;
-let uniSel=null,uniFocus=null,uniFocusT=0,uniFocusZoom=1,uniHits=[],uniPointers=new Map(),uniPinch=0,uniMoved=0,uniSyncTimer=null,uniLastSyncId=0,uniSyncSeen=new Set(),uniHighlight=null,uniGalaxy=null,uniBelt=null,uniHomeT=-1,uniGalaxyT0=Date.now();
+let uniSel=null,uniFocus=null,uniFocusT=0,uniFocusZoom=1,uniHits=[],uniPointers=new Map(),uniPinch=0,uniMoved=0,uniSyncTimer=null,uniLastSyncId=0,uniSyncSeen=new Set(),uniHighlight=null,uniGalaxy=null,uniBelt=null,uniHomeT=-1,uniGalaxyT0=Date.now(),uniJourney=0,uniHomeFrom=0;
 function uniJulian(ms){return ms/86400000+2440587.5;}
 function uniKepler(Mdeg,e){let M=((Mdeg+180)%360+360)%360-180;const eStar=57.29578*e;let E=M+eStar*Math.sin(M*Math.PI/180);
  for(let i=0;i<12;i++){const dM=M-(E-eStar*Math.sin(E*Math.PI/180));const dE=dM/(1-e*Math.cos(E*Math.PI/180));E+=dE;if(Math.abs(dE)<1e-7)break;}return E;}
@@ -1066,7 +1066,7 @@ function uniInfo(html,show){const el=$('uniInfo');
  if(show)uniInfoShow();}
 function uniCenterY(H){return H*(uniInfoOpen?0.42:0.53);}
 function uniDefaultInfo(){if(uniMode==='solar')uniInfo('<h3>☀️ Solar System — today, real positions</h3><p>Drag to fly around. Pinch to zoom. <b>Tap the Sun, a planet or a star to fly close</b> — '+esc(otherWho())+' sees it shine too ✿</p><div class="facts"><span>📅 '+uniDateStr()+(uniSpeed?' · time flowing':' · today, paused')+'</span><span>Math: NASA/JPL Kepler elements</span><span>1 AU = 149.6M km</span></div>'+uniTimeHtml()+uniQuran('Al-Anbiya 21:33','And it is He who created the night and the day and the sun and the moon; all [heavenly bodies] in an orbit are swimming.','Every planet here truly swims in its own orbit — held by gravity, moving sideways forever, never falling in and never flying away. The positions above are computed with Kepler’s laws from NASA/JPL data.'));
- else if(uniMode==='galaxy')uniInfo('<h3>🌌 Milky Way — our galaxy</h3><p>About 100,000 light-years across, 100–400 billion stars. We live in the Orion arm, ~26,000 light-years from the centre, where Sagittarius A* — a black hole of ~4 million Suns — sleeps. Drag to turn the galaxy. <b>Tap the glowing ☀️ marker — we fly home to our Solar System.</b></p><div class="facts"><span>☀️ = our Sun</span><span>Barred spiral</span><span>One galactic year ≈ 230M years</span><span>Sun speed 828,000 km/h</span></div>'+'<div class="uniactions"><button onclick="uniGoHome()">☀️ Find our Solar System — fly home</button></div>'+uniQuran('Adh-Dhariyat 51:47','And the heaven We constructed with strength, and indeed, We are [its] expander.','Telescopes measure the universe expanding — distant galaxies move away, faster the farther they are (Hubble’s law, confirmed by the cosmic microwave background). Translators render the last word as expanding / making vast; either way the heaven is not small and not finished in our sight.'));
+ else if(uniMode==='galaxy')uniInfo('<h3>🌌 Milky Way — our galaxy</h3><p>About 100,000 light-years across, 100–400 billion stars. We live in the Orion arm, ~26,000 light-years from the centre, where Sagittarius A* — a black hole of ~4 million Suns — sleeps. Drag to turn the galaxy. <b>Pinch in, and keep pinching — you zoom through the galaxy, stars fade past you, and you arrive in our Solar System. Pinch out to return.</b></p><div class="facts"><span>☀️ = our Sun</span><span>Barred spiral</span><span>One galactic year ≈ 230M years</span><span>Sun speed 828,000 km/h</span></div>'+'<div class="uniactions"><button onclick="uniGoHome()">☀️ Or fly home slowly</button></div>'+uniQuran('Adh-Dhariyat 51:47','And the heaven We constructed with strength, and indeed, We are [its] expander.','Telescopes measure the universe expanding — distant galaxies move away, faster the farther they are (Hubble’s law, confirmed by the cosmic microwave background). Translators render the last word as expanding / making vast; either way the heaven is not small and not finished in our sight.'));
  else uniInfo('<h3>✨ Near Stars — real neighbours</h3><p>True directions and distances from the Sun. Tap a star to learn it — and to make it shine on '+esc(otherWho())+'’s phone.</p><div class="facts"><span>Nearest: Alpha Centauri 4.37 ly</span><span>Light-year = 9.46 trillion km</span></div>'+uniQuran('An-Nahl 16:16','And landmarks. And by the stars they are [also] guided.','For thousands of years travellers and sailors found their way by stars — Polaris marks north, and star angles give latitude. Spacecraft still navigate by star trackers today.'));}
 function uniDateStr(){const d=new Date(Date.now()+uniSimDays*86400000);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
 function uniTimeHtml(){const sp=[[0,'⏸ Now'],[1,'1 day/s'],[30,'30 days/s'],[365,'1 year/s']];
@@ -1087,11 +1087,25 @@ function uniToggleTrail(){uniTrail=!uniTrail;uniMode='solar';uniFocus=null;uniFo
  const b=$('uniTrailBtn');if(b)b.classList.toggle('on',uniTrail);
  ['Solar','Galaxy','Stars'].forEach(k=>{const x=$('uniMode'+k);if(x)x.classList.toggle('on',k==='Solar');});
  if(uniTrail)uniSunJourneyInfo();else{uniInfoHide();uniDefaultInfo();}}
-function uniSetMode(m){uniHomeT=-1;uniMode=m;if(m!=='solar'){uniTrail=false;const tb=$('uniTrailBtn');if(tb)tb.classList.remove('on');}uniSel=null;uniFocus=null;uniFocusT=0;uniInfoHide();uniReset(true);
+function uniSyncChips(){['Solar','Galaxy','Stars'].forEach(k=>{const b=$('uniMode'+k);if(b)b.classList.toggle('on',k.toLowerCase()===uniMode);});}
+function uniSmooth(a,b,x){const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);}
+function uniSetMode(m){uniHomeT=-1;uniJourney=m==='galaxy'?0:m==='solar'?1:uniJourney;uniMode=m;if(m!=='solar'){uniTrail=false;const tb=$('uniTrailBtn');if(tb)tb.classList.remove('on');}uniSel=null;uniFocus=null;uniFocusT=0;uniInfoHide();uniReset(true);
  ['Solar','Galaxy','Stars'].forEach(k=>{const b=$('uniMode'+k);if(b)b.classList.toggle('on',k.toLowerCase()===m||(m==='solar'&&k==='Solar'));});
  uniDefaultInfo();}
-function uniReset(keep){uniHomeT=-1;uniYaw=uniMode==='galaxy'?-0.4:-0.6;uniPitch=uniMode==='galaxy'?0.60:0.85;uniZoomVal=1;uniFocusZoom=1;if(!keep){uniFocus=null;uniFocusT=0;uniInfoHide();uniDefaultInfo();}}
-function uniZoom(f){if(uniFocus){uniFocusZoom=Math.min(3.2,Math.max(0.55,uniFocusZoom*f));}else uniZoomVal=Math.min(14,Math.max(0.3,uniZoomVal*f));}
+function uniReset(keep){uniHomeT=-1;uniJourney=uniMode==='galaxy'?0:uniMode==='solar'?1:uniJourney;uniYaw=uniMode==='galaxy'?-0.4:-0.6;uniPitch=uniMode==='galaxy'?0.60:0.85;uniZoomVal=1;uniFocusZoom=1;if(!keep){uniFocus=null;uniFocusT=0;uniInfoHide();uniDefaultInfo();}}
+function uniZoom(f){if(!(f>0)||f===1)return;uniHomeT=-1;
+ if(uniFocus){uniFocusZoom=Math.min(3.2,Math.max(0.55,uniFocusZoom*f));return;}
+ const step=Math.log(f)*0.30; // one continuous road: galaxy <-> Solar System
+ if(uniMode==='galaxy'){
+  if(f>1&&uniZoomVal<1){uniZoomVal=Math.min(1,uniZoomVal*f);return;}
+  if(f<1&&uniJourney<=0){uniZoomVal=Math.max(0.45,uniZoomVal*f);return;}
+  uniJourney=Math.min(1,Math.max(0,uniJourney+step));
+  if(uniJourney>=1){uniMode='solar';uniZoomVal=1;uniSyncChips();uniInfoHide();uniDefaultInfo();}
+  return;}
+ if(uniMode==='solar'&&!uniTrail){
+  if(f<1&&uniZoomVal<=1.001){uniMode='galaxy';uniZoomVal=1;uniJourney=Math.max(0,0.995+step);uniSyncChips();uniInfoHide();uniDefaultInfo();return;}
+  uniZoomVal=Math.min(14,Math.max(1,uniZoomVal*f));return;}
+ uniZoomVal=Math.min(14,Math.max(0.3,uniZoomVal*f));}
 function openUniverse(){$('chatMenu').hidden=true;const pp=$('profilePanel');if(pp)pp.hidden=true;
  $('universePage').hidden=false;uniSimDays=0;uniSpeed=0;uniFocus=null;uniFocusT=0;uniInfoHide();uniDefaultInfo();uniBind();uniLastT=performance.now();
  cancelAnimationFrame(uniRAF);uniRAF=requestAnimationFrame(uniFrame);
@@ -1117,7 +1131,7 @@ function uniTap(cx,cy){if(uniHomeT>=0)return;if(uniFocus){uniInfoHide();return;}
 function uniFlySun(){uniMode='solar';uniFlyTo({kind:'sun',name:'Sun',fact:'Our star.'});}
 function uniFlyBlackHole(){uniMode='galaxy';uniFlyTo({kind:'blackhole',name:'Sagittarius A*',fact:'The black hole at the heart of the Milky Way.'});}
 function uniGoHome(){if(uniMode!=='galaxy'){uniSetMode('galaxy');}
- uniFocus=null;uniInfoHide();uniHomeT=0;uniSendSync('Milky Way');}
+ uniFocus=null;uniInfoHide();uniHomeFrom=uniJourney;uniHomeT=0;uniSendSync('Milky Way');}
 function uniFlyTo(best){uniSel=best;uniFocus=best;uniFocusT=0;uniFocusZoom=1;uniHighlight={name:best.name,until:Date.now()+5000};
  uniShowFocusInfo(best);uniSendSync(best.name);}
 function uniUnfocus(){uniFocus=null;uniFocusT=0;uniFocusZoom=1;uniInfoHide();uniDefaultInfo();}
@@ -1169,7 +1183,7 @@ async function uniLoadSync(first){if($('universePage').hidden)return;
     uniSyncToast('✨ '+sh.sender+' touched '+sh.obj+' ✿');}});}catch(e){}}
 function uniFrame(now){if($('universePage').hidden)return;const dt=Math.min(0.05,(now-uniLastT)/1000);uniLastT=now;
  if(uniMode==='solar'&&uniSpeed)uniSimDays+=uniSpeed*dt;if(uniTrail&&!uniFocus)uniJourneyDays+=dt*45;if(uniFocus&&uniFocusT<1)uniFocusT=Math.min(1,uniFocusT+dt*0.9);
- if(uniHomeT>=0){uniHomeT+=dt/6.5;if(uniHomeT>=1){uniHomeT=-1;uniSetMode('solar');
+ if(uniHomeT>=0){uniHomeT+=dt/7.5;uniJourney=uniHomeFrom+(1-uniHomeFrom)*uniEase(Math.min(1,uniHomeT));if(uniHomeT>=1){uniHomeT=-1;uniSetMode('solar');uniSyncChips();
   uniInfo('<h3>☀️ Home — our Solar System</h3><p>You flew from the whole Milky Way, through the Orion arm, past our near stars, to this one small family: the Sun and its eight planets, in their <b>real positions today</b>. Tap a world to fly close.</p><div class="facts"><span>🌌 100,000 ly → 1 star</span><span>📍 Orion arm</span><span>🚀 Sun: 828,000 km/h</span></div>',true);}}
  uniDraw();uniRAF=requestAnimationFrame(uniFrame);}
 function uniDraw(){const cv=$('uniCanvas');if(!cv)return;const dpr=Math.min(2,window.devicePixelRatio||1);
@@ -1186,7 +1200,7 @@ function uniDraw(){const cv=$('uniCanvas');if(!cv)return;const dpr=Math.min(2,wi
  else if(uniMode==='solar')uniDrawSolar(ctx,W,H);
  else if(uniMode==='galaxy')uniDrawGalaxy(ctx,W,H);
  else uniDrawStars(ctx,W,H);
- const sc=$('uniScale');if(sc&&!uniFocus)sc.textContent=uniMode==='solar'?(uniTrail?'🌀 Sun flying 828,000 km/h · planets draw springs · i = information':'☀️ Real positions today · tap a world · i = information'):uniMode==='galaxy'?uniHomeT>=0?'☀️ Flying home…':'🌌 Tap ☀️ You are here — fly to our Solar System · i = information':'✨ Real stars · tap one · i = information';}
+ const sc=$('uniScale');if(sc&&!uniFocus)sc.textContent=uniMode==='solar'?(uniTrail?'🌀 Sun flying 828,000 km/h · planets draw springs · i = information':'☀️ Real positions today · tap a world · pinch out to Milky Way · i = information'):uniMode==='galaxy'?(uniJourney>0.03?'✨ Zooming through the universe… pinch in home · pinch out to galaxy':'🌌 Pinch in — zoom through the Milky Way to our Solar System · i = information'):'✨ Real stars · tap one · i = information';}
 function uniGlow(ctx,x,y,r,color){const g=ctx.createRadialGradient(x,y,0,x,y,r*3.2);
  g.addColorStop(0,color);g.addColorStop(0.35,color+'55');g.addColorStop(1,'transparent');
  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*3.2,0,7);ctx.fill();}
@@ -1195,7 +1209,7 @@ function uniLabel(ctx,x,y,text,color){ctx.font='700 12px system-ui';ctx.textAlig
  ctx.beginPath();ctx.roundRect(x-w/2,y-10,w,19,9);ctx.fill();ctx.fillStyle=color||'#fff';ctx.fillText(text,x,y+4);}
 function uniRing(ctx,x,y,r){ctx.strokeStyle='rgba(255,215,106,.95)';ctx.lineWidth=2;
  ctx.beginPath();ctx.arc(x,y,r+7+Math.sin(Date.now()/240)*2,0,7);ctx.stroke();}
-function uniDrawSolar(ctx,W,H){const cx=W/2,cy=uniCenterY(H);const scale=(Math.min(W,H)/330)*uniZoomVal;
+function uniDrawSolar(ctx,W,H,opts){opts=opts||{};const cx=opts.cx!=null?opts.cx:W/2,cy=opts.cy!=null?opts.cy:uniCenterY(H);const scale=(Math.min(W,H)/330)*(opts.scaleMul!=null?opts.scaleMul:uniZoomVal);ctx.save();if(opts.alpha!=null)ctx.globalAlpha*=opts.alpha;
  const ms=Date.now()+(uniSimDays+(uniTrail?uniJourneyDays:0))*86400000;
  // Sun's galactic journey: Sun flies +X, planets chase it in helices.
  // Real pitch is ~48 AU per Earth year; compressed here so springs are visible.
@@ -1230,7 +1244,7 @@ function uniDrawSolar(ctx,W,H){const cx=W/2,cy=uniCenterY(H);const scale=(Math.m
   ctx.stroke();}
   const pos=uniPlanetPos(p,ms);const rr=Math.hypot(pos.x,pos.y,pos.z)||1,k=uniScaleAU(rr)/rr;
   const[sx,sy,depth]=uniProject(sunWX+pos.x*k,pos.y*k,pos.z*k,cx,cy,scale);
-  const rad=Math.max(3.2,Math.sqrt(p.d)/26)*Math.min(1.6,uniZoomVal);
+  const rad=Math.max(2.2,Math.sqrt(p.d)/26)*Math.min(1.6,opts.scaleMul!=null?Math.max(0.25,opts.scaleMul):uniZoomVal);
   drawn.push({p,sx,sy,depth,rad});}
  drawn.sort((a,b)=>b.depth-a.depth);
  // Sun
@@ -1256,28 +1270,30 @@ function uniDrawSolar(ctx,W,H){const cx=W/2,cy=uniCenterY(H);const scale=(Math.m
   if(uniHighlight&&uniHighlight.name===d.p.name&&Date.now()<uniHighlight.until)uniRing(ctx,d.sx,d.sy,d.rad);
   uniHits.push({kind:'planet',name:d.p.name,p:d.p,x:d.sx,y:d.sy});}
  const date=new Date(ms);ctx.font='700 12.5px system-ui';ctx.textAlign='center';ctx.fillStyle='rgba(230,220,255,.9)';
- ctx.fillText(uniTrail?'🌀 Sun’s journey · '+(uniJourneyDays/365.25).toFixed(1)+' years of flight shown':'📅 '+date.toISOString().slice(0,10)+(uniSpeed?' · time ×'+uniSpeed+' day/s':' · real time'),cx,118);}
+ if(!opts.quiet){ctx.fillText(uniTrail?'🌀 Sun’s journey · '+(uniJourneyDays/365.25).toFixed(1)+' years of flight shown':'📅 '+date.toISOString().slice(0,10)+(uniSpeed?' · time ×'+uniSpeed+' day/s':' · real time'),cx,118);}ctx.restore();}
 function uniDrawGalaxy(ctx,W,H){
  const t=(Date.now()-uniGalaxyT0)/1000;
  // home journey: ease camera from whole galaxy into the Sun marker
- const home=uniHomeT>=0?uniEase(Math.min(1,uniHomeT)):0;
+ const home=uniJourney; // 0 whole galaxy -> 1 Solar System, driven by pinch
  const sunAng=4.44,sunR=26; // on a spiral arm (Orion spur side) // ~26,000 ly from centre, Orion arm
  const baseScale=(Math.min(W,H)/108)*uniZoomVal;
- const zoomMul=1+home*home*26;
+ const zoomMul=Math.exp(home*home*3.45); // log road: each pinch crosses similar scale
  const scale=baseScale*zoomMul;
- // centre drifts so the Sun marker ends screen-centre
- const[sunBaseX,sunBaseY]=uniProject(Math.cos(sunAng)*sunR,Math.sin(sunAng)*sunR,0,W/2,uniCenterY(H),baseScale);
- const cx=W/2+(W/2-sunBaseX)*home*1.0, cy=uniCenterY(H)+(uniCenterY(H)-sunBaseY)*home*1.0;
+ // centre drifts so the Sun marker ends exactly screen-centre at any scale
+ const drift=uniSmooth(0.04,0.92,home);
+ const[sunOffX,sunOffY]=uniProject(Math.cos(sunAng)*sunR,Math.sin(sunAng)*sunR,0,W/2,uniCenterY(H),scale);
+ const cx=W/2-(sunOffX-W/2)*drift, cy=uniCenterY(H)-(sunOffY-uniCenterY(H))*drift;
+ const galFade=1-uniSmooth(0.60,0.94,home)*0.94; // galaxy fades as we fall into home
  const G=uniBuildGalaxy();
  ctx.save();ctx.globalCompositeOperation='lighter';
  // soft nebula glow: bulge heart + arm sheen (additive, very low alpha)
  const heart=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.min(W,H)*0.34*zoomMul);
  heart.addColorStop(0,'rgba(255,214,150,.34)');heart.addColorStop(.35,'rgba(255,190,120,.13)');
  heart.addColorStop(.7,'rgba(150,140,255,.05)');heart.addColorStop(1,'transparent');
- ctx.fillStyle=heart;ctx.fillRect(0,0,W,H);
+ ctx.globalAlpha=galFade;ctx.fillStyle=heart;ctx.fillRect(0,0,W,H);
  const sheen=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.min(W,H)*0.62*zoomMul);
  sheen.addColorStop(0,'rgba(120,150,255,.07)');sheen.addColorStop(.75,'rgba(255,160,210,.035)');sheen.addColorStop(1,'transparent');
- ctx.fillStyle=sheen;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=sheen;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
  // stars: differential rotation — inner stars orbit faster (real galaxy physics,
  // time hugely sped up; one visible turn is not a real galactic year)
  for(const pt of G.pts){
@@ -1286,8 +1302,8 @@ function uniDrawGalaxy(ctx,W,H){
   const x=pt.x*cr-pt.y*sr,y=pt.x*sr+pt.y*cr;
   const[sx,sy]=uniProject(x,y,pt.z,cx,cy,scale);
   if(sx<-8||sx>W+8||sy<-8||sy>H+8)continue;
-  ctx.globalAlpha=pt.a*(1-home*0.25);ctx.fillStyle=pt.c;
-  const s=pt.s*Math.min(2.2,0.75+zoomMul*0.22);
+  ctx.globalAlpha=pt.a*galFade;ctx.fillStyle=pt.c;
+  const s=pt.s*Math.min(3.4,0.75+zoomMul*0.16);
   ctx.fillRect(sx-s/2,sy-s/2,s,s);}
  ctx.restore();ctx.globalAlpha=1;
  // dark dust lanes over the glow (silhouette, like real galaxy photos)
@@ -1296,7 +1312,7 @@ function uniDrawGalaxy(ctx,W,H){
   const cr=Math.cos(rot),sr=Math.sin(rot);
   const[sx,sy]=uniProject(d.x*cr-d.y*sr,d.x*sr+d.y*cr,d.z,cx,cy,scale);
   if(sx<-10||sx>W+10||sy<-10||sy>H+10)continue;
-  ctx.globalAlpha=0.07;ctx.fillStyle='#05030d';
+  ctx.globalAlpha=0.07*galFade;ctx.fillStyle='#05030d';
   const s=Math.min(6,(1.4+zoomMul*0.35));
   ctx.beginPath();ctx.arc(sx,sy,s,0,7);ctx.fill();}
  ctx.restore();ctx.globalAlpha=1;
@@ -1308,20 +1324,46 @@ function uniDrawGalaxy(ctx,W,H){
  // OUR SUN — pulsing beacon, tap to fly home
  const[sunX,sunY]=uniProject(Math.cos(sunAng)*sunR,Math.sin(sunAng)*sunR,0,cx,cy,scale);
  const pulse=1+Math.sin(Date.now()/380)*0.22;
+ ctx.save();ctx.globalAlpha*=1-uniSmooth(0.70,0.92,home);
  uniGlow(ctx,sunX,sunY,(10+home*16)*pulse,'#ffd76a');
  ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(sunX,sunY,3.6+home*5,0,7);ctx.fill();
  ctx.strokeStyle='rgba(255,215,106,.95)';ctx.lineWidth=2;
  ctx.beginPath();ctx.arc(sunX,sunY,(13+home*22)*pulse,0,7);ctx.stroke();
  ctx.strokeStyle='rgba(255,215,106,.35)';
- ctx.beginPath();ctx.arc(sunX,sunY,(21+home*34)*pulse,0,7);ctx.stroke();
- if(uniHomeT<0){uniLabel(ctx,sunX,sunY-30,'☀️ You are here — tap to fly home','#ffe9a8');
+ ctx.beginPath();ctx.arc(sunX,sunY,(21+home*34)*pulse,0,7);ctx.stroke();ctx.restore();
+ if(home<0.72){uniLabel(ctx,sunX,sunY-30,home<0.05?'☀️ You are here — pinch in, zoom home':'☀️ Home — keep pinching in','#ffe9a8');
   uniHits.push({kind:'home',name:'Milky Way',x:sunX,y:sunY,fact:'Our home in the Orion arm.'});}
  if(uniHighlight&&Date.now()<uniHighlight.until&&uniHighlight.name==='Sagittarius A*')uniRing(ctx,cx,cy,16*baseScale);
+ // stars streaming past as we fall inward (the fading-into-universe feel)
+ if(home>0.10&&home<0.97){const srnd=skySeedRand(4242);ctx.save();ctx.globalCompositeOperation='lighter';
+  const streakA=Math.sin(Math.min(1,(home-0.10)/0.87)*Math.PI);
+  for(let i=0;i<170;i++){const a=srnd()*Math.PI*2;const rr0=Math.pow(srnd(),1.6);
+   const rad=(0.06+rr0*0.95)*Math.max(W,H)*(0.35+home*1.15);
+   const len=(6+srnd()*46)*home*home+2;
+   const x1=sunX+Math.cos(a)*rad,y1=sunY+Math.sin(a)*rad*0.82;
+   ctx.strokeStyle=srnd()<0.7?'rgba(255,244,214,':'rgba(190,214,255,';
+   ctx.globalAlpha=streakA*(0.10+srnd()*0.5);ctx.lineWidth=srnd()<0.08?2:1;
+   ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1+Math.cos(a)*len,y1+Math.sin(a)*len*0.82);ctx.stroke();}
+  ctx.restore();ctx.globalAlpha=1;}
+ // near-star neighbours appear, then drift past
+ const nearA=uniSmooth(0.50,0.68,home)*(1-uniSmooth(0.80,0.95,home));
+ if(nearA>0.02){const near=[['Alpha Centauri · 4.37 ly',-0.62,-0.30,'#ffe9b8'],['Sirius · 8.6 ly',0.58,-0.42,'#dbeaff'],['Procyon · 11.5 ly',0.72,0.18,'#fff3d6'],['Vega · 25 ly',-0.70,0.34,'#cfe0ff'],['Altair · 16.7 ly',0.20,0.62,'#eaf2ff']];
+  const spread=0.35+uniSmooth(0.5,0.95,home)*1.5;
+  for(const[nm,ox,oy,c]of near){const x=sunX+ox*W*0.42*spread,y=sunY+oy*H*0.42*spread;
+   ctx.save();ctx.globalAlpha=nearA;uniGlow(ctx,x,y,6,c);
+   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,2.6,0,7);ctx.fill();
+   uniLabel(ctx,x,y-16,nm,c);ctx.restore();}}
+ // Solar System itself fades in around the Sun marker — no jump, no link
+ const solA=uniSmooth(0.74,0.985,home);
+ if(solA>0.01){const hitsBefore=uniHits.length;
+  uniDrawSolar(ctx,W,H,{cx:sunX,cy:sunY,alpha:solA,quiet:true,
+   scaleMul:0.16+0.84*uniSmooth(0.74,1,home)});
+  if(solA<0.95)uniHits.length=hitsBefore;}
  // journey stage captions — the zoom road home, scale honest at every step
  ctx.font='700 13px system-ui';ctx.textAlign='center';
- if(uniHomeT>=0){const st=uniHomeT<0.30?'🌌 The Milky Way — 100,000 light-years, 100–400 billion stars'
-   :uniHomeT<0.58?'🌀 Orion arm — our quiet street of the galaxy, ~26,000 ly from the centre'
-   :uniHomeT<0.82?'✨ Near stars — Alpha Centauri is 4.37 light-years from us'
+ if(home>0.03){const st=home<0.30?'🌌 The Milky Way — 100,000 light-years, 100–400 billion stars'
+   :home<0.58?'🌀 Orion arm — our quiet street of the galaxy, ~26,000 ly from the centre'
+   :home<0.82?'✨ Near stars — Alpha Centauri is 4.37 light-years from us'
    :'☀️ One star, eight planets — home';
   ctx.fillStyle='rgba(5,5,20,.55)';const w=ctx.measureText(st).width+22;
   ctx.beginPath();ctx.roundRect(W/2-w/2,104,w,26,13);ctx.fill();
