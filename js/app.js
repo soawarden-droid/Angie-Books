@@ -4240,3 +4240,110 @@ function quadDraw(t){const cv=$('quadCanvas');if(!cv)return;const dpr=Math.min(2
   ctx.fillStyle='rgba(255,255,255,'+m.life+')';ctx.beginPath();ctx.arc(m.x,m.y,2,0,6.29);ctx.fill();}
  // dark horizon
  ctx.fillStyle='#010208';ctx.beginPath();ctx.moveTo(0,H);ctx.quadraticCurveTo(W*0.3,H*0.93,W*0.55,H*0.965);ctx.quadraticCurveTo(W*0.8,H*0.99,W,H*0.95);ctx.lineTo(W,H);ctx.closePath();ctx.fill();}
+
+// Black hole drama (inside Sirin, whole-screen 3D, tap to reveal)
+// Real-time WebGL model: shadow, photon ring, lensed accretion disk,
+// Doppler beaming (approaching side brighter), polar jets, lensed stars.
+// Drag turns the view (inclination), pinch zooms, tap toggles the story.
+let bhRAF=null,bhGL=null,bhProg=null,bhYaw=0,bhIncl=0.34,bhZoom=1,bhPtrs=new Map(),bhDown=null,bhPinch=0;
+const BH_VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const BH_FS=`precision highp float;uniform vec2 uRes;uniform float uT,uYaw,uIncl,uZoom;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+vec3 ramp(float x){ // white-hot -> gold -> orange -> deep red
+ vec3 c=mix(vec3(1.,.98,.92),vec3(1.,.82,.42),smoothstep(0.,.35,x));
+ c=mix(c,vec3(1.,.48,.16),smoothstep(.35,.7,x));
+ return mix(c,vec3(.55,.12,.03),smoothstep(.7,1.,x));}
+void main(){
+ vec2 uv=(2.*gl_FragCoord.xy-uRes)/min(uRes.x,uRes.y);
+ uv/=(uZoom*.62); float r=length(uv);
+ // gravitational lensing of the background stars: bend sample point outward near shadow
+ vec2 lp=uv*(1.+.55/(r*r*3.+.35));
+ vec3 col=vec3(.004,.005,.016);
+ vec2 g=floor(lp*22.); float h=hash(g);
+ if(h>.965){vec2 c=fract(lp*22.)-.5;float s=smoothstep(.16,.0,length(c))*(.35+.65*hash(g+7.));
+  col+=vec3(.85,.9,1.)*s*smoothstep(.95,1.25,r);}
+ col+=vec3(.05,.03,.10)*noise(lp*3.+4.)*.5; // faint nebula
+ // polar jets (gentle: Sgr A* is quiet today; M87 jet is the famous one)
+ float jetW=.045+.10*abs(uv.y);
+ float jet=exp(-pow(uv.x/jetW,2.))*exp(-abs(uv.y)*1.15)*smoothstep(.55,1.05,abs(uv.y));
+ jet*=.55+.45*noise(vec2(uv.x*40.,uv.y*7.-uT*2.2*sign(uv.y)));
+ col+=vec3(.45,.65,1.)*jet*.55;
+ // accretion disk in its own plane (squashed by inclination)
+ vec2 q=vec2(uv.x,uv.y/max(uIncl,.12));
+ float rd=length(q); float ang=atan(q.y,q.x);
+ float kepler=uT*1.9*pow(1.45/max(rd,.4),1.5); // inner gas orbits faster
+ float streak=noise(vec2(ang*4.5-kepler*2.2+uYaw*3.,rd*7.5));
+ float streak2=noise(vec2(ang*11.-kepler*4.5+uYaw*5.,rd*16.));
+ float diskBand=smoothstep(1.28,1.5,rd)*exp(-(rd-1.5)*1.05);
+ float beam=.38+1.25*max(0.,-q.x/max(rd,.001)); // approaching (left) brighter+whiter
+ float diskI=diskBand*(.35+.85*streak+.5*streak2)*beam;
+ vec3 diskCol=ramp(clamp((rd-1.35)/1.9-(beam-.9)*.35,0.,1.))*diskI*1.9;
+ bool front=uv.y<0.; // near side of disk passes in front of shadow
+ if(!front)col+=diskCol;
+ // lensed far side of disk: arcs wrapped above and below the shadow
+ float rl=length(vec2(uv.x,uv.y*.94));
+ float arc=exp(-pow((rl-1.24)/.11,2.))*pow(abs(uv.y)/max(r,.001),1.6);
+ float arcStreak=.5+.7*noise(vec2(atan(uv.y,uv.x)*6.-uT*1.4,rl*14.));
+ col+=ramp(.25)*arc*arcStreak*.5;
+ // shadow (event horizon silhouette, ~2x horizon) + photon ring
+ float shadow=smoothstep(1.02,.985,r);
+ col*=1.-shadow;
+ float ring=exp(-pow((r-1.045)/.018,2.));
+ float ring2=exp(-pow((r-1.10)/.05,2.));
+ col+=vec3(1.,.9,.72)*ring*2.4+vec3(1.,.62,.28)*ring2*.8;
+ if(front)col+=diskCol*mix(.45,1.,smoothstep(.9,1.15,r)); // near disk over shadow
+ // hot corona glow
+ col+=vec3(1.,.66,.32)*exp(-max(r-1.,0.)*2.6)*.20*smoothstep(.97,1.12,r);
+ col=col/(1.+col*.55); // soft tone map
+ gl_FragColor=vec4(pow(col,vec3(.92)),1.);}`;
+function bhInitGL(){const cv=$('bhCanvas');if(!cv)return false;
+ if(bhGL)return true;
+ const gl=cv.getContext('webgl',{antialias:true})||cv.getContext('experimental-webgl');
+ if(!gl)return false;
+ const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn('bh shader',gl.getShaderInfoLog(s));return null;}return s;};
+ const vs=sh(gl.VERTEX_SHADER,BH_VS),fs=sh(gl.FRAGMENT_SHADER,BH_FS);
+ if(!vs||!fs)return false;
+ const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;
+ gl.useProgram(pr);
+ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ bhGL=gl;bhProg=pr;return true;}
+function bhDraw(t){const cv=$('bhCanvas');if(!cv||$('bhScene').hidden)return;
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ const W=Math.round(cv.clientWidth*dpr),H=Math.round(cv.clientHeight*dpr);
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+ if(bhGL){const gl=bhGL;gl.viewport(0,0,W,H);gl.useProgram(bhProg);
+  const u=n=>gl.getUniformLocation(bhProg,n);
+  gl.uniform2f(u('uRes'),W,H);gl.uniform1f(u('uT'),t/1000);
+  gl.uniform1f(u('uYaw'),bhYaw);gl.uniform1f(u('uIncl'),bhIncl);gl.uniform1f(u('uZoom'),bhZoom);
+  gl.drawArrays(gl.TRIANGLES,0,3);}
+ bhRAF=requestAnimationFrame(bhDraw);}
+function openBlackHoleDrama(){const s=$('bhScene');if(!s)return;s.hidden=false;
+ $('bhInfo').hidden=true;$('bhHint').hidden=false;
+ if(!bhInitGL()){$('bhHint').textContent='🕳️ This phone could not start 3D — tap for the story';}
+ cancelAnimationFrame(bhRAF);bhRAF=requestAnimationFrame(bhDraw);}
+function closeBlackHoleDrama(){$('bhScene').hidden=true;cancelAnimationFrame(bhRAF);bhRAF=null;bhPtrs.clear();}
+function bhToggleInfo(){const i=$('bhInfo');i.hidden=!i.hidden;$('bhHint').hidden=!i.hidden;}
+(()=>{const s=$('bhScene');if(!s)return;
+ s.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.target.closest('#bhInfo'))return;
+  bhPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(bhPtrs.size===1)bhDown={x:e.clientX,y:e.clientY,t:Date.now(),moved:false};
+  if(bhPtrs.size===2){const p=[...bhPtrs.values()];bhPinch=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);}});
+ s.addEventListener('pointermove',e=>{if(!bhPtrs.has(e.pointerId))return;
+  const prev=bhPtrs.get(e.pointerId);bhPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(bhPtrs.size===2){const p=[...bhPtrs.values()];const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+   if(bhPinch>0)bhZoom=Math.min(2.4,Math.max(.55,bhZoom*d/bhPinch));bhPinch=d;
+   if(bhDown)bhDown.moved=true;return;}
+  const dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+  if(bhDown&&Math.hypot(e.clientX-bhDown.x,e.clientY-bhDown.y)>9)bhDown.moved=true;
+  bhYaw+=dx*.008;bhIncl=Math.min(.85,Math.max(.16,bhIncl+dy*.0022));});
+ const up=e=>{const wasTap=bhDown&&!bhDown.moved&&Date.now()-bhDown.t<450&&bhPtrs.size===1;
+  bhPtrs.delete(e.pointerId);if(bhPtrs.size<2)bhPinch=0;
+  if(wasTap&&!e.target.closest('button')&&!e.target.closest('#bhInfo'))bhToggleInfo();
+  if(bhPtrs.size===0)bhDown=null;};
+ s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);})();

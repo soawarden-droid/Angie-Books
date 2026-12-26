@@ -2,7 +2,7 @@
 <title>Angi — A Book Every Day</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#fff7f9">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Angi"><link rel="apple-touch-icon" href="/assets/icon-512.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/angi.css?v=139"></head><body>
+<link rel="stylesheet" href="/css/angi.css?v=142"></head><body>
 
 <div id="yalda" role="dialog" aria-label="Happy Yalda, Angi">
 <div class="ybg"></div><div class="yveil"></div><canvas id="yaldaStars"></canvas><div class="yglow"></div><div class="yglow yglow2"></div><div class="yvig"></div>
@@ -201,10 +201,21 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="universePage" class="infohidden" hidden>
 <canvas id="uniCanvas" aria-label="Sirin Universe 3D explorer"></canvas>
 <div class="unihead"><button class="artbtn" onclick="closeUniverse()" aria-label="Close">✕</button><b>Sirin Universe 🌌<small>real sky · real math · two hearts</small></b></div>
-<div class="unichips"><button id="uniModeSolar" class="on" onclick="uniSetMode('solar')">☀️ Solar System</button><button id="uniModeGalaxy" onclick="uniSetMode('galaxy')">🌌 Milky Way</button><button id="uniModeStars" onclick="uniSetMode('stars')">✨ Near Stars</button><button onclick="openEarth('globe')">🌍 Earth — zoom to streets</button><button onclick="openEarth('moon')">🌙 Moon close</button><button onclick="uniFlySaturn()">🪐 Saturn close</button><button onclick="uniFlyBlackHole()">🕳️ Black Hole</button><button onclick="uniFlySun()">☀️ Sun close</button><button id="uniTrailBtn" onclick="uniToggleTrail()">🌀 Sun’s journey</button><button onclick="openQuadrantids()">☄️ Quadrantids · Jan 3–4</button></div>
+<div class="unichips"><button id="uniModeSolar" class="on" onclick="uniSetMode('solar')">☀️ Solar System</button><button id="uniModeGalaxy" onclick="uniSetMode('galaxy')">🌌 Milky Way</button><button id="uniModeStars" onclick="uniSetMode('stars')">✨ Near Stars</button><button onclick="openEarth('globe')">🌍 Earth — zoom to streets</button><button onclick="openEarth('moon')">🌙 Moon close</button><button onclick="uniFlySaturn()">🪐 Saturn close</button><button onclick="uniFlyBlackHole()">🕳️ Black Hole</button><button onclick="uniFlySun()">☀️ Sun close</button><button id="uniTrailBtn" onclick="uniToggleTrail()">🌀 Sun’s journey</button><button onclick="openQuadrantids()">☄️ Quadrantids · Jan 3–4</button><button onclick="openBlackHoleDrama()">🕳️ Black Hole Drama</button></div>
 <div id="uniSync"></div><div id="uniScale">Stage 3 · real Earth, Moon & Saturn · tap a world ✿</div>
 <div class="unitools"><button id="uniInfoBtn" onclick="uniInfoToggle()" aria-label="Information" aria-pressed="false" title="Information">i</button><button onclick="uniZoom(1.25)" aria-label="Zoom in">+</button><button onclick="uniZoom(.8)" aria-label="Zoom out">−</button><button onclick="uniReset()" aria-label="Reset view">⌂</button></div>
 <div id="uniInfo"></div>
+<div id="bhScene" hidden><canvas id="bhCanvas" aria-label="Black hole 3D drama"></canvas><button class="quadclose" onclick="event.stopPropagation();closeBlackHoleDrama()" aria-label="Back to Sirin">←</button><div class="quadhint" id="bhHint">🕳️ Drag · pinch · tap for story</div><div id="bhInfo" hidden>
+<h3>🕳️ Sagittarius A* — the black hole drama</h3>
+<p>At the heart of our Milky Way sits a black hole of about <b>4.3 million Suns</b>, some 27,000 light-years away. In 2022 the Event Horizon Telescope gave us its first image: not the hole itself, but its <b>shadow</b> ringed by glowing gas.</p>
+<p><b>Event horizon — the point of no return.</b> Inside this boundary, escape would need faster than light, so nothing comes back — not even light. For Sagittarius A* it is about 25 million km across. It is not a wall or a surface; it is a one-way door in space and time.</p>
+<p><b>Accretion disk — the fire around the dark.</b> Gas spirals in, faster and hotter the closer it gets, shining bright before it falls. The side rushing toward us looks brighter and whiter; the side rushing away looks dimmer and redder. That is relativistic beaming — you can see it here, bright on the left.</p>
+<p><b>Photon ring — light that circled the dark.</b> Gravity bends light so strongly that some light loops around the hole before escaping to us. That makes the thin bright ring, and it wraps the far side of the disk above and below the shadow — the disk looks bent around the hole because its light truly is.</p>
+<p><b>Jets — fountains from the poles.</b> Some black holes fling narrow beams of particles from their poles at nearly light-speed, guided by magnetic fields. Sagittarius A* is quiet today, so its jets here are a gentle artist's touch, labelled honestly — in M87's black hole the jet is real and thousands of light-years long.</p>
+<p><b>Time itself slows.</b> Near the horizon, a clock ticks slower than a clock far away. From far away, a falling friend would seem to redden, dim and freeze at the edge — while for the friend, falling in feels like crossing an invisible line. Strong gravity bends time, not only space.</p>
+<p class="quadsrc">🌙 Beside the science, honestly: “So I swear by the retreating stars — those that run [their courses] and disappear.” (At-Takwir 81:15–16) Classical scholars explained these as stars and planets that appear, run their course and hide. Some people today think of black holes. We do not claim the verse definitely means black holes; Allah knows best. Science and Qur'an side by side, neither forced.</p>
+<p class="quadsrc">Research: NASA black-hole anatomy (event horizon, disk, photon sphere, jets, beaming); Event Horizon Telescope 2022 image of Sagittarius A*. This scene is a real-time 3D model, not a photograph. Tap the sky again to hide this.</p>
+</div></div>
 <div id="quadScene" hidden onclick="quadTap(event)"><canvas id="quadCanvas" aria-label="Quadrantid meteor sky"></canvas><button class="quadclose" onclick="event.stopPropagation();closeQuadrantids()" aria-label="Back to Sirin">←</button><div class="quadhint" id="quadHint">☄️ Tap the sky</div><div id="quadInfo" hidden><h3>☄️ Quadrantids — peak night</h3><p class="quadcount" id="quadCount"></p><p><b>Peak: night of January 3–4, 2027.</b> The strongest part lasts only a few hours, near 03:30 UTC on January 4.</p><p><b>Where to look:</b> go to a dark place, away from street lights. Lie back, face <b>northeast</b>, and look up at the whole sky. The meteors seem to come from near the end of the Big Dipper’s handle, in Boötes — but you do not need to stare at one point.</p><p>Give your eyes about 30 minutes in the dark. No telescope. Warm clothes, patience, and a clear sky matter most.</p><p class="quadsrc">Active December 28, 2026 – January 12, 2027. Dates and guidance follow NASA’s Quadrantids listing; peak time is a forecast and can move by a few hours. Tap the sky again to hide this.</p></div></div>
 </div>
 <div id="earthPage" class="infohidden" hidden>
@@ -293,7 +304,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 
 <script src="/js/boot.js?v=139"></script>
 <script src="/js/chat-core.js?v=139"></script>
-<script src="/js/app.js?v=139"></script>
+<script src="/js/app.js?v=142"></script>
 <script src="/js/call.js?v=139"></script>
 <script src="/js/movie.js?v=139"></script>
 <script src="/js/yalda.js?v=139"></script>
