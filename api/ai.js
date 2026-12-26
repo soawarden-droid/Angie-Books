@@ -24,8 +24,10 @@ const SYSTEM = [
 // models list confirms (or first that does not 404) wins.
 const PROVIDERS = {
   gemini: {
-    label: 'Gemini', freeLabel: 'Gemini Flash · free',
-    models: ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'],
+    label: 'Gemini', freeLabel: 'Gemini Flash-Lite · free · up to ~500/day',
+    // Rechecked 2026-12-26: newest Flash free tier ~20/day; Flash-Lite
+    // (3.1 / 3.5) ~500/day. Prefer high quota so sidebar lasts all day.
+    models: ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.0-flash-lite'],
     modelsUrl: 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200'
   },
   groq: {
@@ -228,7 +230,7 @@ module.exports = async (req, res) => {
             providerLabel: PROVIDERS[provider].label, freeLabel: PROVIDERS[provider].freeLabel });
         }
         lastErr = out.error;
-        if (out.status !== 404) break; // only model-not-found falls through to next choice
+        if (out.status !== 404 && out.status !== 429) break; // model-not-found or quota: try next free model
       } catch (e) {
         if (e && e.name === 'AbortError')
           return res.status(504).json({ error: 'timeout', message: PROVIDERS[provider].label + ' is taking too long. Check internet and try again.' });

@@ -3971,7 +3971,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(!
 // a header. It is never sent in chat with Muse, never stored on the server.
 let aiHistory=[],aiBusy=false,aiPickedProvider='',aiCloseToken=0,aiSwipeBound=false,aiAnswers=[];
 const AI_INFO={
- gemini:{label:'Gemini',free:'free model: Gemini Flash'},
+ gemini:{label:'Gemini',free:'free model: Gemini Flash-Lite · up to ~500/day'},
  groq:{label:'Groq',free:'free model: GPT-OSS 120B'},
  openrouter:{label:'OpenRouter',free:'free model: auto-chosen free'},
  openai:{label:'OpenAI',free:'mini model',warn:'OpenAI has no free tier — this uses your paid balance.'}};
@@ -4005,9 +4005,17 @@ function detectAIProvider(k){k=extractAIKey(k);
  if(/^sk-/.test(k))return'openai';
  return null;}
 function aiSaved(){return{key:localStorage.getItem('angi-ai-key')||'',provider:localStorage.getItem('angi-ai-provider')||'',model:localStorage.getItem('angi-ai-model')||''};}
+function aiToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function aiCount(){try{const c=JSON.parse(localStorage.getItem('angi-ai-count')||'{}');return c.date===aiToday()?(parseInt(c.n)||0):0;}catch(e){return 0;}}
+function aiCountBump(){const n=aiCount()+1;try{localStorage.setItem('angi-ai-count',JSON.stringify({date:aiToday(),n}));}catch(e){}updateAISub();return n;}
+async function aiPrivacyOk(){if(localStorage.getItem('angi-ai-privacy-ok')==='1')return true;
+ const s=aiSaved();const label=s.provider&&AI_INFO[s.provider]?AI_INFO[s.provider].label:'the AI company';
+ const ok=await askBox('Privacy first ✿ What you ask here goes to '+label+'. On a free key, '+label+' may keep it, review it, or use it to improve its models. Do not send secrets, passwords, or very private things. Your key itself stays only on this phone. Send anyway?');
+ if(ok)try{localStorage.setItem('angi-ai-privacy-ok','1');}catch(e){}
+ return ok;}
 function aiIsOpen(){const w=$('aiWrap');return!!w&&!w.hidden&&w.classList.contains('open');}
 function updateAISub(){const s=aiSaved(),el=$('aiSub');if(!el)return;
- el.textContent=s.provider&&AI_INFO[s.provider]?(AI_INFO[s.provider].label+(s.model?' · '+s.model:'')+(s.provider==='openai'?' · paid':' · free')):'free model · auto';}
+ el.textContent=(s.provider&&AI_INFO[s.provider]?(AI_INFO[s.provider].label+(s.model?' · '+s.model:'')+(s.provider==='openai'?' · paid':' · free')):'free model · auto')+' · today '+aiCount()+' asks';}
 function refreshAISetup(force){const s=aiSaved();
  $('aiSetup').hidden=!(force||!s.key);
  $('aiKeyRemove').hidden=!s.key;
@@ -4046,6 +4054,7 @@ async function aiFetch(payload,keyOverride,providerOverride){
  if(key)headers['x-ai-key']=key;
  const ctl=('AbortController' in window)?new AbortController():null;
  const to=ctl?setTimeout(()=>ctl.abort(),30000):null;
+ aiCountBump();
  try{const r=await fetch('/api/ai',{method:'POST',cache:'no-store',signal:ctl?ctl.signal:undefined,headers,
    body:JSON.stringify({...payload,provider:provider||undefined})});
   let d=null;try{d=await r.json();}catch(e){}
@@ -4069,7 +4078,7 @@ async function testSaveKey(){const k=extractAIKey($('aiKeyInput').value);const s
   setTimeout(()=>{if(aiSaved().key)$('aiSetup').hidden=true;},2600);
  }catch(e){state.textContent='🥀 '+e.message;}
  finally{btn.disabled=false;btn.textContent='Test & save key';}}
-function removeKey(){localStorage.removeItem('angi-ai-key');localStorage.removeItem('angi-ai-provider');localStorage.removeItem('angi-ai-model');
+function removeKey(){localStorage.removeItem('angi-ai-key');localStorage.removeItem('angi-ai-provider');localStorage.removeItem('angi-ai-model');localStorage.removeItem('angi-ai-privacy-ok');
  $('aiKeyInput').value='';$('aiDetect').textContent='';aiPickedProvider='';
  refreshAISetup(true);$('aiKeyState').textContent='Key removed from this phone.';updateAISub();}
 function aiBubble(cls,text){const box=$('aiMsgs');const hello=box.querySelector('.aihello');if(hello)hello.remove();
@@ -4088,6 +4097,7 @@ async function sendAI(promptOverride,displayText){
  if(aiBusy)return;
  const prompt=String(promptOverride!=null?promptOverride:$('aiInput').value).trim();
  if(!prompt)return;
+ if(!(await aiPrivacyOk()))return;
  if(promptOverride==null)$('aiInput').value='';
  aiBubble('me',displayText||prompt);
  const load=aiBubble('ai','');load.innerHTML='<span class="aipetals"><i></i><i></i><i></i></span>';
