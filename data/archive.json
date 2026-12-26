@@ -1,6 +1,139 @@
 {
   "items": [
     {
+      "date": "2026-12-26",
+      "category": "Science",
+      "title": "The Ocean That Slows, the Land That Still Warms",
+      "subtitle": "New research · Nature, 9 Dec 2026",
+      "body": [
+        "What is going on",
+        "In the Atlantic Ocean there is a great moving river of water. Its short name is AMOC. It carries warm water toward the north, near Europe. Then the water cools, sinks down deep, and travels back toward the south. This slow turning helps keep parts of Europe warmer in winter than they would otherwise be.",
+        "Now the Earth is warming. Ice near Greenland melts. Fresh water, water without salt, flows into the sea. Fresh water is lighter than salty water, so it does not sink as easily. For this reason, many scientists expect the AMOC to grow weaker in this century. Some fear it could even stop.",
+        "So a big question grew: if this warm river slows, will Europe become cold, even while the whole world warms? Two forces pull in opposite ways. Warming air pushes Europe hotter. A weaker ocean current pushes Europe colder. Which force wins?",
+        "To answer, the researchers ran 72 new computer simulations of the Earth, from the year 2015 to 2100. A simulation is a computer copy of the world, used to test what may happen. They tried three roads for the future: low pollution, middle pollution, and high pollution. They also added different amounts of fresh water near Greenland, to make the ocean current weak in different degrees.",
+        "The answer was clear and calm. For every 10 percent that the current weakens, the average land temperature in Europe cools by about 0.23 degrees Celsius. That cooling is real. But in most of Europe, the warming from greenhouse gases is stronger. Greenhouse gases are gases in the air that hold heat, like a blanket around the Earth. So most of Europe keeps warming, even with a weaker ocean.",
+        "Only the edge of Europe, close to the Atlantic, is in real danger of true cooling. Ireland could become colder than before the industrial age if the current weakens by about 35 to 50 percent. Britain, Iceland, and the Atlantic coasts of France, Spain, and Portugal could also cool, if the weakening is large. But in central and eastern Europe, true cooling would need an extreme weakening, far beyond what most models expect by 2100.",
+        "The benefit",
+        "The benefit is a clearer map of the future. Before, people could imagine a simple story: the ocean stops, Europe freezes. This study shows the true story has two hands pulling at once. It gives numbers for 34 European countries, so each place can see its own risk, not only a fear for the whole continent.",
+        "It also protects us from a false comfort. A weaker ocean will not save Europe from warming. The blanket of greenhouse gases is still there. If we want a safer climate, we still must deal with the gases we put into the air.",
+        "NOT benefit — the honest limits",
+        "Now the honest part. This study looked only at average temperature. An average can hide hard days. It did not study heavy rain, drought, strong storms, very cold snaps, or the sea rising near coasts. A weaker AMOC can still bring all of these harms, even if the average year stays warm.",
+        "Also, these are computer simulations, not the real future. The fresh water added near Greenland was a test tool, sometimes more than Greenland is truly expected to lose. The real ocean may weaken faster or slower. So read this study as a careful map of possibilities, not as a promise.",
+        "And one more limit: this is about Europe. A weaker Atlantic current can move heat to other parts of the world. Some places in the south may warm even more. A calm answer for one continent is not a calm answer for the whole Earth.",
+        "What we can do concretely",
+        "You cannot steer the Atlantic Ocean with your hands. But you can use this knowledge in daily life. When you hear a big climate claim, ask two questions: is this about the average, or about extreme days? And which force is stronger here, in this place? Those two questions make almost every climate story clearer.",
+        "At home, the concrete part stays simple: use less energy where you can, waste less food, and choose walking or shared transport when it is safe and possible. Small acts do not stop an ocean current. But together, across millions of homes, they thin the blanket of gases that warms the world.",
+        "One small action: today, save energy in one small way you can repeat tomorrow. One sleep question: which two forces are pulling on my life right now, and which one is truly stronger?"
+      ],
+      "note": "Angi — two quiet forces can pull on one life at the same time; wisdom is learning which pull is stronger, and where we truly stand.",
+      "terms": [
+        [
+          "AMOC",
+          "a great Atlantic ocean current that carries warm water north, then cold water deep back south."
+        ],
+        [
+          "current",
+          "water moving in one direction, like a river inside the sea."
+        ],
+        [
+          "simulation",
+          "a computer copy of the world, used to test what may happen."
+        ],
+        [
+          "greenhouse gases",
+          "gases in the air that hold heat around the Earth, like a blanket."
+        ],
+        [
+          "fresh water",
+          "water without salt, like river water or melted ice."
+        ],
+        [
+          "average temperature",
+          "the middle temperature over a long time; it can hide very hot or very cold days."
+        ],
+        [
+          "industrial age",
+          "the time when factories and machines began, about 200 years ago."
+        ],
+        [
+          "drought",
+          "a long time with too little rain."
+        ]
+      ],
+      "minutes": 4
+    },
+    {
+      "date": "2026-12-26",
+      "category": "Medical",
+      "title": "A Small Message That Copies Itself to Help the Heart",
+      "subtitle": "New research · Nature Biomedical Engineering, 21 Dec 2026",
+      "body": [
+        "What is going on",
+        "First, the heart in simple words. The heart is a strong muscle. It beats all day and all night, pushing blood to every part of the body. Blood carries oxygen, the part of air our cells need to live. The heart muscle itself also needs blood, through its own small vessels. A vessel is a tiny tube that carries blood.",
+        "In a heart attack, one of these vessels becomes blocked. Part of the heart muscle gets no oxygen and begins to die. Doctors work fast to open the blocked vessel. That emergency care saves lives. But even after the vessel is open, some muscle is injured. Scar tissue can form. A scar is stiff tissue; it does not beat like healthy muscle. Over time, the heart can become weaker.",
+        "Now the new research. Our cells use a messenger called RNA. RNA is like a small written note. The note tells the cell: make this protein. A protein is a tiny worker molecule that does a job in the body. Normal messenger RNA gives the note once, then the note breaks down. So doctors must use a larger dose, or give it again and again.",
+        "The team in Japan made a special RNA that can copy itself inside the cell. Its name is self-amplifying RNA. Think of one note that can make more copies of itself, for a limited time. The cell then makes much more protein from a much smaller starting dose. The researchers also changed one small building block of the RNA, called 5-methylcytidine, to make it work better in the heart.",
+        "They tested it in mice and rabbits after heart attacks. In mouse hearts, the same dose made more than 30 times as much protein as normal messenger RNA, and it lasted longer. Then they put into the RNA the note for a protein called VEGF. VEGF tells the body to grow new small blood vessels. One dose, given into the heart after a heart attack, improved blood flow to the injured area. New small vessels grew. There was less scar tissue. The heart kept its shape and strength better. The animals also survived better than animals that got normal messenger RNA. In rabbits, whose hearts are closer to human hearts, the result was similar, with almost no sign of the protein being made in other organs.",
+        "The benefit",
+        "The possible benefit is gentle repair. Instead of bringing new cells from outside, this method asks the heart's own cells to make a helpful protein for a while. A smaller dose may mean less stress on the body. And because the RNA copies itself, the help can last longer than one short note.",
+        "If this one day works safely in people, it could help hearts heal after a heart attack, with better blood flow and less scar. That could mean fewer people living with a weak heart in the years after.",
+        "NOT benefit — the honest limits",
+        "Now the honest part, and it matters. This was tested in mice and rabbits, not in people. Animal hearts are not human hearts. We do not yet know if it is safe in humans, what dose a human would need, or how doctors would give it in a real hospital.",
+        "Also, this RNA does not open a blocked vessel. It cannot replace emergency care in a heart attack. Minutes matter when heart muscle has no oxygen. This research is about healing after the emergency, not instead of it.",
+        "And growing new vessels is powerful medicine. Powerful things need careful control: too much growth, in the wrong place or for too long, could cause harm. That is why many more tests must come before any person receives it.",
+        "What we can do concretely",
+        "This is education, not medical advice. A doctor who knows you is the right person for your own heart. Still, three daily-life uses come from this story:",
+        "1. Know the warning signs. Chest pain or pressure, pain spreading to the arm, neck, jaw, or back, short breath, cold sweat, or sudden strong tiredness can be signs of a heart attack. Do not wait at home. Seek emergency help at once.",
+        "2. Protect the small vessels every day. Do not smoke. Walk or move your body most days, as your doctor allows. Eat more vegetables, beans, and whole grains, and less salt, sugar, and fried food. These habits help blood vessels stay open and soft.",
+        "3. Check the quiet numbers. Blood pressure, blood sugar, and cholesterol often cause harm with no pain. A simple check with a doctor can find danger early, when it is easier to treat.",
+        "One small action: today, walk for ten quiet minutes, if your body and your doctor allow it. One sleep question: what small road in my life needs repair, before it becomes a scar?"
+      ],
+      "note": "Angi — the heart does not only beat; quietly, given a chance, it also tries to mend the roads that feed it.",
+      "terms": [
+        [
+          "heart attack",
+          "a blocked vessel stops oxygen reaching part of the heart muscle."
+        ],
+        [
+          "oxygen",
+          "the part of air that our cells need to live."
+        ],
+        [
+          "vessel",
+          "a tiny tube in the body that carries blood."
+        ],
+        [
+          "scar tissue",
+          "stiff tissue after injury; it does not beat like healthy muscle."
+        ],
+        [
+          "RNA",
+          "a small note inside cells that tells them which protein to make."
+        ],
+        [
+          "protein",
+          "a tiny worker molecule that does a job in the body."
+        ],
+        [
+          "self-amplifying RNA",
+          "RNA that can copy itself inside a cell for a limited time."
+        ],
+        [
+          "VEGF",
+          "a protein that tells the body to grow new small blood vessels."
+        ],
+        [
+          "dose",
+          "the amount of a medicine given at one time."
+        ],
+        [
+          "cholesterol",
+          "a fatty substance in blood; too much can narrow vessels."
+        ]
+      ],
+      "minutes": 5
+    },
+    {
       "date": "2026-12-25",
       "category": "Science",
       "title": "The Lonely Planet With Three Small Shadows",

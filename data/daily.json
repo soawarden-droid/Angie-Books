@@ -1,120 +1,139 @@
 {
-  "date": "2026-12-25",
-  "label": "Latest daily reading edition · 25 Dec 2026",
+  "date": "2026-12-26",
+  "label": "Latest daily reading edition · 26 Dec 2026",
   "items": [
     {
-      "id": "science-lonely-planet-three-shadows",
+      "id": "science-the-ocean-that-slows-the-land-that-still-warms",
       "category": "Science",
-      "title": "The Lonely Planet With Three Small Shadows",
-      "subtitle": "New research · The Astrophysical Journal Letters, 10 Dec 2026",
-      "summary": "A young giant planet with no star of its own dimmed four times in 36 hours. The best explanation is three newborn moons passing in front of it.",
+      "title": "The Ocean That Slows, the Land That Still Warms",
+      "subtitle": "New research · Nature, 9 Dec 2026",
+      "summary": "If a great Atlantic current grows weak, will Europe turn cold? New research says: mostly, no.",
       "body": [
         "What is going on",
-        "Our Moon is easy to see. But moons around planets outside our solar system are very hard to find. They are small, they are far away, and the light of their planet and star can hide them. Until now, no moon outside our solar system — an exomoon — has been fully confirmed.",
-        "In December 2026, astronomers reported something new and beautiful. They used the James Webb Space Telescope, the great space telescope that sees infrared light, which is heat light our eyes cannot see. For 36 hours, they watched a young giant world in the Orion Nebula Cluster, a place full of gas, dust, and baby stars, about 1,350 light-years from Earth. The world is called STORM 58. It is about eight and a half times as heavy as Jupiter, the largest planet in our solar system. It is only about one million years old, which is very young for a planet. Most surprising of all, it does not seem to circle a star. It is a lonely planet, glowing with its own heat from being born.",
-        "While the telescope watched, STORM 58 dimmed four times. Each dimming lasted about one to two hours, then the light came back. Two of the dimmings looked the same, as if the same object passed in front twice, about twenty hours apart. The other two were different from each other. Together, the team says, the four shadows fit three moons: one circling the planet in less than one day, one in about a day and a half, and one in about three days. If they are real, these moons are large and puffy, because they are newborn and still hold light gas around them. They may be about three, five, and seven times as wide as Earth.",
+        "In the Atlantic Ocean there is a great moving river of water. Its short name is AMOC. It carries warm water toward the north, near Europe. Then the water cools, sinks down deep, and travels back toward the south. This slow turning helps keep parts of Europe warmer in winter than they would otherwise be.",
+        "Now the Earth is warming. Ice near Greenland melts. Fresh water, water without salt, flows into the sea. Fresh water is lighter than salty water, so it does not sink as easily. For this reason, many scientists expect the AMOC to grow weaker in this century. Some fear it could even stop.",
+        "So a big question grew: if this warm river slows, will Europe become cold, even while the whole world warms? Two forces pull in opposite ways. Warming air pushes Europe hotter. A weaker ocean current pushes Europe colder. Which force wins?",
+        "To answer, the researchers ran 72 new computer simulations of the Earth, from the year 2015 to 2100. A simulation is a computer copy of the world, used to test what may happen. They tried three roads for the future: low pollution, middle pollution, and high pollution. They also added different amounts of fresh water near Greenland, to make the ocean current weak in different degrees.",
+        "The answer was clear and calm. For every 10 percent that the current weakens, the average land temperature in Europe cools by about 0.23 degrees Celsius. That cooling is real. But in most of Europe, the warming from greenhouse gases is stronger. Greenhouse gases are gases in the air that hold heat, like a blanket around the Earth. So most of Europe keeps warming, even with a weaker ocean.",
+        "Only the edge of Europe, close to the Atlantic, is in real danger of true cooling. Ireland could become colder than before the industrial age if the current weakens by about 35 to 50 percent. Britain, Iceland, and the Atlantic coasts of France, Spain, and Portugal could also cool, if the weakening is large. But in central and eastern Europe, true cooling would need an extreme weakening, far beyond what most models expect by 2100.",
         "The benefit",
-        "The first benefit is a new road for finding moons. Before, scientists mostly looked for a tiny moon shadow in the bright light of a star. That is like looking for a moth in front of a lighthouse. Here, there is no bright star. The planet itself glows, and its moons can pass in front of that glow. A lonely planet, which sounds sad, becomes the clearest window.",
-        "The second benefit is learning how moons are born. Around Jupiter, four large moons circle in a neat family. If STORM 58 also has three large young moons, then nature may build moon families in the same way in many places. Watching a system only one million years old is like seeing a family photograph taken in the first days of life, instead of guessing from old age.",
+        "The benefit is a clearer map of the future. Before, people could imagine a simple story: the ocean stops, Europe freezes. This study shows the true story has two hands pulling at once. It gives numbers for 34 European countries, so each place can see its own risk, not only a fear for the whole continent.",
+        "It also protects us from a false comfort. A weaker ocean will not save Europe from warming. The blanket of greenhouse gases is still there. If we want a safer climate, we still must deal with the gases we put into the air.",
         "NOT benefit — the honest limits",
-        "Now the honest part. These are candidate moons, not confirmed moons. Candidate means: the evidence is strong, but it is not final proof. The telescope saw most of the shadows only once. Clumps of dust around the young planet could also pass in front and make dimming. The team tested many other explanations and checked about 250 other objects in the same images; none dimmed at the same times. Still, dust cannot be fully ruled out yet. The sizes and weights of the moons are also uncertain, because they depend on guesses about how much gas a newborn moon holds and how fast it loses that gas.",
-        "So the true sentence is not, “Three moons were found.” The true sentence is, “Three moons may have been found, and now scientists must watch again.” In science, that careful sentence is not weakness. It is honesty.",
+        "Now the honest part. This study looked only at average temperature. An average can hide hard days. It did not study heavy rain, drought, strong storms, very cold snaps, or the sea rising near coasts. A weaker AMOC can still bring all of these harms, even if the average year stays warm.",
+        "Also, these are computer simulations, not the real future. The fresh water added near Greenland was a test tool, sometimes more than Greenland is truly expected to lose. The real ocean may weaken faster or slower. So read this study as a careful map of possibilities, not as a promise.",
+        "And one more limit: this is about Europe. A weaker Atlantic current can move heat to other parts of the world. Some places in the south may warm even more. A calm answer for one continent is not a calm answer for the whole Earth.",
         "What we can do concretely",
-        "You cannot visit Orion, but you can use this way of seeing in daily life. The astronomers did not see the moons directly. They saw the light become a little less, four times, in a pattern. Many true things in life are first known this way: not by seeing the thing itself, but by noticing a small change that repeats. A friend becomes quiet every time one subject is mentioned. Your own energy falls every evening after the same habit. A pattern, watched patiently, can reveal what a single moment hides.",
-        "Tonight, if the sky is clear, look for Orion, the hunter shape of stars. You will not see STORM 58 with your eyes. But you will know that inside that small-looking patch of sky, a young lonely planet may be circling with three small shadows around it, and that human beings, with a telescope in space, learned to notice its light trembling.",
-        "One small action: tonight, look at the Moon for one quiet minute and remember it is also a shadow-maker; when it passes in front of the Sun, day can become dark. One sleep question: what small repeated shadow in my life is trying to tell me something true?"
+        "You cannot steer the Atlantic Ocean with your hands. But you can use this knowledge in daily life. When you hear a big climate claim, ask two questions: is this about the average, or about extreme days? And which force is stronger here, in this place? Those two questions make almost every climate story clearer.",
+        "At home, the concrete part stays simple: use less energy where you can, waste less food, and choose walking or shared transport when it is safe and possible. Small acts do not stop an ocean current. But together, across millions of homes, they thin the blanket of gases that warms the world.",
+        "One small action: today, save energy in one small way you can repeat tomorrow. One sleep question: which two forces are pulling on my life right now, and which one is truly stronger?"
       ],
-      "note": "Angi — even a lonely planet may not be travelling alone; some companions are first known only by the soft shadow they leave on the light.",
+      "note": "Angi — two quiet forces can pull on one life at the same time; wisdom is learning which pull is stronger, and where we truly stand.",
       "minutes": 4,
       "terms": [
         [
-          "Exomoon",
-          "a moon around a planet outside our solar system."
+          "AMOC",
+          "a great Atlantic ocean current that carries warm water north, then cold water deep back south."
         ],
         [
-          "Infrared light",
-          "heat light that our eyes cannot see."
+          "current",
+          "water moving in one direction, like a river inside the sea."
         ],
         [
-          "Nebula",
-          "a great cloud of gas and dust in space."
+          "simulation",
+          "a computer copy of the world, used to test what may happen."
         ],
         [
-          "Light-year",
-          "the distance light travels in one year."
+          "greenhouse gases",
+          "gases in the air that hold heat around the Earth, like a blanket."
         ],
         [
-          "Candidate",
-          "something that may be true, but is not proven yet."
+          "fresh water",
+          "water without salt, like river water or melted ice."
         ],
         [
-          "Jupiter",
-          "the largest planet in our solar system."
+          "average temperature",
+          "the middle temperature over a long time; it can hide very hot or very cold days."
         ],
         [
-          "Telescope",
-          "a tool that collects light from far away things."
+          "industrial age",
+          "the time when factories and machines began, about 200 years ago."
+        ],
+        [
+          "drought",
+          "a long time with too little rain."
         ]
       ]
     },
     {
-      "id": "medical-quiet-message-enough",
+      "id": "medical-a-small-message-that-copies-itself-to-help-the-heart",
       "category": "Medical",
-      "title": "The Quiet Message That Tells the Brain: Enough",
-      "subtitle": "New research · Cell, 1 Dec 2026; highlighted by Nature, 17 Dec 2026",
-      "summary": "Scientists found a natural small molecule that made obese mice eat less and lose fat, without the nausea sign seen with some weight-loss medicines. Education only, not medical advice.",
+      "title": "A Small Message That Copies Itself to Help the Heart",
+      "subtitle": "New research · Nature Biomedical Engineering, 21 Dec 2026",
+      "summary": "In animals, a self-copying RNA helped injured hearts grow new small blood vessels. Education, not medical advice.",
       "body": [
         "What is going on",
-        "Hunger is not only in the stomach. It is also a conversation in the brain. One part of the brain, called the hypothalamus, helps decide: eat more, or stop now. Modern weight-loss medicines, such as semaglutide, copy a gut hormone called GLP-1. They can reduce hunger and body weight, but many people feel nausea — a sick feeling in the stomach — or constipation, or food becomes less enjoyable. So scientists are asking a careful question: is there another natural road to the same “enough” message, with fewer side effects?",
-        "On 1 December 2026, researchers from Stanford University, the University of Copenhagen, and partner institutions reported in the journal Cell a natural small molecule called BRP3. It is a peptide, which means a short chain of amino acids, the small building pieces of proteins. BRP3 comes from a gene called BRINP3, which earlier studies had linked with body mass index, a rough measure of weight for height. The team found BRP3 is also present in human blood and tissue, but they tested its effect only in animals.",
-        "In mice that had become obese on a high-fat diet, BRP3 injections made the mice eat less. In one test, food intake fell by about half in the first short period after injection. Over about two weeks of daily injections, the mice lost about ten percent of their body weight, mostly fat. When BRP3 was given together with semaglutide, the mice lost more weight than with BRP3 alone. Importantly, the mice did not show taste aversion, a behaviour scientists use as a sign of nausea in animals: an animal that feels sick after a taste learns to avoid that taste. The BRP3 mice still seemed able to enjoy sweet taste. The study suggests BRP3 works through brain cells in the hypothalamus, but not through the same road as GLP-1 medicines.",
+        "First, the heart in simple words. The heart is a strong muscle. It beats all day and all night, pushing blood to every part of the body. Blood carries oxygen, the part of air our cells need to live. The heart muscle itself also needs blood, through its own small vessels. A vessel is a tiny tube that carries blood.",
+        "In a heart attack, one of these vessels becomes blocked. Part of the heart muscle gets no oxygen and begins to die. Doctors work fast to open the blocked vessel. That emergency care saves lives. But even after the vessel is open, some muscle is injured. Scar tissue can form. A scar is stiff tissue; it does not beat like healthy muscle. Over time, the heart can become weaker.",
+        "Now the new research. Our cells use a messenger called RNA. RNA is like a small written note. The note tells the cell: make this protein. A protein is a tiny worker molecule that does a job in the body. Normal messenger RNA gives the note once, then the note breaks down. So doctors must use a larger dose, or give it again and again.",
+        "The team in Japan made a special RNA that can copy itself inside the cell. Its name is self-amplifying RNA. Think of one note that can make more copies of itself, for a limited time. The cell then makes much more protein from a much smaller starting dose. The researchers also changed one small building block of the RNA, called 5-methylcytidine, to make it work better in the heart.",
+        "They tested it in mice and rabbits after heart attacks. In mouse hearts, the same dose made more than 30 times as much protein as normal messenger RNA, and it lasted longer. Then they put into the RNA the note for a protein called VEGF. VEGF tells the body to grow new small blood vessels. One dose, given into the heart after a heart attack, improved blood flow to the injured area. New small vessels grew. There was less scar tissue. The heart kept its shape and strength better. The animals also survived better than animals that got normal messenger RNA. In rabbits, whose hearts are closer to human hearts, the result was similar, with almost no sign of the protein being made in other organs.",
         "The benefit",
-        "The possible benefit is choice. Bodies are not all the same, and one medicine road does not suit every person. If a natural molecule can one day be made into a safe human medicine, it might help some people who cannot tolerate GLP-1 medicines, or it might work beside them at a lower dose. It also teaches scientists that the brain has more than one “enough” switch. Finding a new switch is valuable even before any medicine exists, because it widens the map.",
-        "There is another quiet benefit. BRP3 was not invented from nothing. It was found by reading the body's own instructions more carefully. Medicine is slowly learning that the body already writes many small messages. Sometimes healing begins by listening to a message that was always there.",
+        "The possible benefit is gentle repair. Instead of bringing new cells from outside, this method asks the heart's own cells to make a helpful protein for a while. A smaller dose may mean less stress on the body. And because the RNA copies itself, the help can last longer than one short note.",
+        "If this one day works safely in people, it could help hearts heal after a heart attack, with better blood flow and less scar. That could mean fewer people living with a weak heart in the years after.",
         "NOT benefit — the honest limits",
-        "Now the honest part, clearly: this is education, not medical advice, and BRP3 is not a medicine anyone can take today. It was tested in mice, by injection, for a short time. No human has been given BRP3 in this study. We do not know a safe human dose, how long it would stay in the body, whether it would truly avoid nausea in people, or what it would do over months and years. A mouse cannot tell us, “I feel sick.” Scientists only watch its behaviour. Many beautiful animal results never become safe human medicines.",
-        "No one should buy peptides from the internet or stop a prescribed medicine because of this news. Untested products can be impure, wrongly dosed, or dangerous. If weight, hunger, blood sugar, or medicine side effects are a problem, the safe road is a doctor who knows your body and your other medicines.",
-        "Three daily-life uses",
-        "First, respect the brain's “enough” signal. Eat slowly enough for fullness to arrive; it often comes later than the stomach's first stretch. Putting the spoon down between bites is a small, real help.",
-        "Second, protect sleep. Poor sleep can disturb hunger hormones and make the brain ask for more food the next day. A regular sleep time is not laziness; it is part of appetite care.",
-        "Third, do not judge a body only by weight. Strength, blood pressure, blood sugar, mood, sleep, and the ability to walk and work all matter. Health is a whole house, not one number on a scale.",
-        "Warning signs that need a doctor soon: vomiting that does not stop, severe stomach pain, signs of dehydration such as very little urine or dizziness, unintentional weight loss, or blood sugar that is repeatedly very high or very low if you monitor it. If you take diabetes or weight-loss medicine and feel very unwell, seek medical help promptly and do not adjust the dose alone.",
-        "One small action: at one meal today, eat the first half slowly, then pause for two minutes and ask your body, honestly, “Am I still hungry, or only continuing?” One sleep question: where in my life do I need a kinder “enough,” instead of more force?"
+        "Now the honest part, and it matters. This was tested in mice and rabbits, not in people. Animal hearts are not human hearts. We do not yet know if it is safe in humans, what dose a human would need, or how doctors would give it in a real hospital.",
+        "Also, this RNA does not open a blocked vessel. It cannot replace emergency care in a heart attack. Minutes matter when heart muscle has no oxygen. This research is about healing after the emergency, not instead of it.",
+        "And growing new vessels is powerful medicine. Powerful things need careful control: too much growth, in the wrong place or for too long, could cause harm. That is why many more tests must come before any person receives it.",
+        "What we can do concretely",
+        "This is education, not medical advice. A doctor who knows you is the right person for your own heart. Still, three daily-life uses come from this story:",
+        "1. Know the warning signs. Chest pain or pressure, pain spreading to the arm, neck, jaw, or back, short breath, cold sweat, or sudden strong tiredness can be signs of a heart attack. Do not wait at home. Seek emergency help at once.",
+        "2. Protect the small vessels every day. Do not smoke. Walk or move your body most days, as your doctor allows. Eat more vegetables, beans, and whole grains, and less salt, sugar, and fried food. These habits help blood vessels stay open and soft.",
+        "3. Check the quiet numbers. Blood pressure, blood sugar, and cholesterol often cause harm with no pain. A simple check with a doctor can find danger early, when it is easier to treat.",
+        "One small action: today, walk for ten quiet minutes, if your body and your doctor allow it. One sleep question: what small road in my life needs repair, before it becomes a scar?"
       ],
-      "note": "Angi — the body is not an enemy to be shouted at; sometimes it is only waiting for one quiet message, spoken in its own language, that says: enough, you are safe.",
-      "minutes": 4,
+      "note": "Angi — the heart does not only beat; quietly, given a chance, it also tries to mend the roads that feed it.",
+      "minutes": 5,
       "terms": [
         [
-          "Peptide",
-          "a short chain of amino acids, smaller than a protein."
+          "heart attack",
+          "a blocked vessel stops oxygen reaching part of the heart muscle."
         ],
         [
-          "Amino acids",
-          "the small building pieces of proteins."
+          "oxygen",
+          "the part of air that our cells need to live."
         ],
         [
-          "Hypothalamus",
-          "a small part of the brain that helps control hunger."
+          "vessel",
+          "a tiny tube in the body that carries blood."
         ],
         [
-          "Hormone",
-          "a chemical message carried in the blood."
+          "scar tissue",
+          "stiff tissue after injury; it does not beat like healthy muscle."
         ],
         [
-          "GLP-1",
-          "a gut hormone that helps control hunger and blood sugar."
+          "RNA",
+          "a small note inside cells that tells them which protein to make."
         ],
         [
-          "Nausea",
-          "a sick feeling in the stomach."
+          "protein",
+          "a tiny worker molecule that does a job in the body."
         ],
         [
-          "Taste aversion",
-          "avoiding a taste after it was linked with feeling sick."
+          "self-amplifying RNA",
+          "RNA that can copy itself inside a cell for a limited time."
         ],
         [
-          "Obese",
-          "having a very high amount of body fat."
+          "VEGF",
+          "a protein that tells the body to grow new small blood vessels."
+        ],
+        [
+          "dose",
+          "the amount of a medicine given at one time."
+        ],
+        [
+          "cholesterol",
+          "a fatty substance in blood; too much can narrow vessels."
         ]
       ]
     }
