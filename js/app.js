@@ -212,7 +212,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v147';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v148';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -1821,11 +1821,11 @@ function drawGlobeGL(W,H){
 const TILE_LAYERS={
  sat:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
       'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],
- streets:['https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png'],
- night:['https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}@2x.png'],
+ streets:['https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png'],
+ night:['https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png'],
  daily:['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg'],
  recent:['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg']};
-const TILE_MAXZ={sat:19,streets:20,night:20,daily:9,recent:15};
+const TILE_MAXZ={sat:18,streets:19,night:19,daily:9,recent:14}; // v148 caps = real data, overzoom stretches
 function dailyDateStr(){const d=new Date(Date.now()-86400000);return d.toISOString().slice(0,10);}
 const tileCache=new Map();
 function tileImg(layer,li,z,x,y){
@@ -1856,7 +1856,7 @@ function mapUnproject(px,py,W,H){
 function earthToggleUi(force){
  earthUiHidden=(force!==undefined)?force:!earthUiHidden;
  const pg=$('earthPage');if(pg)pg.classList.toggle('uihidden',earthUiHidden);
- const b=$('earthUiBtn');if(b)b.textContent=earthUiHidden?'👁':'⛶';
+ const b=$('earthUiBtn');if(b){b.textContent=earthUiHidden?'👁 Tools':'⛶';b.classList.toggle('toolspill',earthUiHidden);b.setAttribute('aria-label',earthUiHidden?'Show map tools':'Hide tools');}
 }
 let earthInfoOpen=false;
 function earthInfoSync(){const pg=$('earthPage');if(pg)pg.classList.toggle('infohidden',!earthInfoOpen);
@@ -2286,17 +2286,17 @@ async function mlBuildStyle(){
  mlLibertyIds=style.layers.map(l=>l.id);
  mlOrigPaint={};
  for(const l of style.layers)mlOrigPaint[l.id]=JSON.parse(JSON.stringify(l.paint||{}));
- style.sources['sirin-sat']={type:'raster',tileSize:256,maxzoom:19,
+ style.sources['sirin-sat']={type:'raster',tileSize:256,maxzoom:18, // v148: z19 Esri tiles are grey 'Map data not yet available' where no photo exists — cap+stretch, never grey
   tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}']};
  // Germany close photos: official 20 cm aerial pictures, open licence.
  // Berlin TrueDOP summer 2025 (dl-de/zero-2.0); Bavaria DOP20 (CC BY 4.0,
  // flown in parts each year). Only inside their bounds, only when close.
  const wms=(base,layer)=>base+'?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS='+layer
   +'&STYLES=&FORMAT=image/jpeg&TRANSPARENT=false&SRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={bbox-epsg-3857}';
- style.sources['sirin-dop-berlin']={type:'raster',tileSize:256,minzoom:13,maxzoom:20,
+ style.sources['sirin-dop-berlin']={type:'raster',tileSize:256,minzoom:13,maxzoom:19,
   bounds:[13.08,52.33,13.77,52.68],
   tiles:[wms('https://gdi.berlin.de/services/wms/truedop_2025_sommer','truedop_2025_sommer_rgb')]};
- style.sources['sirin-dop-bavaria']={type:'raster',tileSize:256,minzoom:13,maxzoom:20,
+ style.sources['sirin-dop-bavaria']={type:'raster',tileSize:256,minzoom:13,maxzoom:19,
   bounds:[8.95,47.25,13.85,50.57],
   tiles:[wms('https://geoservices.bayern.de/od/wms/dop/v1/dop20','by_dop20c')]};
  style.sources['sirin-daily']={type:'raster',tileSize:256,maxzoom:9,
@@ -2326,7 +2326,7 @@ async function mlBuildStyle(){
  // last 30 days, mosaicked free by Microsoft Planetary Computer.
  // Tiles start as today's VIIRS; pcRecentEnsure() swaps in the real
  // Sentinel mosaic after registering the search (keyless, CORS *).
- style.sources['sirin-recent']={type:'raster',tileSize:256,maxzoom:15,
+ style.sources['sirin-recent']={type:'raster',tileSize:256,maxzoom:14, // Sentinel 10m ~z14 native; stretch beyond, never request empty tiles
   tiles:['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg'],
   attribution:'Copernicus Sentinel-2 (ESA) via Microsoft Planetary Computer'};
  style.sources['sirin-dem']={type:'raster-dem',tileSize:256,maxzoom:15,encoding:'terrarium',
@@ -2421,6 +2421,54 @@ async function mlEnsure(){
    earthLoading(true,'Live map could not load — simple map is on. Tap here to try again ✿',true);}
  }
 }
+
+// v148 speed: adaptive pixels + idle prefetch. Language was never the
+// bottleneck (MapLibre already runs on the GPU) — tile bytes are:
+// Berlin z14 vector tile measured 238 KB, Esri photo tile ~16-25 KB.
+let mlFpsOn=false,mlDprTimer=null,mlPrefetchTimer=null;
+function mlBaseDpr(){return Math.min(window.devicePixelRatio||1,
+ (typeof lowData!=='undefined'&&lowData)?1:1.5);}
+function mlFpsWatch(){
+ if(mlFpsOn||!mlMap)return;mlFpsOn=true;
+ let frames=0;const t0=performance.now();
+ const step=()=>{frames++;
+  if(performance.now()-t0<900){requestAnimationFrame(step);return;}
+  mlFpsOn=false;
+  const fps=frames*1000/(performance.now()-t0);
+  if(fps<24&&mlMap&&mlBaseDpr()>1){try{mlMap.setPixelRatio(1);}catch(e){}}
+ };
+ requestAnimationFrame(step);
+}
+function mlDprRestoreSoon(){
+ clearTimeout(mlDprTimer);
+ mlDprTimer=setTimeout(()=>{if(mlMap&&mlReady){try{mlMap.setPixelRatio(mlBaseDpr());}catch(e){}}},3500);
+}
+function mlPrefetchIdle(){
+ clearTimeout(mlPrefetchTimer);
+ mlPrefetchTimer=setTimeout(()=>{
+  if(!mlReady||!mlMap||earthMode!=='map'||$('earthPage').hidden)return;
+  if(navigator.connection&&(navigator.connection.saveData||
+   /2g/.test(navigator.connection.effectiveType||'')))return;
+  const z=Math.floor(mlMap.getZoom())+1;
+  if(z<3||z>18)return;
+  const c=mlMap.getCenter(),n=Math.pow(2,z);
+  const cx=Math.floor((c.lng+180)/360*n);
+  const cy=Math.floor((1-Math.asinh(Math.tan(c.lat*Math.PI/180))/Math.PI)/2*n);
+  const urls=[];
+  if(earthLayer==='sat')
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)
+    urls.push('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'
+     +z+'/'+(cy+dy)+'/'+(((cx+dx)%n)+n)%n);
+  try{const vs=mlMap.getSource('openmaptiles');
+   if(vs&&vs.tiles&&vs.tiles[0]&&z<=14)
+    for(let dy=0;dy<=1;dy++)for(let dx=0;dx<=1;dx++)
+     urls.push(vs.tiles[0].replace('{z}',z).replace('{x}',(((cx+dx)%n)+n)%n).replace('{y}',cy+dy));
+  }catch(e){}
+  // idle, low priority: these land in the service-worker tile cache,
+  // so the next pinch step paints instantly instead of waiting
+  urls.slice(0,13).forEach(u=>{try{fetch(u,{priority:'low'}).catch(()=>{});}catch(e){}});
+ },900);
+}
 function mlInit(style){
  const sm=$('sirinMap');if(sm)sm.hidden=false;
  mlMap=new maplibregl.Map({
@@ -2462,13 +2510,15 @@ function mlInit(style){
  // Buildings rise once as you come close. NEVER ease inside 'move':
  // that restarted the tilt on every move event and fought the fingers —
  // the Germany 100 m freeze. Once per visit to high zoom, on moveend.
+ mlMap.on('movestart',()=>{mlFpsWatch();const b3=mlMap.getLayer('building-3d');
+  if(b3)mlMap.setLayoutProperty('building-3d','visibility','none');}); // 3D rises when zoom settles, not mid-pinch
  mlMap.on('moveend',()=>{
   const zz=mlMap.getZoom();
   if(zz<13.5)mlAutoPitchDone=false;
   else if(zz>14.5&&mlMap.getPitch()<8&&!mlUserTilted&&!mlAutoPitchDone){
    mlAutoPitchDone=true;
    mlMap.easeTo({pitch:42,duration:650});}
-  mlPruneLayers();mlAttribSync();
+  mlPruneLayers();mlAttribSync();mlPrefetchIdle();mlDprRestoreSoon();
  });
  mlMap.on('zoomend',()=>{
   if(earthMode==='map'&&mlMap.getZoom()<=1.22&&Date.now()-mlEnterAt>2500){
@@ -2608,6 +2658,11 @@ function mlPruneLayers(){
  const b3=mlMap.getLayer('building-3d');
  if(b3&&(earthLayer==='sat'||earthLayer==='daily'||earthLayer==='recent'))
   mlMap.setLayoutProperty('building-3d','visibility',pitch>8?'visible':'none');
+ // v148 label diet: tiny POI/street names only when truly close —
+ // collision layout is phone CPU on every frame of a pinch
+ const poiDiet={'poi_r1':15.5,'poi_r7':14,'highway-name-minor':14,'poi_transit':13.5};
+ for(const id in poiDiet)if(mlMap.getLayer(id))
+  mlMap.setLayoutProperty(id,'visibility',z>=poiDiet[id]?'visible':'none');
  for(const id of ['sirin-dop-berlin-layer','sirin-dop-bavaria-layer'])
   if(mlMap.getLayer(id))
    mlMap.setLayoutProperty(id,'visibility',earthLayer==='sat'?'visible':'none');

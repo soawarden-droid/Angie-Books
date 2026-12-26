@@ -1130,3 +1130,6 @@ body.dark #rtBar button{background:#2b1d28}
 .todayev{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .todayev button{text-align:left;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:9px 12px;font-weight:700;font-size:13px}
 .todayev button small{display:block;color:#cbb8e8;font-weight:600;margin-top:2px}
+
+/* v148: hidden-tools eye becomes a clear pill, one tap back */
+#earthUiBtn.toolspill{width:auto;padding:0 18px;border-radius:999px;font-size:15px}

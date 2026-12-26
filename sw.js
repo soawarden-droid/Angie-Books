@@ -1,8 +1,27 @@
-const C='angi-v147';
+const C='angi-v148';
+const TILEC='angi-tiles-v1'; // v148: map tiles cached on phone — repeat zoom paints instantly
 self.addEventListener('install',e=>{self.skipWaiting();});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim()));});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==TILEC).map(k=>caches.delete(k)))).then(()=>clients.claim()));});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
-if(e.request.method!=='GET'||u.origin!==self.location.origin||u.pathname.startsWith('/api/'))return;
+if(e.request.method!=='GET')return;
+// v148 tile cache: photo/vector/label tiles are near-immutable —
+// cache-first for 7 days, bounded. Live layers (clouds/rain/daily)
+// are NOT cached here; they must stay fresh.
+const TILE_HOSTS=['server.arcgisonline.com','tiles.openfreemap.org','basemaps.cartocdn.com','tiles.basemaps.cartocdn.com','gdi.berlin.de','geoservices.bayern.de','s3.amazonaws.com'];
+if(TILE_HOSTS.includes(u.hostname)){
+ e.respondWith(caches.open(TILEC).then(async c=>{
+  const hit=await c.match(e.request);
+  if(hit){const d=hit.headers.get('date');
+   if(!d||Date.now()-Date.parse(d)<7*864e5)return hit;}
+  try{const res=await fetch(e.request);
+   if(res.ok){c.put(e.request,res.clone()).then(async()=>{
+     const ks=await c.keys();
+     if(ks.length>900)await Promise.all(ks.slice(0,ks.length-700).map(k=>c.delete(k)));
+    }).catch(()=>{});}
+   return res;
+  }catch(err){if(hit)return hit;throw err;}
+ }));return;}
+if(u.origin!==self.location.origin||u.pathname.startsWith('/api/'))return;
 if(e.request.mode==='navigate'||u.pathname==='/'||u.pathname==='/index.html'){e.respondWith(fetch(e.request).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put('/',cp));}return res;}).catch(()=>caches.match('/')));return;}
 if(u.pathname==='/sw.js'){e.respondWith(fetch(e.request));return;}
 if(u.pathname==='/data/daily.json'){e.respondWith(fetch(e.request).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put('/data/daily.json',cp));}return res;}).catch(()=>caches.match('/data/daily.json')));return;}
