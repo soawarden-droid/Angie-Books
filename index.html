@@ -2,7 +2,7 @@
 <title>Angi — A Book Every Day</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#fff7f9">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Angi"><link rel="apple-touch-icon" href="/assets/icon-512.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/angi.css?v=148"></head><body>
+<link rel="stylesheet" href="/css/angi.css?v=149"></head><body>
 
 <div id="yalda" role="dialog" aria-label="Happy Yalda, Angi">
 <div class="ybg"></div><div class="yveil"></div><canvas id="yaldaStars"></canvas><div class="yglow"></div><div class="yglow yglow2"></div><div class="yvig"></div>
@@ -146,7 +146,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" id="hugBtn" onclick="sendHug()" title="Send hug" aria-label="Send hug">🤗</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="attachBtn" onclick="document.getElementById('chatAttach').click()" title="Music, video or file" aria-label="Attach music video or file">📎</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input type="file" id="chatAttach" accept="audio/*,video/*,.pdf,.zip,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.mp3,.m4a,.aac,.ogg,.wav,.mp4,.mov,.webm" hidden onchange="sendAttachment(this)"><textarea id="chatInput" placeholder="Message…" maxlength="2000" rows="1" dir="auto" autocomplete="off" enterkeyhint="send" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"></textarea><button id="sendBtn" onclick="sendChat()" aria-label="Send" disabled>➤</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v148</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v149</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -205,7 +205,10 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="uniSync"></div><div id="uniScale">Stage 3 · real Earth, Moon & Saturn · tap a world ✿</div>
 <div class="unitools"><button id="uniInfoBtn" onclick="uniInfoToggle()" aria-label="Information" aria-pressed="false" title="Information">i</button><button onclick="uniZoom(1.25)" aria-label="Zoom in">+</button><button onclick="uniZoom(.8)" aria-label="Zoom out">−</button><button onclick="uniReset()" aria-label="Reset view">⌂</button></div>
 <div id="uniInfo"></div>
-<div id="bhScene" hidden><canvas id="bhCanvas" aria-label="Black hole 3D drama"></canvas><button class="quadclose" onclick="event.stopPropagation();closeBlackHoleDrama()" aria-label="Back to Sirin">←</button><div class="quadhint" id="bhHint">🕳️ Drag · pinch · tap for story</div><div id="bhInfo" hidden>
+<div id="bhScene" hidden><canvas id="bhCanvas" aria-label="Black hole 3D drama"></canvas><canvas id="bhLabCanvas" hidden aria-label="Black hole practical lab"></canvas>
+<div id="bhTools"><button data-bhmode="drama" class="on" onclick="bhSetMode('drama')">🕳️ Drama</button><button data-bhmode="lab" onclick="bhSetMode('lab')">🧪 Throw &amp; eat</button><button data-bhmode="worm" onclick="bhSetMode('worm')">🌀 Wormhole</button></div>
+<div id="bhThrow" hidden><button onclick="bhThrowThing('rock')">🪨 Rock</button><button onclick="bhThrowThing('star')">⭐ Star</button><button onclick="bhThrowThing('light')">💡 Light</button><button onclick="bhThrowThing('ship')">🚀 Ship + clock</button><button onclick="bhLabClear()">🧹 Clear</button></div>
+<div id="bhLabInfo" hidden></div><button class="quadclose" onclick="event.stopPropagation();closeBlackHoleDrama()" aria-label="Back to Sirin">←</button><div class="quadhint" id="bhHint">🕳️ Drag · pinch · tap for story</div><div id="bhInfo" hidden>
 <h3>🕳️ Sagittarius A* — the black hole drama</h3>
 <p>At the heart of our Milky Way sits a black hole of about <b>4.3 million Suns</b>, some 27,000 light-years away. In 2022 the Event Horizon Telescope gave us its first image: not the hole itself, but its <b>shadow</b> ringed by glowing gas.</p>
 <p><b>Event horizon — the point of no return.</b> Inside this boundary, escape would need faster than light, so nothing comes back — not even light. For Sagittarius A* it is about 25 million km across. It is not a wall or a surface; it is a one-way door in space and time.</p>
@@ -318,10 +321,10 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <p class="feellabel">How was this book?</p><div class="feelrow" id="feelRow"></div><button class="bigdone" id="bigDone" onclick="toggleRead(currentId)">✓ I read this — done</button><button class="back" onclick="closeReader()">← Back to library</button>
 </article>
 
-<script src="/js/boot.js?v=148"></script>
-<script src="/js/chat-core.js?v=148"></script>
-<script src="/js/app.js?v=148"></script>
-<script src="/js/call.js?v=148"></script>
-<script src="/js/movie.js?v=148"></script>
-<script src="/js/yalda.js?v=148"></script>
+<script src="/js/boot.js?v=149"></script>
+<script src="/js/chat-core.js?v=149"></script>
+<script src="/js/app.js?v=149"></script>
+<script src="/js/call.js?v=149"></script>
+<script src="/js/movie.js?v=149"></script>
+<script src="/js/yalda.js?v=149"></script>
 </body></html>

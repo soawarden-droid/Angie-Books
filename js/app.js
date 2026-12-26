@@ -212,7 +212,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v148';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v149';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -245,7 +245,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v125</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v149</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -1546,6 +1546,7 @@ function uniDrawFocus(ctx,W,H){const f=uniFocus;if(!f)return;
 // latest dot only, deleted on Stop and after 5 minutes of silence.
 let earthMode='globe',earthLayer='sat',earthRAF=null,earthLastT=0;
 let globeLat=26,globeLon=58,globeZoom=1,moonLat=0,moonLon=0,moonZoom=1;
+let globeZoomT=1,moonZoomT=1,earthPinchVel=0,earthLastPinchT=0,earthTransAt=0,earthLastTapT=0; // v149 damped continuous zoom
 let mapLat=30,mapLon=58,mapZoom=3.4,mapFly=null;
 let earthPointers=new Map(),earthPinch=0,earthMoved=0,earthDownAt=0;
 let earthPin=null,earthPlaceTz=null,liveIss=false,liveQuake=false;
@@ -1642,6 +1643,11 @@ async function stitchGibs(layer,time,z,ext){
  const cols=Math.ceil(360/span),rows=Math.ceil(180/span);
  const W=z>=3?4096:2048,H=W/2,cv=document.createElement('canvas');cv.width=W;cv.height=H;
  const ctx=cv.getContext('2d');ctx.fillStyle='#06121f';ctx.fillRect(0,0,W,H);
+ // v149: a lower-zoom picture underneath first — if one sharp tile
+ // fails, the place is softer, never a black staircase block or a
+ // dark polar cap (Zain's screenshot: stepped terminator edge).
+ if(z>1){try{const under=await stitchGibs(layer,time,z-1,ext);
+  ctx.drawImage(under,0,0,W,H);}catch(e){}}
  const jobs=[];let got=0;
  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
   const url='https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/'+layer+'/default/'+time+'/500m/'+z+'/'+r+'/'+c+'.'+(ext||'jpg');
@@ -1650,6 +1656,9 @@ async function stitchGibs(layer,time,z,ext){
   }).catch(()=>{}));}
  await Promise.all(jobs);
  if(got<cols*rows*0.6)throw new Error('tiles missing');
+ // poles: stretch the nearest real row over the cap — no dark ellipse
+ try{ctx.drawImage(cv,0,Math.round(H*0.03),W,2,0,0,W,Math.round(H*0.03));
+  ctx.drawImage(cv,0,H-Math.round(H*0.03)-2,W,2,0,H-Math.round(H*0.03),W,Math.round(H*0.03));}catch(e){}
  return cv;
 }
 async function stitchMoon(z){
@@ -1715,7 +1724,7 @@ function glInit(){
    +'uniform sampler2D dayT;uniform sampler2D nightT;uniform vec3 sunDir;uniform float moonMode;'
    +'void main(){vec3 day=texture2D(dayT,vUv).rgb;vec3 night=texture2D(nightT,vUv).rgb;'
    +'float s=dot(normalize(vN),normalize(sunDir));'
-   +'float dayMix=smoothstep(-0.10,0.16,s);'
+   +'float dayMix=smoothstep(-0.20,0.24,s);'
    +'vec3 col=mix(night*1.35+vec3(0.012,0.02,0.05),day,dayMix);'
    +'if(moonMode>0.5){col=mix(day*0.035+vec3(0.004,0.006,0.014),day,smoothstep(-0.06,0.10,s));}'
    +'float sunset=exp(-abs(s)*7.0)*(1.0-moonMode);'
@@ -2001,6 +2010,18 @@ function earthDraw(){
   }
  }
 }
+function earthGlobeCrossfade(){
+ const fade=Math.max(0,Math.min(1,(globeZoom-2.05)/0.85));
+ const sm=$('sirinMap'),glc=$('glCanvas'),ec=$('earthCanvas');
+ if(fade>0&&mlReady&&sm){if(!earthTransAt)earthTransAt=performance.now();
+  sm.hidden=false;sm.style.opacity=String(fade);
+  try{mlMap.jumpTo({center:[globeLon,globeLat],zoom:1.5+fade*1.4,pitch:0});}catch(e){}
+  if(glc)glc.style.opacity=String(1-fade*0.92);
+  if(ec)ec.style.opacity=String(1-fade*0.92);
+ }else if(fade<=0){earthTransAt=0;
+  if(sm&&earthMode==='globe')sm.hidden=true;
+  if(glc)glc.style.opacity='';if(ec)ec.style.opacity='';}
+}
 let earthLastDraw=0,earthFrameTimer=null;
 function earthFrame(now){
  if($('earthPage').hidden)return;
@@ -2009,6 +2030,21 @@ function earthFrame(now){
  if(now-earthLastDraw<33&&!mapFly){earthRAF=requestAnimationFrame(earthFrame);return;}
  earthLastDraw=now;
  const dt=Math.min(.05,(now-earthLastT)/1000);earthLastT=now;
+ // v149 continuous zoom: current scale eases toward the finger target
+ // (damped, slow alive feel); globe crossfades into the map instead of
+ // the old hard jump at 2.35x that left Zain stuck on one picture.
+ if(earthMode==='globe'||earthMode==='moon'){
+  const k=1-Math.exp(-dt*6.5);
+  if(earthMode==='moon')moonZoom+=(moonZoomT-moonZoom)*k;
+  else{globeZoom+=(globeZoomT-globeZoom)*k;
+   earthGlobeCrossfade();
+   if(globeZoom>=2.92&&globeZoomT>2.9){ // arrived: same road into streets
+    mapLat=globeLat;mapLon=globeLon;mapZoom=3.9;globeZoom=2.2;globeZoomT=2.2;
+    earthSetMode('map');if(mlReady)mlMap.jumpTo({center:[mapLon,mapLat],zoom:2.9,pitch:0});}
+   if(earthTransAt&&now-earthTransAt>4500){earthTransAt=0; // watchdog: never wedged mid-fade
+    ['glCanvas','earthCanvas','sirinMap'].forEach(id=>{const e=$(id);if(e)e.style.opacity='';});
+    if(globeZoomT>2.9)globeZoomT=2.2;}}
+ }
  if(mapFly){
   const t=Math.min(1,(now-mapFly.t0)/mapFly.dur),e=1-Math.pow(1-t,3);
   mapLat=mapFly.la0+(mapFly.la1-mapFly.la0)*e;
@@ -2034,7 +2070,9 @@ function earthFlyMap(lat,lon,zoom){
   z1:z,t0:performance.now(),dur:950};
 }
 function earthSetMode(m){
- earthMode=m;
+ earthMode=m;earthTransAt=0;
+ ['glCanvas','earthCanvas','sirinMap'].forEach(id=>{const e=$(id);if(e)e.style.opacity='';});
+ if(m==='globe')globeZoomT=globeZoom;if(m==='moon')moonZoomT=moonZoom;
  const pg=$('earthPage');if(pg)pg.classList.toggle('mapmode',m==='map');
  earthInfoHide();
  ['Globe','Map','Moon'].forEach(k=>{const b=$('echip'+k);
@@ -2069,20 +2107,19 @@ function earthSetLayer(l){
 function earthZoomBtn(f){
  if(earthMode==='map'&&mlReady){
   const z=mlMap.getZoom()+Math.log2(f);
-  if(z<=1.35&&f<1){globeLat=mapLat;globeLon=mapLon;globeZoom=1.5;earthSetMode('globe');return;}
+  if(z<=1.35&&f<1){globeLat=mapLat;globeLon=mapLon;globeZoom=2.75;globeZoomT=1.85;earthSetMode('globe');return;}
   mlMap.easeTo({zoom:Math.max(1.15,Math.min(19.25,z)),duration:320});
  }
  else if(earthMode==='map'){mapFly=null;mapZoom=Math.max(2,Math.min(TILE_MAXZ[earthLayer],mapZoom+Math.log2(f)));
   if(mapZoom<=2.35&&f<1)earthSetMode('globe');}
- else if(earthMode==='moon')moonZoom=Math.max(.55,Math.min(3,moonZoom*f));
- else{globeZoom=Math.max(.5,Math.min(2.8,globeZoom*f));
-  if(globeZoom>=2.35){mapLat=globeLat;mapLon=globeLon;mapZoom=3.2;globeZoom=1.6;earthSetMode('map');}}
+ else if(earthMode==='moon')moonZoomT=Math.max(.55,Math.min(3,moonZoomT*f));
+ else globeZoomT=Math.max(.5,Math.min(3.1,globeZoomT*f)); // frame eases + crossfades
 }
 function earthHome(){
  if(earthMode==='map'&&mlReady){mlMap.flyTo({center:[58,30],zoom:2.4,pitch:0,bearing:0,duration:1300,essential:true});}
  else if(earthMode==='map'){earthFlyMap(30,58,3.4);}
  else if(earthMode==='moon'){moonLat=0;moonLon=0;moonZoom=1;earthInfoHide();moonInfo();}
- else{globeLat=26;globeLon=58;globeZoom=1;earthInfoHide();earthInfoDefault();}
+ else{globeLat=26;globeLon=58;globeZoom=1;globeZoomT=1;earthInfoHide();earthInfoDefault();}
 }
 function earthGoSaturn(){
  closeEarth();
@@ -2149,13 +2186,23 @@ function earthBind(){
  });
  const up=e=>{
   const wasTap=earthPointers.size===1&&earthMoved<9&&Date.now()-earthDownAt<600;
+  const wasPinch=earthPointers.size===2;
   earthPointers.delete(e.pointerId);
-  if(wasTap)earthTap(e.clientX,e.clientY);
+  if(wasPinch&&Math.abs(earthPinchVel)>0.25){ // gentle inertia, same road
+   const boost=Math.max(.72,Math.min(1.45,Math.exp(earthPinchVel*0.22)));
+   if(earthMode==='globe')globeZoomT=Math.max(.5,Math.min(3.1,globeZoomT*boost));
+   else if(earthMode==='moon')moonZoomT=Math.max(.55,Math.min(3,moonZoomT*boost));
+   earthPinchVel=0;}
+  if(wasTap){
+   const now=Date.now();
+   if(now-earthLastTapT<360){earthLastTapT=0; // double-tap: one smooth step
+    earthPinchZoom(1.7,e.clientX,e.clientY,cv.clientWidth,cv.clientHeight);}
+   else{earthLastTapT=now;earthTap(e.clientX,e.clientY);}}
  };
  cv.addEventListener('pointerup',up);
  cv.addEventListener('pointercancel',e=>earthPointers.delete(e.pointerId));
  cv.addEventListener('wheel',e=>{e.preventDefault();
-  earthPinchZoom(e.deltaY<0?1.13:.885,e.clientX,e.clientY,cv.clientWidth,cv.clientHeight);
+  earthPinchZoom(e.deltaY<0?1.09:.92,e.clientX,e.clientY,cv.clientWidth,cv.clientHeight);
  },{passive:false});
 }
 function earthGlobePoint(px,py,W,H){
@@ -2181,23 +2228,28 @@ function earthScaleSync(){
  el.textContent=stage+' · about '+wide;
 }
 function earthPinchZoom(f,px,py,W,H){
- if(earthMode==='globe'&&globeZoom>1.35)mlEnsure(); // pinch toward streets: wake the map early
+ if(earthMode==='globe'&&globeZoomT>1.3)mlEnsure(); // wake map early, crossfade needs it
+ const now=performance.now();
+ if(earthLastPinchT&&now-earthLastPinchT<120&&f>0)
+  earthPinchVel=0.7*earthPinchVel+0.3*(Math.log(f)/Math.max(1,now-earthLastPinchT)*1000);
+ earthLastPinchT=now;
+ const fd=Math.pow(f,0.82); // slower, heavier feel — zoom you can savour
  if(earthMode==='map'){
   const before=mapUnproject(px,py,W,H);
-  mapZoom=Math.max(2,Math.min(TILE_MAXZ[earthLayer],mapZoom+Math.log2(f)));
+  mapZoom=Math.max(2,Math.min(TILE_MAXZ[earthLayer],mapZoom+Math.log2(fd)));
   const after=mapProject(before.lat,before.lon,W,H);
   const c=mapUnproject(W/2-(after.x-px),mapCenterY(H)-(after.y-py),W,H);
   mapLat=c.lat;mapLon=c.lon;
-  if(mapZoom<=2.35&&f<1){globeLat=mapLat;globeLon=mapLon;globeZoom=1.5;earthSetMode('globe');}
+  if(mapZoom<=2.35&&f<1){globeLat=mapLat;globeLon=mapLon;globeZoom=2.7;globeZoomT=1.9;earthSetMode('globe');}
  }else if(earthMode==='moon'){
-  moonZoom=Math.max(.55,Math.min(3,moonZoom*f));
+  moonZoomT=Math.max(.55,Math.min(3,moonZoomT*fd));
  }else{
+  // focal point stays under the fingers: centre drifts toward the pinch
   const fp=earthGlobePoint(px,py,W,H);
-  globeZoom=Math.max(.5,Math.min(2.8,globeZoom*f));
-  if(globeZoom>=2.35&&f>1){mapLat=fp.lat;mapLon=fp.lon;mapZoom=3.2;globeZoom=1.6;
-   earthSetMode('map');
-   if(mlReady)mlMap.jumpTo({center:[mapLon,mapLat],zoom:2.2,pitch:0});
-  }
+  const pull=Math.max(-0.35,Math.min(0.35,(1-1/fd)*0.8));
+  globeLat=Math.max(-72,Math.min(72,globeLat+(fp.lat-globeLat)*pull));
+  globeLon=earthNormLon(globeLon+earthNormLon(fp.lon-globeLon)*pull);
+  globeZoomT=Math.max(.5,Math.min(3.1,globeZoomT*fd));
  }
 }
 function earthTap(px,py){
@@ -2522,7 +2574,7 @@ function mlInit(style){
  });
  mlMap.on('zoomend',()=>{
   if(earthMode==='map'&&mlMap.getZoom()<=1.22&&Date.now()-mlEnterAt>2500){
-   globeLat=mapLat;globeLon=mapLon;globeZoom=1.5;earthSetMode('globe');}
+   globeLat=mapLat;globeLon=mapLon;globeZoom=2.75;globeZoomT=1.85;earthSetMode('globe');}
  });
  mlMap.on('click',e=>{
   if(earthUiHidden){earthToggleUi(false);return;}
@@ -4903,9 +4955,10 @@ function bhDraw(t){const cv=$('bhCanvas');if(!cv||$('bhScene').hidden)return;
   gl.uniform2f(u('uRes'),W,H);gl.uniform1f(u('uT'),t/1000);
   gl.uniform1f(u('uYaw'),bhYaw);gl.uniform1f(u('uIncl'),bhIncl);gl.uniform1f(u('uZoom'),bhZoom);
   gl.drawArrays(gl.TRIANGLES,0,3);}
+ if(typeof bhLabFrame==='function')bhLabFrame(t);
  bhRAF=requestAnimationFrame(bhDraw);}
 function openBlackHoleDrama(){const s=$('bhScene');if(!s)return;s.hidden=false;
- $('bhInfo').hidden=true;$('bhHint').hidden=false;
+ $('bhInfo').hidden=true;$('bhHint').hidden=false;if(typeof bhSetMode==='function')bhSetMode(bhMode);
  if(!bhInitGL()){$('bhHint').textContent='🕳️ This phone could not start 3D — tap for the story';}
  cancelAnimationFrame(bhRAF);bhRAF=requestAnimationFrame(bhDraw);}
 function closeBlackHoleDrama(){$('bhScene').hidden=true;cancelAnimationFrame(bhRAF);bhRAF=null;bhPtrs.clear();}
@@ -4928,3 +4981,198 @@ function bhToggleInfo(){const i=$('bhInfo');i.hidden=!i.hidden;$('bhHint').hidde
   if(wasTap&&!e.target.closest('button')&&!e.target.closest('#bhInfo'))bhToggleInfo();
   if(bhPtrs.size===0)bhDown=null;};
  s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);})();
+
+// ---------- v149 Black Hole practical lab + wormhole + time gap ----------
+// Honest label: a simulation from Einstein's math, not a photograph.
+// Throw real things with your finger and watch gravity decide: orbit,
+// slingshot away, stretch, burn in the disk, or cross the horizon —
+// the one-way door even light cannot leave. Two clocks show the time
+// gap: far clock vs falling clock, rate = sqrt(1 - Rs/r).
+let bhMode='drama',bhObjs=[],bhParts=[],bhHeat=0,bhFarClock=0,bhLastKind='rock';
+let bhDrag=null,bhWormT=0,bhWormSpeed=1,bhLabLastT=0,bhMsg='',bhMsgUntil=0;
+const BH_LAB_INFO={
+ lab:'<h3>🧪 Throw &amp; eat — you do it</h3><p><b>Drag anywhere, pull back, let go</b> — like a slingshot. Or tap 🪨 ⭐ 💡 🚀. Slow throw far away: it <b>orbits</b>. Fast throw: it <b>slingshots away</b> and escapes. Too close: the black hole <b>eats</b> it.</p><p><b>🪨 Rock</b> stretches into spaghetti — gravity pulls its near side harder than its far side. <b>⭐ Star</b> is torn into a glowing stream that feeds the disk. <b>💡 Light</b> bends, can loop around the photon ring — but inside the black circle, <b>even light cannot escape</b>: every road points in.</p><p><b>🚀 Two clocks:</b> the far clock (top) and the ship clock. Near the hole, ship time runs <b>slower</b> — rate = √(1 − Rs/r). From far away the falling ship reddens, its signals stretch apart, and it seems to freeze at the edge. For the ship, crossing feels like passing an invisible line.</p><p class="quadsrc">Simulation from Einstein’s general relativity (Rs = 2GM/c²), sizes/speeds enlarged for your phone — not a photograph. Real picture: Event Horizon Telescope, Sagittarius A*, 2022. Tap sky to hide.</p>',
+ worm:'<h3>🌀 Wormhole — a shortcut in space?</h3><p>Imagine space as a sheet of paper. Two far places are two dots. A wormhole is a <b>tunnel through the sheet</b> joining them — step in one mouth, step out the other, across the galaxy in moments. You are flying that tunnel now.</p><p><b>Honest truth:</b> the math allows it (Einstein–Rosen bridge, 1935), but holding a tunnel open needs <b>exotic matter with negative energy</b> — nobody has found such matter, and <b>no wormhole has ever been seen</b>. Theory only, not proven. A black hole is real; a wormhole is a beautiful maybe.</p><p><b>Time gap:</b> if one mouth travelled fast or sat near a black hole, its clock would run slower — then the tunnel could join two different times. That is why scientists argue about wormholes and time machines. Beautiful, unproven.</p><p class="quadsrc">Drag up/down to fly faster or slower. Tap sky to hide this.</p>'};
+function bhSetMode(m){bhMode=m;
+ document.querySelectorAll('#bhTools button').forEach(b=>b.classList.toggle('on',b.dataset.bhmode===m));
+ $('bhLabCanvas').hidden=m==='drama';
+ $('bhThrow').hidden=m!=='lab';
+ $('bhInfo').hidden=true;$('bhLabInfo').hidden=true;
+ $('bhHint').hidden=false;
+ $('bhHint').textContent=m==='lab'?'🧪 Drag, pull back, let go — throw it in':m==='worm'?'🌀 Flying the wormhole · drag = speed · tap = story':'🕳️ Drag · pinch · tap for story';
+ if(m==='lab'&&!bhObjs.length){bhThrowThing('rock');bhThrowThing('light');}
+ bhLabLastT=0;}
+function bhLabClear(){bhObjs=[];bhParts=[];bhHeat=0;}
+function bhGeom(){const cv=$('bhLabCanvas');const W=cv.clientWidth,H=cv.clientHeight;
+ const Rs=Math.max(30,Math.min(58,Math.min(W,H)*0.115));
+ return{W:W,H:H,cx:W/2,cy:H*0.44,Rs:Rs,mu:544500*(Rs/44)*(Rs/44)};}
+function bhSay(t){bhMsg=t;bhMsgUntil=Date.now()+3400;}
+function bhThrowThing(kind){bhLastKind=kind;const g=bhGeom();const R=g.Rs;
+ const spawn={
+  rock:{x:g.cx-R*4.6,y:g.cy-R*2.5,vx:34,vy:26},
+  star:{x:g.cx+R*5.2,y:g.cy-R*3.1,vx:-30,vy:20},
+  light:{x:g.cx-R*6.4,y:g.cy-R*1.62,vx:190,vy:0},
+  ship:{x:g.cx-R*5.4,y:g.cy+R*2.2,vx:44,vy:-30}}[kind];
+ bhObjs.push({kind:kind,x:spawn.x,y:spawn.y,vx:spawn.vx,vy:spawn.vy,
+  trail:[],clock:0,sig:0,dead:false,born:Date.now()});
+ if(bhObjs.length>14)bhObjs.splice(0,bhObjs.length-14);
+ bhSay(kind==='light'?'💡 Light thrown — watch it bend':kind==='ship'?'🚀 Ship clock vs far clock — watch the gap':'Thrown! Gravity decides now');}
+function bhLabStep(dt){
+ const g=bhGeom();bhFarClock+=dt;bhHeat*=Math.exp(-dt*0.5);
+ for(const o of bhObjs){if(o.dead)continue;
+  const steps=4,h=dt/steps;
+  for(let i=0;i<steps;i++){
+   const dx=g.cx-o.x,dy=g.cy-o.y,r=Math.max(6,Math.hypot(dx,dy));
+   const k=o.kind==='light'?4.4:1;
+   const a=g.mu*k/(r*r);
+   o.vx+=dx/r*a*h;o.vy+=dy/r*a*h;
+   if(o.kind==='light'){const sp=Math.hypot(o.vx,o.vy)||1;o.vx*=190/sp;o.vy*=190/sp;}
+   o.x+=o.vx*h;o.y+=o.vy*h;
+   if(r<g.Rs){o.dead=true;bhHeat=Math.min(1.6,bhHeat+(o.kind==='star'?1.2:0.55));
+    bhSay(o.kind==='light'?'💡 Even light cannot escape — eaten':'🕳️ Crossed the horizon — gone, no road back');
+    for(let j=0;j<26;j++)bhParts.push({x:o.x,y:o.y,vx:(Math.random()-.5)*70,vy:(Math.random()-.5)*70,life:1,hue:35+Math.random()*25});
+    break;}
+  }
+  const r=Math.hypot(g.cx-o.x,g.cy-o.y);
+  o.r=r;o.rate=Math.sqrt(Math.max(0,1-g.Rs/Math.max(r,g.Rs+0.01)));
+  if(o.kind==='ship')o.clock+=dt*o.rate;
+  if(o.kind==='star'&&r<g.Rs*3.4&&Math.random()<0.55) // tidal stream feeds disk
+   bhParts.push({x:o.x,y:o.y,vx:-o.vx*0.25+(Math.random()-.5)*26,vy:-o.vy*0.25+(Math.random()-.5)*26,life:1.4,hue:42});
+  o.trail.push([o.x,o.y]);if(o.trail.length>46)o.trail.shift();
+  if(o.x<-160||o.x>g.W+160||o.y<-160||o.y>g.H+160){o.dead=true;
+   if(o.kind!=='light')bhSay('✨ It escaped — slingshot! Gravity let go');}
+ }
+ bhObjs=bhObjs.filter(o=>!o.dead||Date.now()-o.born<60000&&o.trail.length>2);
+ for(const pt of bhParts){const dx=g.cx-pt.x,dy=g.cy-pt.y,r=Math.max(8,Math.hypot(dx,dy));
+  pt.vx+=dx/r*g.mu/(r*r)*dt*0.6;pt.vy+=dy/r*g.mu/(r*r)*dt*0.6;
+  pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.life-=dt*0.55;}
+ bhParts=bhParts.filter(pt=>pt.life>0&&Math.hypot(g.cx-pt.x,g.cy-pt.y)>g.Rs*0.92);
+}
+function bhDrawObj(ctx,o,g){
+ const dx=g.cx-o.x,dy=g.cy-o.y,r=Math.max(1,Math.hypot(dx,dy));
+ const ang=Math.atan2(dy,dx);
+ ctx.save();
+ if(o.trail.length>1){ctx.strokeStyle=o.kind==='light'?'rgba(255,240,170,.75)':'rgba(190,210,255,.4)';
+  ctx.lineWidth=o.kind==='light'?2.4:1.6;ctx.beginPath();
+  o.trail.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();}
+ ctx.translate(o.x,o.y);
+ const stretch=o.kind==='light'?1:1+Math.max(0,(g.Rs*3.2-r)/(g.Rs*3.2))*2.6; // spaghettification
+ ctx.rotate(ang);ctx.scale(stretch,1/Math.sqrt(stretch));
+ const red=o.kind==='ship'?Math.max(0,1-(o.rate||1)):0; // redshift near horizon
+ if(o.kind==='rock'){ctx.fillStyle='#b8a58e';ctx.beginPath();
+  ctx.moveTo(-9,-6);ctx.lineTo(2,-10);ctx.lineTo(10,-2);ctx.lineTo(6,8);ctx.lineTo(-6,9);ctx.lineTo(-11,1);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(70,55,40,.55)';ctx.beginPath();ctx.arc(-2,-1,3.4,0,7);ctx.arc(5,3,2.4,0,7);ctx.fill();}
+ else if(o.kind==='star'){const gr=ctx.createRadialGradient(0,0,0,0,0,26);
+  gr.addColorStop(0,'rgba(255,252,230,1)');gr.addColorStop(.35,'rgba(255,205,90,.9)');gr.addColorStop(1,'rgba(255,140,40,0)');
+  ctx.fillStyle=gr;ctx.beginPath();ctx.arc(0,0,26,0,7);ctx.fill();
+  ctx.fillStyle='#fff7dd';ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.fill();}
+ else if(o.kind==='light'){ctx.fillStyle='#fff3b0';ctx.shadowColor='#ffd76a';ctx.shadowBlur=16;
+  ctx.beginPath();ctx.arc(0,0,4.6,0,7);ctx.fill();}
+ else{ctx.rotate(-ang);ctx.font='26px system-ui';ctx.textAlign='center';
+  ctx.fillText('🚀',0,9);
+  if(red>0.25){ctx.globalAlpha=red*0.55;ctx.fillStyle='#ff3b30';
+   ctx.beginPath();ctx.arc(0,0,17,0,7);ctx.fill();ctx.globalAlpha=1;}}
+ ctx.restore();
+ if(o.kind==='ship'){ // escape cone: roads out shrink as you near the edge
+  const away=Math.atan2(o.y-g.cy,o.x-g.cx);
+  const half=Math.max(0.06,Math.PI*0.5*(o.rate||1));
+  ctx.save();ctx.strokeStyle='rgba(120,255,170,.65)';ctx.lineWidth=1.6;ctx.setLineDash([5,5]);
+  for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(o.x,o.y);
+   ctx.lineTo(o.x+Math.cos(away+s*half)*74,o.y+Math.sin(away+s*half)*74);ctx.stroke();}
+  ctx.setLineDash([]);ctx.fillStyle='rgba(190,255,215,.95)';
+  ctx.font='700 11px system-ui';ctx.textAlign='center';
+  ctx.fillText('roads out',o.x+Math.cos(away)*92,o.y+Math.sin(away)*92);ctx.restore();}
+}
+function bhLabFrame(t){
+ if(bhMode==='drama')return;
+ const cv=$('bhLabCanvas');if(!cv||cv.hidden)return;
+ const dpr=Math.min(1.5,window.devicePixelRatio||1);
+ const W=cv.clientWidth,H=cv.clientHeight;
+ if(cv.width!==Math.round(W*dpr)){cv.width=W*dpr;cv.height=H*dpr;}
+ const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ const dt=bhLabLastT?Math.min(0.05,(t-bhLabLastT)/1000):0.016;bhLabLastT=t;
+ if(bhMode==='worm'){bhDrawWormhole(ctx,W,H,dt,t);return;}
+ bhLabStep(dt);
+ const g=bhGeom();ctx.clearRect(0,0,W,H);
+ // photon sphere + horizon guides (honest labels, hidden info is in tap panel)
+ ctx.save();ctx.strokeStyle='rgba(255,215,106,.4)';ctx.setLineDash([4,7]);ctx.lineWidth=1.4;
+ ctx.beginPath();ctx.arc(g.cx,g.cy,g.Rs*1.5,0,7);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='rgba(255,225,170,.9)';ctx.font='700 11px system-ui';ctx.textAlign='center';
+ ctx.fillText('photon ring — light can loop here',g.cx,g.cy-g.Rs*1.5-8);
+ ctx.fillText('event horizon — no road back',g.cx,g.cy+g.Rs+20);ctx.restore();
+ if(bhHeat>0.03){const gr=ctx.createRadialGradient(g.cx,g.cy,g.Rs,g.cx,g.cy,g.Rs*(2.6+bhHeat));
+  gr.addColorStop(0,'rgba(255,190,90,'+(0.5*bhHeat)+')');gr.addColorStop(1,'rgba(255,90,20,0)');
+  ctx.fillStyle=gr;ctx.beginPath();ctx.arc(g.cx,g.cy,g.Rs*(2.6+bhHeat),0,7);ctx.fill();}
+ for(const pt of bhParts){ctx.fillStyle='hsla('+pt.hue+',100%,68%,'+Math.max(0,pt.life)+')';
+  ctx.beginPath();ctx.arc(pt.x,pt.y,2.4,0,7);ctx.fill();}
+ for(const o of bhObjs)if(!o.dead)bhDrawObj(ctx,o,g);
+ // two clocks: the time gap, always visible in lab
+ const ship=bhObjs.find(o=>o.kind==='ship'&&!o.dead);
+ ctx.save();ctx.font='900 15px system-ui';ctx.textAlign='left';
+ ctx.fillStyle='rgba(6,8,24,.72)';ctx.beginPath();ctx.roundRect(12,64,238,ship?58:34,14);ctx.fill();
+ ctx.fillStyle='#cfe4ff';ctx.fillText('🕐 Far clock  '+bhFarClock.toFixed(1)+' s',22,86);
+ if(ship){ctx.fillStyle=ship.rate<0.75?'#ff9d7a':'#ffe9a8';
+  ctx.fillText('🚀 Ship clock '+ship.clock.toFixed(1)+' s · ×'+ship.rate.toFixed(2),22,110);}
+ ctx.restore();
+ if(bhDrag){ctx.save();ctx.strokeStyle='rgba(255,215,106,.9)';ctx.lineWidth=2.4;ctx.setLineDash([6,5]);
+  ctx.beginPath();ctx.moveTo(bhDrag.x0,bhDrag.y0);ctx.lineTo(bhDrag.x,bhDrag.y);ctx.stroke();ctx.setLineDash([]);
+  ctx.font='24px system-ui';ctx.textAlign='center';
+  ctx.fillText({rock:'🪨',star:'⭐',light:'💡',ship:'🚀'}[bhLastKind],bhDrag.x0,bhDrag.y0+8);ctx.restore();}
+ if(bhMsg&&Date.now()<bhMsgUntil){ctx.save();ctx.font='900 15px system-ui';ctx.textAlign='center';
+  const w=ctx.measureText(bhMsg).width+30;
+  ctx.fillStyle='rgba(6,8,24,.78)';ctx.beginPath();ctx.roundRect(W/2-w/2,124,w,36,18);ctx.fill();
+  ctx.fillStyle='#fff3e2';ctx.fillText(bhMsg,W/2,147);ctx.restore();}
+}
+function bhDrawWormhole(ctx,W,H,dt,t){
+ bhWormT+=dt*bhWormSpeed;
+ const cx=W/2,cy=H*0.46,phase=(bhWormT%16)/16;
+ const g=ctx.createRadialGradient(cx,cy,10,cx,cy,Math.max(W,H)*0.75);
+ g.addColorStop(0,'#1b0f3d');g.addColorStop(.45,'#070418');g.addColorStop(1,'#010208');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // tunnel rings rushing past — space bent into a tube
+ for(let i=0;i<26;i++){
+  const z=((i/26)+(bhWormT*0.14)%(1/26)*26)%1;
+  const r=8+Math.pow(z,2.1)*Math.max(W,H)*0.72;
+  const hue=255-z*70;
+  ctx.strokeStyle='hsla('+hue+',90%,'+(72-z*34)+'%,'+(0.16+z*0.6)+')';
+  ctx.lineWidth=1+z*5;
+  ctx.beginPath();ctx.ellipse(cx,cy,r,r*0.82,0.35*Math.sin(bhWormT*0.4),0,7);ctx.stroke();}
+ // star streaks
+ const rnd=skySeedRand(4242);
+ for(let i=0;i<130;i++){const a=rnd()*6.283,rr0=20+rnd()*Math.max(W,H)*0.55;
+  const sp=1+((bhWormT*(0.5+rnd()))%1)*0.35;
+  ctx.strokeStyle='rgba(220,232,255,'+(0.25+rnd()*0.65)+')';ctx.lineWidth=rnd()<.08?2:1;
+  ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*rr0,cy+Math.sin(a)*rr0*0.82);
+  ctx.lineTo(cx+Math.cos(a)*rr0*sp,cy+Math.sin(a)*rr0*sp*0.82);ctx.stroke();}
+ // far mouth light + honest labels
+ const mouth=ctx.createRadialGradient(cx,cy,0,cx,cy,90);
+ mouth.addColorStop(0,'rgba(255,246,220,.95)');mouth.addColorStop(.35,'rgba(190,160,255,.55)');mouth.addColorStop(1,'rgba(120,80,255,0)');
+ ctx.fillStyle=mouth;ctx.beginPath();ctx.arc(cx,cy,90,0,7);ctx.fill();
+ ctx.fillStyle='#fff';ctx.font='900 16px system-ui';ctx.textAlign='center';
+ const label=phase<0.3?'🌀 Mouth A — our side of space':phase<0.72?'✨ Inside the tunnel — space folded':'🌌 Mouth B — the far side';
+ ctx.fillText(label,cx,H*0.16);
+ ctx.font='700 12.5px system-ui';ctx.fillStyle='rgba(220,210,255,.9)';
+ ctx.fillText('theory only — no wormhole has ever been seen',cx,H*0.16+24);
+}
+// lab touch: drag = slingshot throw, tap = story, worm drag = speed
+(()=>{const cv=$('bhLabCanvas');if(!cv)return;let down=null;
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);
+  down={x:e.clientX,y:e.clientY,t:Date.now()};
+  if(bhMode==='lab')bhDrag={x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY};});
+ cv.addEventListener('pointermove',e=>{if(!down)return;
+  if(bhMode==='lab'&&bhDrag){bhDrag.x=e.clientX;bhDrag.y=e.clientY;}
+  if(bhMode==='worm')bhWormSpeed=Math.max(0.25,Math.min(3,bhWormSpeed+(down.y-e.clientY)*0.004)),down.y=e.clientY;});
+ const up=e=>{if(!down)return;
+  const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);
+  if(bhMode==='lab'&&bhDrag&&moved>26){
+   const g=bhGeom();
+   let vx=(bhDrag.x0-bhDrag.x)*1.15,vy=(bhDrag.y0-bhDrag.y)*1.15;
+   if(bhLastKind==='light'){const sp=Math.hypot(vx,vy)||1;vx*=190/sp;vy*=190/sp;}
+   bhObjs.push({kind:bhLastKind,x:bhDrag.x0,y:bhDrag.y0,vx:vx,vy:vy,trail:[],clock:0,sig:0,dead:false,born:Date.now()});
+   bhSay('Thrown by your hand ✿');}
+  else if(moved<10&&Date.now()-down.t<500){
+   const info=$('bhLabInfo');
+   if(info.hidden){info.innerHTML=BH_LAB_INFO[bhMode]||'';info.hidden=false;$('bhHint').hidden=true;}
+   else{info.hidden=true;$('bhHint').hidden=false;}}
+  bhDrag=null;down=null;};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);})();

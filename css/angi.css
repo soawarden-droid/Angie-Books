@@ -1133,3 +1133,15 @@ body.dark #rtBar button{background:#2b1d28}
 
 /* v148: hidden-tools eye becomes a clear pill, one tap back */
 #earthUiBtn.toolspill{width:auto;padding:0 18px;border-radius:999px;font-size:15px}
+
+/* v149 black hole practical lab + wormhole */
+#bhLabCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+#bhLabCanvas[hidden]{display:none!important}
+#bhTools{position:absolute;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:4;display:flex;gap:7px;max-width:96vw;overflow-x:auto;scrollbar-width:none}
+#bhTools button,#bhThrow button{flex:0 0 auto;border:1px solid rgba(255,205,140,.4);background:rgba(10,8,28,.72);color:#fff3e2;border-radius:999px;padding:10px 15px;font-weight:900;font-size:14px;backdrop-filter:blur(10px)}
+#bhTools button.on{background:rgba(255,170,60,.32);border-color:#ffd76a;color:#fff}
+#bhThrow{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:7px;max-width:97vw;overflow-x:auto;scrollbar-width:none;padding:2px}
+#bhThrow[hidden]{display:none!important}
+#bhLabInfo{position:absolute;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:5;background:rgba(8,6,20,.9);border:1px solid rgba(255,205,140,.35);border-radius:24px;padding:15px 17px;color:#fff;backdrop-filter:blur(16px);max-height:62%;overflow:auto}
+#bhLabInfo[hidden]{display:none!important}
+#bhLabInfo h3{margin:0 0 6px;font-size:20px}#bhLabInfo p{margin:7px 0;font-size:14.5px;line-height:1.62;color:#fff3e2}

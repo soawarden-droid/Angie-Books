@@ -1,4 +1,4 @@
-const C='angi-v148';
+const C='angi-v149';
 const TILEC='angi-tiles-v1'; // v148: map tiles cached on phone — repeat zoom paints instantly
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==TILEC).map(k=>caches.delete(k)))).then(()=>clients.claim()));});

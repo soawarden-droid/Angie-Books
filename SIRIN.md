@@ -255,3 +255,5 @@ Dropped after checking (never faked):
   (the real bottleneck — tile bytes, not language; MapLibre is GPU).
   No API key used or stolen; a free MapTiler key Zain creates himself
   and pastes inside Angi remains an option, not done.
+
+- **v149 (2026-12-26)** — Smooth continuous Earth zoom: damped finger target + inertia, focal point under fingers, globe crossfades into map (hard 2.35x jump removed), pinch-out reverses same road, double-tap smooth step, transition watchdog. Jagged stepped night edge fixed: lower-zoom NASA picture underlay under sharp tiles + polar row stretch + wider terminator blend. Black Hole practical lab: throw rock/star/light/ship by slingshot drag or buttons, gravity integration (orbit/slingshot/spaghettification/tidal stream/disk heating), light bends/loops photon ring and cannot escape horizon, escape cone, two clocks with rate sqrt(1-Rs/r) + redshift. Wormhole fly-through tunnel, honest theory-only panel (Einstein-Rosen, exotic matter, none seen). Simulation labelled, EHT 2022 credited. Phone verdict owed.
