@@ -1276,7 +1276,8 @@ body.dark #rtBar button{background:#2b1d28}
  border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer;min-height:42px}
 #boxTabs button.on{background:linear-gradient(135deg,#dc2626,#db2777,#7c3aed);border-color:transparent;box-shadow:0 8px 24px rgba(220,38,38,.45)}
 #boxBody{display:grid;grid-template-columns:1fr;gap:13px}
-@media(min-width:720px){#boxBody{grid-template-columns:1fr 1fr}#boxBody .knowhero,#boxBody .knowh,#boxBody .boxtoday,#boxBody .boxtimer{grid-column:1/-1}}
+@media(min-width:720px){#boxBody{grid-template-columns:1fr 1fr}#boxBody .knowhero,#boxBody .knowh,#boxBody .boxtoday,#boxBody .boxtimer,#boxBody .boxlesson{grid-column:1/-1}}
+.boxlesson{border-color:rgba(253,230,138,.65);background:linear-gradient(160deg,rgba(120,53,15,.42),rgba(30,27,75,.55))}
 .boxsafety{border-color:rgba(253,230,138,.45)}
 .boxtimer{text-align:center}
 #boxTimerPhase{font-weight:900;color:#f0abfc;letter-spacing:.04em}

@@ -71,6 +71,15 @@ function boxLogParse(raw){
    weights:Array.isArray(d.weights)?d.weights.filter(w=>w&&w.date&&isFinite(w.kg)).slice(-60):[],
    rounds:(d.rounds&&typeof d.rounds==='object')?d.rounds:{},
    notes:String(d.notes||'').slice(0,500)};}catch(e){return boxLogEmpty();}}
+function boxLessonsSorted(lessons){ // newest first, archive never repeats a date
+ if(!Array.isArray(lessons))return[];
+ const seen={},out=[];
+ lessons.filter(l=>l&&l.date&&l.title).slice()
+  .sort((a,b)=>String(b.date).localeCompare(String(a.date)))
+  .forEach(l=>{if(!seen[l.date]){seen[l.date]=1;out.push(l);}});
+ return out;}
+function boxLatestLesson(lessons){const s=boxLessonsSorted(lessons);
+ return s.length?s[0]:null;}
 function boxWeekCount(log,now){ // sessions done in current Sun-start week
  const d=new Date(now||Date.now());const start=new Date(d);
  start.setDate(d.getDate()-d.getDay());start.setHours(0,0,0,0);
@@ -124,6 +133,28 @@ function renderBoxing(){
 function boxSafetyHtml(){
  return '<article class="knowcard boxsafety"><div class="knowkick">🛡 Safety first, always</div>'
   +boxData.safety.map(s=>'<p>• '+esc(s)+'</p>').join('')+'</article>';}
+function boxLessonHtml(){
+ const lessons=boxLessonsSorted(boxData.lessons);
+ if(!lessons.length)return '';
+ const l=lessons[0],r=l.rotate||{};
+ let h='<article class="knowcard boxlesson"><div class="knowkick">📖 Tonight\'s Lesson · '
+  +esc(l.date)+' · for '+esc(l.forDay)+'</div><h3>'+esc(l.title)+'</h3>'
+  +'<p><b>'+esc(l.focus)+'</b></p><p>'+esc(l.simple)+'</p>'
+  +(l.steps||[]).map((s,i)=>'<p><b>'+(i+1)+'.</b> '+esc(s)+'</p>').join('')
+  +'<p><b>Drill:</b> '+esc(l.drill)+'</p>'
+  +(l.check?'<p class="knowlic">'+esc(l.check)+'</p>':'');
+ if(r.title)h+='<p><b>'+esc(r.kind||'Tonight')+':</b> '+esc(r.title)+'</p>'
+  +(r.why?'<p>'+esc(r.why)+'</p>':'')
+  +'<div class="knowbtns">'
+  +(r.videoId?'<button class="knowbtn main" onclick="boxPlayVideo(\''+esc(r.videoId)+'\')">▶ Watch coach</button>':'')
+  +(r.url?'<a class="knowbtn" href="'+esc(r.url)+'" target="_blank" rel="noopener">Open</a>':'')
+  +'</div><div id="boxVideo" hidden></div>';
+ h+='<p class="knowlic">🛡 '+esc(l.safety)+'</p>'
+  +(l.next?'<p class="knowlic">'+esc(l.next)+'</p>':'')+'</article>';
+ if(lessons.length>1)h+='<article class="knowcard"><div class="knowkick">📚 Lesson archive</div>'
+  +lessons.slice(1).map(x=>'<p><b>'+esc(x.date)+'</b> · '+esc(x.title)
+   +' <span class="knowlic">for '+esc(x.forDay)+'</span></p>').join('')+'</article>';
+ return h;}
 function boxHtmlToday(){
  const day=boxKabulDay(new Date());const plan=boxPlanForDay(day);
  const s=boxData.sessions[plan.key]||boxData.sessions.rest;
@@ -131,6 +162,7 @@ function boxHtmlToday(){
  const week=boxWeekCount(log);
  let h='<div class="knowhero"><h1>Zain Boxing 🥊<br><em>Sun · Tue · Thu</em></h1>'
   +'<p>54 kg · 1.68 m · BMI '+boxBMI(54,1.68)+' · '+esc(boxData.profile.classNote)+'</p></div>';
+ h+=boxLessonHtml();
  h+='<article class="knowcard boxtoday"><div class="knowkick">'
   +(plan.train?'🥊 Today is '+esc(plan.day)+' — training day'
     :'🌙 Recovery day — next session '+esc(plan.nextDay)
@@ -437,4 +469,5 @@ function boxSaveNotes(){const log=boxLog();
 if(typeof module!=='undefined'&&module.exports){
  module.exports={boxPlanForDay,boxKabulDay,boxBMI,BOX_PUNCHES,boxPunch,
   boxTimerInit,boxTimerTick,boxFmt,BOX_DEFENSE,boxDefenseScore,
-  boxFootwork,boxLogEmpty,boxLogParse,boxWeekCount};}
+  boxFootwork,boxLogEmpty,boxLogParse,boxWeekCount,
+  boxLessonsSorted,boxLatestLesson};}
