@@ -1,4 +1,4 @@
-// 🌍 Angi Feed (v165; v168 biggest feed, Zain order 2026-12-28):
+// 🌍 Angi Feed (v165; v168 biggest; v169 😂 Laugh + simple words, Zain 2026-12-28):
 // the world, about everything, from 21 real publishers — not only BBC.
 // v165 root cause of "only BBC": 8 of its 12 sources were BBC sections
 // (just 4 publishers) and For You mixed by category, so BBC flooded
@@ -192,6 +192,113 @@ async function fetchText(url, timeoutMs) {
   } finally { clearTimeout(to); }
 }
 
+
+// 😂 Laugh (v169): family-safe jokes + comics + joy pictures.
+// Every source fetched live at build 2026-12-28: icanhazdadjoke,
+// JokeAPI (safe-mode + every flag blacklisted), xkcd RSS, Poorly Drawn
+// Lines RSS, Dog CEO, TheCatAPI. Reddit + official-joke-api failed —
+// excluded, never faked. SMBC skipped: sometimes adult themes.
+const LAUGH_BAD = ['fuck','shit','bitch','bastard','damn','hell ','sex','porn','nude','naked','kill','murder','suicide','rape','drug','drunk','alcohol','beer','wine','god ','jesus','church','mosque','jew','muslim','christian','black people','white people','gay','lesbian','stupid','idiot','fat ','ugly'];
+function laughSafe(text) {
+  const t = ' ' + String(text || '').toLowerCase() + ' ';
+  return t.trim().length >= 8 && t.length <= 420 && !LAUGH_BAD.some(w => t.includes(w));
+}
+async function fetchJson(url, headers) {
+  const ctl = new AbortController();
+  const to = setTimeout(() => ctl.abort(), 9000);
+  try {
+    const r = await fetch(url, { signal: ctl.signal,
+      headers: { 'User-Agent': UA, 'Accept': 'application/json', ...(headers || {}) } });
+    if (!r.ok) return null;
+    return await r.json().catch(() => null);
+  } catch (e) { return null; } finally { clearTimeout(to); }
+}
+function parseComic(xml, src, limit) {
+  const out = [];
+  const blocks = String(xml || '').match(/<item\b[\s\S]*?<\/item>/g) || [];
+  for (const b of blocks) {
+    const title = cut(tagText(b, 'title'), 140);
+    const link = itemLink(b);
+    let img = itemImage(b);
+    if (!img) { const m = b.match(/src="(https:\/\/[^"]+\.(?:png|jpe?g|gif|webp)[^"]*)"/i);
+      if (m) img = decodeXml(m[1]).trim(); } // xkcd entity-encodes its <img>
+    if (!title || !link || !img) continue;
+    // xkcd hides its joke in the img title="" (alt text) — keep it.
+    let caption = '';
+    const tm = b.match(/title="([^"]{4,300})"/);
+    if (tm && src.source === 'xkcd') caption = cut(decodeXml(tm[1]), 300);
+    out.push({ kind: 'comic', title, text: caption, img, link,
+      source: src.source, publisher: src.source, cat: 'laugh', at: itemDate(b) });
+    if (out.length >= (limit || 4)) break;
+  }
+  return out;
+}
+async function buildLaugh(force) {
+  if (!force) { const hit = cacheGet('laugh', 20 * 60 * 1000); if (hit) return hit; }
+  const page = 1 + Math.floor(Math.random() * 25);
+  const jobs = [
+    fetchJson('https://icanhazdadjoke.com/search?limit=20&page=' + page),
+    fetchJson('https://v2.jokeapi.dev/joke/Pun,Misc,Programming?safe-mode&blacklistFlags=nsfw,religious,political,racist,sexist,explicit&amount=10'),
+    fetchText('https://xkcd.com/rss.xml'),
+    fetchText('https://poorlydrawnlines.com/feed/'),
+    fetchJson('https://dog.ceo/api/breeds/image/random/4'),
+    fetchJson('https://api.thecatapi.com/v1/images/search?limit=4')
+  ];
+  const [dad, jokeapi, xkcd, pdl, dogs, cats] = await Promise.allSettled(jobs)
+    .then(rs => rs.map(r => r.status === 'fulfilled' ? r.value : null));
+  const jokes = [], comics = [], joy = [], sources = [];
+  if (dad && Array.isArray(dad.results)) {
+    let n = 0;
+    for (const j of dad.results) if (j && laughSafe(j.joke)) {
+      jokes.push({ kind: 'joke', id: 'dad-' + j.id, text: cut(j.joke, 400),
+        link: 'https://icanhazdadjoke.com/j/' + j.id,
+        source: 'icanhazdadjoke', publisher: 'icanhazdadjoke', cat: 'laugh', at: 0 }); n++;
+    }
+    sources.push({ source: 'icanhazdadjoke', ok: n > 0, n });
+  }
+  if (jokeapi && Array.isArray(jokeapi.jokes)) {
+    let n = 0;
+    for (const j of jokeapi.jokes) {
+      // Trust nothing: safe flag AND every blacklist flag false AND our words.
+      const flagsOk = j && j.safe === true && j.flags &&
+        ['nsfw','religious','political','racist','sexist','explicit'].every(f => j.flags[f] === false);
+      const text = j && (j.type === 'twopart' ? (j.setup + ' ' + j.delivery) : j.joke);
+      if (!flagsOk || !laughSafe(text)) continue;
+      jokes.push({ kind: 'joke', id: 'jokeapi-' + j.id,
+        setup: j.type === 'twopart' ? cut(j.setup, 300) : '',
+        text: cut(j.type === 'twopart' ? j.delivery : j.joke, 400),
+        link: 'https://jokeapi.dev/', source: 'JokeAPI', publisher: 'JokeAPI',
+        cat: 'laugh', at: 0 }); n++;
+    }
+    sources.push({ source: 'JokeAPI (safe-mode)', ok: n > 0, n });
+  }
+  if (xkcd && xkcd.ok) { const c = parseComic(xkcd.txt, { source: 'xkcd' }, 4);
+    comics.push(...c); sources.push({ source: 'xkcd', ok: c.length > 0, n: c.length }); }
+  if (pdl && pdl.ok) { const c = parseComic(pdl.txt, { source: 'Poorly Drawn Lines' }, 4);
+    comics.push(...c); sources.push({ source: 'Poorly Drawn Lines', ok: c.length > 0, n: c.length }); }
+  const dogImgs = dogs && Array.isArray(dogs.message) ? dogs.message
+    : dogs && typeof dogs.message === 'string' ? [dogs.message] : [];
+  dogImgs.filter(u => /^https:\/\//.test(u)).slice(0, 4).forEach((u, i) =>
+    joy.push({ kind: 'joy', id: 'dog-' + i + '-' + u.split('/').slice(-2).join('-'),
+      title: 'A happy dog 🐶', img: u, link: 'https://dog.ceo/',
+      source: 'Dog CEO', publisher: 'Dog CEO', cat: 'laugh', at: 0 }));
+  if (dogImgs.length) sources.push({ source: 'Dog CEO', ok: true, n: Math.min(4, dogImgs.length) });
+  if (Array.isArray(cats)) { let n = 0;
+    for (const c of cats) if (c && /^https:\/\//.test(c.url || '')) {
+      joy.push({ kind: 'joy', id: 'cat-' + c.id, title: 'A sweet cat 🐱', img: c.url,
+        link: 'https://thecatapi.com/', source: 'TheCatAPI', publisher: 'TheCatAPI',
+        cat: 'laugh', at: 0 }); n++;
+    }
+    sources.push({ source: 'TheCatAPI', ok: n > 0, n }); }
+  // Shuffle jokes so 🔄 New joke feels new; comics newest first.
+  for (let i = jokes.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1)); [jokes[i], jokes[j]] = [jokes[j], jokes[i]];
+  }
+  const val = { jokes, comics, joy, sources, fetchedAt: Date.now() };
+  if (jokes.length || comics.length) cacheSet('laugh', val);
+  return val;
+}
+
 async function buildFeed() {
   const hit = cacheGet('feed', 20 * 60 * 1000);
   if (hit) return hit;
@@ -208,7 +315,8 @@ async function buildFeed() {
   }
   const items = mergeFeed(lists).slice(0, 320);
   const publishersLive = new Set(sources.filter(x => x.ok && x.n > 0).map(x => x.publisher)).size;
-  const val = { items, sources, publishersLive, fetchedAt: Date.now() };
+  const laugh = await buildLaugh(false).catch(() => ({ jokes: [], comics: [], joy: [], sources: [] }));
+  const val = { items, sources, publishersLive, laugh, fetchedAt: Date.now() };
   if (items.length) cacheSet('feed', val);
   return val;
 }
@@ -231,6 +339,9 @@ module.exports = async (req, res) => {
     if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
     if (rateLimited(CODE_HASH))
       return res.status(429).json({ error: 'rate', message: 'Too many feed refreshes in one minute. Breathe a little ✿' });
+    const body = (req.body && typeof req.body === 'object') ? req.body : {};
+    if (body.action === 'laugh')
+      return res.json({ laugh: await buildLaugh(!!body.force), fetchedAt: Date.now() });
     return res.json(await buildFeed());
   } catch (e) {
     return res.status(500).json({ error: 'feed error', message: 'The feed could not be reached. Try again.' });
@@ -242,3 +353,6 @@ module.exports.parseFeed = parseFeed;
 module.exports.mergeFeed = mergeFeed;
 module.exports.decodeXml = decodeXml;
 module.exports.buildFeed = buildFeed;
+module.exports.buildLaugh = buildLaugh;
+module.exports.laughSafe = laughSafe;
+module.exports.parseComic = parseComic;

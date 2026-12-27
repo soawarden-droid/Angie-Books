@@ -1508,3 +1508,24 @@ body.dark #rtBar button{background:#2b1d28}
 .feedcard{content-visibility:auto;contain-intrinsic-size:auto 340px}
 .feedcard,.feedhero{will-change:transform}
 @media (prefers-reduced-motion:reduce){.feedskel{animation:none}.feedfade{transition:none;opacity:1}}
+
+/* v169 😂 Laugh + 🌸 simple words + 🌟 good news */
+.laughhero{background:linear-gradient(150deg,#b45309,#db2777 55%,#7c3aed);min-height:min(38vh,340px)}
+.laughcard{background:linear-gradient(160deg,rgba(245,158,11,.20),rgba(219,39,119,.14) 55%,rgba(255,255,255,.05));
+ border-color:rgba(252,211,77,.45)}
+.laughjoke,.laughsetup{font-size:19px!important;line-height:1.55!important;color:#fff7ed!important;font-weight:700}
+.laughpunch{font-size:20px!important;line-height:1.5!important;color:#fde68a!important;font-weight:900;margin-top:10px!important}
+.laughcaption{font-style:italic;color:#fde68a!important}
+.laughimg img{height:auto;max-height:420px;object-fit:contain;background:rgba(255,255,255,.94)}
+.laughreact{font-size:15px}
+.feedsimple{margin-top:9px!important;padding:10px 12px;border-radius:14px;
+ background:rgba(34,197,94,.16);border:1px solid rgba(74,222,128,.4);
+ font-size:15px!important;line-height:1.6!important;color:#dcfce7!important}
+.feedsimple span{font-weight:900;color:#86efac}
+.feedwords{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.feedword{border:1px solid rgba(125,211,252,.5);background:rgba(14,165,233,.16);color:#e0f2fe;
+ border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.feedexplainbig{font-size:15.5px;padding:13px 18px}
+#feedPage.simple .feedcard h3{font-size:20px;line-height:1.4}
+#feedPage.simple .feedcard p{font-size:15.5px;line-height:1.7}
+#feedPage.simple .feedhero p{font-size:16.5px}
