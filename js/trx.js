@@ -1,4 +1,4 @@
-// 💪 Angi TRX (v160): suspension training for Angi — gentle full-body
+// 🌱 Angi TRX (v161): suspension training for Angi — gentle full-body
 // plan, exercise library with animated figures, angle-physics model,
 // interval timer, YouTube coaches, private local log. English Angi only.
 // Her body/health are hers: no assumptions, no promises, form first.
@@ -99,7 +99,7 @@ function renderTrx(){
  document.querySelectorAll('#trxTabs button').forEach(b=>
   b.classList.toggle('on',b.dataset.tab===trxTab));
  const el=$('trxBody');if(!el)return;
- if(!trxData){el.innerHTML='<article class="knowcard"><p>Loading Angi TRX… 💪</p></article>';return;}
+ if(!trxData){el.innerHTML='<article class="knowcard"><p>Loading Angi TRX… 🌱</p></article>';return;}
  if(trxTab==='today')el.innerHTML=trxHtmlToday();
  else if(trxTab==='exercises')el.innerHTML=trxHtmlExercises();
  else if(trxTab==='angle')el.innerHTML=trxHtmlAngle();
@@ -119,7 +119,7 @@ function trxHtmlToday(){
  const day=trxData.days.find(d=>d.key===nextKey)||trxData.days[0];
  const doneToday=log.done[trxTodayKey()];
  const checks=log.checks[trxTodayKey()]||[];
- let h='<div class="knowhero trxhero"><h1>Angi TRX 💪<br><em>strong, calm, beautiful</em></h1>'
+ let h='<div class="knowhero trxhero"><h1>🌱 Angi TRX<br><em>strong, calm, beautiful</em></h1>'
   +'<p>Three gentle full-body days a week, any days you choose. '
   +'Angle is your weight — walk feet to make it easy or hard. Form over reps, always.</p></div>';
  h+='<article class="knowcard trxtoday"><div class="knowkick">'

@@ -399,7 +399,7 @@ Dropped after checking (never faked):
   on-phone for offline reading; audio/prayer need internet (honest
   note). Proof: noor.test.js 51/51, contracts 50 pass / 1 known pause
   fail, spot suites pass. Phone verdict owed.
-- v160 (2026-12-27): 💪 Angi TRX — whole-screen rose/gold panel (home +
+- v160 (2026-12-27): 🌱 Angi TRX — whole-screen rose/gold panel (home +
   Sirin chip), parallel to Zain Boxing (his words: "I am doing boxing
   angi is doing TRX"). English Angi only, no Zain/ADIN name inside, her
   body/health never assumed, no calorie/weight-loss promises. 3-day
@@ -424,3 +424,7 @@ Dropped after checking (never faked):
   Data `data/trx.json` lazy with sources/dates. Proof: trx.test.js
   50/50, draw harness 11 exercises ×3 phases + angles, contracts 51
   pass / 1 known pause fail, spot suites pass. Phone verdict owed.
+- v161 (2026-12-27): 🌱 Angi TRX emoji — Zain ordered "Put this emoji
+  for angi trx 🌱"; section identity 💪→🌱 (home + Sirin chips, panel
+  header, hero, loading). 💪 kept only for strength/feel meanings
+  (💪 Working / Work / Session done / 💪 Good). Version pins v161.

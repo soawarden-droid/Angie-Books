@@ -1360,7 +1360,7 @@ body.dark #rtBar button{background:#2b1d28}
 .noorprayrow.next{background:rgba(245,158,11,.16);border-radius:12px;padding-left:10px;padding-right:10px}
 @media (prefers-reduced-motion:reduce){#noorPage{transition:none}.noorkhatm div{transition:none}}
 
-/* v160 Angi TRX — rose, gold, calm strong */
+/* v161 Angi TRX — rose, gold, calm strong */
 #trxPage{position:fixed;inset:0;z-index:1720;overflow-y:auto;overflow-x:hidden;color:#fff1f2;
  background:radial-gradient(900px 500px at 85% -10%,rgba(225,29,72,.42),transparent 60%),
  radial-gradient(700px 420px at -10% 20%,rgba(245,158,11,.30),transparent 60%),

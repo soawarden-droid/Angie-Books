@@ -41,7 +41,7 @@ const BOXING_COACHES = [
   { id: 'mma', name: 'Modern Martial Artist', channelId: 'UC0fO5nom2mxbZ_7hjChKm4Q' }
 ];
 
-// Angi TRX coaches (v160): channel IDs verified 2026-12-27 by handle
+// Angi TRX coaches (v161): channel IDs verified 2026-12-27 by handle
 // page browseId + RSS author/title check (never guessed).
 const TRX_COACHES = [
   { id: 'trx', name: 'TRXtraining', channelId: 'UCj6D4e-PJshZgffpLS0Iu2w' },
