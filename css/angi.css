@@ -1639,3 +1639,160 @@ body.dark #rtBar button{background:#2b1d28}
  border-left:1px solid #2f3336;border-right:1px solid #2f3336}}
 @media (prefers-reduced-motion:reduce){#feedPage.xtheme .feedskel{animation:none}}
 /* v174 home doors unified: Feed uses same .door card as Movie/Library/Verses/Chat */
+
+/* v175 Angi Feed PROFESSIONAL minimal — Zain: beginner, crowded,
+   heavy colors disturbing. One quiet system, both themes: pure black,
+   white text, grey secondary, ONE soft sunflower-gold accent.
+   No colour washes, no filled pills, no giant buttons in Feed. */
+#feedPage{background:#000;color:#f5f5f5;padding-left:0;padding-right:0;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#feedPage .feedhead{background:rgba(0,0,0,.82);backdrop-filter:blur(16px);
+ -webkit-backdrop-filter:blur(16px);border-bottom:1px solid #1f1f1f;
+ padding:4px 16px;gap:10px}
+#feedPage .feedback{background:transparent;border:0;box-shadow:none;color:#f5f5f5;
+ width:34px;height:34px;font-size:17px}
+#feedPage .feedsun{width:24px;height:24px;filter:none}
+#feedPage .feedbrandword{gap:7px;align-items:baseline}
+#feedPage .feedangi{font-family:inherit;font-size:17px;font-weight:650;letter-spacing:-.01em;
+ background:none;-webkit-background-clip:initial;background-clip:initial;
+ color:#fff;filter:none;padding:0}
+#feedPage .feedfeed{font-family:inherit;font-size:12px;font-weight:500;
+ letter-spacing:.14em;color:#8a8a8a;text-shadow:none}
+#feedPage .feedpubcount{display:none}
+#feedPage #feedThemeBtn{margin-left:auto;background:transparent;color:#8a8a8a;
+ border:1px solid #2a2a2a;border-radius:999px;padding:6px 11px;
+ font-size:12px;font-weight:600}
+#feedPage #feedThemeBtn:active{color:#fff;border-color:#444}
+#feedPage #feedTabs{top:52px;padding:0 8px;gap:2px;background:rgba(0,0,0,.82);
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ border-bottom:1px solid #1f1f1f}
+#feedPage #feedTabs button{border:0;background:transparent;color:#8a8a8a;
+ border-radius:0;padding:12px 11px;font-size:14px;font-weight:550;position:relative}
+#feedPage #feedTabs button.on{background:transparent;color:#fff;font-weight:700;box-shadow:none}
+#feedPage #feedTabs button.on::after{content:"";position:absolute;left:11px;right:11px;bottom:0;
+ height:2px;border-radius:2px;background:#e8b84b}
+#feedPage .feedtools{padding:12px 16px 2px;gap:6px;max-width:640px;margin:0 auto;box-sizing:border-box}
+#feedPage #feedSearch{background:#141414;border:1px solid #232323;color:#f5f5f5;
+ border-radius:10px;padding:9px 13px;font-size:14px}
+#feedPage #feedSearch::placeholder{color:#666}
+#feedPage #feedSearch:focus{border-color:#3a3a3a;box-shadow:none}
+#feedPage .feedtools .knowbtn{background:transparent;border:1px solid #2a2a2a;
+ color:#a3a3a3;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600}
+#feedPage .feedtools .knowbtn.on{background:#262626;border-color:#3a3a3a;color:#fff}
+#feedPage #feedPubs{padding:8px 16px 0;max-width:640px;margin:0 auto;box-sizing:border-box}
+#feedPage .feedpub{background:transparent;border:1px solid #232323;color:#a3a3a3;
+ border-radius:999px;padding:5px 11px;font-size:12px;font-weight:550}
+#feedPage .feedpub.on{background:#262626;border-color:#3a3a3a;color:#fff}
+#feedPage #feedStatus{padding:10px 16px 0;color:#666;font-size:12px;opacity:1;
+ max-width:640px;margin:0 auto;box-sizing:border-box}
+#feedPage .knowfoot{color:#555;font-size:12px;line-height:1.6;padding:20px 16px 8px;
+ max-width:640px;margin:0 auto;box-sizing:border-box}
+#feedPage .knowcard{background:#000;border:0;border-bottom:1px solid #1f1f1f;
+ border-radius:0;box-shadow:none;padding:16px}
+#feedPage .knowcard p{color:#a3a3a3}
+#feedPage .feedskel{height:120px;border-radius:0;border:0;border-bottom:1px solid #1f1f1f;
+ background:#101010;animation:feedPulse 1.4s ease-in-out infinite}
+#feedPage .feedskel.hero{height:260px}
+@keyframes feedPulse{0%,100%{opacity:.55}50%{opacity:1}}
+/* Classic: same quiet system, larger image cards */
+#feedPage #feedGrid{display:block;padding-top:4px;max-width:640px;margin:0 auto}
+@media(min-width:720px){#feedPage #feedGrid{border-left:1px solid #1f1f1f;border-right:1px solid #1f1f1f}}
+#feedPage .feedcard,#feedPage .laughcard{background:#000;border:0;
+ border-bottom:1px solid #1f1f1f;border-radius:0;box-shadow:none;
+ backdrop-filter:none;animation:feedFade .35s ease both}
+@keyframes feedFade{from{opacity:0}to{opacity:1}}
+#feedPage .feedcard.read,#feedPage .xpost.read{opacity:.55}
+#feedPage .feedimg{padding:14px 16px 0;box-sizing:border-box}
+#feedPage .feedimg img{height:230px;border-radius:14px;border:1px solid #1f1f1f}
+#feedPage .laughimg img{height:auto;max-height:380px;object-fit:contain;background:#111}
+#feedPage .feednoimg{display:none}
+#feedPage .feedpad{padding:12px 16px 14px}
+#feedPage .feedmeta{gap:6px;font-size:12.5px;color:#8a8a8a;opacity:1;margin-bottom:5px}
+#feedPage .feedcat{color:#8a8a8a;font-weight:600;letter-spacing:0}
+#feedPage .feedsrc{color:#f5f5f5;font-weight:650;letter-spacing:0}
+#feedPage .feedfresh{color:#e8b84b;font-weight:600;letter-spacing:0}
+#feedPage .feedcard h3,#feedPage.simple .feedcard h3{font-family:inherit;
+ font-size:17px;font-weight:650;line-height:1.35;letter-spacing:-.01em;margin:0 0 5px;color:#f5f5f5}
+#feedPage .feedcard p,#feedPage.simple .feedcard p{font-size:14.5px;line-height:1.55;color:#a3a3a3;margin:0}
+#feedPage .feeddesc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#feedPage .feedsimple{background:transparent;border:0;border-left:2px solid #e8b84b;
+ border-radius:0;padding:2px 0 2px 11px;margin-top:10px!important;
+ font-size:14px!important;line-height:1.55!important;color:#d4d4d4!important}
+#feedPage .feedsimple span{color:#e8b84b;font-weight:650;font-size:12px;
+ letter-spacing:.06em;text-transform:uppercase}
+#feedPage .feedwords{gap:5px;margin-top:9px}
+#feedPage .feedword{background:transparent;border:1px solid #2a2a2a;color:#a3a3a3;
+ border-radius:999px;padding:4px 10px;font-size:12px;font-weight:550}
+#feedPage .feedword:active{color:#fff;border-color:#444}
+#feedPage .knowbtns{gap:4px;margin-top:10px;align-items:center}
+#feedPage .knowbtns .knowbtn{background:transparent;border:0;color:#8a8a8a;
+ border-radius:999px;padding:7px 10px;font-size:13px;font-weight:600;box-shadow:none}
+#feedPage .knowbtns .knowbtn.main{background:transparent;color:#d4d4d4}
+#feedPage .knowbtns .knowbtn:active{background:#1a1a1a;color:#fff;transform:none}
+#feedPage .feedexplainbig{font-size:13px;padding:7px 10px}
+#feedPage .feedhero{display:block;min-height:0;background:#000;border:0;
+ border-bottom:1px solid #1f1f1f;border-radius:0;box-shadow:none;animation:feedFade .35s ease both}
+#feedPage .feedhero.read{opacity:.7}
+#feedPage .feedheroimg{position:static;width:calc(100% - 32px);height:300px;
+ margin:14px 16px 0;border-radius:14px;border:1px solid #1f1f1f;object-fit:cover;display:block}
+#feedPage .feedheroshade{display:none}
+#feedPage .feedheropad{padding:12px 16px 14px}
+#feedPage .feedhero h2{font-family:inherit;font-size:21px;font-weight:700;
+ line-height:1.3;letter-spacing:-.015em;margin:0 0 6px;text-shadow:none;color:#fff}
+#feedPage .feedhero p,#feedPage.simple .feedhero p{font-size:14.5px;line-height:1.55;
+ color:#a3a3a3;text-shadow:none;margin:0}
+#feedPage .laughhero{background:#000;min-height:0}
+#feedPage .laughjoke,#feedPage .laughsetup{font-size:16px!important;line-height:1.55!important;
+ color:#f5f5f5!important;font-weight:550}
+#feedPage .laughpunch{font-size:16px!important;color:#fff!important;font-weight:700}
+#feedPage .laughcaption{color:#8a8a8a!important}
+#feedPage .laughreact{font-size:13px}
+/* 𝕏 timeline: same quiet system, compact */
+#feedPage.xtheme{color:#f5f5f5}
+#feedPage.xtheme .feedhead{border-bottom:1px solid #1f1f1f}
+#feedPage.xtheme #feedTabs{border-bottom:1px solid #1f1f1f}
+#feedPage.xtheme #feedSearch{background:#141414}
+#feedPage.xtheme #feedSearch:focus{border-color:#3a3a3a;background:#141414}
+#feedPage.xtheme .feedtools .knowbtn{border-color:#2a2a2a;color:#a3a3a3}
+#feedPage.xtheme .feedtools .knowbtn.on{background:#262626;border-color:#3a3a3a;color:#fff}
+#feedPage.xtheme .feedpub{border-color:#232323;color:#a3a3a3}
+#feedPage.xtheme .feedpub.on{background:#262626;border-color:#3a3a3a;color:#fff}
+#feedPage.xtheme #feedStatus{color:#666}
+#feedPage.xtheme .knowcard{border-bottom:1px solid #1f1f1f}
+#feedPage.xtheme .feedskel{border-bottom:1px solid #1f1f1f;background:#101010}
+#feedPage .xpost{gap:11px;padding:14px 16px;border-bottom:1px solid #1f1f1f;
+ animation:feedFade .35s ease both}
+#feedPage .xavatar{width:36px;height:36px;font-size:14px;font-weight:650;
+ border:1px solid #2a2a2a;color:#e8b84b}
+#feedPage .xname{font-size:15px;font-weight:650;color:#f5f5f5}
+#feedPage .xhandle{font-size:13px;color:#8a8a8a}
+#feedPage .xtitle{font-size:16px;line-height:1.35;margin:2px 0 3px}
+#feedPage .xtitle .feedtitle{font-weight:650;color:#f5f5f5}
+#feedPage .xtext{font-size:14px;line-height:1.5;color:#a3a3a3}
+#feedPage .xclamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#feedPage .xdim{color:#8a8a8a}
+#feedPage .xsimple{border-left:2px solid #e8b84b;padding:2px 0 2px 11px;
+ margin:9px 0 2px;font-size:14px;line-height:1.55;color:#d4d4d4}
+#feedPage .xfresh{font-size:12px;color:#e8b84b;font-weight:600;margin-top:7px}
+#feedPage.xtheme .feedword{background:transparent;border-color:#2a2a2a;color:#a3a3a3}
+#feedPage .ximg{border:1px solid #1f1f1f;border-radius:14px;background:#111;margin-top:11px}
+#feedPage .ximg img{max-height:260px}
+#feedPage .laughximg img{background:#111}
+#feedPage .xpunchbtn{background:transparent;border:1px solid #2a2a2a;color:#d4d4d4;
+ padding:6px 13px;font-size:13px;font-weight:600}
+#feedPage .xpunch{color:#fff;font-weight:700}
+#feedPage .xactions{gap:2px;margin-top:7px;max-width:none}
+#feedPage .xactions button{color:#8a8a8a;font-size:13px;font-weight:550;
+ padding:6px 9px;min-height:34px}
+#feedPage .xactions button:active{background:#1a1a1a;color:#fff}
+#feedPage .xactions button.on{color:#e8b84b;font-weight:650}
+#feedPage .xread{color:#666;font-size:12px}
+#feedPage .xreadlink{margin-left:auto;color:#8a8a8a!important}
+#feedPage .xbar{border-bottom:1px solid #1f1f1f;font-size:14px;font-weight:650;color:#f5f5f5}
+#feedPage .xbar button{background:transparent;color:#a3a3a3;border:1px solid #2a2a2a;
+ padding:6px 13px;font-size:12.5px;font-weight:600}
+#feedPage .xmore button{background:transparent;border:1px solid #2a2a2a;color:#a3a3a3;
+ padding:8px 18px;font-size:13px;font-weight:600}
+@media(min-width:720px){#feedPage.xtheme #feedGrid{border-left:1px solid #1f1f1f;border-right:1px solid #1f1f1f}}
+@media (prefers-reduced-motion:reduce){#feedPage .feedcard,#feedPage .xpost,#feedPage .feedhero{animation:none}
+ #feedPage .feedskel{animation:none}}

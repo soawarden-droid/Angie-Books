@@ -130,7 +130,7 @@ function feedShortTime(at,now){
  const h=Math.floor(m/60);if(h<24)return h+'h';
  const d=Math.floor(h/24);if(d<7)return d+'d';
  return new Date(at).toLocaleDateString(undefined,{month:'short',day:'numeric'});}
-const FEED_AVATAR_COLORS=['#1d9bf0','#f91880','#ffd400','#00ba7c','#7856ff','#ff7a00','#e0245e','#17bf63'];
+const FEED_AVATAR_COLORS=['#1c1c1c','#222222','#191919','#242424','#1e1e1e','#202020']; // v175 quiet greys, gold letter
 function feedAvatarColor(name){
  let h=0;const t=String(name||'');
  for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;
@@ -407,7 +407,7 @@ function renderFeedGridX(el,items,saved,read){
  const simple=feedSimpleOn();
  const simpleHtml=(it)=>{if(!simple||it.rtl)return '';
   const line=feedSimpleLine(it),words=feedHardWords(it);
-  return (line?'<p class="xsimple">🌸 '+esc(line)+'</p>':'')
+  return (line?'<p class="xsimple">'+esc(line)+'</p>':'')
    +(words.length?'<div class="feedwords">'+words.map(w=>
      '<button class="feedword" onclick="feedWordTap(\''+w+'\')">'+esc(w)+' = '+esc(FEED_GLOSSARY[w])+'</button>').join('')+'</div>':'');};
  const posts=items.slice(0,120).map((it,i)=>{
@@ -416,7 +416,7 @@ function renderFeedGridX(el,items,saved,read){
   +feedXHead(feedPublisher(it)||it.source,(FEED_CAT_LABEL[it.cat]||it.cat||'').replace(/^\S+\s/,''),it.at)
   +'<div class="xbody">'
   +'<p class="xtitle"'+(it.rtl?' dir="rtl" lang="fa"':'')+'><button class="feedtitle" onclick="feedOpenItem('+i+')">'+esc(it.title)+'</button></p>'
-  +(it.desc?'<p class="xtext"'+(it.rtl?' dir="rtl" lang="fa"':'')+'>'+esc(it.desc)+'</p>':'')
+  +(it.desc?'<p class="xtext xclamp"'+(it.rtl?' dir="rtl" lang="fa"':'')+'>'+esc(it.desc)+'</p>':'')
   +simpleHtml(it)
   +(fresh?'<p class="xfresh">'+esc(fresh)+' · published '+esc(feedClock(it.at))+'</p>':'')
   +(it.img?'<button class="ximg" onclick="feedOpenItem('+i+')" aria-label="Open story"><img loading="lazy" decoding="async" src="'+esc(feedImgCard(it.img))+'" alt="" onerror="this.parentNode.remove()"></button>':'')
@@ -426,6 +426,7 @@ function renderFeedGridX(el,items,saved,read){
   +'<button class="'+(saved.includes(it.link)?'on':'')+'" onclick="feedToggleSave(\''+it.link.replace(/'/g,"\\'")+'\')" aria-label="Save story">🔖'+(saved.includes(it.link)?' Saved':'')+'</button>'
   +'<button onclick="feedShare('+i+')" aria-label="Share story">↗</button>'
   +(isRead?'<span class="xread">✓ read</span>':'')
+  +'<button class="xreadlink" onclick="feedOpenItem('+i+')" aria-label="Read at source">Read ↗</button>'
   +'</div></div></div></article>';});
  if(feedCat==='foryou'&&!feedQuery){
   const laughs=feedLaughItems();
@@ -457,16 +458,19 @@ function renderFeedGrid(){
  const simple=feedSimpleOn();
  const simpleHtml=(it)=>{if(!simple||it.rtl)return '';
   const line=feedSimpleLine(it),words=feedHardWords(it);
-  return (line?'<p class="feedsimple"><span>🌸 In simple words:</span> '+esc(line)+'</p>':'')
+  return (line?'<p class="feedsimple"><span>Simple words</span><br>'+esc(line)+'</p>':'')
    +(words.length?'<div class="feedwords">'+words.map(w=>
      '<button class="feedword" onclick="feedWordTap(\''+w+'\')">'+esc(w)+' = '+esc(FEED_GLOSSARY[w])+'</button>').join('')+'</div>':'');};
  const meta=(it)=>'<span class="feedcat">'+esc(FEED_CAT_LABEL[it.cat]||it.cat)+'</span>'
   +(feedFreshLabel(it.at)?'<span class="feedfresh">'+esc(feedFreshLabel(it.at))+'</span>':'')
   +'<span class="feedsrc">'+esc(it.source)+'</span><span>'+(it.at?'published '+esc(feedClock(it.at))+' · '+esc(feedTimeAgo(it.at)):'')+'</span>';
- const btns=(it,i)=>'<div class="knowbtns"><button class="knowbtn main" onclick="feedOpenItem('+i+')">Read at '+esc(it.source)+' →</button>'
+ const btns=(it,i)=>'<div class="knowbtns">'
+  +'<button class="knowbtn" onclick="feedExplain('+i+')" aria-label="Explain in simple words">💬</button>'
   +(simple?'<button class="knowbtn main feedexplainbig" onclick="feedExplain('+i+')">✨ Explain in very simple words</button>'
     :'<button class="knowbtn" onclick="feedExplain('+i+')">✨ Explain simple</button>')
-  +'<button class="knowbtn" onclick="feedToggleSave(\''+it.link.replace(/'/g,"\\'")+'\')" aria-label="Save story">'+(saved.includes(it.link)?'🔖 Saved':'🔖 Save')+'</button></div>';
+  +'<button class="knowbtn" onclick="feedToggleSave(\''+it.link.replace(/'/g,"\\'")+'\')" aria-label="Save story">'+(saved.includes(it.link)?'🔖 Saved':'🔖 Save')+'</button>'
+  +'<button class="knowbtn" onclick="feedShare('+i+')" aria-label="Share story">↗ Share</button>'
+  +'<button class="knowbtn" style="margin-left:auto" onclick="feedOpenItem('+i+')">Read at '+esc(it.source)+' ↗</button></div>';
  let html='';
  if(hero){const i=heroIdx,isRead=read.includes(hero.link);
   html+='<article class="feedhero'+(isRead?' read':'')+'">'
@@ -474,7 +478,7 @@ function renderFeedGrid(){
   +'<div class="feedheroshade"></div><div class="feedheropad">'
   +'<div class="feedmeta">'+meta(hero)+(isRead?'<span>✓ read</span>':'')+'</div>'
   +'<h2'+(hero.rtl?' dir="rtl" lang="fa"':'')+'><button class="feedtitle" onclick="feedOpenItem('+i+')">'+esc(hero.title)+'</button></h2>'
-  +(hero.desc?'<p'+(hero.rtl?' dir="rtl" lang="fa"':'')+'>'+esc(hero.desc)+'</p>':'')
+  +(hero.desc?'<p class="feeddesc"'+(hero.rtl?' dir="rtl" lang="fa"':'')+'>'+esc(hero.desc)+'</p>':'')
   +simpleHtml(hero)
   +btns(hero,i)+'</div></article>';}
  const cards=rest.map(it=>{const i=items.indexOf(it),isRead=read.includes(it.link);
@@ -483,7 +487,7 @@ function renderFeedGrid(){
     :'<div class="feednoimg" aria-hidden="true"><span>'+esc((FEED_CAT_LABEL[it.cat]||'🌍').split(' ')[0])+'</span></div>')
   +'<div class="feedpad"><div class="feedmeta">'+meta(it)+(isRead?'<span>✓ read</span>':'')+'</div>'
   +'<h3'+(it.rtl?' dir="rtl" lang="fa"':'')+'><button class="feedtitle" onclick="feedOpenItem('+i+')">'+esc(it.title)+'</button></h3>'
-  +(it.desc?'<p'+(it.rtl?' dir="rtl" lang="fa"':'')+'>'+esc(it.desc)+'</p>':'')
+  +(it.desc?'<p class="feeddesc"'+(it.rtl?' dir="rtl" lang="fa"':'')+'>'+esc(it.desc)+'</p>':'')
   +simpleHtml(it)
   +btns(it,i)+'</div></article>';});
  // 😂 one laugh card after every 8 news cards in For You
