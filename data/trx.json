@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "principles": [
   {
    "name": "Vector — angle is the weight",
@@ -25,10 +25,10 @@
  "days": [
   {
    "key": "A",
-   "title": "Day A — Strength",
-   "focus": "Pull, push, legs. Strong and calm.",
+   "title": "Day A — Upper Body + Core",
+   "focus": "Pull, push, arms, posture. Different from B and C.",
    "minutes": "25–35 min",
-   "warmup": "5 min easy walk + arm circles + 8 gentle squats",
+   "warmup": "5 min easy walk + arm circles + shoulder rolls",
    "items": [
     [
      "row",
@@ -39,82 +39,128 @@
      "3 × 8–12"
     ],
     [
-     "squat",
-     "3 × 10–15"
-    ],
-    [
-     "hamcurl",
-     "2 × 8–10"
+     "curl",
+     "2 × 10–12"
     ],
     [
      "plank",
      "3 × 20–40 sec"
     ]
    ],
-   "rest": "Rest 45–60 sec between sets. Last 2 reps feel hard, form stays beautiful.",
-   "cooldown": "2 min slow breathing, gentle chest and calf stretch"
+   "itemsAlt": [
+    [
+     "chestpress",
+     "3 × 10 · pause at bottom"
+    ],
+    [
+     "row",
+     "3 × 10 · 2-sec squeeze"
+    ],
+    [
+     "plank",
+     "3 × 30 sec · slow breathing"
+    ],
+    [
+     "curl",
+     "2 × 12 · slow lower"
+    ]
+   ],
+   "rest": "Rest 45–60 sec between sets. Last 2 reps hard, form beautiful.",
+   "cooldown": "2 min slow breathing, gentle chest and back stretch"
   },
   {
    "key": "B",
-   "title": "Day B — Legs & Core",
-   "focus": "Glutes, hamstrings, deep core.",
+   "title": "Day B — Legs & Glutes",
+   "focus": "Squat, lunge, hamstrings, glutes. No upper-body repeats from Day A.",
    "minutes": "25–35 min",
-   "warmup": "5 min easy walk + hip circles + 8 glute bridges",
+   "warmup": "5 min easy walk + hip circles + 8 gentle squats",
    "items": [
-    [
-     "lunge",
-     "3 × 8 each leg"
-    ],
     [
      "squat",
      "3 × 12"
+    ],
+    [
+     "lunge",
+     "3 × 8 each leg"
     ],
     [
      "hamcurl",
      "3 × 8–12"
     ],
     [
-     "pike",
-     "2 × 6–10"
-    ],
-    [
-     "plank",
-     "3 × 30 sec"
+     "bridge",
+     "2 × 12"
     ]
    ],
-   "rest": "Rest 45–60 sec between sets. Balance help from straps is allowed.",
+   "itemsAlt": [
+    [
+     "lunge",
+     "3 × 10 each leg · slow lower"
+    ],
+    [
+     "bridge",
+     "3 × 12 · 2-sec squeeze"
+    ],
+    [
+     "squat",
+     "3 × 15 · pause at bottom"
+    ],
+    [
+     "hamcurl",
+     "3 × 10 · slow straighten"
+    ]
+   ],
+   "rest": "Rest 45–60 sec between sets. Straps help balance — legs do work.",
    "cooldown": "2 min breathing, figure-4 glute stretch each side"
   },
   {
    "key": "C",
-   "title": "Day C — Full-Body Flow",
-   "focus": "Arms, posture, whole body moving.",
+   "title": "Day C — Full Body Different",
+   "focus": "Posture, triceps, core chain — moves you did not do on A or B.",
    "minutes": "25–35 min",
    "warmup": "5 min easy walk + shoulder rolls + 8 wall push-ups",
    "items": [
     [
-     "row",
-     "2 × 10"
-    ],
-    [
      "yfly",
      "2 × 8–10"
-    ],
-    [
-     "curl",
-     "2 × 10–12"
     ],
     [
      "triceps",
      "2 × 8–12"
     ],
     [
-     "atomic",
-     "2 × 5–8 (your step)"
+     "pike",
+     "2 × 6–10"
     ],
     [
-     "squat",
-     "2 × 12"
+     "fallout",
+     "2 × 6–8"
+    ],
+    [
+     "atomic",
+     "2 × 5–8 (your step)"
+    ]
+   ],
+   "itemsAlt": [
+    [
+     "triceps",
+     "3 × 10 · slow lower"
+    ],
+    [
+     "fallout",
+     "2 × 8 · small perfect reach"
+    ],
+    [
+     "yfly",
+     "2 × 10 · thumbs up"
+    ],
+    [
+     "atomic",
+     "2 × 6 · tuck only if line holds"
+    ],
+    [
+     "pike",
+     "2 × 8 · slow return"
     ]
    ],
    "rest": "Rest 40 sec between moves, 90 sec between rounds. Two rounds total.",
@@ -131,7 +177,27 @@
    "cues": "Face the anchor, arms straight, body one long line. Pull chest to hands, elbows travel back, shoulder blades squeeze.",
    "mistake": "Hips sagging or shrugging to ears. Walk feet back until the line is clean.",
    "beginner": "Stand more upright / feet wide — easy angle first",
-   "harder": "Walk feet to steepen angle, feet closer, slower reps"
+   "harder": "Walk feet to steepen angle, feet closer, slower reps",
+   "levels": {
+    "beginner": {
+     "setup": "70–75° upright, feet wide",
+     "reps": "3 × 8–12",
+     "tempo": "2-1-2 slow",
+     "note": "Pull handles to lower ribs, shoulder blades squeeze. Walk feet back if hips sag."
+    },
+    "inter": {
+     "setup": "50–60° lean, feet hip-width",
+     "reps": "3–4 × 10–12",
+     "tempo": "3-1-1",
+     "note": "Chest to hands, 1-sec squeeze at top. Small step forward each week."
+    },
+    "pro": {
+     "setup": "35–45° deep lean, feet together",
+     "reps": "4 × 6–10",
+     "tempo": "3-1-2",
+     "note": "Near-horizontal. One-arm row only with coach form. Body stays one board."
+    }
+   }
   },
   {
    "id": "chestpress",
@@ -142,7 +208,27 @@
    "cues": "Face away, hands under shoulders, body a plank. Bend elbows about 45° from ribs, press the floor away.",
    "mistake": "Hips piking or straps rubbing arms. Stand more upright first.",
    "beginner": "Stand more upright / feet wide — easy angle first",
-   "harder": "Walk feet to steepen angle, feet closer, slower reps"
+   "harder": "Walk feet to steepen angle, feet closer, slower reps",
+   "levels": {
+    "beginner": {
+     "setup": "70–75° upright, feet wide",
+     "reps": "3 × 8–12",
+     "tempo": "2-1-2",
+     "note": "Standing push-up. Elbows ~45° from ribs, straps off arms."
+    },
+    "inter": {
+     "setup": "50–60° lean",
+     "reps": "3–4 × 10–12",
+     "tempo": "3-1-1",
+     "note": "Chest lowers between hands, press like one solid board."
+    },
+    "pro": {
+     "setup": "35–45° deep lean",
+     "reps": "4 × 6–10",
+     "tempo": "3-0-1",
+     "note": "Feet together or staggered. No hip pike, ever."
+    }
+   }
   },
   {
    "id": "squat",
@@ -153,7 +239,27 @@
    "cues": "Face the anchor, hold lightly for balance. Sit hips down and back, knees track over toes, chest proud.",
    "mistake": "Pulling yourself up with arms. Legs do the work, straps only balance.",
    "beginner": "Stand more upright / feet wide — easy angle first",
-   "harder": "Walk feet to steepen angle, feet closer, slower reps"
+   "harder": "Walk feet to steepen angle, feet closer, slower reps",
+   "levels": {
+    "beginner": {
+     "setup": "Hold straps, sit to chair height",
+     "reps": "3 × 12–15",
+     "tempo": "2-1-2",
+     "note": "Hips down-back, knees track over toes, chest proud. Arms only balance."
+    },
+    "inter": {
+     "setup": "Full depth, light fingertip hold",
+     "reps": "3 × 12",
+     "tempo": "3-1-1",
+     "note": "Pause at bottom. Stand through whole foot."
+    },
+    "pro": {
+     "setup": "Single-leg assisted / jump squat",
+     "reps": "4 × 8 / leg",
+     "tempo": "3-0-1 or explosive",
+     "note": "One leg, straps for balance only. Soft landing, knees out."
+    }
+   }
   },
   {
    "id": "lunge",
@@ -164,7 +270,27 @@
    "cues": "One foot back, toe light. Lower straight down, front knee tracks over toes, stand through the front heel.",
    "mistake": "Front knee caving in. Shorten the step, hold straps firmer.",
    "beginner": "Stand more upright / feet wide — easy angle first",
-   "harder": "Walk feet to steepen angle, feet closer, slower reps"
+   "harder": "Walk feet to steepen angle, feet closer, slower reps",
+   "levels": {
+    "beginner": {
+     "setup": "Rear toe light on floor",
+     "reps": "3 × 8 / leg",
+     "tempo": "2-1-2",
+     "note": "Lower straight down, front knee tracks over toes."
+    },
+    "inter": {
+     "setup": "Rear foot in cradle",
+     "reps": "3 × 10 / leg",
+     "tempo": "3-1-1",
+     "note": "Drive through front heel, hips square."
+    },
+    "pro": {
+     "setup": "Deep suspended lunge + reach",
+     "reps": "4 × 8 / leg",
+     "tempo": "3-0-1",
+     "note": "Slow lower, no bounce. Balance is the exercise."
+    }
+   }
   },
   {
    "id": "hamcurl",
@@ -175,7 +301,27 @@
    "cues": "Heels in cradles, lift hips to a bridge. Drag heels toward you, hips stay high, return slowly.",
    "mistake": "Hips dropping to floor. Bend knees less, keep bridge tall.",
    "beginner": "Stand more upright / feet wide — easy angle first",
-   "harder": "Walk feet to steepen angle, feet closer, slower reps"
+   "harder": "Walk feet to steepen angle, feet closer, slower reps",
+   "levels": {
+    "beginner": {
+     "setup": "Bridge hold + small curl",
+     "reps": "2–3 × 8–10",
+     "tempo": "2-1-2",
+     "note": "Hips high the whole set. Heels drag toward you."
+    },
+    "inter": {
+     "setup": "Full curl, hips never drop",
+     "reps": "3–4 × 10–12",
+     "tempo": "3-1-1",
+     "note": "Straighten legs slowly — that half builds most."
+    },
+    "pro": {
+     "setup": "Single-leg curl",
+     "reps": "4 × 6–8 / leg",
+     "tempo": "3-1-2",
+     "note": "One heel in cradle, hips level. Brutal and honest."
+    }
+   }
   },
   {
    "id": "plank",
@@ -186,7 +332,27 @@
    "cues": "Toes in cradles, forearms down, one line head to heels. Breathe slow, ribs down, glutes squeezed.",
    "mistake": "Lower back arching. Drop knees, rebuild the line.",
    "beginner": "Stand more upright / feet wide — easy angle first",
-   "harder": "Walk feet to steepen angle, feet closer, slower reps"
+   "harder": "Walk feet to steepen angle, feet closer, slower reps",
+   "levels": {
+    "beginner": {
+     "setup": "Knees down or feet in cradles short hold",
+     "reps": "3 × 20–30 sec",
+     "tempo": "breathe slow",
+     "note": "One line head to heels, ribs down, glutes squeezed."
+    },
+    "inter": {
+     "setup": "Full suspended plank",
+     "reps": "3 × 40–60 sec",
+     "tempo": "breathe slow",
+     "note": "No sag, no pike. Shake means rest soon."
+    },
+    "pro": {
+     "setup": "Plank + slow knee tuck / saw",
+     "reps": "4 × 8–10",
+     "tempo": "4-2-2",
+     "note": "Move only from ankles/hips, shoulders still."
+    }
+   }
   },
   {
    "id": "pike",
@@ -197,7 +363,27 @@
    "cues": "From plank, lift hips to the sky into a soft V, legs straight, return slow.",
    "mistake": "Bending knees and rushing. Small pike, slow return.",
    "beginner": "Stand more upright / feet wide — easy angle first",
-   "harder": "Walk feet to steepen angle, feet closer, slower reps"
+   "harder": "Walk feet to steepen angle, feet closer, slower reps",
+   "levels": {
+    "beginner": {
+     "setup": "Small hip lift from plank",
+     "reps": "2 × 6–8",
+     "tempo": "2-1-2",
+     "note": "Soft V. Legs straight, press floor away."
+    },
+    "inter": {
+     "setup": "Full pike, hips to sky",
+     "reps": "3 × 8–12",
+     "tempo": "3-1-1",
+     "note": "Lower slower than you lift."
+    },
+    "pro": {
+     "setup": "Pike to push-up",
+     "reps": "4 × 6–8",
+     "tempo": "3-0-1",
+     "note": "Advanced chain. Earn it with perfect pikes first."
+    }
+   }
   },
   {
    "id": "curl",
@@ -208,7 +394,27 @@
    "cues": "Face anchor, palms up, elbows high and still. Curl hands to temples, body stays one line.",
    "mistake": "Elbows dropping or hips swinging. Walk feet back, elbows locked in place.",
    "beginner": "Stand more upright / feet wide — easy angle first",
-   "harder": "Walk feet to steepen angle, feet closer, slower reps"
+   "harder": "Walk feet to steepen angle, feet closer, slower reps",
+   "levels": {
+    "beginner": {
+     "setup": "70° upright, elbows high",
+     "reps": "2–3 × 10–12",
+     "tempo": "2-1-2",
+     "note": "Palms up, elbows still, hands to temples."
+    },
+    "inter": {
+     "setup": "55° lean",
+     "reps": "3 × 10–12",
+     "tempo": "3-1-1",
+     "note": "Upper arms stay parallel to floor. No body swing."
+    },
+    "pro": {
+     "setup": "40° deep lean",
+     "reps": "4 × 8–10",
+     "tempo": "3-1-2",
+     "note": "Slow lower. If elbows drop, walk feet back."
+    }
+   }
   },
   {
    "id": "triceps",
@@ -219,7 +425,27 @@
    "cues": "Face away, hands by forehead, elbows point forward. Straighten arms to press body up.",
    "mistake": "Elbows flaring wide. Elbows narrow, angle easier.",
    "beginner": "Stand more upright / feet wide — easy angle first",
-   "harder": "Walk feet to steepen angle, feet closer, slower reps"
+   "harder": "Walk feet to steepen angle, feet closer, slower reps",
+   "levels": {
+    "beginner": {
+     "setup": "70° upright",
+     "reps": "2–3 × 8–12",
+     "tempo": "2-1-2",
+     "note": "Elbows point forward and stay still, hands by forehead."
+    },
+    "inter": {
+     "setup": "55° lean",
+     "reps": "3 × 10–12",
+     "tempo": "3-1-1",
+     "note": "Straighten fully without shrugging."
+    },
+    "pro": {
+     "setup": "40° deep lean",
+     "reps": "4 × 8–10",
+     "tempo": "3-0-1",
+     "note": "Body one line. Forearms only move."
+    }
+   }
   },
   {
    "id": "yfly",
@@ -230,7 +456,27 @@
    "cues": "Face anchor, arms make a Y overhead, thumbs up. Open to Y with straight arms, ribs down.",
    "mistake": "Arching the lower back. Smaller angle, glutes squeezed.",
    "beginner": "Stand more upright / feet wide — easy angle first",
-   "harder": "Walk feet to steepen angle, feet closer, slower reps"
+   "harder": "Walk feet to steepen angle, feet closer, slower reps",
+   "levels": {
+    "beginner": {
+     "setup": "70° upright, small Y",
+     "reps": "2 × 8–10",
+     "tempo": "2-1-2",
+     "note": "Thumbs up, straight arms, ribs down. Light and clean."
+    },
+    "inter": {
+     "setup": "55° lean, full Y",
+     "reps": "3 × 8–10",
+     "tempo": "2-1-2",
+     "note": "Open to Y overhead, squeeze shoulder blades down-back."
+    },
+    "pro": {
+     "setup": "40° deep lean Y",
+     "reps": "4 × 6–8",
+     "tempo": "3-1-2",
+     "note": "No shrug to ears. Posture strength."
+    }
+   }
   },
   {
    "id": "atomic",
@@ -241,7 +487,89 @@
    "cues": "Step 1 plank hold. Step 2 knee tuck. Step 3 push-up, then tuck. Earn each step before the next.",
    "mistake": "Rushing to full version. Master plank first, weeks are fine.",
    "beginner": "Stand more upright / feet wide — easy angle first",
-   "harder": "Walk feet to steepen angle, feet closer, slower reps"
+   "harder": "Walk feet to steepen angle, feet closer, slower reps",
+   "levels": {
+    "beginner": {
+     "setup": "Plank hold, then knee tuck only",
+     "reps": "2 × 5–8",
+     "tempo": "controlled",
+     "note": "Earn each step. Push-up comes last."
+    },
+    "inter": {
+     "setup": "Push-up + tuck",
+     "reps": "3 × 6–8",
+     "tempo": "2-0-1",
+     "note": "Hips level through both halves."
+    },
+    "pro": {
+     "setup": "Atomic push-up full chain",
+     "reps": "4 × 8–12",
+     "tempo": "3-0-1",
+     "note": "Advanced. Stop set when line breaks."
+    }
+   }
+  },
+  {
+   "id": "fallout",
+   "name": "TRX Fallout",
+   "pattern": "floor",
+   "muscles": "Core · lats · shoulders",
+   "strap": "Mid-length",
+   "cues": "Face away, arms straight in front, body one line. Reach hands forward like a slow dive, pull back with lats and core.",
+   "mistake": "Hips piking or lower back arching. Stand more upright, smaller reach.",
+   "beginner": "70° upright, small reach",
+   "harder": "40° deep lean",
+   "levels": {
+    "beginner": {
+     "setup": "70° upright, small reach",
+     "reps": "2 × 6–8",
+     "tempo": "3-1-2",
+     "note": "Reach only as far as line stays perfect."
+    },
+    "inter": {
+     "setup": "55° lean, full reach",
+     "reps": "3 × 8–10",
+     "tempo": "3-1-1",
+     "note": "Arms by ears at the end, ribs down."
+    },
+    "pro": {
+     "setup": "40° deep lean",
+     "reps": "4 × 6–8",
+     "tempo": "4-1-2",
+     "note": "Anti-extension strength. No arch, ever."
+    }
+   }
+  },
+  {
+   "id": "bridge",
+   "name": "TRX Glute Bridge",
+   "pattern": "floor",
+   "muscles": "Glutes · hamstrings",
+   "strap": "Mid-calf",
+   "cues": "Heels in cradles, arms by sides. Lift hips to a straight line shoulders-hips-knees, squeeze glutes, lower slow.",
+   "mistake": "Pushing through toes or arching back. Heels heavy, ribs down.",
+   "beginner": "Bridge hold",
+   "harder": "Single-leg bridge",
+   "levels": {
+    "beginner": {
+     "setup": "Bridge hold",
+     "reps": "2 × 20–30 sec",
+     "tempo": "hold + breathe",
+     "note": "Small lift first, glutes do the work."
+    },
+    "inter": {
+     "setup": "Bridge reps with pause",
+     "reps": "3 × 12",
+     "tempo": "2-2-2",
+     "note": "Two-second squeeze at top."
+    },
+    "pro": {
+     "setup": "Single-leg bridge",
+     "reps": "4 × 8 / leg",
+     "tempo": "3-2-1",
+     "note": "Hips level, one heel in cradle."
+    }
+   }
   }
  ],
  "coaches": [
@@ -322,6 +650,16 @@
    "name": "Load quantification in suspension row (SciELO)",
    "url": "http://scielo.isciii.es/scielo.php?script=sci_arttext&pid=S1888-75462016000300005",
    "note": "angle sets load; no validated % prescription yet"
+  },
+  {
+   "name": "TRX — 20 exercises guide",
+   "url": "https://www.trxtraining.com/blogs/news/trx-exercises",
+   "note": "row/press form, strap lengths, angle = resistance (checked 2026-12-28)"
+  },
+  {
+   "name": "TRX — 12-week suspension plan",
+   "url": "https://www.trxtraining.com/blogs/news/12-week-suspension-training-workout-plan",
+   "note": "progression order: reps, angle, tempo, variation (checked 2026-12-28)"
   }
  ]
 }

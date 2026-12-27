@@ -428,3 +428,11 @@ Dropped after checking (never faked):
   for angi trx 🌱"; section identity 💪→🌱 (home + Sirin chips, panel
   header, hero, loading). 💪 kept only for strength/feel meanings
   (💪 Working / Work / Session done / 💪 Good). Version pins v161.
+- v164 (2026-12-28): 🌱 Angi TRX realistic rebuild — Zain screenshot showed
+  floating head/bent arm stick figure. Researched TRX official exercise
+  guide + 12-week plan; new skeleton engine (proportioned joints, IK
+  elbows, straight plank line head-hips-heels, arms straight to handles,
+  straps to anchor), angle zones 🌱65-75/🌿45-60/🔥30-45, level tabs per
+  exercise (13 moves incl. fallout+bridge), schedule Mon/Wed/Fri default
+  (changeable in app), rest days 🌙, A/B/C disjoint exercises, week-2
+  variation B. Geometry tests + PIL pose proof inspected.
