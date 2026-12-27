@@ -1559,3 +1559,82 @@ body.dark #rtBar button{background:#2b1d28}
 .feedhero{min-height:min(68vh,600px)}
 @media(max-width:430px){.feedpubcount{display:none}.feedangi{font-size:29px}}
 @media (prefers-reduced-motion:reduce){.feedsun .feedsunhead{animation:none}}
+
+/* v172 𝕏 Black Angi Feed — like X: pure black, compact posts (Zain: cards so big).
+   🌻 Classic one tap back keeps v171 hero. Toggle remembered on phone. */
+#feedThemeBtn{margin-left:auto;flex:0 0 auto;border:1px solid rgba(253,224,171,.45);
+ background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:7px 13px;
+ font-weight:800;font-size:12.5px;font-family:inherit;cursor:pointer}
+#feedPage.xtheme{background:#000;color:#e7e9ea;padding-left:0;padding-right:0;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#feedPage.xtheme .feedhead{background:rgba(0,0,0,.85);padding:4px 16px;
+ border-bottom:1px solid #2f3336}
+#feedPage.xtheme .feedback{background:transparent;border-color:#2f3336;box-shadow:none}
+#feedPage.xtheme #feedThemeBtn{background:#fff;color:#000;border-color:#fff}
+#feedPage.xtheme .feedpubcount{display:none}
+#feedPage.xtheme #feedTabs{top:52px;padding:0 8px;background:rgba(0,0,0,.85);
+ border-bottom:1px solid #2f3336;gap:2px}
+#feedPage.xtheme #feedTabs button{border:0;background:transparent;color:#71767b;
+ border-radius:0;padding:13px 12px;font-size:14px;font-weight:600;position:relative}
+#feedPage.xtheme #feedTabs button.on{background:transparent;color:#e7e9ea;font-weight:800;box-shadow:none}
+#feedPage.xtheme #feedTabs button.on::after{content:"";position:absolute;left:12px;right:12px;bottom:0;
+ height:3px;border-radius:3px;background:#1d9bf0}
+#feedPage.xtheme .feedtools{padding:10px 16px 2px}
+#feedPage.xtheme #feedSearch{background:#202327;border-color:transparent;color:#e7e9ea;padding:9px 16px}
+#feedPage.xtheme #feedSearch:focus{border-color:#1d9bf0;box-shadow:none;background:#000}
+#feedPage.xtheme .feedtools .knowbtn{background:transparent;border:1px solid #536471;
+ color:#e7e9ea;padding:7px 13px;font-size:13px}
+#feedPage.xtheme .feedtools .knowbtn.on{background:#e7e9ea;color:#000;border-color:#e7e9ea}
+#feedPage.xtheme #feedPubs{padding:8px 16px 2px}
+#feedPage.xtheme .feedpub{background:transparent;border-color:#2f3336;color:#e7e9ea}
+#feedPage.xtheme .feedpub.on{background:#e7e9ea;color:#000;border-color:#e7e9ea}
+#feedPage.xtheme #feedStatus{padding:8px 16px 0;color:#71767b;opacity:1}
+#feedPage.xtheme #feedGrid{display:block;padding-top:6px}
+#feedPage.xtheme .knowfoot{padding:18px 16px 8px;color:#71767b}
+#feedPage.xtheme .knowcard{background:#000;border:0;border-bottom:1px solid #2f3336;
+ border-radius:0;box-shadow:none;padding:16px}
+#feedPage.xtheme .feedskel{height:120px;border-radius:0;border:0;border-bottom:1px solid #2f3336;
+ background:linear-gradient(110deg,#0a0a0a 40%,#16181c 50%,#0a0a0a 60%);background-size:200% 100%}
+.xpost{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid #2f3336;
+ content-visibility:auto;contain-intrinsic-size:auto 220px;overflow-wrap:anywhere}
+.xpost.read{opacity:.62}
+.xmain{flex:1;min-width:0}
+.xheadrow{line-height:1.3;overflow-wrap:anywhere}
+.xavatar{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:flex;
+ align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:17px}
+.xname{font-weight:800;font-size:15px;color:#e7e9ea}
+.xhandle{color:#71767b;font-size:14px;margin-left:5px;overflow-wrap:anywhere}
+.xtitle{margin:2px 0 4px;font-size:16.5px;line-height:1.35}
+.xtitle .feedtitle{font-weight:700;color:#e7e9ea}
+.xtitle[dir="rtl"] .feedtitle{text-align:right}
+.xtext{margin:0 0 4px;font-size:15px;line-height:1.45;color:#e7e9ea}
+.xdim{color:#a8adb3}
+.xsimple{margin:6px 0 2px;font-size:14px;line-height:1.5;color:#7ee2a8}
+.xfresh{margin:4px 0 0;font-size:12.5px;color:#00ba7c;font-weight:700}
+#feedPage.xtheme .feedwords{margin-top:6px}
+#feedPage.xtheme .feedword{background:transparent;border-color:#2f3336;color:#8ecdf8;
+ padding:4px 10px;font-size:12px}
+.ximg{display:block;width:100%;padding:0;border:1px solid #2f3336;border-radius:16px;
+ overflow:hidden;background:#16181c;cursor:pointer;margin-top:10px}
+.ximg img{width:100%;max-height:280px;object-fit:cover;display:block}
+.laughximg img{object-fit:contain;background:#fff}
+.xpunchbtn{background:transparent;border:1px solid #536471;color:#e7e9ea;border-radius:999px;
+ padding:7px 14px;font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer;margin:6px 0 2px}
+.xpunch{font-weight:800;color:#ffd400}
+.xactions{display:flex;align-items:center;gap:6px;justify-content:space-between;
+ max-width:425px;margin-top:8px}
+.xactions button{background:none;border:0;color:#71767b;font-size:14px;font-family:inherit;
+ cursor:pointer;padding:7px 9px;border-radius:999px;min-height:36px}
+.xactions button:active{background:rgba(29,155,240,.16);color:#1d9bf0}
+.xactions button.on{color:#1d9bf0;font-weight:800}
+.xread{color:#71767b;font-size:12.5px}
+.xbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:12px 16px;border-bottom:1px solid #2f3336;font-weight:800;font-size:15px}
+.xbar button{background:#e7e9ea;color:#000;border:0;border-radius:999px;padding:8px 16px;
+ font-weight:800;font-size:13.5px;font-family:inherit;cursor:pointer}
+.xmore{padding:14px 16px;text-align:center}
+.xmore button{background:transparent;border:1px solid #536471;color:#1d9bf0;border-radius:999px;
+ padding:9px 20px;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer}
+@media(min-width:720px){#feedPage.xtheme #feedGrid{max-width:640px;margin:0 auto;
+ border-left:1px solid #2f3336;border-right:1px solid #2f3336}}
+@media (prefers-reduced-motion:reduce){#feedPage.xtheme .feedskel{animation:none}}

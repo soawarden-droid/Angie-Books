@@ -116,6 +116,29 @@ function feedExplainPrompt(it){
   'Use only the headline and words above — do not invent facts. '+
   'If something is not in them, say honestly: the source does not say yet.';}
 
+// 𝕏 Black theme (v172: cards so big, make like X, completely
+// black, try it — if not fit go back): compact timeline is the new
+// default; 🌻 Classic keeps the v171 hero newspaper, one tap back,
+// remembered on this phone.
+function feedHandle(name){
+ return '@'+String(name||'news').toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,20);}
+function feedShortTime(at,now){
+ if(!at)return '';
+ const s=Math.max(0,Math.floor(((now||Date.now())-at)/1000));
+ if(s<60)return 'now';
+ const m=Math.floor(s/60);if(m<60)return m+'m';
+ const h=Math.floor(m/60);if(h<24)return h+'h';
+ const d=Math.floor(h/24);if(d<7)return d+'d';
+ return new Date(at).toLocaleDateString(undefined,{month:'short',day:'numeric'});}
+const FEED_AVATAR_COLORS=['#1d9bf0','#f91880','#ffd400','#00ba7c','#7856ff','#ff7a00','#e0245e','#17bf63'];
+function feedAvatarColor(name){
+ let h=0;const t=String(name||'');
+ for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;
+ return FEED_AVATAR_COLORS[h%FEED_AVATAR_COLORS.length];}
+function feedAvatarLetter(name){
+ const m=String(name||'🌻').trim().match(/[A-Za-z0-9]/);
+ return m?m[0].toUpperCase():'🌻';}
+
 let feedCat='foryou',feedData=null,feedQuery='',feedLoading=false,feedError='',feedSavedAt=0,feedPub='',feedGood=false,feedLaughShown=12;
 function feedSaved(){try{return JSON.parse(localStorage.getItem('angi-feed-saved')||'[]');}catch(e){return[];}}
 function feedReadSet(){try{return JSON.parse(localStorage.getItem('angi-feed-read')||'[]');}catch(e){return[];}}
@@ -130,6 +153,14 @@ function feedSimpleOn(){try{return localStorage.getItem('angi-feed-simple')!=='0
 function feedToggleSimple(){try{localStorage.setItem('angi-feed-simple',feedSimpleOn()?'0':'1');}catch(e){}
  toast(feedSimpleOn()?'🌸 Simple words ON — easy lines + hard words explained':'Simple words OFF');
  renderFeed();}
+
+function feedTheme(){try{return localStorage.getItem('angi-feed-theme')==='classic'?'classic':'x';}catch(e){return 'x';}}
+function feedToggleTheme(){
+ const next=feedTheme()==='x'?'classic':'x';
+ try{localStorage.setItem('angi-feed-theme',next);}catch(e){}
+ toast(next==='x'?'𝕏 Black — small posts, pure black':'🌻 Classic — big beautiful cards again');
+ renderFeed();
+ const el=$('feedPage');if(el)el.scrollTop=0;}
 function feedToggleGood(){feedGood=!feedGood;
  toast(feedGood?'🌟 Good news only — happy stories':'🌍 All news again');renderFeed();
  const el=$('feedPage');if(el)el.scrollTop=0;}
@@ -176,6 +207,13 @@ function feedExplain(i){const it=feedVisible()[i];if(!it)return;
  // headline prompt (that searched nonsense words and felt broken).
  openAI();
  sendAI(feedExplainPrompt(it),'✨ Explain: '+it.title.slice(0,80),{sources:false});}
+
+async function feedShare(i){const it=feedVisible()[i];if(!it)return;
+ const text=it.title+' — '+it.source+' · via Angi Feed 🌻';
+ try{if(navigator.share){await navigator.share({title:it.title,text,url:it.link});return;}}
+ catch(e){if(e&&e.name==='AbortError')return;}
+ try{await navigator.clipboard.writeText(text+' '+it.link);toast('↗ Story copied — paste it anywhere');}
+ catch(e){toast(text);}}
 
 async function feedFetch(force){
  if(feedLoading)return;feedLoading=true;feedError='';renderFeed();
@@ -240,7 +278,13 @@ function renderFeed(){
  const gb=$('feedGoodBtn');
  if(gb){gb.textContent=feedGood?'🌟 Good news ON':'🌟 Good news';
   gb.classList.toggle('on',feedGood);gb.setAttribute('aria-pressed',feedGood?'true':'false');}
- const page=$('feedPage');if(page)page.classList.toggle('simple',feedSimpleOn());
+ const page=$('feedPage');if(page){page.classList.toggle('simple',feedSimpleOn());
+  page.classList.toggle('xtheme',feedTheme()==='x');}
+ const tb=$('feedThemeBtn');
+ if(tb){const x=feedTheme()==='x';
+  tb.textContent=x?'🌻 Classic':'𝕏 Black';
+  tb.title=x?'Go back to big beautiful cards':'Small black posts like X';
+  tb.setAttribute('aria-pressed',x?'true':'false');}
  const st=$('feedStatus');
  if(st){let msg='';
   if(feedLoading)msg='Loading the world… 🌍';
@@ -307,6 +351,83 @@ function renderFeedLaugh(el){
   +(river.length>feedLaughShown?'<article class="knowcard"><div class="knowbtns"><button class="knowbtn main" onclick="feedLaughShown+=12;renderFeedGrid()">😂 More laughs ('+(river.length-feedLaughShown)+' more)</button></div></article>':'');
 }
 
+function feedXHead(name,sub,at,emoji){
+ return '<span class="xavatar" style="background:'+feedAvatarColor(name)+'">'
+  +(emoji||esc(feedAvatarLetter(name)))+'</span>'
+  +'<div class="xmain"><div class="xheadrow"><span class="xname">'+esc(name)+'</span>'
+  +'<span class="xhandle">'+esc(feedHandle(name))+(sub?' · '+esc(sub):'')
+  +(at?' · '+esc(feedShortTime(at)):'')+'</span></div>';}
+function feedXLaughCard(it){
+ const id=it.id||it.link,reacts=feedLaughReacts(),n=reacts[id]||0;
+ const eid=id.replace(/'/g,"\\'");
+ let body='';
+ if(it.kind==='comic'||it.kind==='joy'){
+  body='<p class="xtext"><b>'+esc(it.title)+'</b></p>'
+   +(it.text?'<p class="xtext xdim">“'+esc(it.text)+'”</p>':'')
+   +(it.img?'<button class="ximg laughximg" onclick="window.open(\''+it.link.replace(/'/g,"\\'")+'\',\'_blank\',\'noopener\')" aria-label="Open comic"><img loading="lazy" decoding="async" src="'+esc(it.img)+'" alt="'+esc(it.title)+'" onerror="this.parentNode.remove()"></button>':'');
+ }else if(it.setup){
+  body='<p class="xtext">'+esc(it.setup)+'</p>'
+   +'<button class="xpunchbtn" id="punchbtn-'+esc(id)+'" onclick="feedReveal(\''+eid+'\')">😂 Show the funny part</button>'
+   +'<p class="xtext xpunch" id="punch-'+esc(id)+'" hidden>'+esc(it.text)+'</p>';
+ }else body='<p class="xtext">'+esc(it.text)+'</p>';
+ return '<article class="xpost">'
+  +feedXHead(it.source,it.kind==='comic'?'Comic':it.kind==='joy'?'Happy picture':'Joke',0,'😂')
+  +'<div class="xbody">'+body
+  +'<div class="xactions">'
+  +'<button onclick="feedLaughReact(\''+eid+'\')" aria-label="Ha ha">😂'+(n?' '+n:'')+'</button>'
+  +'<button onclick="feedLaughShare(\''+eid+'\')" aria-label="Share joke">↗</button>'
+  +(it.link?'<button onclick="window.open(\''+it.link.replace(/'/g,"\\'")+'\',\'_blank\',\'noopener\')" aria-label="Open source">↗ '+esc(it.source)+'</button>':'')
+  +'</div></div></div></article>';}
+function renderFeedLaughX(el){
+ const all=feedLaughItems();
+ if(!all.length){el.innerHTML='<article class="xpost"><div class="xbody"><p class="xtext">😂 No jokes arrived yet.</p>'
+  +'<div class="xactions"><button onclick="feedNewJokes()">🔄 New jokes</button></div></div></article>';return;}
+ const jokes=all.filter(x=>x.kind==='joke'),comics=all.filter(x=>x.kind==='comic'),
+  joy=all.filter(x=>x.kind==='joy');
+ const river=[];let ji=0,ci=0,yi=0;
+ while(ji<jokes.length||ci<comics.length||yi<joy.length){
+  if(ji<jokes.length)river.push(jokes[ji++]);
+  if(ji<jokes.length)river.push(jokes[ji++]);
+  if(ci<comics.length)river.push(comics[ci++]);
+  if(yi<joy.length)river.push(joy[yi++]);}
+ const shown=river.slice(0,feedLaughShown);
+ el.innerHTML='<div class="xbar"><span>😂 Laugh · family-safe</span>'
+  +'<button onclick="feedNewJokes()">🔄 New jokes</button></div>'
+  +shown.map(feedXLaughCard).join('')
+  +(river.length>feedLaughShown?'<div class="xmore"><button onclick="feedLaughShown+=12;renderFeedGrid()">😂 More laughs ('+(river.length-feedLaughShown)+' more)</button></div>':'');
+}
+function renderFeedGridX(el,items,saved,read){
+ const simple=feedSimpleOn();
+ const simpleHtml=(it)=>{if(!simple||it.rtl)return '';
+  const line=feedSimpleLine(it),words=feedHardWords(it);
+  return (line?'<p class="xsimple">🌸 '+esc(line)+'</p>':'')
+   +(words.length?'<div class="feedwords">'+words.map(w=>
+     '<button class="feedword" onclick="feedWordTap(\''+w+'\')">'+esc(w)+' = '+esc(FEED_GLOSSARY[w])+'</button>').join('')+'</div>':'');};
+ const posts=items.slice(0,120).map((it,i)=>{
+  const isRead=read.includes(it.link),fresh=feedFreshLabel(it.at);
+  return '<article class="xpost'+(isRead?' read':'')+'">'
+  +feedXHead(feedPublisher(it)||it.source,(FEED_CAT_LABEL[it.cat]||it.cat||'').replace(/^\S+\s/,''),it.at)
+  +'<div class="xbody">'
+  +'<p class="xtitle"'+(it.rtl?' dir="rtl" lang="fa"':'')+'><button class="feedtitle" onclick="feedOpenItem('+i+')">'+esc(it.title)+'</button></p>'
+  +(it.desc?'<p class="xtext"'+(it.rtl?' dir="rtl" lang="fa"':'')+'>'+esc(it.desc)+'</p>':'')
+  +simpleHtml(it)
+  +(fresh?'<p class="xfresh">'+esc(fresh)+' · published '+esc(feedClock(it.at))+'</p>':'')
+  +(it.img?'<button class="ximg" onclick="feedOpenItem('+i+')" aria-label="Open story"><img loading="lazy" decoding="async" src="'+esc(feedImgCard(it.img))+'" alt="" onerror="this.parentNode.remove()"></button>':'')
+  +'<div class="xactions">'
+  +'<button onclick="feedExplain('+i+')" aria-label="Explain in simple words">💬</button>'
+  +'<button onclick="feedExplain('+i+')" aria-label="Explain in simple words">✨ Explain</button>'
+  +'<button class="'+(saved.includes(it.link)?'on':'')+'" onclick="feedToggleSave(\''+it.link.replace(/'/g,"\\'")+'\')" aria-label="Save story">🔖'+(saved.includes(it.link)?' Saved':'')+'</button>'
+  +'<button onclick="feedShare('+i+')" aria-label="Share story">↗</button>'
+  +(isRead?'<span class="xread">✓ read</span>':'')
+  +'</div></div></div></article>';});
+ if(feedCat==='foryou'&&!feedQuery){
+  const laughs=feedLaughItems();
+  const spots=feedLaughMix(posts.length,laughs.length);
+  for(let k=spots.length-1;k>=0;k--)
+   posts.splice(spots[k].after,0,feedXLaughCard(laughs[spots[k].laugh]));}
+ el.innerHTML=posts.join('');}
+
+
 function renderFeedGrid(){
  const el=$('feedGrid');if(!el)return;
  if(!feedData){
@@ -315,13 +436,14 @@ function renderFeedGrid(){
    '<div class="feedskel"></div><div class="feedskel"></div><div class="feedskel"></div>':
    '<article class="knowcard"><p>'+esc(feedError||'Tap 🔄 to load Angi Feed.')+'</p></article>';
   return;}
- if(feedCat==='laugh'){renderFeedLaugh(el);return;}
+ if(feedCat==='laugh'){if(feedTheme()==='x')renderFeedLaughX(el);else renderFeedLaugh(el);return;}
  const items=feedVisible(),saved=feedSaved(),read=feedReadSet();
  if(!items.length){
   el.innerHTML='<article class="knowcard"><p>'+(feedCat==='saved'?
    'No saved stories yet. Tap 🔖 on any story to keep it here.':
    feedGentleOn()?'🌸 Nothing gentle here right now. Try another section, or turn Gentle feed off.':
    'No stories here right now. Tap 🔄 refresh.')+'</p></article>';return;}
+ if(feedTheme()==='x'){renderFeedGridX(el,items,saved,read);return;}
  const heroIdx=items.findIndex(it=>it.img);
  const hero=heroIdx>=0?items[heroIdx]:null;
  const rest=items.filter((_,i)=>i!==heroIdx).slice(0,119);
