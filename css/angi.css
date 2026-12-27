@@ -1530,39 +1530,32 @@ body.dark #rtBar button{background:#2b1d28}
 #feedPage.simple .feedcard p{font-size:15.5px;line-height:1.7}
 #feedPage.simple .feedhero p{font-size:16.5px}
 
-/* v170 Angi Feed brand — crafted earth, Angi script, slim glass header (Zain 2026-12-28) */
-.feedhead{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;
- padding:6px 2px 8px;background:linear-gradient(180deg,rgba(4,18,31,.94),rgba(4,18,31,.72) 78%,transparent);
+/* v171 Angi Feed brand — SMALL sunflower, bright Angi script (Zain: small beautiful, sunflower not earth) */
+.feedhead{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:9px;height:52px;box-sizing:border-box;
+ padding:4px 2px;background:linear-gradient(180deg,rgba(4,18,31,.96),rgba(4,18,31,.88));
  backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25)}
-.feedback{width:42px;height:42px;font-size:18px;background:rgba(255,255,255,.08);
- border-color:rgba(186,230,253,.35);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
-.feedbrand{display:flex;align-items:center;gap:9px;min-width:0;padding:5px 16px 5px 6px;border-radius:999px;
- border:1px solid rgba(186,230,253,.28);
- background:linear-gradient(120deg,rgba(14,165,233,.20),rgba(124,58,237,.16) 55%,rgba(219,39,119,.16));
- box-shadow:0 14px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.22)}
-.feedearth{width:54px;height:54px;flex:0 0 auto;overflow:visible;
- filter:drop-shadow(0 6px 16px rgba(56,189,248,.55))}
-.feedearth.small{width:22px;height:22px;vertical-align:-6px;margin-right:5px;
- filter:drop-shadow(0 3px 8px rgba(56,189,248,.6))}
-.feedearth .feedorbit{transform-origin:36px 36px;animation:feedOrbit 14s linear infinite}
-.feedearth .feedstars{animation:feedTwinkle 3.2s ease-in-out infinite alternate}
-.feedearth .feedland{animation:feedDrift 18s ease-in-out infinite alternate}
-@keyframes feedOrbit{to{transform:rotate(360deg)}}
-@keyframes feedTwinkle{from{opacity:.35}to{opacity:1}}
-@keyframes feedDrift{from{transform:translateX(-1.2px)}to{transform:translateX(1.2px)}}
-.feedword{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:9px;line-height:1;min-width:0}
-.feedangi{font-family:'Great Vibes',cursive;font-size:42px;line-height:.95;padding-right:2px;
- background:linear-gradient(100deg,#fff7ed 5%,#fbcfe8 38%,#f0abfc 62%,#7dd3fc 100%);
+.feedback{width:36px;height:36px;flex:0 0 auto;font-size:16px;background:rgba(255,255,255,.08);
+ border-color:rgba(253,224,171,.4);box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.feedbrand{display:flex;align-items:center;gap:8px;min-width:0}
+.feedsun{width:32px;height:32px;flex:0 0 auto;overflow:visible;
+ filter:drop-shadow(0 3px 9px rgba(245,158,11,.55))}
+.feedsun.small{width:20px;height:20px;vertical-align:-5px;margin-right:5px;
+ filter:drop-shadow(0 2px 6px rgba(245,158,11,.6))}
+.feedsun .feedsunhead{transform-origin:36px 36px;animation:feedSway 5s ease-in-out infinite alternate}
+@keyframes feedSway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.feedbrandword{display:flex;align-items:baseline;gap:8px;line-height:1;min-width:0;white-space:nowrap}
+.feedangi{font-family:'Great Vibes',cursive;font-size:31px;line-height:1;padding-right:2px;
+ background:linear-gradient(100deg,#ffffff 10%,#ffe4f1 45%,#ffb7d9 78%,#ff8fc0 100%);
  -webkit-background-clip:text;background-clip:text;color:transparent;
- filter:drop-shadow(0 3px 12px rgba(219,39,119,.45))}
-.feedfeed{font-family:'Playfair Display',Georgia,serif;font-size:15px;font-weight:700;
- letter-spacing:.38em;text-transform:uppercase;color:#fde68a;text-shadow:0 2px 14px rgba(245,158,11,.5)}
-.feedword small{flex-basis:100%;margin-top:3px;font-size:11.5px;letter-spacing:.06em;color:rgba(224,242,254,.82)}
+ filter:drop-shadow(0 2px 8px rgba(255,143,192,.55))}
+.feedfeed{font-family:'Playfair Display',Georgia,serif;font-size:11.5px;font-weight:700;
+ letter-spacing:.34em;text-transform:uppercase;color:#fde68a;text-shadow:0 2px 10px rgba(245,158,11,.55)}
 .feedpubcount{margin-left:auto;flex:0 0 auto;display:flex;align-items:center;gap:6px;
- font-size:11px;font-weight:800;letter-spacing:.05em;color:#bae6fd;padding:7px 10px;border-radius:999px;
- border:1px solid rgba(125,211,252,.3);background:rgba(255,255,255,.06)}
-.feedpubcount i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
-#feedTabs{top:74px}
+ font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#fde68a;padding:5px 9px;border-radius:999px;
+ border:1px solid rgba(253,224,171,.35);background:rgba(255,255,255,.06)}
+.feedpubcount i{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 9px #4ade80}
+#feedTabs{top:52px;padding:9px 0 8px;
+ background:linear-gradient(180deg,rgba(4,18,31,.92),rgba(4,18,31,.72) 82%,transparent)}
 .feedhero{min-height:min(68vh,600px)}
-@media(max-width:430px){.feedpubcount{display:none}.feedangi{font-size:38px}.feedearth{width:50px;height:50px}}
-@media (prefers-reduced-motion:reduce){.feedearth .feedorbit,.feedearth .feedstars,.feedearth .feedland{animation:none}}
+@media(max-width:430px){.feedpubcount{display:none}.feedangi{font-size:29px}}
+@media (prefers-reduced-motion:reduce){.feedsun .feedsunhead{animation:none}}
