@@ -1,0 +1,375 @@
+// Sirin Physics Lab (v157, Zain order 2026-12-27): real physics/math models.
+// Gravity N-body leapfrog, spacetime fabric, hydrogen |psi|^2 cloud,
+// PubChem 3D molecules. Simulation vs measured data labelled honestly.
+/*PHYS-CORE-START*/
+function physRng(seed){let a=seed>>>0||1;return function(){a|=0;a=a+0x6D2B79F5|0;
+ let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;
+ return((t^t>>>14)>>>0)/4294967296;};}
+// --- Gravity: leapfrog (kick-drift-kick), G=1 units, softening eps ---
+const PHYS_G=1,PHYS_EPS=0.02;
+function physAccel(bs){const n=bs.length,ax=new Array(n).fill(0),ay=new Array(n).fill(0);
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(i===j)continue;
+  const dx=bs[j].x-bs[i].x,dy=bs[j].y-bs[i].y;
+  const r2=dx*dx+dy*dy+PHYS_EPS*PHYS_EPS,inv=PHYS_G*bs[j].m/(r2*Math.sqrt(r2));
+  ax[i]+=dx*inv;ay[i]+=dy*inv;}
+ return[ax,ay];}
+function physStep(bs,dt){let[ax,ay]=physAccel(bs);
+ for(let i=0;i<bs.length;i++){bs[i].vx+=ax[i]*dt/2;bs[i].vy+=ay[i]*dt/2;
+  bs[i].x+=bs[i].vx*dt;bs[i].y+=bs[i].vy*dt;}
+ [ax,ay]=physAccel(bs);
+ for(let i=0;i<bs.length;i++){bs[i].vx+=ax[i]*dt/2;bs[i].vy+=ay[i]*dt/2;}
+ return bs;}
+function physEnergy(bs){let e=0;
+ for(let i=0;i<bs.length;i++){e+=0.5*bs[i].m*(bs[i].vx*bs[i].vx+bs[i].vy*bs[i].vy);
+  for(let j=i+1;j<bs.length;j++){const dx=bs[j].x-bs[i].x,dy=bs[j].y-bs[i].y;
+   e-=PHYS_G*bs[i].m*bs[j].m/Math.sqrt(dx*dx+dy*dy+PHYS_EPS*PHYS_EPS);}}
+ return e;}
+function physPreset(name){
+ if(name==='binary'){const v=Math.sqrt(PHYS_G*50/(4*5));
+  return[{name:'Star A',x:-5,y:0,vx:0,vy:-v,m:50,r:14,c:'#ffd76a'},
+         {name:'Star B',x:5,y:0,vx:0,vy:v,m:50,r:14,c:'#7dd3fc'}];}
+ if(name==='fig8'){const vx=0.4662036850,vy=0.4323657300;
+  return[{name:'Star 1',x:0.97000436,y:-0.24308753,vx:vx,vy:vy,m:1,r:11,c:'#ffd76a'},
+         {name:'Star 2',x:-0.97000436,y:0.24308753,vx:vx,vy:vy,m:1,r:11,c:'#f0abfc'},
+         {name:'Star 3',x:0,y:0,vx:-2*vx,vy:-2*vy,m:1,r:11,c:'#7dd3fc'}];}
+ // Sun-Earth-Moon, scaled so the Moon is visible (labelled in app).
+ const ve=Math.sqrt(PHYS_G*100/10),vm=Math.sqrt(PHYS_G*1/0.55);
+ return[{name:'Sun',x:0,y:0,vx:0,vy:-0.0318,m:100,r:17,c:'#ffd76a'},
+        {name:'Earth',x:10,y:0,vx:0,vy:ve,m:1,r:8,c:'#38bdf8'},
+        {name:'Moon',x:10.55,y:0,vx:0,vy:ve+vm,m:0.004,r:4.5,c:'#e5e7eb'}];}
+// --- Spacetime fabric: z = -sum A*m/sqrt(r^2+eps) (embedding picture) ---
+function physFabricZ(x,y,masses){let z=0;
+ for(const M of masses){const dx=x-M.x,dy=y-M.y;
+  z-=1.9*M.m/Math.sqrt(dx*dx+dy*dy+1.1);}
+ return z;}
+// --- Hydrogen orbitals: points sampled from real |psi|^2 (a0 = 1) ---
+// Radial pdf p(r) ~ r^2 |R(r)|^2; angular pdf ~ |Y(theta)|^2.
+const PHYS_ORBITALS={
+ '1s':{n:1,l:0,radial:r=>r*r*Math.exp(-2*r),rmax:8,meanR:1.5,
+   label:'1s — the ground cloud',eq:'ψ₁₀₀ = (1/√πa₀³) e^(−r/a₀)'},
+ '2s':{n:2,l:0,radial:r=>r*r*Math.pow(2-r,2)*Math.exp(-r),rmax:24,meanR:6,
+   label:'2s — a shell inside a shell',eq:'ψ₂₀₀ ∝ (2 − r/a₀) e^(−r/2a₀)'},
+ '2p':{n:2,l:1,radial:r=>Math.pow(r,4)*Math.exp(-r),rmax:24,meanR:5,
+   label:'2p — two lobes, a node between',eq:'ψ₂₁₀ ∝ (r/a₀) e^(−r/2a₀) cos θ'},
+ '3d':{n:3,l:2,radial:r=>Math.pow(r,6)*Math.exp(-2*r/3),rmax:36,meanR:10.5,
+   label:'3d — clover of chances',eq:'ψ₃₂₀ ∝ (r/a₀)² e^(−r/3a₀) (3cos²θ − 1)'}};
+function physSampleOrbital(key,count,rng){
+ const o=PHYS_ORBITALS[key];if(!o)return[];
+ let fmax=0;for(let r=0.01;r<o.rmax;r+=0.02)fmax=Math.max(fmax,o.radial(r));
+ const pts=[];let guard=count*400;
+ while(pts.length<count&&guard-->0){
+  const r=rng()*o.rmax;
+  if(rng()*fmax>o.radial(r))continue; // rejection sampling on p(r)
+  let u,sign=1; // u = cos(theta)
+  if(key==='2p'){u=Math.cbrt(2*rng()-1);sign=u<0?-1:1;} // pdf ~ u^2
+  else if(key==='3d'){let ok=false;
+   for(let k=0;k<60&&!ok;k++){u=2*rng()-1;const w=(3*u*u-1)/2;
+    if(rng()<w*w)ok=true;}
+   if(!ok)continue;sign=(3*u*u-1)<0?-1:1;}
+  else{u=2*rng()-1;if(key==='2s')sign=r<2?1:-1;}
+  const s=Math.sqrt(Math.max(0,1-u*u)),ph=rng()*Math.PI*2;
+  pts.push({x:r*s*Math.cos(ph),y:r*u,z:r*s*Math.sin(ph),r:r,sign:sign});}
+ return pts;}
+/*PHYS-CORE-END*/
+
+// ---------- Lab UI ----------
+const LAB_INFO={
+ gravity:{title:'🪐 Gravity & Orbits — real N-body math',
+  eq:'F = G·m₁·m₂ / r²  ·  leapfrog integration',
+  body:'Every body pulls every other body, every step. Nothing is on rails — orbits are born from the equation alone. Drag on empty space and let go to throw a new star; its arrow is its starting velocity. Watch the energy drift: a good integrator keeps it near zero, and leapfrog does. Honest scale: masses and distances are scaled so you can see the Moon — the Sun–Earth–Moon preset keeps the true idea, not true sizes. Figure-8 is a real discovered solution (Chenciner & Montgomery, 2000): three equal stars chase each other on one figure-eight path forever.',
+  src:'Simulation (Newton gravity). Figure-8 initial conditions: Chenciner–Montgomery.'},
+ fabric:{title:'🌌 Spacetime Fabric — Einstein’s picture',
+  eq:'Gμν = 8πTμν  ·  “matter tells space how to curve”',
+  body:'Mass bends the sheet; the small ball does not get pulled — it rolls along the curve, and that rolling is what we call gravity. Drag to turn the sheet, drag a glowing mass to move it, add a second mass and watch the wells merge. This is the famous embedding picture, an approximation: real spacetime is 4-dimensional and the ball’s path is a geodesic. Mercury’s orbit and light bending near the Sun proved Einstein right; a black hole is this well, bottomless.',
+  src:'Model of general relativity (embedding diagram), labelled approximation.'},
+ atom:{title:'⚛️ Hydrogen Atom — a cloud of chances',
+  eq:'Ĥψ = Eψ  ·  Schrödinger equation',
+  body:'The electron is not a tiny planet. Each dot is one possible answer to “where is the electron?” — sampled from the real quantum probability |ψ|², solved from Schrödinger’s equation. Dense where the electron is likely, empty at the nodes where it can never be. Colour shows the wave’s sign (+ / −). 1s is a ball, 2s a shell in a shell, 2p two lobes, 3d a clover. One atom, one electron, a₀ = 0.53 Å — the size of reality’s smallest building block.',
+  src:'Analytic hydrogen wavefunctions, rejection-sampled |ψ|². Simulation of measured quantum law.'},
+ molecule:{title:'🧬 Molecule 3D — real coordinates',
+  eq:'Ball-and-stick · CPK colours · Ångström scale',
+  body:'These are not drawings. Atom positions are real computed 3D coordinates from PubChem (the world chemistry database), in Ångströms — drag to turn the molecule in your hand, pinch to zoom, tap any atom to name it. Water’s bend, caffeine’s rings, glucose the sugar fuel, aspirin the medicine: chemistry is geometry, and geometry is destiny.',
+  src:'Measured/computed data: PubChem PUG REST 3D SDF, fetched 2026-12-27, CID on each card.'}};
+let labMode='gravity',labOpen=false,labPlaying=true,labSpeed=1,labRaf=0,labLast=0;
+let labPreset='sem',labBodies=[],labE0=0,labTrails={},labThrow=null,labScale=1;
+let fabMasses=[],fabBall=null,fabYaw=0.6,fabPitch=0.95,fabZoom=1;
+let atomKey='1s',atomPts=[],atomYaw=0.4,atomPitch=0.35,atomZoom=1;
+let molData=null,molIdx=1,molYaw=0.5,molPitch=0.3,molZoom=1,molLoading=false;
+const labReduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+function labEl(id){return document.getElementById(id);}
+function openPhysicsLab(){const p=labEl('labPage');if(!p)return;
+ p.hidden=false;labOpen=true;labPlaying=!labReduced();
+ requestAnimationFrame(()=>p.classList.add('open'));
+ labResize();labSetMode(labMode);labLoopStart();}
+function closePhysicsLab(){const p=labEl('labPage');if(!p)return;
+ labOpen=false;cancelAnimationFrame(labRaf);labRaf=0;
+ p.classList.remove('open');setTimeout(()=>{p.hidden=true;},300);}
+function labSetMode(m){labMode=m;
+ document.querySelectorAll('#labTabs button').forEach(b=>b.classList.toggle('on',b.dataset.lab===m));
+ labEl('labInfo').hidden=true;
+ if(m==='gravity'&&!labBodies.length)labResetGravity(labPreset);
+ if(m==='fabric'&&!fabMasses.length)labResetFabric();
+ if(m==='atom'&&!atomPts.length)labSetOrbital(atomKey);
+ if(m==='molecule')labLoadMolecules();
+ labRenderControls();labDraw(0);}
+function labTogglePlay(){labPlaying=!labPlaying;labRenderControls();}
+function labCycleSpeed(){labSpeed=labSpeed>=4?0.5:labSpeed*2;labRenderControls();}
+function labReset(){if(labMode==='gravity')labResetGravity(labPreset);
+ else if(labMode==='fabric')labResetFabric();
+ else if(labMode==='atom')labSetOrbital(atomKey);
+ else{molYaw=0.5;molPitch=0.3;molZoom=1;}
+ labDraw(0);}
+function labToggleInfo(){const i=labEl('labInfo');const inf=LAB_INFO[labMode];
+ if(i.hidden){i.innerHTML='<h3>'+inf.title+'</h3><p class="labeq">'+inf.eq+'</p><p>'+inf.body+'</p><p class="labsrc">'+inf.src+'</p>';
+  i.hidden=false;}else i.hidden=true;}
+function labShowCard(html){const i=labEl('labInfo');i.innerHTML=html;i.hidden=false;}
+function labRenderControls(){
+ labEl('labPlay').textContent=labPlaying?'⏸ Pause':'▶ Play';
+ labEl('labSpeed').textContent='Speed '+labSpeed+'×';
+ const row=labEl('labPresets');let h='';
+ if(labMode==='gravity'){
+  h=[['sem','☀️ Sun·Earth·Moon'],['binary','⭐⭐ Binary stars'],['fig8','∞ Figure-8']]
+   .map(p=>'<button class="'+(labPreset===p[0]?'on':'')+'" onclick="labResetGravity(\''+p[0]+'\')">'+p[1]+'</button>').join('');
+  labEl('labHint').textContent='Drag empty space = throw a star · tap a body';
+ }else if(labMode==='fabric'){
+  h='<button onclick="fabAddMass()">➕ Add mass</button><button onclick="fabResetBall()">🔵 Roll the ball</button>';
+  labEl('labHint').textContent='Drag = turn · drag a glowing mass = move it · pinch = zoom';
+ }else if(labMode==='atom'){
+  h=Object.keys(PHYS_ORBITALS).map(k=>'<button class="'+(atomKey===k?'on':'')+'" onclick="labSetOrbital(\''+k+'\')">'+k+'</button>').join('');
+  labEl('labHint').textContent='Drag = turn the cloud · pinch = zoom · tap = story';
+ }else{
+  h=molData?molData.molecules.map((m,i)=>'<button class="'+(molIdx===i?'on':'')+'" onclick="labSetMolecule('+i+')">'+m.name+'</button>').join('')
+           :'<button>Loading molecules…</button>';
+  labEl('labHint').textContent='Drag = turn · pinch = zoom · tap an atom';
+ }
+ row.innerHTML=h;}
+// --- gravity state ---
+function labResetGravity(p){labPreset=p;labBodies=physPreset(p);
+ labScale=p==='fig8'?2.6:1;labTrails={};labThrow=null;
+ labE0=physEnergy(labBodies);labRenderControls();labDraw(0);}
+function labGravityStep(dt){
+ const base=labPreset==='fig8'?0.004:0.006;
+ const steps=Math.max(1,Math.round(6*labSpeed));
+ for(let s=0;s<steps;s++)physStep(labBodies,base);
+ labBodies.forEach((b,i)=>{const t=labTrails[i]||(labTrails[i]=[]);
+  t.push([b.x,b.y]);if(t.length>110)t.shift();});}
+// --- fabric state ---
+function labResetFabric(){fabMasses=[{x:0,y:0,m:1.6}];fabResetBall();labRenderControls();labDraw(0);}
+function fabResetBall(){fabBall={x:-6.5,y:0,vx:0,vy:0.62};labDraw(0);}
+function fabAddMass(){if(fabMasses.length>=3){toast('Three masses is plenty 🌌');return;}
+ fabMasses.push({x:4.5,y:2.5,m:1.1});labDraw(0);}
+function fabStep(dt){if(!fabBall)return;const sub=4;
+ for(let s=0;s<sub;s++){let ax=0,ay=0;
+  for(const M of fabMasses){const dx=M.x-fabBall.x,dy=M.y-fabBall.y;
+   const r2=dx*dx+dy*dy+0.6,inv=2.6*M.m/(r2*Math.sqrt(r2));
+   ax+=dx*inv;ay+=dy*inv;}
+  fabBall.vx+=ax*dt/sub;fabBall.vy+=ay*dt/sub;
+  fabBall.x+=fabBall.vx*dt/sub;fabBall.y+=fabBall.vy*dt/sub;}
+ if(Math.hypot(fabBall.x,fabBall.y)>13)fabResetBall();}
+// --- atom state ---
+function labSetOrbital(k){atomKey=k;
+ atomPts=physSampleOrbital(k,2400,Math.random);
+ labRenderControls();labDraw(0);}
+// --- molecule state ---
+function labLoadMolecules(){if(molData||molLoading)return;molLoading=true;
+ fetch('/data/molecules.json').then(r=>r.json()).then(d=>{molData=d;molLoading=false;
+  labRenderControls();labDraw(0);})
+ .catch(()=>{molLoading=false;labEl('labHint').textContent='Molecules need internet once 🧬';});}
+function labSetMolecule(i){molIdx=i;molYaw=0.5;molPitch=0.3;molZoom=1;
+ labRenderControls();labDraw(0);}
+const CPK={H:['#ffffff',0.32,'Hydrogen'],C:['#909090',0.55,'Carbon'],
+ N:['#3050f8',0.52,'Nitrogen'],O:['#ff0d0d',0.52,'Oxygen'],
+ S:['#ffff30',0.7,'Sulfur'],P:['#ff8000',0.7,'Phosphorus']};
+// --- canvas ---
+function labResize(){const c=labEl('labCanvas');if(!c)return;
+ const r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);
+ c.width=Math.max(50,Math.round(r.width*d));c.height=Math.max(50,Math.round(r.height*d));}
+window.addEventListener('resize',()=>{if(labOpen){labResize();labDraw(0);}});
+function labLoopStart(){if(labRaf)return;labLast=performance.now();
+ const tick=t=>{if(!labOpen){labRaf=0;return;}
+  const dt=Math.min(0.05,(t-labLast)/1000);labLast=t;
+  if(labPlaying&&!document.hidden){
+   if(labMode==='gravity')labGravityStep(dt);
+   else if(labMode==='fabric')fabStep(dt*labSpeed*0.55);
+   else if(labMode==='atom'&&!labReduced())atomYaw+=dt*0.25*labSpeed;
+   else if(labMode==='molecule'&&!labReduced())molYaw+=dt*0.45*labSpeed;
+   labDraw(dt);}
+  labRaf=requestAnimationFrame(tick);};
+ labRaf=requestAnimationFrame(tick);}
+function labProject(x,y,z,yaw,pitch,scale,cx,cy){
+ const cy1=Math.cos(yaw),sy1=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const X=x*cy1-z*sy1,Z=x*sy1+z*cy1;
+ const Y=y*cp-Z*sp,Z2=y*sp+Z*cp;
+ return[cx+X*scale,cy-Y*scale,Z2];}
+function labDraw(dt){const c=labEl('labCanvas');if(!c||!labOpen)return;
+ const ctx=c.getContext('2d'),W=c.width,H=c.height;
+ const g=ctx.createRadialGradient(W/2,H*0.42,10,W/2,H/2,Math.max(W,H)*0.75);
+ g.addColorStop(0,'#141038');g.addColorStop(0.55,'#070418');g.addColorStop(1,'#02010a');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // quiet starfield
+ ctx.fillStyle='rgba(255,255,255,.5)';
+ const rng=physRng(42);
+ for(let i=0;i<90;i++){const x=rng()*W,y=rng()*H;ctx.globalAlpha=0.12+rng()*0.4;
+  ctx.fillRect(x,y,1.4,1.4);}
+ ctx.globalAlpha=1;
+ if(labMode==='gravity')labDrawGravity(ctx,W,H);
+ else if(labMode==='fabric')labDrawFabric(ctx,W,H);
+ else if(labMode==='atom')labDrawAtom(ctx,W,H);
+ else labDrawMolecule(ctx,W,H);}
+function labReadout(t){const r=labEl('labReadout');if(r&&r.textContent!==t)r.textContent=t;}
+function labDrawGravity(ctx,W,H){
+ const unit=Math.min(W,H)/26*labScale,cx=W/2,cy=H/2;
+ const px=b=>[cx+b.x*unit,cy+b.y*unit*0.92]; // slight tilt, labelled top-down-ish
+ labBodies.forEach((b,i)=>{const t=labTrails[i];if(!t||t.length<2)return;
+  ctx.beginPath();t.forEach((p,j)=>{const X=cx+p[0]*unit,Y=cy+p[1]*unit*0.92;
+   j?ctx.lineTo(X,Y):ctx.moveTo(X,Y);});
+  ctx.strokeStyle=b.c+'55';ctx.lineWidth=1.6;ctx.stroke();});
+ labBodies.forEach(b=>{const[X,Y]=px(b);
+  const gr=ctx.createRadialGradient(X-b.r*0.3,Y-b.r*0.3,1,X,Y,b.r*2.6);
+  gr.addColorStop(0,'#ffffff');gr.addColorStop(0.25,b.c);gr.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=gr;ctx.beginPath();ctx.arc(X,Y,b.r*2.6,0,7);ctx.fill();
+  ctx.fillStyle=b.c;ctx.beginPath();ctx.arc(X,Y,b.r,0,7);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.92)';ctx.font='700 12px system-ui';
+  ctx.textAlign='center';ctx.fillText(b.name,X,Y-b.r-7);});
+ if(labThrow){ctx.strokeStyle='#f0abfc';ctx.lineWidth=2.5;ctx.setLineDash([6,5]);
+  ctx.beginPath();ctx.moveTo(labThrow.x0,labThrow.y0);
+  ctx.lineTo(labThrow.x1,labThrow.y1);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#f0abfc';ctx.beginPath();
+  ctx.arc(labThrow.x0,labThrow.y0,9,0,7);ctx.fill();}
+ const E=physEnergy(labBodies);
+ const drift=labE0?Math.abs((E-labE0)/labE0)*100:0;
+ labReadout('F = G·m₁m₂/r² · bodies '+labBodies.length+
+  ' · energy drift '+drift.toFixed(3)+'% (leapfrog proof)');}
+function labDrawFabric(ctx,W,H){
+ const scale=Math.min(W,H)/24*fabZoom,cx=W/2,cy=H*0.54,N=25,R=10;
+ const pt=(x,y)=>labProject(x,physFabricZ(x,y,fabMasses),y,fabYaw,fabPitch,scale,cx,cy);
+ ctx.lineWidth=1;
+ for(let i=0;i<N;i++){const a=-R+2*R*i/(N-1);
+  ctx.beginPath();
+  for(let j=0;j<N;j++){const b=-R+2*R*j/(N-1),p=pt(a,b);
+   j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}
+  ctx.strokeStyle='rgba(125,211,252,.34)';ctx.stroke();
+  ctx.beginPath();
+  for(let j=0;j<N;j++){const b=-R+2*R*j/(N-1),p=pt(b,a);
+   j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}
+  ctx.strokeStyle='rgba(240,171,252,.26)';ctx.stroke();}
+ fabMasses.forEach(M=>{const p=pt(M.x,M.y);
+  const gr=ctx.createRadialGradient(p[0],p[1],1,p[0],p[1],44);
+  gr.addColorStop(0,'#fff7d6');gr.addColorStop(0.3,'#ffb347');gr.addColorStop(1,'rgba(255,140,0,0)');
+  ctx.fillStyle=gr;ctx.beginPath();ctx.arc(p[0],p[1],44,0,7);ctx.fill();
+  ctx.fillStyle='#ffd76a';ctx.beginPath();ctx.arc(p[0],p[1],11,0,7);ctx.fill();
+  M._sx=p[0];M._sy=p[1];});
+ if(fabBall){const p=pt(fabBall.x,fabBall.y);
+  ctx.fillStyle='#7dd3fc';ctx.beginPath();ctx.arc(p[0],p[1]-7,7,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=1.4;ctx.stroke();}
+ labReadout('Gμν = 8πTμν · masses '+fabMasses.length+
+  ' · ball rolls on curved space (approximation, labelled)');}
+function labDrawAtom(ctx,W,H){
+ const o=PHYS_ORBITALS[atomKey];
+ const scale=Math.min(W,H)/(o.meanR*4.6)*atomZoom,cx=W/2,cy=H/2;
+ const pts=atomPts.map(p=>{const q=labProject(p.x,p.y,p.z,atomYaw,atomPitch,scale,cx,cy);
+  return[q[0],q[1],q[2],p.sign];}).sort((a,b)=>a[2]-b[2]);
+ for(const p of pts){ctx.fillStyle=p[3]>0?'rgba(45,212,191,.75)':'rgba(244,114,182,.75)';
+  ctx.beginPath();ctx.arc(p[0],p[1],1.7,0,7);ctx.fill();}
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx,cy,3.4,0,7);ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='700 12px system-ui';ctx.textAlign='center';
+ ctx.fillText('proton +',cx,cy-11);
+ labReadout(o.label+' · '+o.eq+' · ⟨r⟩ = '+o.meanR+' a₀ · |ψ|² sampled');}
+function labDrawMolecule(ctx,W,H){
+ if(!molData){labReadout('Loading real PubChem coordinates…');return;}
+ const mol=molData.molecules[molIdx];
+ let ext=0;mol.atoms.forEach(a=>{ext=Math.max(ext,Math.hypot(a[1],a[2],a[3]));});
+ const scale=Math.min(W,H)/(ext*2.7+1)*molZoom,cx=W/2,cy=H/2;
+ const P=mol.atoms.map(a=>labProject(a[1],a[2],a[3],molYaw,molPitch,scale,cx,cy));
+ mol.bonds.forEach(b=>{ctx.strokeStyle='rgba(230,230,245,.85)';
+  ctx.lineWidth=b[2]>=2?5:3;ctx.beginPath();
+  ctx.moveTo(P[b[0]][0],P[b[0]][1]);ctx.lineTo(P[b[1]][0],P[b[1]][1]);ctx.stroke();});
+ const order=mol.atoms.map((a,i)=>i).sort((a,b)=>P[a][2]-P[b][2]);
+ order.forEach(i=>{const a=mol.atoms[i],cpk=CPK[a[0]]||['#cccccc',0.5,a[0]];
+  const r=cpk[1]*scale*0.62;
+  const gr=ctx.createRadialGradient(P[i][0]-r*0.35,P[i][1]-r*0.35,1,P[i][0],P[i][1],r);
+  gr.addColorStop(0,'#ffffff');gr.addColorStop(0.35,cpk[0]);gr.addColorStop(1,'rgba(0,0,0,.55)');
+  ctx.fillStyle=gr;ctx.beginPath();ctx.arc(P[i][0],P[i][1],r,0,7);ctx.fill();
+  if(a[0]!=='H'){ctx.fillStyle=a[0]==='C'?'#fff':'#fff';
+   ctx.font='800 '+Math.max(10,r*0.8)+'px system-ui';ctx.textAlign='center';
+   ctx.fillText(a[0],P[i][0],P[i][1]+r*0.3);}
+  mol.atoms[i]._sx=P[i][0];mol.atoms[i]._sy=P[i][1];mol.atoms[i]._sr=r;});
+ labReadout(mol.name+' '+mol.formula+' · '+mol.atoms.length+' atoms · PubChem CID '+
+  mol.cid+' · real 3D coordinates (Å)');}
+// --- pointer: drag / pinch / tap per model ---
+(function(){const c=document.getElementById('labCanvas');if(!c)return;
+ const ptrs=new Map();let start=null,pinchD=0,dragMass=null;
+ const pos=e=>{const r=c.getBoundingClientRect();
+  return[(e.clientX-r.left)*(c.width/r.width),(e.clientY-r.top)*(c.height/r.height)];};
+ c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);
+  const[x,y]=pos(e);ptrs.set(e.pointerId,[x,y]);
+  if(ptrs.size===1){start={x:x,y:y,t:Date.now(),moved:false};
+   dragMass=null;
+   if(labMode==='fabric')dragMass=fabMasses.find(M=>M._sx!==undefined&&
+     Math.hypot(M._sx-x,M._sy-y)<46)||null;
+   if(labMode==='gravity')labThrow={x0:x,y0:y,x1:x,y1:y};}
+  else if(ptrs.size===2){const v=[...ptrs.values()];
+   pinchD=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);labThrow=null;}});
+ c.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;
+  const[x,y]=pos(e),prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,[x,y]);
+  if(ptrs.size===2){const v=[...ptrs.values()];
+   const d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);
+   if(pinchD>0){const f=d/pinchD;
+    if(labMode==='fabric')fabZoom=Math.min(2.6,Math.max(0.45,fabZoom*f));
+    else if(labMode==='atom')atomZoom=Math.min(3,Math.max(0.4,atomZoom*f));
+    else if(labMode==='molecule')molZoom=Math.min(3,Math.max(0.4,molZoom*f));
+    else labScale=Math.min(4,Math.max(0.35,labScale*f));}
+   pinchD=d;if(start)start.moved=true;labDraw(0);return;}
+  if(!start)return;
+  const dx=x-prev[0],dy=y-prev[1];
+  if(Math.hypot(x-start.x,y-start.y)>9)start.moved=true;
+  if(labMode==='gravity'&&labThrow){labThrow.x1=x;labThrow.y1=y;}
+  else if(labMode==='fabric'){
+   if(dragMass){const s=Math.min(c.width,c.height)/24*fabZoom;
+    dragMass.x=Math.max(-9,Math.min(9,dragMass.x+dx/s));
+    dragMass.y=Math.max(-9,Math.min(9,dragMass.y+dy/(s*0.6)));}
+   else{fabYaw+=dx*0.008;fabPitch=Math.max(0.25,Math.min(1.35,fabPitch+dy*0.005));}}
+  else if(labMode==='atom'){atomYaw+=dx*0.01;
+   atomPitch=Math.max(-1.3,Math.min(1.3,atomPitch+dy*0.008));}
+  else if(labMode==='molecule'){molYaw+=dx*0.012;
+   molPitch=Math.max(-1.4,Math.min(1.4,molPitch+dy*0.01));}
+  labDraw(0);});
+ const end=e=>{const was=ptrs.get(e.pointerId);ptrs.delete(e.pointerId);
+  if(!was||ptrs.size>0)return;
+  const[x,y]=was,tap=start&&!start.moved&&Date.now()-start.t<350;
+  if(labMode==='gravity'&&labThrow){
+   const unit=Math.min(c.width,c.height)/26*labScale;
+   const vx=(labThrow.x1-labThrow.x0)/unit*0.16;
+   const vy=(labThrow.y1-labThrow.y0)/(unit*0.92)*0.16;
+   if(!tap&&Math.hypot(vx,vy)>0.08){
+    if(labBodies.length>=24){labBodies.splice(3,1);}
+    labBodies.push({name:'Thrown star',
+     x:(labThrow.x0-c.width/2)/unit,y:(labThrow.y0-c.height/2)/(unit*0.92),
+     vx:vx,vy:vy,m:2.5,r:8,c:'#f0abfc'});
+    labE0=physEnergy(labBodies);toast('⭐ Star thrown — gravity decides now');}
+   labThrow=null;}
+  if(tap)labTap(x,y);
+  start=null;dragMass=null;labDraw(0);};
+ c.addEventListener('pointerup',end);
+ c.addEventListener('pointercancel',end);})();
+function labTap(x,y){const c=labEl('labCanvas');
+ if(labMode==='gravity'){
+  const unit=Math.min(c.width,c.height)/26*labScale;
+  let best=null,bd=1e9;
+  labBodies.forEach(b=>{const d=Math.hypot(c.width/2+b.x*unit-x,
+    c.height/2+b.y*unit*0.92-y);if(d<bd){bd=d;best=b;}});
+  if(best&&bd<52){const sp=Math.hypot(best.vx,best.vy);
+   labShowCard('<h3>'+best.name+'</h3><p>Mass '+best.m+' (scaled units) · speed '+
+    sp.toFixed(2)+' · position ('+best.x.toFixed(1)+', '+best.y.toFixed(1)+
+    ')</p><p>It is not following a track. Every step, gravity from all other bodies bends its path — that bending is the orbit.</p>');
+   return;}}
+ if(labMode==='molecule'&&molData){const mol=molData.molecules[molIdx];
+  let best=null,bd=1e9;
+  mol.atoms.forEach(a=>{if(a._sx===undefined)return;
+   const d=Math.hypot(a._sx-x,a._sy-y);if(d<bd){bd=d;best=a;}});
+  if(best&&bd<Math.max(34,best._sr+14)){const cpk=CPK[best[0]]||['#ccc',0.5,best[0]];
+   labShowCard('<h3>'+cpk[2]+' · '+best[0]+'</h3><p>Inside '+mol.name+' '+mol.formula+
+    '. '+mol.note+'</p><p class="labsrc">Real coordinates: <a href="'+mol.url+
+    '" target="_blank" rel="noopener">PubChem CID '+mol.cid+'</a> · fetched 2026-12-27</p>');
+   return;}}
+ labToggleInfo();}

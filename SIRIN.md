@@ -332,3 +332,26 @@ Dropped after checking (never faked):
   Vercel). Tests knowledge 13/13 + ai suites + chat-core 33/33 + sirin
   stars/earth/age; contracts 47 pass / 1 known pause fail (daily n=2).
   Next stage proposal: daily research card + chapter reader inside Angi.
+
+- **v157 Physics Lab (2026-12-27, Zain order: models based on physics,
+  mathematics, recent data/research)** — ⚛️ Physics Lab chip inside Sirin,
+  whole-screen, info hidden until tap, 4 real models: (1) Gravity &
+  Orbits — N-body leapfrog (kick-drift-kick, G=1, softening 0.02),
+  presets Sun·Earth·Moon (scaled masses/distances, labelled), binary
+  stars, Chenciner–Montgomery figure-8; drag-throw a star with velocity
+  arrow, trails, energy-drift readout as proof. (2) Spacetime Fabric —
+  3D wireframe embedding z=-Σ1.9m/√(r²+1.1), rotate/pinch, draggable
+  masses (max 3), ball rolls on curve; Gμν=8πTμν, approximation labelled.
+  (3) Hydrogen Atom — 2,400 points rejection-sampled from analytic
+  |ψ|² for 1s/2s/2p/3d, phase-sign colours, ⟨r⟩ theory shown
+  (1.5/6/5/10.5 a₀). (4) Molecule 3D — real PubChem 3D SDF coordinates
+  fetched 2026-12-27 (water CID 962, caffeine 2519, glucose 5793,
+  aspirin 2244; `data/molecules.json` ~4.3 KB, lazy), CPK colours,
+  tap atom → element + PubChem link. Play/pause/reset/speed/i on every
+  model, reduced-motion respected, DPR capped. Proof:
+  physics-lab.test.js 61/61 (energy drift <1%, figure-8 period return,
+  momentum, fabric monotonic, seeded ⟨r⟩ within 6%, 2p node, molecule
+  counts/bonds/water angle 104.5°), phone-size draw harness all models,
+  contracts 48 pass / 1 known pause fail. Phone verdict owed.
+  Next frontier proposal: wave/double-slit + pendulum chaos, or
+  exoplanet systems from NASA archive as playable N-body.
