@@ -27,6 +27,20 @@ const LECTURERS = [
   { id: 'periodic', name: 'Periodic Videos', channelId: null }
 ];
 
+// Boxing coaches (v158): channel IDs verified 2026-12-27 by handle page
+// browseId + RSS title check (Precision Striking via search + RSS).
+const BOXING_COACHES = [
+  { id: 'tony', name: 'Tony Jeffries', channelId: 'UCT_8YwHmACxpUootXe7yKjA' },
+  { id: 'precision', name: 'Precision Striking', channelId: 'UC4PwJo76WpTOk-3N8dazt1A' },
+  { id: 'fighttips', name: 'fightTIPS', channelId: 'UClKgO_YP3pcIVeav2g_k6hw' },
+  { id: 'science', name: 'Boxing Science', channelId: 'UCOkISdoa50NuCsMYwy4uW9g' },
+  { id: 'fran', name: 'Fran Sands', channelId: 'UCH740I8Nz-Y1OmPFJgC-dXQ' },
+  { id: 'expert', name: 'Expert Boxing', channelId: 'UCrYqUsxL8UbAbk6wP-9_tig' },
+  { id: 'anthony', name: 'Coach Anthony', channelId: 'UCfOamDxdVYntCBFE0jyI2DA' },
+  { id: 'sweet', name: 'Sweet Science Boxing', channelId: 'UCR8J1nVvTbjqDaJ3wK0UU-A' },
+  { id: 'mma', name: 'Modern Martial Artist', channelId: 'UC0fO5nom2mxbZ_7hjChKm4Q' }
+];
+
 const ELEMENTS = ('hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminium aluminum silicon phosphorus sulfur sulphur chlorine argon potassium calcium scandium titanium vanadium chromium manganese iron cobalt nickel copper zinc gallium germanium arsenic selenium bromine krypton rubidium strontium yttrium zirconium niobium molybdenum technetium ruthenium rhodium palladium silver cadmium indium tin antimony tellurium iodine xenon caesium cesium barium lanthanum cerium praseodymium neodymium promethium samarium europium gadolinium terbium dysprosium holmium erbium thulium ytterbium lutetium hafnium tantalum tungsten rhenium osmium iridium platinum gold mercury thallium lead bismuth polonium astatine radon francium radium actinium thorium protactinium uranium neptunium plutonium').split(' ');
 
 function cleanQuery(raw) {
@@ -274,6 +288,21 @@ async function knowledgePanel() {
   return out;
 }
 
+async function boxingPanel() {
+  const cached = cacheGet('boxing', 6 * 3600000);
+  if (cached) return cached;
+  const coaches = await Promise.all(BOXING_COACHES.map(async c => {
+    try {
+      const r = await fetchText('https://www.youtube.com/feeds/videos.xml?channel_id=' + c.channelId, 8000);
+      if (!r.ok) return { id: c.id, latest: null };
+      return { id: c.id, latest: parseYouTubeRSS(r.txt) };
+    } catch (e) { return { id: c.id, latest: null }; }
+  }));
+  const out = { ok: true, coaches, fetchedAt: new Date().toISOString() };
+  cacheSet('boxing', out);
+  return out;
+}
+
 const hits = new Map();
 function rateLimited(id) {
   const now = Date.now();
@@ -295,6 +324,7 @@ module.exports = async (req, res) => {
       return res.status(429).json({ error: 'rate', message: 'Too many source searches in one minute. Breathe a little ✿' });
     const body = req.body || {};
     if (body.action === 'panel') return res.json(await knowledgePanel());
+    if (body.action === 'boxing') return res.json(await boxingPanel());
     if (body.action === 'search') {
       const q = cleanQuery(body.query);
       if (!q) return res.status(400).json({ error: 'empty', message: 'Write a topic first ✿' });
@@ -316,3 +346,5 @@ module.exports.abstractFromInverted = abstractFromInverted;
 module.exports.packSources = packSources;
 module.exports.knowledgeSearch = knowledgeSearch;
 module.exports.knowledgePanel = knowledgePanel;
+module.exports.BOXING_COACHES = BOXING_COACHES;
+module.exports.boxingPanel = boxingPanel;

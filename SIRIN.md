@@ -355,3 +355,30 @@ Dropped after checking (never faked):
   contracts 48 pass / 1 known pause fail. Phone verdict owed.
   Next frontier proposal: wave/double-slit + pendulum chaos, or
   exoplanet systems from NASA archive as playable N-body.
+- v158 🥊 Zain Boxing (2026-12-27, Zain order: boxing Sun/Tue/Thu,
+  54 kg / 1.68 m, BMI 19.1, name in this section by his explicit order):
+  home + Sirin chip, whole-screen dark gym-cosmic panel. Today card
+  (Kabul weekday: Sun Technique & Footwork, Tue Power & Engine, Thu
+  Defense & Ring Craft, other days Recovery + next session), session
+  plans, round timer 3:00/2:00 + 1:00 rest + bell/vibration, punch
+  physics kinetic-chain model (p=mv, E=½mv², jab/cross/hook effective-
+  mass assumptions labelled), footwork ring model (step-drag/pivot/
+  L-step/pendulum), defense timing game (parry/slip/roll/block),
+  champions (Inoue first — undisputed bantam 2022 + super-bantam 2023,
+  33–0/27 KO checked 2026-12-27; Lomachenko, Mayweather, Ali, Tyson,
+  Usyk, Pacquiao, Rigondeaux), history timeline 688 BC→2024, 9 books
+  (Liebling/Oates/Kimball/Mailer/Remnick/Ward/Dempsey/Boddy/Boxing
+  Science, link-only), 9 YouTube coaches (IDs verified by handle
+  browseId + RSS title; latest via api/knowledge action boxing, cached
+  6h, nocookie embed), private localStorage log (done/weight/notes,
+  never sent). Weight class honest: pro bantam 53.5 kg, super-bantam
+  55.3, super-fly 52.2 (WBC/Britannica checked 2026-12-27); no cutting
+  advice, coach/doctor decide. Safety card always: coach supervision,
+  medical check before sparring, headgear/mouthguard/wraps, no hard
+  sparring early, stop on dizziness/headache, sleep/food, no extreme
+  cuts. Data `data/boxing.json` lazy with sources/dates. Proof:
+  boxing.test.js 47/47 (all-7-day plan, timer machine, punch math,
+  defense scoring, footwork bounds, log shape, data/coach-ID validity),
+  knowledge 13/13, physics-lab 61/61, chat-core 33/33, ai suites pass,
+  contracts 49 pass / 1 known pause fail. Phone verdict owed.
+  Nightly boxing research cron handled by parent separately.
