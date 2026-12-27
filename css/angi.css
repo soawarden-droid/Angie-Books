@@ -1300,3 +1300,62 @@ body.dark #rtBar button{background:#2b1d28}
 #boxVideo iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
 #boxVideo .knowbtn{margin:11px}
 @media (prefers-reduced-motion:reduce){#boxPage{transition:none}}
+
+/* v159 Noor Quran — moonlit deep blue & gold */
+#noorPage{position:fixed;inset:0;z-index:1700;overflow-y:auto;overflow-x:hidden;color:#fdf6e3;
+ background:radial-gradient(2px 2px at 12% 8%,rgba(255,255,255,.9),transparent 60%),
+ radial-gradient(1.5px 1.5px at 78% 14%,rgba(255,255,255,.8),transparent 60%),
+ radial-gradient(1.5px 1.5px at 42% 22%,rgba(255,255,255,.7),transparent 60%),
+ radial-gradient(2px 2px at 90% 34%,rgba(253,230,138,.8),transparent 60%),
+ radial-gradient(900px 520px at 85% -10%,rgba(245,197,66,.28),transparent 60%),
+ radial-gradient(700px 440px at -10% 18%,rgba(37,99,235,.38),transparent 60%),
+ linear-gradient(180deg,#04081f,#071233 45%,#0a1a3f);
+ opacity:0;transform:translateY(14px);transition:opacity .32s ease,transform .32s ease;
+ padding:calc(10px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom))}
+#noorPage[hidden]{display:none!important}
+#noorPage.open{opacity:1;transform:none}
+#noorTabs{display:flex;gap:7px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#noorTabs::-webkit-scrollbar{display:none}
+#noorTabs button{flex:0 0 auto;border:1px solid rgba(253,230,138,.4);background:rgba(255,255,255,.07);color:#fdf6e3;
+ border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer;min-height:42px}
+#noorTabs button.on{background:linear-gradient(135deg,#b45309,#f59e0b,#fde68a);color:#1a1002;border-color:transparent;box-shadow:0 8px 24px rgba(245,158,11,.45)}
+#noorBody{display:grid;grid-template-columns:1fr;gap:13px;max-width:860px;margin:0 auto}
+.noorhero h1 em{background:linear-gradient(90deg,#fde68a,#f59e0b,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.noorkhatm{height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin:12px 0 6px}
+.noorkhatm div{height:100%;background:linear-gradient(90deg,#f59e0b,#fde68a);border-radius:999px;transition:width .5s ease}
+#noorSearch{width:100%;box-sizing:border-box;border:1px solid rgba(253,230,138,.4);background:rgba(255,255,255,.08);
+ color:#fff;border-radius:999px;padding:13px 17px;font-size:15px;font-family:inherit;outline:none}
+#noorSearch::placeholder{color:rgba(253,246,227,.55)}
+#noorList{display:grid;gap:8px}
+.noorsurah{display:flex;align-items:center;gap:12px;width:100%;text-align:left;box-sizing:border-box;
+ border:1px solid rgba(253,230,138,.22);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+ color:#fdf6e3;border-radius:18px;padding:12px 14px;font-family:inherit;cursor:pointer;min-height:58px}
+.noorsurah:active{transform:scale(.985)}
+.noornum{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ border:1.5px solid rgba(253,230,138,.65);color:#fde68a;font-weight:900;font-size:14px}
+.noorsname{flex:1;min-width:0}.noorsname b{display:block;font-size:16px}
+.noorsname small{opacity:.72;font-size:12.5px}
+.noorar{font-size:21px;color:#fde68a;flex:0 0 auto}
+.noorbigar{font-size:34px;text-align:center;color:#fde68a;line-height:1.7;padding:6px 0}
+.noorayah{scroll-margin-top:90px}
+.noorayah.current{border-color:rgba(253,230,138,.85);box-shadow:0 0 0 1px rgba(253,230,138,.5),0 16px 38px rgba(0,0,0,.4)}
+.noorayah.sepia{background:linear-gradient(160deg,#f7ead2,#efdcba);color:#3a2a12}
+.noorayah.sepia .noortr,.noorayah.sepia .noorfa{color:#4a3717}
+.noorarb{line-height:2.05;color:#fff8e1;padding:8px 0 4px;overflow-wrap:anywhere}
+.sepia .noorarb{color:#2c1f08}
+.noorhint{font-size:26px;line-height:1.9;color:#fde68a;filter:blur(.4px);padding:8px 0 2px}
+.noortr{font-size:15px;line-height:1.65;color:#e8ecff}
+.noorfa{font-size:15.5px;line-height:1.9;color:#fde9c8}
+.noorgentle{border-color:rgba(249,168,212,.55);background:linear-gradient(160deg,rgba(219,39,119,.20),rgba(255,255,255,.04))}
+.noordhikr{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.noordhikr .noorarb{font-size:26px;padding:0}
+.noordhikr small{opacity:.75;display:block;margin-top:2px}
+.noorcount{flex:0 0 auto;width:74px;height:74px;border-radius:50%;border:2px solid rgba(253,230,138,.75);
+ background:radial-gradient(circle at 35% 30%,rgba(253,230,138,.35),rgba(245,158,11,.12));
+ color:#fde68a;font-size:24px;font-weight:900;font-family:inherit;cursor:pointer}
+.noorcount:active{transform:scale(.93)}
+.noorprayrow{display:flex;justify-content:space-between;align-items:center;padding:11px 4px;
+ border-bottom:1px solid rgba(255,255,255,.1);font-size:16px}
+.noorprayrow b{font-variant-numeric:tabular-nums;color:#fde68a}
+.noorprayrow.next{background:rgba(245,158,11,.16);border-radius:12px;padding-left:10px;padding-right:10px}
+@media (prefers-reduced-motion:reduce){#noorPage{transition:none}.noorkhatm div{transition:none}}

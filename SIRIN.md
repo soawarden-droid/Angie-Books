@@ -382,3 +382,20 @@ Dropped after checking (never faked):
   knowledge 13/13, physics-lab 61/61, chat-core 33/33, ai suites pass,
   contracts 49 pass / 1 known pause fail. Phone verdict owed.
   Nightly boxing research cron handled by parent separately.
+- v159 (2026-12-27): 🌙 Noor Quran — whole-screen moonlit panel (home +
+  Sirin chip). Read 114 surahs (static `data/noor-surahs.json` from
+  AlQuran Cloud /v1/surah, 114/6236 verified), Arabic Uthmani + English
+  Pickthall + Persian fa.makarem fetched verbatim per surah, font/theme,
+  bookmark/continue, khatm % manual mark. Listen ayah-by-ayah
+  (Alafasy/Husary/Minshawi CDN 128k, repeat ×1/3/5, speed, highlight).
+  Memorize hide-ayah + first-words hint. Dua (2:201, 2:255, 3:8, 14:40,
+  20:25-28, 25:74, 40:60 + last 3 surahs) fetched by ayah endpoint;
+  tasbih 33-count + streak, local only. Prayer Kabul (AlAdhan method 1
+  Karachi, Hanafi school=1) / Tehran (method 7) manual city only, NO
+  GPS, Hijri + next-prayer countdown, method labelled, day cache.
+  🌸 Gentle days optional toggle: duas/dhikr/listening/meanings, rest
+  message, no ruling stated, private per phone, never sent/shown in
+  chat. ✨ Ask Noor AI prefill with sources ON. Last surah cached
+  on-phone for offline reading; audio/prayer need internet (honest
+  note). Proof: noor.test.js 51/51, contracts 50 pass / 1 known pause
+  fail, spot suites pass. Phone verdict owed.

@@ -2,7 +2,7 @@
 <title>Angi — A Book Every Day</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#fff7f9">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Angi"><link rel="apple-touch-icon" href="/assets/icon-512.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/angi.css?v=158"></head><body>
+<link rel="stylesheet" href="/css/angi.css?v=159"></head><body>
 
 <div id="yalda" role="dialog" aria-label="Happy Yalda, Angi">
 <div class="ybg"></div><div class="yveil"></div><canvas id="yaldaStars"></canvas><div class="yglow"></div><div class="yglow yglow2"></div><div class="yvig"></div>
@@ -86,7 +86,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <button class="feel" onclick="openJournal('dream')">🌙 Dream journal</button>
 <button class="feel" onclick="openJournal('jar')">🫙 Gratitude jar</button>
 <button class="feel" onclick="openSky()">✨ Together sky</button>
-<button class="feel" onclick="openUniverse()">🌌 Sirin Universe</button><button class="feel" onclick="openBoxing()">🥊 Zain Boxing</button>
+<button class="feel" onclick="openUniverse()">🌌 Sirin Universe</button><button class="feel" onclick="openBoxing()">🥊 Zain Boxing</button><button class="feel" onclick="openNoor()">🌙 Noor Quran</button>
 <button class="feel" onclick="location.href='/human/'">🧍 Angi Human Universe</button>
 <button class="feel" onclick="toggleSummary()">✨ Today summary</button>
 <button class="feel" onclick="toggleFont()">Aa Font</button>
@@ -146,7 +146,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" id="hugBtn" onclick="sendHug()" title="Send hug" aria-label="Send hug">🤗</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="attachBtn" onclick="document.getElementById('chatAttach').click()" title="Music, video or file" aria-label="Attach music video or file">📎</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input type="file" id="chatAttach" accept="audio/*,video/*,.pdf,.zip,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.mp3,.m4a,.aac,.ogg,.wav,.mp4,.mov,.webm" hidden onchange="sendAttachment(this)"><textarea id="chatInput" placeholder="Message…" maxlength="2000" rows="1" dir="auto" autocomplete="off" enterkeyhint="send" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"></textarea><button id="sendBtn" onclick="sendChat()" aria-label="Send" disabled>➤</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v158</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v159</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -201,7 +201,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="universePage" class="infohidden" hidden>
 <canvas id="uniCanvas" aria-label="Sirin Universe 3D explorer"></canvas>
 <div class="unihead"><button class="artbtn" onclick="closeUniverse()" aria-label="Close">✕</button><b>Sirin Universe 🌌<small>real sky · real math · two hearts</small></b></div>
-<div class="unichips"><button id="uniModeSolar" class="on" onclick="uniSetMode('solar')">☀️ Solar System</button><button id="uniModeGalaxy" onclick="uniSetMode('galaxy')">🌌 Milky Way</button><button id="uniModeStars" onclick="uniSetMode('stars')">✨ Near Stars</button><button onclick="openEarth('globe')">🌍 Earth — zoom to streets</button><button onclick="openEarth('moon')">🌙 Moon close</button><button onclick="uniFlySaturn()">🪐 Saturn close</button><button onclick="uniFlyBlackHole()">🕳️ Black Hole</button><button onclick="uniFlySun()">☀️ Sun close</button><button id="uniTrailBtn" onclick="uniToggleTrail()">🌀 Sun’s journey</button><button onclick="openQuadrantids()">☄️ Quadrantids · Jan 3–4</button><button onclick="openBlackHoleDrama()">🕳️ Black Hole Drama</button><button onclick="openKnowledge()">📚 Knowledge</button><button onclick="openPhysicsLab()">⚛️ Physics Lab</button><button onclick="openBoxing()">🥊 Zain Boxing</button></div>
+<div class="unichips"><button id="uniModeSolar" class="on" onclick="uniSetMode('solar')">☀️ Solar System</button><button id="uniModeGalaxy" onclick="uniSetMode('galaxy')">🌌 Milky Way</button><button id="uniModeStars" onclick="uniSetMode('stars')">✨ Near Stars</button><button onclick="openEarth('globe')">🌍 Earth — zoom to streets</button><button onclick="openEarth('moon')">🌙 Moon close</button><button onclick="uniFlySaturn()">🪐 Saturn close</button><button onclick="uniFlyBlackHole()">🕳️ Black Hole</button><button onclick="uniFlySun()">☀️ Sun close</button><button id="uniTrailBtn" onclick="uniToggleTrail()">🌀 Sun’s journey</button><button onclick="openQuadrantids()">☄️ Quadrantids · Jan 3–4</button><button onclick="openBlackHoleDrama()">🕳️ Black Hole Drama</button><button onclick="openKnowledge()">📚 Knowledge</button><button onclick="openPhysicsLab()">⚛️ Physics Lab</button><button onclick="openBoxing()">🥊 Zain Boxing</button><button onclick="openNoor()">🌙 Noor Quran</button></div>
 <div id="uniSync"></div><div id="uniScale">Stage 3 · real Earth, Moon & Saturn · tap a world ✿</div>
 <div class="unitools"><button id="uniInfoBtn" onclick="uniInfoToggle()" aria-label="Information" aria-pressed="false" title="Information">i</button><button onclick="uniZoom(1.25)" aria-label="Zoom in">+</button><button onclick="uniZoom(.8)" aria-label="Zoom out">−</button><button onclick="uniReset()" aria-label="Reset view">⌂</button></div>
 <div id="uniInfo"></div>
@@ -245,6 +245,12 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="boxTabs"><button data-tab="today" class="on" onclick="boxSetTab('today')">🥊 Today</button><button data-tab="timer" onclick="boxSetTab('timer')">⏱ Timer</button><button data-tab="models" onclick="boxSetTab('models')">⚛️ Models</button><button data-tab="champions" onclick="boxSetTab('champions')">🏆 Champions</button><button data-tab="shelf" onclick="boxSetTab('shelf')">📚 Books &amp; Coaches</button><button data-tab="log" onclick="boxSetTab('log')">📈 My Log</button></div>
 <div id="boxBody"></div>
 <p class="knowfoot">Coach supervision first. Medical check before sparring. No extreme weight cutting. History, books and coaches researched 2026-12-27 with sources on the shelf.</p>
+</div>
+<div id="noorPage" hidden aria-label="Noor Quran">
+<div class="knowhead"><button class="artbtn" onclick="closeNoor()" aria-label="Back">←</button><div><b>🌙 Noor Quran</b><small>read · listen · memorize · dua · prayer</small></div></div>
+<div id="noorTabs"><button data-tab="read" class="on" onclick="noorSetTab('read')">📖 Read &amp; Listen</button><button data-tab="dua" onclick="noorSetTab('dua')">🤲 Dua &amp; Dhikr</button><button data-tab="prayer" onclick="noorSetTab('prayer')">🕌 Prayer</button></div>
+<div id="noorBody"></div>
+<p class="knowfoot">Quran text and voice: AlQuran Cloud (Uthmani · Pickthall · Makarem Shirazi · Alafasy/Husary/Minshawi). Prayer: AlAdhan, city chosen by hand, no location taken. Bookmarks, khatm, dhikr and gentle days stay only on this phone.</p>
 </div>
 <div id="earthPage" class="infohidden" hidden>
 <div id="sirinMap" hidden aria-label="Live Earth map"></div>
@@ -346,13 +352,14 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <p class="feellabel">How was this book?</p><div class="feelrow" id="feelRow"></div><button class="bigdone" id="bigDone" onclick="toggleRead(currentId)">✓ I read this — done</button><button class="back" onclick="closeReader()">← Back to library</button>
 </article>
 
-<script src="/js/boot.js?v=158"></script>
-<script src="/js/chat-core.js?v=158"></script>
-<script src="/js/app.js?v=158"></script>
-<script src="/js/call.js?v=158"></script>
-<script src="/js/movie.js?v=158"></script>
-<script src="/js/yalda.js?v=158"></script>
-<script src="/js/knowledge.js?v=158"></script>
-<script src="/js/physics-lab.js?v=158"></script>
-<script src="/js/boxing.js?v=158"></script>
+<script src="/js/boot.js?v=159"></script>
+<script src="/js/chat-core.js?v=159"></script>
+<script src="/js/app.js?v=159"></script>
+<script src="/js/call.js?v=159"></script>
+<script src="/js/movie.js?v=159"></script>
+<script src="/js/yalda.js?v=159"></script>
+<script src="/js/knowledge.js?v=159"></script>
+<script src="/js/physics-lab.js?v=159"></script>
+<script src="/js/boxing.js?v=159"></script>
+<script src="/js/noor.js?v=159"></script>
 </body></html>
