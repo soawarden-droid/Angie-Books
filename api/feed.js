@@ -5,11 +5,10 @@
 // every river. Now every source carries its publisher, the client
 // round-robins by publisher, and BBC is one voice among many.
 // Headlines/descriptions verbatim from source (trimmed), never invented.
-// Same secret-code auth as api/knowledge.js. Parallel fetch with
-// timeouts, 20-min memory cache, one dead source never breaks the feed.
+// v173 PUBLIC (Zain: make Feed outside chat, no code each time):
+// public news/laugh only, no private fields. IP rate limit + 20-min
+// memory cache protect it. Parallel fetch, one dead source never breaks it.
 // Every URL below fetched + parsed live at build 2026-12-28.
-const crypto = require('crypto');
-const CODE_HASH = "41769ec600c038324bb55b308db4101ad2b4e913be8ba591e6347627d6fc135d";
 const UA = 'AngiFeed/1.0 (private two-person reading app; contact via app owner)';
 
 // category -> sources. ✨ For You is mixed client-side from all of these.
@@ -321,26 +320,24 @@ async function buildFeed() {
   return val;
 }
 
-// Simple rate limit, same spirit as knowledge: 30/min per code hash.
+// Public rate limit: 60/min per IP; cache does the heavy lifting.
 const rate = new Map();
 function rateLimited(key) {
   const now = Date.now();
   const arr = (rate.get(key) || []).filter(t => now - t < 60000);
   arr.push(now); rate.set(key, arr);
-  return arr.length > 30;
+  return arr.length > 60;
 }
 
 module.exports = async (req, res) => {
   try {
     res.setHeader('Cache-Control', 'no-store');
-    const code = String(req.headers['x-angi-code'] || '').trim().toLowerCase();
-    if (crypto.createHash('sha256').update(code).digest('hex') !== CODE_HASH)
-      return res.status(401).json({ error: 'wrong code' });
-    if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
-    if (rateLimited(CODE_HASH))
+    if (req.method !== 'POST' && req.method !== 'GET') return res.status(405).json({ error: 'method' });
+    const ip = String((req.headers['x-forwarded-for'] || '').split(',')[0] || req.socket?.remoteAddress || 'public').trim();
+    if (rateLimited(ip))
       return res.status(429).json({ error: 'rate', message: 'Too many feed refreshes in one minute. Breathe a little ✿' });
     const body = (req.body && typeof req.body === 'object') ? req.body : {};
-    if (body.action === 'laugh')
+    if (body.action === 'laugh' || (req.query && req.query.action === 'laugh'))
       return res.json({ laugh: await buildLaugh(!!body.force), fetchedAt: Date.now() });
     return res.json(await buildFeed());
   } catch (e) {

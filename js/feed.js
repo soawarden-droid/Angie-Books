@@ -179,11 +179,10 @@ async function feedLaughShare(id){const it=feedLaughById(id);if(!it)return;
  catch(e){toast(text);}}
 function feedReveal(id){const el=document.getElementById('punch-'+id);
  if(el){el.hidden=false;const b=document.getElementById('punchbtn-'+id);if(b)b.hidden=true;}}
-async function feedNewJokes(){
- const typed=($('chatCode')&&$('chatCode').value||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();
+async function feedNewJokes(){ // v173 public: no chat code
  toast('😂 Finding new jokes…');
  try{const r=await fetch('/api/feed',{method:'POST',cache:'no-store',
-   headers:{'Content-Type':'application/json','x-angi-code':typed||savedCode()},
+   headers:{'Content-Type':'application/json'},
    body:JSON.stringify({action:'laugh',force:true})});
   const d=await r.json().catch(()=>null);
   if(!r.ok||!d||!d.laugh)throw new Error('no');
@@ -202,6 +201,17 @@ function feedOpenItem(i){const it=feedVisible()[i];if(!it)return;
  feedMarkRead(it.link);window.open(it.link,'_blank','noopener');renderFeed();}
 function feedExplain(i){const it=feedVisible()[i];if(!it)return;
  feedMarkRead(it.link);
+ // v173 outside chat: reading is free, no code. ✨ Explain uses the
+ // shared AI, which still needs the chat code once — say it plainly
+ // with a road, never silent, news reading never blocked.
+ if(typeof savedCode==='function'&&!savedCode()){
+  openAI();
+  const eb=aiBubble('err','🌻 Reading Angi Feed is free — no code needed. ✨ Explain needs Our chat code once, so the AI knows it is you. The 🌸 simple-words line under the story already helps.');
+  const b=document.createElement('button');b.className='aicopy';
+  b.textContent='💬 Open Our chat';
+  b.onclick=()=>{closeAI();closeFeed();setTimeout(()=>{const s=$('chatSec');if(s)s.scrollIntoView({behavior:'smooth'});toggleChat();},380);};
+  eb.appendChild(b);const box=$('aiMsgs');if(box)box.scrollTop=box.scrollHeight;
+  return;}
  // v168 fix: feed stays open behind AI (AI layer now sits above panels),
  // and the story itself is the context — no 🔭 sources search on a
  // headline prompt (that searched nonsense words and felt broken).
@@ -217,17 +227,14 @@ async function feedShare(i){const it=feedVisible()[i];if(!it)return;
 
 async function feedFetch(force){
  if(feedLoading)return;feedLoading=true;feedError='';renderFeed();
- const typed=($('chatCode')&&$('chatCode').value||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();
  const ctl=('AbortController' in window)?new AbortController():null;
  const to=ctl?setTimeout(()=>ctl.abort(),25000):null;
  try{const r=await fetch('/api/feed',{method:'POST',cache:'no-store',
    signal:ctl?ctl.signal:undefined,
-   headers:{'Content-Type':'application/json','x-angi-code':typed||savedCode()},
+   headers:{'Content-Type':'application/json'},
    body:JSON.stringify({action:'feed',force:!!force})});
   let d=null;try{d=await r.json();}catch(e){}
-  if(!r.ok)throw new Error(r.status===401?
-   'Open Our chat once with your code, then Angi Feed will load.':
-   ((d&&d.message)||'The feed could not be reached.'));
+  if(!r.ok)throw new Error((d&&d.message)||'The feed could not be reached. Try refresh.');
   if(!d||!Array.isArray(d.items)||!d.items.length)
    throw new Error('No stories arrived. Try refresh in a little while.');
   feedData=d;feedSavedAt=Date.now();
