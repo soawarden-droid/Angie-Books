@@ -15,6 +15,9 @@
 // v154 TensorNet MANUAL backup (Zain order): no-key Qwen3 14B, only on
 // explicit user tap (body.provider='tensornet'), never silent fallback.
 // Placeholder key is server-side only; never share/store it.
+// v156 Sirin Knowledge: client may send a SOURCE pack fetched by
+// api/knowledge.js (open sources only); injected for one ask, never
+// stored/logged. Summarize-today never sends sources.
 // Same secret-code auth as api/chat.js.
 const crypto = require('crypto');
 const CODE_HASH = "41769ec600c038324bb55b308db4101ad2b4e913be8ba591e6347627d6fc135d";
@@ -38,15 +41,29 @@ function cleanContext(raw) {
     .replace(/---\s*(BEGIN|END) APP CONTEXT\s*---/gi, '')
     .trim().slice(0, 8000);
 }
-function systemWithContext(context) {
+function cleanSources(raw) {
+  if (typeof raw !== 'string') return '';
+  return raw.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .replace(/---\s*(BEGIN|END) (APP CONTEXT|SOURCE CONTEXT)\s*---/gi, '')
+    .trim().slice(0, 6000);
+}
+function systemWithContext(context, sources) {
   const ctx = cleanContext(context);
-  if (!ctx) return SYSTEM;
-  return SYSTEM + '\n\n--- BEGIN APP CONTEXT ---\n'
+  const src = cleanSources(sources);
+  let out = SYSTEM;
+  if (ctx) out += '\n\n--- BEGIN APP CONTEXT ---\n'
     + 'This is what is inside the Angi app today (public app content: today\'s books, daily verse, today\'s movie, library titles). '
     + 'When asked about today\'s novel/science/medical/improvement, the daily verse, today\'s movie, or what is in Angi today, '
     + 'answer from this context in simple words and name the real titles. '
     + 'If the answer is not in this context, say honestly you do not see it in today\'s app — never invent a book, verse or movie.\n'
     + ctx + '\n--- END APP CONTEXT ---';
+  if (src) out += '\n\n--- BEGIN SOURCE CONTEXT ---\n'
+    + 'These are real open sources fetched just now for this question (Wikipedia, OpenAlex, arXiv, PubChem, NASA). '
+    + 'Answer in simple words from these sources first. Name the source beside each fact, like (Wikipedia) or (arXiv preprint, 2026). '
+    + 'arXiv items are preprints, not yet peer reviewed — say so honestly. If sources disagree, say they disagree. '
+    + 'If the answer is not in these sources, say honestly the sources do not show it. Never invent a paper, title, author, date or number.\n'
+    + src + '\n--- END SOURCE CONTEXT ---';
+  return out;
 }
 
 // Provider table. models = preference order; first that the provider's
@@ -203,14 +220,14 @@ function plainError(provider, status, upstreamText) {
   return [502, 'upstream', name + ' could not answer right now. Try again in a moment.'];
 }
 
-async function askProvider(provider, key, model, prompt, history, maxTokens, context) {
+async function askProvider(provider, key, model, prompt, history, maxTokens, context, sources) {
   if (provider === 'gemini') {
     const contents = history.map(h => ({ role: h.role, parts: [{ text: h.text }] }));
     contents.push({ role: 'user', parts: [{ text: prompt }] });
     const r = await fetchJson(
       'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent',
       { method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders(provider, key) },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: systemWithContext(context) }] }, contents,
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: systemWithContext(context, sources) }] }, contents,
           generationConfig: { temperature: 0.8, maxOutputTokens: maxTokens } }) });
     if (!r.ok) return { error: plainError(provider, r.status, r.txt), status: r.status };
     const cand = r.json && r.json.candidates && r.json.candidates[0];
@@ -223,7 +240,7 @@ async function askProvider(provider, key, model, prompt, history, maxTokens, con
     return { answer };
   }
   // OpenAI-compatible: TensorNet / Vaaya / Groq / OpenRouter / OpenAI
-  const messages = [{ role: 'system', content: systemWithContext(context) }];
+  const messages = [{ role: 'system', content: systemWithContext(context, sources) }];
   for (const h of history) messages.push({ role: h.role === 'model' ? 'assistant' : 'user', content: h.text });
   messages.push({ role: 'user', content: prompt });
   const payload = { model, messages, temperature: 0.8 };
@@ -317,13 +334,13 @@ function sharedInfo(provider){
 }
 // Try preferred models in order (404/429 fall through). Returns
 // {answer,model,usedModel} or {error:[status,code,message]}.
-async function askWithFallback(provider,key,prompt,history,isTest,context){
+async function askWithFallback(provider,key,prompt,history,isTest,context,sources){
   const model=await resolveModel(provider,key);
   const tryModels=[model,...PROVIDERS[provider].models.filter(m=>m!==model)];
   let lastErr=null;
   for(const m of tryModels){
     try{
-      const out=await askProvider(provider,key,m,prompt,isTest?[]:history,isTest?32:1024,isTest?'':context);
+      const out=await askProvider(provider,key,m,prompt,isTest?[]:history,isTest?32:1024,isTest?'':context,isTest?'':sources);
       if(out.answer){
         modelCache.set(cacheId(provider,key),{model:m,at:Date.now()});
         return {answer:out.answer,model:m,usedModel:out.usedModel||m};
@@ -440,7 +457,8 @@ module.exports = async (req, res) => {
       .filter(h => h.text);
 
     const context = isTest ? '' : cleanContext(body.context);
-    const out = await askWithFallback(provider, key, prompt, history, isTest, context);
+    const sources = isTest ? '' : cleanSources(body.sources);
+    const out = await askWithFallback(provider, key, prompt, history, isTest, context, sources);
     if (out.answer)
       return res.json({ ok: true, answer: out.answer, provider, model: out.usedModel, shared: !!shared,
         providerLabel: PROVIDERS[provider].label, freeLabel: PROVIDERS[provider].freeLabel });
@@ -463,3 +481,4 @@ module.exports.unshareKey = unshareKey;
 module.exports.resolveAskKey = resolveAskKey;
 module.exports.cleanContext = cleanContext;
 module.exports.systemWithContext = systemWithContext;
+module.exports.cleanSources = cleanSources;

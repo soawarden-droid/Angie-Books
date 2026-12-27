@@ -212,7 +212,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v155';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v156';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -245,7 +245,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v155</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v156</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -4825,7 +4825,7 @@ function closeAI(instant){const w=$('aiWrap');if(!w||w.hidden)return;
  w.classList.remove('open');
  if(instant){w.hidden=true;return;}
  const tok=++aiCloseToken;setTimeout(()=>{if(tok===aiCloseToken)w.hidden=true;},420);}
-function aiHello(){$('aiMsgs').innerHTML='<div class="aihello"><div class="big">✨</div>Assalamu alaikum ✿<br>I know the books, verse and movie of today 📚<br>Ask me about them, a word meaning,<br>a translation, a poem, or help with a reply.</div>';}
+function aiHello(){$('aiMsgs').innerHTML='<div class="aihello"><div class="big">✨</div>Assalamu alaikum ✿<br>I know the books, verse and movie of today 📚<br>Tap 🔭 Sources and ask about the universe —<br>I answer from real NASA, arXiv and open books.</div>';}
 function clearAI(){aiHistory=[];aiAnswers=[];aiHello();toast('AI chat cleared');}
 function aiKeyTyped(){const raw=$('aiKeyInput').value.trim();const k=extractAIKey(raw);const det=$('aiDetect'),pick=$('aiPicker');
  if(!raw){det.textContent='';pick.hidden=true;aiPickedProvider='';return;}
@@ -4926,7 +4926,7 @@ async function copyAIAnswer(idx){const text=aiAnswers[idx]||'';
  catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
   try{document.execCommand('copy');toast('Copied ✿');}catch(_){toast('Copy did not work on this phone.');}ta.remove();}}
 function aiKeyDown(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendAI();}}
-async function sendAI(promptOverride,displayText){
+async function sendAI(promptOverride,displayText,opts){
  if(aiBusy)return;
  const prompt=String(promptOverride!=null?promptOverride:$('aiInput').value).trim();
  if(!prompt)return;
@@ -4935,8 +4935,18 @@ async function sendAI(promptOverride,displayText){
  aiBubble('me',displayText||prompt);
  const load=aiBubble('ai','');load.innerHTML='<span class="aipetals"><i></i><i></i><i></i></span>';
  aiBusy=true;$('aiSend').disabled=true;
- try{const context=await aiAppContext().catch(()=>'');const d=await aiFetch({prompt,history:aiHistory,context:context||undefined});
-  load.remove();aiAnswerBubble(d.answer,d.provider);
+ try{const context=await aiAppContext().catch(()=>'');
+  // v156 Sirin Knowledge: 🔭 sources only for normal asks / explicit
+  // Explain — Summarize-today (displayText marker) never sends topic
+  // words to sources, and private chat never goes to source roads.
+  const wantSources=!!((opts&&opts.sources)||(promptOverride==null&&typeof aiSourcesOn==='function'&&aiSourcesOn()));
+  let srcPack=null;
+  if(wantSources){load.innerHTML='<span class="aipetals"><i></i><i></i><i></i></span> 🔭 searching real sources…';
+   srcPack=typeof aiFetchSources==='function'?await aiFetchSources(prompt):null;
+   if(!srcPack)load.innerHTML='<span class="aipetals"><i></i><i></i><i></i></span> sources quiet — answering from memory, honestly';}
+  const d=await aiFetch({prompt,history:aiHistory,context:context||undefined,sources:srcPack?srcPack.pack:undefined});
+  load.remove();const ansDiv=aiAnswerBubble(d.answer,d.provider);
+  if(srcPack&&typeof aiRenderSourceLinks==='function')aiRenderSourceLinks(ansDiv,srcPack.links);
   aiHistory.push({role:'user',text:prompt.slice(0,4000)},{role:'model',text:String(d.answer).slice(0,4000)});
   aiHistory=aiHistory.slice(-12);
   if(d.shared&&d.provider)setAiShared(d);

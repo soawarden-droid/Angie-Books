@@ -302,3 +302,33 @@ Dropped after checking (never faked):
   harness phone-size hits), sirin-earth/age, chat-core, contracts
   46 pass / 1 known pause fail. No headless Chrome in VM — Zain
   phone pinch/tap verdict owed.
+
+- **v156 Sirin Knowledge Stage 1 (2026-12-27, Zain order: frontier, thrilling,
+  realistic)** — 📚 Knowledge chip inside Sirin: whole-screen cosmic shelf
+  (Physics / Universe / Chemistry / Mathematics / New Research / Lecturers),
+  search, honest counts. 16 open books: OpenStax Astronomy 2e, University
+  Physics 1–3, College Physics 2e, Chemistry 2e, Atoms First 2e, Calculus
+  1–3, Algebra & Trigonometry 2e (CC BY-NC-SA, credit on card), LibreTexts
+  phys/chem/math libraries (CC BY-NC-SA), Feynman Lectures link-only (free to
+  read at Caltech, nothing copied). 14 lecturers, YouTube channel IDs verified
+  by web search 2026-12-27 (3Blue1Brown, PBS Space Time, Veritasium,
+  Kurzgesagt, Numberphile, Sixty Symbols, Anton Petrov, Professor Dave,
+  Organic Chemistry Tutor, Khan Academy, Royal Institution, World Science
+  Festival — latest lecture by YouTube RSS, youtube-nocookie embed + YouTube
+  fallback; MIT OpenCourseWare + Periodic Videos handle-verified, link-only
+  because channel ID not confirmed). Live strip: NASA APOD today
+  (science.nasa.gov apod-basic, credit shown). New Research: newest arXiv
+  astro-ph/quant-ph/math, preprint warning on every card.
+  ✨ 🔭 Sources ON/OFF (default OFF, per phone): topic words only go to
+  Wikipedia / OpenAlex / arXiv / PubChem (element+compound) / NASA APOD /
+  Exoplanet Archive via api/knowledge.js (secret-code auth, cached,
+  fail-soft per source); AI answers simple words citing source names, source
+  links under the answer, never invents paper/date. Private chat never goes
+  to sources; Summarize-today excluded. Works on local/shared/Vaaya/TensorNet.
+  Live proof 2026-12-27: "dark matter" 4 sources (Wikipedia + 3 arXiv),
+  "gold" 5 (incl. PubChem Au 79), panel 12/12 lecturer RSS latest, 6 arXiv
+  research, APOD Geminid Meteors 2026-12-27 with image+credit. OpenAlex
+  returned 429 from the build VM shared IP (honest fail-soft; may work from
+  Vercel). Tests knowledge 13/13 + ai suites + chat-core 33/33 + sirin
+  stars/earth/age; contracts 47 pass / 1 known pause fail (daily n=2).
+  Next stage proposal: daily research card + chapter reader inside Angi.
