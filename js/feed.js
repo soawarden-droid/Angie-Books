@@ -1,6 +1,7 @@
-// 🌍 Angi Feed (v165, Zain order 2026-12-28): the world, about everything.
-// Real RSS via api/feed.js (BBC, Al Jazeera, NASA, ScienceDaily).
-// Headlines verbatim from source. Saved/read/gentle stay on this phone.
+// 🌍 Angi Feed (v165; v168 biggest feed): the world, about everything,
+// from 21 publishers via api/feed.js — never only BBC. For You and every
+// section round-robin BY PUBLISHER inside freshness bands, so no single
+// voice floods the river. Headlines verbatim. Saved/read/gentle on phone.
 const FEED_CATS_UI=[
  ['foryou','✨ For You'],['world','🌍 World'],['science','🔬 Science'],
  ['space','🚀 Space'],['tech','💻 Technology'],['health','❤️ Health'],
@@ -30,25 +31,37 @@ function feedClock(at){
  if(!at)return '';
  return new Date(at).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});}
 function feedImgCard(u){return (u||'').replace('/standard/1280/','/standard/800/');}
-function feedForYou(items){
- // Mixed river: newest first, but no category may flood — round-robin
- // by category inside each 3-hour freshness band keeps it "everything".
+function feedPublisher(it){return it.publisher||it.source||'';}
+function feedMix(items){
+ // Round-robin by publisher inside each 6-hour freshness band: newest
+ // band first, and inside it every publisher takes turns — BBC, then
+ // Al Jazeera, then Guardian… — so the river is truly mixed and no
+ // publisher can flood the first screen.
  const sorted=[...items].sort((a,b)=>(b.at||0)-(a.at||0));
  const out=[],used=new Set();let bandStart=0;
  while(bandStart<sorted.length){
-  const bandEnd=bandStart+Math.max(8,sorted.slice(bandStart).filter(
-   it=>(sorted[bandStart].at||0)-(it.at||0)<3*3600*1000).length);
-  const band=sorted.slice(bandStart,bandEnd),byCat={};
-  for(const it of band){(byCat[it.cat]=byCat[it.cat]||[]).push(it);}
+  const newest=sorted[bandStart].at||0;
+  let bandEnd=bandStart;
+  while(bandEnd<sorted.length&&newest-(sorted[bandEnd].at||0)<6*3600*1000)bandEnd++;
+  if(bandEnd-bandStart<10)bandEnd=Math.min(sorted.length,bandStart+10);
+  const band=sorted.slice(bandStart,bandEnd),byPub={},pubOrder=[];
+  for(const it of band){const p=feedPublisher(it);
+   if(!byPub[p]){byPub[p]=[];pubOrder.push(p);}byPub[p].push(it);}
   let added=true;
   while(added){added=false;
-   for(const c of Object.keys(byCat)){
-    const it=byCat[c].shift();
+   for(const p of pubOrder){const it=byPub[p].shift();
     if(it&&!used.has(it.link)){used.add(it.link);out.push(it);added=true;}}}
   bandStart=bandEnd;}
  return out;}
+function feedForYou(items){return feedMix(items);}
+function feedExplainPrompt(it){
+ return 'Explain this news in simple words.\n\nHeadline: "'+it.title+'"\nSource: '+it.source+
+  (it.desc?'\nThe source says: '+it.desc:'')+'\nLink: '+it.link+
+  '\n\nWhat happened? Why does it matter? What is still not known? '+
+  'Use only the headline and words above — do not invent facts. '+
+  'If something is not in them, say honestly: the source does not say yet.';}
 
-let feedCat='foryou',feedData=null,feedQuery='',feedLoading=false,feedError='',feedSavedAt=0;
+let feedCat='foryou',feedData=null,feedQuery='',feedLoading=false,feedError='',feedSavedAt=0,feedPub='';
 function feedSaved(){try{return JSON.parse(localStorage.getItem('angi-feed-saved')||'[]');}catch(e){return[];}}
 function feedReadSet(){try{return JSON.parse(localStorage.getItem('angi-feed-read')||'[]');}catch(e){return[];}}
 function feedGentleOn(){try{return localStorage.getItem('angi-feed-gentle')==='1';}catch(e){return false;}}
@@ -65,14 +78,12 @@ function feedMarkRead(link){let r=feedReadSet();
 function feedOpenItem(i){const it=feedVisible()[i];if(!it)return;
  feedMarkRead(it.link);window.open(it.link,'_blank','noopener');renderFeed();}
 function feedExplain(i){const it=feedVisible()[i];if(!it)return;
- feedMarkRead(it.link);closeFeed();
- try{localStorage.setItem('angi-ai-sources','1');}catch(e){}
- if(typeof refreshSourcesBtn==='function')refreshSourcesBtn();
+ feedMarkRead(it.link);
+ // v168 fix: feed stays open behind AI (AI layer now sits above panels),
+ // and the story itself is the context — no 🔭 sources search on a
+ // headline prompt (that searched nonsense words and felt broken).
  openAI();
- sendAI('Explain this news in simple words: "'+it.title+'" ('+it.source+'). '+
-  (it.desc?('The source says: '+it.desc+' '):'')+
-  'What happened, why does it matter, and what is still not known?',
-  '✨ Explain news',{sources:true});}
+ sendAI(feedExplainPrompt(it),'✨ Explain: '+it.title.slice(0,80),{sources:false});}
 
 async function feedFetch(force){
  if(feedLoading)return;feedLoading=true;feedError='';renderFeed();
@@ -106,16 +117,19 @@ function openFeed(){const p=$('feedPage');if(!p)return;p.hidden=false;angiPanelO
  else if(Date.now()-feedSavedAt>30*60*1000)feedFetch(false);}
 function closeFeed(){const p=$('feedPage');if(!p)return;angiPanelClose('feedPage',()=>{
  p.classList.remove('open');setTimeout(()=>{p.hidden=true;angiPanelsChanged();},320);});}
-function feedSetCat(c){feedCat=c;renderFeed();
+function feedSetCat(c){feedCat=c;feedPub='';renderFeed();
  const p=$('feedPage');if(p)p.scrollTop=0;}
 function feedSearch(v){feedQuery=String(v||'').toLowerCase();renderFeedGrid();}
+function feedSetPub(p){feedPub=(feedPub===p?'':p);renderFeed();
+ const el=$('feedPage');if(el)el.scrollTop=0;}
 
 function feedVisible(){
  if(!feedData||!feedData.items)return[];
  let items=feedData.items;
  if(feedCat==='saved'){const s=feedSaved();items=items.filter(it=>s.includes(it.link));}
  else if(feedCat==='foryou')items=feedForYou(items);
- else items=items.filter(it=>it.cat===feedCat);
+ else items=feedMix(items.filter(it=>it.cat===feedCat));
+ if(feedPub)items=items.filter(it=>feedPublisher(it)===feedPub);
  if(feedGentleOn()&&feedCat!=='saved')items=items.filter(feedIsGentleSafe);
  if(feedQuery)items=items.filter(it=>
   (it.title+' '+(it.desc||'')+' '+it.source).toLowerCase().includes(feedQuery));
@@ -132,14 +146,29 @@ function renderFeed(){
   if(feedLoading)msg='Loading the world… 🌍';
   else if(feedError&&feedData)msg='⚠️ '+feedError+' Showing saved feed from '+
    new Date(feedSavedAt).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'.';
-  else if(feedData)msg=feedData.items.length+' stories · fetched '+feedClock(feedData.fetchedAt||feedSavedAt)+' · '+feedTimeAgo(feedSavedAt);
+  else if(feedData){const live=feedData.publishersLive||
+    new Set(feedData.items.map(feedPublisher)).size;
+   msg=feedData.items.length+' stories · '+live+' publishers live · fetched '+
+    feedClock(feedData.fetchedAt||feedSavedAt)+' · '+feedTimeAgo(feedSavedAt);}
   st.textContent=msg;}
+ renderFeedPubs();
  renderFeedGrid();}
+function renderFeedPubs(){
+ const el=$('feedPubs');if(!el)return;
+ if(!feedData||!feedData.items){el.innerHTML='';return;}
+ const counts={};
+ for(const it of feedData.items){const p=feedPublisher(it);counts[p]=(counts[p]||0)+1;}
+ const pubs=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
+ el.innerHTML='<button class="feedpub'+(feedPub===''?' on':'')+'" onclick="feedSetPub(\'\')">All publishers</button>'+
+  pubs.map(p=>'<button class="feedpub'+(feedPub===p?' on':'')+'" onclick="feedSetPub(\''+
+   p.replace(/'/g,"\\'")+'\')">'+esc(p)+' <small>'+counts[p]+'</small></button>').join('');}
 function renderFeedGrid(){
  const el=$('feedGrid');if(!el)return;
  if(!feedData){
-  el.innerHTML='<article class="knowcard"><p>'+(feedLoading?
-   'Loading the world… 🌍':esc(feedError||'Tap 🔄 to load Angi Feed.'))+'</p></article>';
+  el.innerHTML=feedLoading?
+   '<div class="feedskel hero" aria-label="Loading the world"></div>'+
+   '<div class="feedskel"></div><div class="feedskel"></div><div class="feedskel"></div>':
+   '<article class="knowcard"><p>'+esc(feedError||'Tap 🔄 to load Angi Feed.')+'</p></article>';
   return;}
  const items=feedVisible(),saved=feedSaved(),read=feedReadSet();
  if(!items.length){
@@ -149,17 +178,17 @@ function renderFeedGrid(){
    'No stories here right now. Tap 🔄 refresh.')+'</p></article>';return;}
  const heroIdx=items.findIndex(it=>it.img);
  const hero=heroIdx>=0?items[heroIdx]:null;
- const rest=items.filter((_,i)=>i!==heroIdx).slice(0,79);
+ const rest=items.filter((_,i)=>i!==heroIdx).slice(0,119);
  const meta=(it)=>'<span class="feedcat">'+esc(FEED_CAT_LABEL[it.cat]||it.cat)+'</span>'
   +(feedFreshLabel(it.at)?'<span class="feedfresh">'+esc(feedFreshLabel(it.at))+'</span>':'')
-  +'<span>'+esc(it.source)+(it.at?' · published '+esc(feedClock(it.at))+' · '+esc(feedTimeAgo(it.at)):'')+'</span>';
+  +'<span class="feedsrc">'+esc(it.source)+'</span><span>'+(it.at?'published '+esc(feedClock(it.at))+' · '+esc(feedTimeAgo(it.at)):'')+'</span>';
  const btns=(it,i)=>'<div class="knowbtns"><button class="knowbtn main" onclick="feedOpenItem('+i+')">Read at '+esc(it.source)+' →</button>'
   +'<button class="knowbtn" onclick="feedExplain('+i+')">✨ Explain simple</button>'
   +'<button class="knowbtn" onclick="feedToggleSave(\''+it.link.replace(/'/g,"\\'")+'\')" aria-label="Save story">'+(saved.includes(it.link)?'🔖 Saved':'🔖 Save')+'</button></div>';
  let html='';
  if(hero){const i=heroIdx,isRead=read.includes(hero.link);
   html+='<article class="feedhero'+(isRead?' read':'')+'">'
-  +'<img class="feedheroimg" src="'+esc(hero.img)+'" alt="" fetchpriority="high" decoding="async" onerror="this.remove()">'
+  +'<img class="feedheroimg feedfade" src="'+esc(hero.img)+'" alt="" fetchpriority="high" decoding="async" onload="this.classList.add(\'in\')" onerror="this.remove()">'
   +'<div class="feedheroshade"></div><div class="feedheropad">'
   +'<div class="feedmeta">'+meta(hero)+(isRead?'<span>✓ read</span>':'')+'</div>'
   +'<h2'+(hero.rtl?' dir="rtl" lang="fa"':'')+'><button class="feedtitle" onclick="feedOpenItem('+i+')">'+esc(hero.title)+'</button></h2>'

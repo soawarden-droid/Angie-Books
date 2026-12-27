@@ -534,7 +534,7 @@ body.chat-open{background:#180d14}
 .chathead{gap:7px!important}
 .chathead .chatback{width:37px!important;height:37px!important;flex:0 0 auto}
 .chathead img{width:40px!important;height:40px!important}
-#aiWrap{position:fixed;inset:0;z-index:1500}
+#aiWrap{position:fixed;inset:0;z-index:1900} /* v168: above panels (feed 1740) so ✨ Explain from Feed is visible */
 #aiWrap[hidden]{display:none}
 #aiBackdrop{position:absolute;inset:0;background:rgba(12,5,10,.55);opacity:0;transition:opacity .34s ease}
 #aiWrap.open #aiBackdrop{opacity:1}
@@ -1489,3 +1489,22 @@ body.dark #rtBar button{background:#2b1d28}
 .noorword.hint{color:#fde68a;border-color:rgba(245,158,11,.7)}
 .noorword.ok{color:#052e16;background:linear-gradient(135deg,#86efac,#22c55e);border-color:transparent;font-weight:800}
 .sepia .noorword{color:rgba(58,42,18,.6)}
+
+/* v168 🌍 Angi Feed biggest: publisher chips, skeleton, buttery cards */
+#feedPubs{display:flex;gap:7px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#feedPubs::-webkit-scrollbar{display:none}
+.feedpub{flex:0 0 auto;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#eef6ff;
+ border-radius:999px;padding:7px 12px;font-weight:700;font-size:12.5px;font-family:inherit;cursor:pointer}
+.feedpub small{opacity:.65;font-weight:600}
+.feedpub.on{background:linear-gradient(135deg,#f59e0b,#db2777);border-color:transparent}
+.feedsrc{font-weight:900;color:#fcd34d;letter-spacing:.02em}
+.feedskel{height:220px;border-radius:22px;border:1px solid rgba(255,255,255,.14);
+ background:linear-gradient(110deg,rgba(255,255,255,.05) 40%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.05) 60%);
+ background-size:200% 100%;animation:feedShimmer 1.3s ease-in-out infinite}
+.feedskel.hero{grid-column:1/-1;height:min(52vh,440px);border-radius:28px}
+@keyframes feedShimmer{from{background-position:180% 0}to{background-position:-20% 0}}
+.feedfade{opacity:0;transition:opacity .55s ease}
+.feedfade.in{opacity:1}
+.feedcard{content-visibility:auto;contain-intrinsic-size:auto 340px}
+.feedcard,.feedhero{will-change:transform}
+@media (prefers-reduced-motion:reduce){.feedskel{animation:none}.feedfade{transition:none;opacity:1}}

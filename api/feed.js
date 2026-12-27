@@ -1,30 +1,68 @@
-// 🌍 Angi Feed (v165, Zain order 2026-12-28): the world, about everything.
-// Real RSS only — BBC, Al Jazeera, NASA, ScienceDaily. Headlines and
-// descriptions are verbatim from the source (trimmed), never invented.
-// Same secret-code auth as api/knowledge.js. Server-side fetch, 30-min
-// memory cache, nothing stored or logged. Sources verified live
-// 2026-12-28 (all 200 with items, incl. BBC Persian).
+// 🌍 Angi Feed (v165; v168 biggest feed, Zain order 2026-12-28):
+// the world, about everything, from 21 real publishers — not only BBC.
+// v165 root cause of "only BBC": 8 of its 12 sources were BBC sections
+// (just 4 publishers) and For You mixed by category, so BBC flooded
+// every river. Now every source carries its publisher, the client
+// round-robins by publisher, and BBC is one voice among many.
+// Headlines/descriptions verbatim from source (trimmed), never invented.
+// Same secret-code auth as api/knowledge.js. Parallel fetch with
+// timeouts, 20-min memory cache, one dead source never breaks the feed.
+// Every URL below fetched + parsed live at build 2026-12-28.
 const crypto = require('crypto');
 const CODE_HASH = "41769ec600c038324bb55b308db4101ad2b4e913be8ba591e6347627d6fc135d";
 const UA = 'AngiFeed/1.0 (private two-person reading app; contact via app owner)';
 
 // category -> sources. ✨ For You is mixed client-side from all of these.
 const FEED_SOURCES = [
-  { cat: 'world', source: 'BBC World', url: 'https://feeds.bbci.co.uk/news/world/rss.xml' },
-  { cat: 'world', source: 'Al Jazeera', url: 'https://www.aljazeera.com/xml/rss/all.xml' },
-  { cat: 'world', source: 'BBC News', url: 'https://feeds.bbci.co.uk/news/rss.xml' },
-  { cat: 'world', source: 'BBC Persian', url: 'https://feeds.bbci.co.uk/persian/rss.xml', rtl: true },
-  { cat: 'science', source: 'BBC Science', url: 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml' },
-  { cat: 'science', source: 'ScienceDaily', url: 'https://www.sciencedaily.com/rss/all.xml' },
-  { cat: 'space', source: 'NASA', url: 'https://www.nasa.gov/feed/' },
-  { cat: 'space', source: 'NASA Science', url: 'https://science.nasa.gov/feed/' },
-  { cat: 'tech', source: 'BBC Technology', url: 'https://feeds.bbci.co.uk/news/technology/rss.xml' },
-  { cat: 'health', source: 'BBC Health', url: 'https://feeds.bbci.co.uk/news/health/rss.xml' },
-  { cat: 'culture', source: 'BBC Culture', url: 'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml' },
-  { cat: 'sport', source: 'BBC Sport', url: 'https://feeds.bbci.co.uk/sport/rss.xml' }
+  // 🌍 World — many countries, many voices
+  { cat: 'world', publisher: 'BBC', source: 'BBC World', url: 'https://feeds.bbci.co.uk/news/world/rss.xml' },
+  { cat: 'world', publisher: 'BBC', source: 'BBC Persian', url: 'https://feeds.bbci.co.uk/persian/rss.xml', rtl: true },
+  { cat: 'world', publisher: 'Al Jazeera', source: 'Al Jazeera', url: 'https://www.aljazeera.com/xml/rss/all.xml' },
+  { cat: 'world', publisher: 'The Guardian', source: 'The Guardian', url: 'https://www.theguardian.com/world/rss' },
+  { cat: 'world', publisher: 'NPR', source: 'NPR', url: 'https://feeds.npr.org/1001/rss.xml' },
+  { cat: 'world', publisher: 'DW', source: 'DW', url: 'https://rss.dw.com/rdf/rss-en-all' },
+  { cat: 'world', publisher: 'Sky News', source: 'Sky News', url: 'https://feeds.skynews.com/feeds/rss/world.xml' },
+  { cat: 'world', publisher: 'The Independent', source: 'The Independent', url: 'https://www.independent.co.uk/news/world/rss' },
+  { cat: 'world', publisher: 'Arab News', source: 'Arab News', url: 'https://www.arabnews.com/rss.xml' },
+  { cat: 'world', publisher: 'UN News', source: 'UN News', url: 'https://news.un.org/feed/subscribe/en/news/all/rss.xml' },
+  // 🔬 Science
+  { cat: 'science', publisher: 'BBC', source: 'BBC Science', url: 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml' },
+  { cat: 'science', publisher: 'The Guardian', source: 'Guardian Science', url: 'https://www.theguardian.com/science/rss' },
+  { cat: 'science', publisher: 'NPR', source: 'NPR Science', url: 'https://feeds.npr.org/1007/rss.xml' },
+  { cat: 'science', publisher: 'ScienceDaily', source: 'ScienceDaily', url: 'https://www.sciencedaily.com/rss/all.xml' },
+  { cat: 'science', publisher: 'MIT News', source: 'MIT News', url: 'https://news.mit.edu/rss/feed' },
+  { cat: 'science', publisher: 'Phys.org', source: 'Phys.org', url: 'https://phys.org/rss-feed/' },
+  { cat: 'science', publisher: 'New Scientist', source: 'New Scientist', url: 'https://www.newscientist.com/feed/home/' },
+  // 🚀 Space
+  { cat: 'space', publisher: 'NASA', source: 'NASA', url: 'https://www.nasa.gov/feed/' },
+  { cat: 'space', publisher: 'NASA', source: 'NASA Science', url: 'https://science.nasa.gov/feed/' },
+  { cat: 'space', publisher: 'Space.com', source: 'Space.com', url: 'https://www.space.com/feeds/all' },
+  { cat: 'space', publisher: 'Phys.org', source: 'Phys.org Space', url: 'https://phys.org/rss-feed/space-news/' },
+  // 💻 Technology
+  { cat: 'tech', publisher: 'BBC', source: 'BBC Technology', url: 'https://feeds.bbci.co.uk/news/technology/rss.xml' },
+  { cat: 'tech', publisher: 'Sky News', source: 'Sky News Tech', url: 'https://feeds.skynews.com/feeds/rss/technology.xml' },
+  { cat: 'tech', publisher: 'WIRED', source: 'WIRED', url: 'https://www.wired.com/feed/rss' },
+  { cat: 'tech', publisher: 'The Verge', source: 'The Verge', url: 'https://www.theverge.com/rss/index.xml' },
+  { cat: 'tech', publisher: 'Ars Technica', source: 'Ars Technica', url: 'https://feeds.arstechnica.com/arstechnica/index' },
+  // ❤️ Health
+  { cat: 'health', publisher: 'BBC', source: 'BBC Health', url: 'https://feeds.bbci.co.uk/news/health/rss.xml' },
+  { cat: 'health', publisher: 'The Guardian', source: 'Guardian Health', url: 'https://www.theguardian.com/society/health/rss' },
+  { cat: 'health', publisher: 'NPR', source: 'NPR Health', url: 'https://feeds.npr.org/1128/rss.xml' },
+  { cat: 'health', publisher: 'ScienceDaily', source: 'ScienceDaily Health', url: 'https://www.sciencedaily.com/rss/health_medicine.xml' },
+  { cat: 'health', publisher: 'WHO', source: 'WHO', url: 'https://www.who.int/rss-feeds/news-english.xml' },
+  // 🎭 Culture
+  { cat: 'culture', publisher: 'BBC', source: 'BBC Culture', url: 'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml' },
+  { cat: 'culture', publisher: 'The Guardian', source: 'Guardian Culture', url: 'https://www.theguardian.com/culture/rss' },
+  { cat: 'culture', publisher: 'NPR', source: 'NPR Arts', url: 'https://feeds.npr.org/1008/rss.xml' },
+  { cat: 'culture', publisher: 'DW', source: 'DW Culture', url: 'https://rss.dw.com/rdf/rss-en-cul' },
+  // ⚽ Sport
+  { cat: 'sport', publisher: 'BBC', source: 'BBC Sport', url: 'https://feeds.bbci.co.uk/sport/rss.xml' },
+  { cat: 'sport', publisher: 'The Guardian', source: 'Guardian Sport', url: 'https://www.theguardian.com/sport/rss' },
+  { cat: 'sport', publisher: 'ESPN', source: 'ESPN', url: 'https://www.espn.com/espn/rss/news' },
+  { cat: 'sport', publisher: 'Sky Sports', source: 'Sky Sports', url: 'https://www.skysports.com/rss/12040' }
 ];
 const FEED_CATS = ['world', 'science', 'space', 'tech', 'health', 'culture', 'sport'];
-const PER_SOURCE = 14;
+const PER_SOURCE = 8;
 
 function cut(x, n) { return String(x == null ? '' : x).replace(/\s+/g, ' ').trim().slice(0, n); }
 
@@ -96,16 +134,17 @@ function parseFeed(xml, src, limit) {
       title, link, desc,
       img: itemImage(b),
       at: itemDate(b),
-      source: src.source, cat: src.cat, rtl: !!src.rtl
+      source: src.source, publisher: src.publisher || src.source, cat: src.cat, rtl: !!src.rtl
     });
     if (out.length >= (limit || PER_SOURCE)) break;
   }
   return out;
 }
 
-// Dedupe by link, then by near-identical title; newest first.
+// Dedupe by link, then by near-identical title across publishers —
+// keeping the copy with the best (present) image and longest summary,
+// so the same story from 3 publishers shows once, beautifully.
 function mergeFeed(lists, now) {
-  const seenLink = new Set(), seenTitle = new Set(), out = [];
   const t = now || Date.now();
   // Accuracy: clamp future stamps (some feeds run ahead), drop stale
   // stories older than 14 days so nothing old can pose as fresh.
@@ -113,14 +152,27 @@ function mergeFeed(lists, now) {
     .map(it => ({ ...it, at: it.at > t + 15 * 60000 ? t : it.at }))
     .filter(it => !it.at || t - it.at < 14 * 86400000)
     .sort((a, b) => (b.at || 0) - (a.at || 0));
+  const byKey = new Map(), order = [];
   for (const it of all) {
     const lk = it.link.split('?')[0];
     const tk = it.title.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]/g, '').slice(0, 70);
-    if (seenLink.has(lk) || (tk && seenTitle.has(tk))) continue;
-    seenLink.add(lk); if (tk) seenTitle.add(tk);
-    out.push(it);
+    const key = (tk && byKey.has('t:' + tk)) ? 't:' + tk
+      : byKey.has('l:' + lk) ? 'l:' + lk : null;
+    if (!key) {
+      byKey.set('l:' + lk, it); if (tk) byKey.set('t:' + tk, it);
+      order.push(it); continue;
+    }
+    const kept = byKey.get(key);
+    // Same story: prefer the copy with an image / fuller summary,
+    // but never lose the newest true time.
+    const better = (!kept.img && it.img) ||
+      (kept.img && it.img && (it.desc || '').length > (kept.desc || '').length + 80);
+    if (better) {
+      const at = Math.max(kept.at || 0, it.at || 0);
+      Object.assign(kept, it, { at });
+    } else if ((it.at || 0) > (kept.at || 0)) kept.at = it.at;
   }
-  return out;
+  return order.sort((a, b) => (b.at || 0) - (a.at || 0));
 }
 
 const cache = new Map();
@@ -141,7 +193,7 @@ async function fetchText(url, timeoutMs) {
 }
 
 async function buildFeed() {
-  const hit = cacheGet('feed', 30 * 60 * 1000);
+  const hit = cacheGet('feed', 20 * 60 * 1000);
   if (hit) return hit;
   const settled = await Promise.allSettled(FEED_SOURCES.map(async src => {
     const r = await fetchText(src.url);
@@ -151,11 +203,12 @@ async function buildFeed() {
   const lists = [], sources = [];
   for (const s of settled) {
     if (s.status !== 'fulfilled') continue;
-    sources.push({ source: s.value.src.source, cat: s.value.src.cat, ok: s.value.ok, n: s.value.items.length });
+    sources.push({ source: s.value.src.source, publisher: s.value.src.publisher, cat: s.value.src.cat, ok: s.value.ok, n: s.value.items.length });
     if (s.value.items.length) lists.push(s.value.items);
   }
-  const items = mergeFeed(lists).slice(0, 220);
-  const val = { items, sources, fetchedAt: Date.now() };
+  const items = mergeFeed(lists).slice(0, 320);
+  const publishersLive = new Set(sources.filter(x => x.ok && x.n > 0).map(x => x.publisher)).size;
+  const val = { items, sources, publishersLive, fetchedAt: Date.now() };
   if (items.length) cacheSet('feed', val);
   return val;
 }
