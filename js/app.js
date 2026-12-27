@@ -212,7 +212,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v151';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v152';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -245,7 +245,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v151</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v152</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -4615,7 +4615,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(!
 // ===== v76 Angi AI sidebar — automatic provider detection + free model =====
 // The key lives ONLY in this phone's localStorage and travels per-request in
 // a header. It is never sent in chat with Muse, never stored on the server.
-let aiHistory=[],aiBusy=false,aiPickedProvider='',aiCloseToken=0,aiSwipeBound=false,aiAnswers=[];
+let aiHistory=[],aiBusy=false,aiPickedProvider='',aiCloseToken=0,aiSwipeBound=false,aiAnswers=[],aiSetupForced=false;
 const AI_INFO={
  gemini:{label:'Gemini',free:'free model: Gemini Flash-Lite · up to ~500/day'},
  groq:{label:'Groq',free:'free model: GPT-OSS 120B'},
@@ -4653,28 +4653,38 @@ function detectAIProvider(k){k=extractAIKey(k);
  if(/^sk-/.test(k))return'openai';
  return null;}
 function aiSaved(){return{key:localStorage.getItem('angi-ai-key')||'',provider:localStorage.getItem('angi-ai-provider')||'',model:localStorage.getItem('angi-ai-model')||''};}
+function aiSharedInfo(){try{const d=JSON.parse(localStorage.getItem('angi-ai-shared')||'null');return d&&d.shared&&AI_INFO[d.provider]?d:null;}catch(e){return null;}}
+function setAiShared(d){try{if(d&&d.shared)localStorage.setItem('angi-ai-shared',JSON.stringify({shared:true,provider:d.provider,providerLabel:d.providerLabel||'',freeLabel:d.freeLabel||''}));else localStorage.removeItem('angi-ai-shared');}catch(e){}}
+function aiEffectiveProvider(){const s=aiSaved();if(s.key&&s.provider&&AI_INFO[s.provider])return s.provider;const sh=aiSharedInfo();return sh?sh.provider:'';}
 function aiToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function aiCount(){try{const c=JSON.parse(localStorage.getItem('angi-ai-count')||'{}');return c.date===aiToday()?(parseInt(c.n)||0):0;}catch(e){return 0;}}
 function aiCountBump(){const n=aiCount()+1;try{localStorage.setItem('angi-ai-count',JSON.stringify({date:aiToday(),n}));}catch(e){}updateAISub();return n;}
 async function aiPrivacyOk(){if(localStorage.getItem('angi-ai-privacy-ok')==='1')return true;
- const s=aiSaved();const label=s.provider&&AI_INFO[s.provider]?AI_INFO[s.provider].label:'the AI company';
- const vaayaNote=s.provider==='vaaya'?' Vaaya says your asks are never used to train AI, but Vaaya still receives them to answer.':' On a free key, '+label+' may keep it, review it, or use it to improve its models.';
- const ok=await askBox('Privacy first ✿ What you ask here goes to '+label+'.'+vaayaNote+' Do not send secrets, passwords, or very private things. Your key itself stays only on this phone. Send anyway?');
+ const s=aiSaved();const ep=aiEffectiveProvider();const label=ep?AI_INFO[ep].label:'the AI company';
+ const vaayaNote=ep==='vaaya'?' Vaaya says your asks are never used to train AI, but Vaaya still receives them to answer.':' On a free key, '+label+' may keep it, review it, or use it to improve its models.';
+ const keyNote=s.key?' Your key itself stays only on this phone.':' The shared key is locked on the Angi server — it is not on this phone, and you never see it.';
+ const ok=await askBox('Privacy first ✿ What you ask here goes to '+label+'.'+vaayaNote+' Do not send secrets, passwords, or very private things.'+keyNote+' Send anyway?');
  if(ok)try{localStorage.setItem('angi-ai-privacy-ok','1');}catch(e){}
  return ok;}
 function aiIsOpen(){const w=$('aiWrap');return!!w&&!w.hidden&&w.classList.contains('open');}
-function updateAISub(){const s=aiSaved(),el=$('aiSub');if(!el)return;
- el.textContent=(s.provider&&AI_INFO[s.provider]?(AI_INFO[s.provider].label+(s.model?' · '+s.model:'')+(s.provider==='openai'?' · paid':' · free')):'free model · auto')+' · today '+aiCount()+' asks';}
-function refreshAISetup(force){const s=aiSaved();
- $('aiSetup').hidden=!(force||!s.key);
+function updateAISub(){const s=aiSaved(),el=$('aiSub');if(!el)return;const sh=aiSharedInfo();
+ if(s.key&&s.provider&&AI_INFO[s.provider])el.textContent=AI_INFO[s.provider].label+(s.model?' · '+s.model:'')+(s.provider==='openai'?' · paid':' · free')+(sh?' · shared 💞':'')+' · today '+aiCount()+' asks';
+ else if(sh)el.textContent=AI_INFO[sh.provider].label+' · shared for both 💞 · '+(sh.provider==='openai'?'paid':'free')+' · today '+aiCount()+' asks';
+ else el.textContent='free model · auto · today '+aiCount()+' asks';}
+function refreshAISetup(force){const s=aiSaved();const sh=aiSharedInfo();
+ if(force)aiSetupForced=true;
+ $('aiSetup').hidden=!(aiSetupForced||(!s.key&&!sh));
  $('aiKeyRemove').hidden=!s.key;
- if(s.key&&s.provider&&AI_INFO[s.provider])$('aiKeyState').textContent='✓ '+AI_INFO[s.provider].label+' key saved on this phone'+(s.model?' · '+s.model:'')+'. Paste a new key to change it.';
+ if($('aiShareBtn'))$('aiShareBtn').hidden=!!sh;
+ if($('aiUnshareBtn'))$('aiUnshareBtn').hidden=!sh;
+ if($('aiSharedState'))$('aiSharedState').textContent=sh?'💞 Shared AI is on — '+AI_INFO[sh.provider].label+' works on both phones. She never sees the key. Only the key and daily limit are shared. Your AI chats stay on your phone — she cannot see your asks, and you cannot see hers.':'';
+ if(s.key&&s.provider&&AI_INFO[s.provider]&&!$('aiKeyState').dataset.keep)$('aiKeyState').textContent='✓ '+AI_INFO[s.provider].label+' key saved on this phone'+(s.model?' · '+s.model:'')+'. Paste a new key to change it.';
  updateAISub();}
-function toggleAISetup(){const p=$('aiSetup');const show=p.hidden;refreshAISetup(show);if(show)$('aiKeyInput').focus();}
+function toggleAISetup(){const p=$('aiSetup');const show=p.hidden;aiSetupForced=show;refreshAISetup(show);if(show){checkSharedAI();$('aiKeyInput').focus();}}
 function openAI(prefill){const w=$('aiWrap');if(!w)return;angiFitViewport();
- aiCloseToken++;w.hidden=false;
+ aiCloseToken++;w.hidden=false;aiSetupForced=false;
  requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('open')));
- refreshAISetup(false);
+ refreshAISetup(false);checkSharedAI();
  if(!$('aiMsgs').children.length)aiHello();
  if(prefill!=null){$('aiInput').value=prefill;}
  if(!aiSwipeBound){aiSwipeBound=true;let sx=null;const side=$('aiSide');
@@ -4696,14 +4706,15 @@ function aiKeyTyped(){const raw=$('aiKeyInput').value.trim();const k=extractAIKe
  else{det.textContent='Keep pasting the whole key…';pick.hidden=true;}}
 function aiPickProvider(p){aiPickedProvider=p;$('aiPicker').hidden=true;
  $('aiDetect').innerHTML='✓ <b>'+AI_INFO[p].label+' key</b> (your choice) — '+esc(AI_INFO[p].free)+(AI_INFO[p].warn?' <span class="warn">⚠ '+esc(AI_INFO[p].warn)+'</span>':'');}
-async function aiFetch(payload,keyOverride,providerOverride){
- const s=aiSaved();const key=keyOverride||s.key;const provider=providerOverride||s.provider||detectAIProvider(key)||'';
+async function aiActionFetch(payload,keyOverride,providerOverride){
+ const s=aiSaved();const key=keyOverride!==undefined?keyOverride:s.key;
+ // No local key: send no key and no provider — server uses the shared key.
+ const provider=providerOverride||(key?(s.provider||detectAIProvider(key)||''):'');
  const typed=($('chatCode')&&$('chatCode').value||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();
  const headers={'Content-Type':'application/json','x-angi-code':typed||savedCode()};
  if(key)headers['x-ai-key']=key;
  const ctl=('AbortController' in window)?new AbortController():null;
  const to=ctl?setTimeout(()=>ctl.abort(),30000):null;
- aiCountBump();
  try{const r=await fetch('/api/ai',{method:'POST',cache:'no-store',signal:ctl?ctl.signal:undefined,headers,
    body:JSON.stringify({...payload,provider:provider||undefined})});
   let d=null;try{d=await r.json();}catch(e){}
@@ -4711,6 +4722,33 @@ async function aiFetch(payload,keyOverride,providerOverride){
   return d;
  }catch(e){if(e&&e.name==='AbortError')throw new Error('The AI is taking too long. Check internet and try again.');throw e;}
  finally{if(to)clearTimeout(to);}}
+async function aiFetch(payload,keyOverride,providerOverride){aiCountBump();return aiActionFetch(payload,keyOverride,providerOverride);}
+async function checkSharedAI(){try{const d=await aiActionFetch({action:'shared-status'},'','');
+  setAiShared(d&&d.shared?d:null);refreshAISetup(false);}catch(e){/* quiet: setup shows as before */}}
+async function shareKeyWithAngi(){const state=$('aiKeyState');const s=aiSaved();
+ const typed=extractAIKey($('aiKeyInput').value);const k=typed||s.key;
+ if(!k){state.textContent='Paste the key first, then tap Share with Angi 💞';return;}
+ const provider=detectAIProvider(k)||aiPickedProvider||s.provider;
+ if(!provider){$('aiPicker').hidden=false;state.textContent='Choose which company this key is from — Angi will remember.';return;}
+ const ok=await askBox('Share this '+AI_INFO[provider].label+' key with Angi? 💞\n\nThe key will be locked (encrypted) on the Angi server. She never sees it — her ✨ just works. Only the key and daily limit are shared. Your AI chats stay on your phone — she cannot see your asks, and you cannot see hers. You can stop sharing anytime.');
+ if(!ok)return;
+ const btn=$('aiShareBtn');if(btn){btn.disabled=true;btn.textContent='Sharing…';}
+ try{const d=await aiActionFetch({action:'share-key'},k,provider);
+  setAiShared(d);
+  localStorage.setItem('angi-ai-key',k);localStorage.setItem('angi-ai-provider',provider);
+  $('aiKeyInput').value='';$('aiDetect').textContent='';
+  refreshAISetup(true);
+  state.dataset.keep='1';state.textContent='✓ Shared AI on — works on both phones 💞';
+  toast('💞 Shared AI on — both phones');
+  setTimeout(()=>{delete state.dataset.keep;aiSetupForced=false;refreshAISetup(false);},3200);
+ }catch(e){state.textContent='🥀 '+e.message;}
+ finally{if(btn){btn.disabled=false;btn.textContent='💞 Share with Angi';}}}
+async function unshareAI(){const state=$('aiKeyState');
+ const ok=await askBox('Stop sharing AI? Her ✨ will stop working until a key is shared again. Your key stays on this phone.');
+ if(!ok)return;
+ try{await aiActionFetch({action:'unshare-ai'},'','');setAiShared(null);refreshAISetup(true);
+  state.textContent='Sharing stopped. The key is only on this phone now.';toast('Sharing stopped');
+ }catch(e){state.textContent='🥀 '+e.message;}}
 async function testSaveKey(){const k=extractAIKey($('aiKeyInput').value);const state=$('aiKeyState');
  if(!k){state.textContent='Paste the key first ✿';return;}
  const provider=detectAIProvider(k)||aiPickedProvider;
@@ -4724,12 +4762,12 @@ async function testSaveKey(){const k=extractAIKey($('aiKeyInput').value);const s
   refreshAISetup(true);updateAISub();
   state.textContent='✓ '+AI_INFO[provider].label+' key works — '+AI_INFO[provider].free+(d.model?' ('+d.model+')':'')+'. It answered: “'+String(d.answer||'OK').slice(0,40)+'”';
   toast('✨ Angi AI is ready');
-  setTimeout(()=>{if(aiSaved().key)$('aiSetup').hidden=true;},2600);
+  setTimeout(()=>{aiSetupForced=false;refreshAISetup(false);},2600);
  }catch(e){state.textContent='🥀 '+e.message;}
  finally{btn.disabled=false;btn.textContent='Test & save key';}}
 function removeKey(){localStorage.removeItem('angi-ai-key');localStorage.removeItem('angi-ai-provider');localStorage.removeItem('angi-ai-model');localStorage.removeItem('angi-ai-privacy-ok');
  $('aiKeyInput').value='';$('aiDetect').textContent='';aiPickedProvider='';
- refreshAISetup(true);$('aiKeyState').textContent='Key removed from this phone.';updateAISub();}
+ refreshAISetup(true);$('aiKeyState').textContent=aiSharedInfo()?'Key removed from this phone. Shared AI still works for both 💞 — tap Stop sharing to end it.':'Key removed from this phone.';updateAISub();}
 function aiBubble(cls,text){const box=$('aiMsgs');const hello=box.querySelector('.aihello');if(hello)hello.remove();
  const div=document.createElement('div');div.className='aimsg '+cls;div.textContent=text;
  box.appendChild(div);box.scrollTop=box.scrollHeight;return div;}
@@ -4755,8 +4793,9 @@ async function sendAI(promptOverride,displayText){
   load.remove();aiAnswerBubble(d.answer);
   aiHistory.push({role:'user',text:prompt.slice(0,4000)},{role:'model',text:String(d.answer).slice(0,4000)});
   aiHistory=aiHistory.slice(-12);
-  if(d.provider)localStorage.setItem('angi-ai-provider',d.provider);
-  if(d.model)localStorage.setItem('angi-ai-model',d.model);
+  if(d.shared&&d.provider)setAiShared(d);
+  if(aiSaved().key&&d.provider)localStorage.setItem('angi-ai-provider',d.provider);
+  if(aiSaved().key&&d.model)localStorage.setItem('angi-ai-model',d.model);
   updateAISub();
  }catch(e){load.remove();aiBubble('err','🥀 '+e.message);
   if(e.code==='no-key'||e.code==='unknown-provider'||e.code==='bad-key')refreshAISetup(true);
@@ -4772,7 +4811,7 @@ function aiChip(kind){
  $('aiInput').value=pre;$('aiInput').focus();
  try{const pos=kind==='meaning'?pre.indexOf('""')+1:pre.length;$('aiInput').setSelectionRange(pos,pos);}catch(e){}}
 async function aiSummarizeToday(){
- const s=aiSaved();const label=s.provider&&AI_INFO[s.provider]?AI_INFO[s.provider].label:'your AI provider';
+ const ep=aiEffectiveProvider();const label=ep?AI_INFO[ep].label:'your AI provider';
  if(localStorage.getItem('angi-ai-summary-ok')!=='1'){
   const ok=await askBox('Today\'s messages will go to '+label+' — Continue?');
   if(!ok)return;localStorage.setItem('angi-ai-summary-ok','1');}

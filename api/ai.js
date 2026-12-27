@@ -2,9 +2,12 @@
 // Zain pastes any AI key in the sidebar; Angi detects the provider by key
 // shape and automatically chooses a FREE model (OpenAI has no free tier —
 // cheapest mini + honest warning in the UI).
-// Key safety: key arrives per-request in the x-ai-key header (saved only on
-// the user's phone) or GEMINI_API_KEY server env. Never stored, never
-// logged, never in a URL. Chat content is never logged.
+// Key safety: key arrives per-request in the x-ai-key header (saved on
+// the user's phone) or GEMINI_API_KEY server env. v152 shared AI (Zain
+// order): only if he taps Share, the key is AES-256-GCM encrypted with a
+// key derived from the shared secret code and stored as ciphertext in
+// DB2; plaintext never stored/logged/returned, never in a URL, and the
+// other phone never sees it. Chat content is never logged.
 // Same secret-code auth as api/chat.js.
 const crypto = require('crypto');
 const CODE_HASH = "41769ec600c038324bb55b308db4101ad2b4e913be8ba591e6347627d6fc135d";
@@ -199,6 +202,158 @@ async function askProvider(provider, key, model, prompt, history, maxTokens) {
   return { answer, usedModel: r.json.model || model };
 }
 
+// ===== v152 shared AI for both phones =====
+// Minimal Neon HTTP /sql pattern copied from api/chat.js (cleanDbUrl/host
+// logic). DB2 only (ANGI_DB2_URL env); missing/unreachable DB fails soft
+// and local-key asks keep working exactly as before.
+function cleanDbUrl(raw){
+  let u=String(raw||'').trim();
+  const m=u.match(/postgres(?:ql)?:\/\/[^\s'"]+/); if(m)u=m[0];
+  u=u.replace(/^['"]|['"]$/g,'');
+  try{const x=new URL(u);
+    x.hostname=x.hostname.replace('-pooler.','.');
+    x.searchParams.delete('channel_binding');
+    return x.toString();
+  }catch(e){return u;}
+}
+async function sqlQuery(query,params){
+  const url=cleanDbUrl(process.env.ANGI_DB2_URL||'');
+  if(!url)throw new Error('shared db not configured');
+  const host=new URL(url).hostname;
+  const hosts=[host];
+  if(host.startsWith('ep-'))hosts.push('api.'+host.split('.').slice(1).join('.'));
+  let lastErr=null;
+  for(let attempt=0;attempt<2;attempt++){
+    const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),6000);
+    try{
+      let r=null;
+      for(const h of hosts){
+        r=await fetch('https://'+h+'/sql',{method:'POST',signal:ctl.signal,
+          headers:{'Neon-Connection-String':url,'Content-Type':'application/json'},
+          body:JSON.stringify({query,params:params||[]})});
+        if(r.ok||![400,404].includes(r.status))break;
+      }
+      if(r.ok)return r.json();
+      lastErr=new Error('db '+r.status);lastErr.status=r.status;
+      if(![429,500,502,503,504].includes(r.status))throw lastErr;
+    }catch(e){lastErr=e;if(e&&e.status&&![429,500,502,503,504].includes(e.status))throw e;}
+    finally{clearTimeout(to);}
+    if(attempt<1)await new Promise(r=>setTimeout(r,500));
+  }
+  throw lastErr||new Error('db unavailable');
+}
+let sharedTableReady=null;
+function ensureSharedTable(){
+  if(!sharedTableReady){
+    sharedTableReady=sqlQuery('CREATE TABLE IF NOT EXISTS angi_shared_ai(id INT PRIMARY KEY,provider TEXT,salt TEXT,iv TEXT,tag TEXT,ct TEXT,updated_at TIMESTAMPTZ DEFAULT now())',[])
+      .catch(e=>{sharedTableReady=null;throw e;});
+  }
+  return sharedTableReady;
+}
+function encryptSharedKey(code,key){
+  const salt=crypto.randomBytes(16),iv=crypto.randomBytes(12);
+  const dk=crypto.scryptSync(code,salt,32,{N:16384,r:8,p:1});
+  const cipher=crypto.createCipheriv('aes-256-gcm',dk,iv);
+  const ct=Buffer.concat([cipher.update(key,'utf8'),cipher.final()]);
+  return {salt:salt.toString('base64'),iv:iv.toString('base64'),
+    tag:cipher.getAuthTag().toString('base64'),ct:ct.toString('base64')};
+}
+function decryptSharedKey(code,row){
+  const salt=Buffer.from(row.salt,'base64'),iv=Buffer.from(row.iv,'base64');
+  const dk=crypto.scryptSync(code,salt,32,{N:16384,r:8,p:1});
+  const decipher=crypto.createDecipheriv('aes-256-gcm',dk,iv);
+  decipher.setAuthTag(Buffer.from(row.tag,'base64'));
+  return Buffer.concat([decipher.update(Buffer.from(row.ct,'base64')),decipher.final()]).toString('utf8');
+}
+async function getSharedRow(){
+  if(!cleanDbUrl(process.env.ANGI_DB2_URL||''))return {row:null,dbReady:false};
+  try{
+    await ensureSharedTable();
+    const r=await sqlQuery('SELECT provider,salt,iv,tag,ct FROM angi_shared_ai WHERE id=1',[]);
+    const rows=(r&&r.rows)||[];
+    return {row:rows[0]||null,dbReady:true};
+  }catch(e){return {row:null,dbReady:false};}
+}
+function sharedInfo(provider){
+  const cfg=PROVIDERS[provider];
+  return cfg?{shared:true,provider,providerLabel:cfg.label,freeLabel:cfg.freeLabel}:{shared:false};
+}
+// Try preferred models in order (404/429 fall through). Returns
+// {answer,model,usedModel} or {error:[status,code,message]}.
+async function askWithFallback(provider,key,prompt,history,isTest){
+  const model=await resolveModel(provider,key);
+  const tryModels=[model,...PROVIDERS[provider].models.filter(m=>m!==model)];
+  let lastErr=null;
+  for(const m of tryModels){
+    try{
+      const out=await askProvider(provider,key,m,prompt,isTest?[]:history,isTest?32:1024);
+      if(out.answer){
+        modelCache.set(cacheId(provider,key),{model:m,at:Date.now()});
+        return {answer:out.answer,model:m,usedModel:out.usedModel||m};
+      }
+      lastErr=out.error;
+      if(out.status!==404&&out.status!==429)break;
+    }catch(e){
+      if(e&&e.name==='AbortError')
+        return {error:[504,'timeout',PROVIDERS[provider].label+' is taking too long. Check internet and try again.']};
+      return {error:[502,'network','Could not reach '+PROVIDERS[provider].label+'. Check internet and try again.']};
+    }
+  }
+  return {error:lastErr||[502,'upstream','The AI could not answer right now.']};
+}
+// Core shared actions (auth already checked by handler; exported for tests).
+async function sharedStatus(){
+  const {row,dbReady}=await getSharedRow();
+  if(row&&PROVIDERS[row.provider])return {ok:true,dbReady:true,...sharedInfo(row.provider)};
+  return {ok:true,shared:false,dbReady};
+}
+async function shareKey(code,key,provider){
+  if(!cleanDbUrl(process.env.ANGI_DB2_URL||''))
+    return {error:[503,'shared-unavailable','Shared AI storage is not ready yet. Your key still works on this phone ✿']};
+  // Test first — only a working key is ever stored.
+  const out=await askWithFallback(provider,key,'Say only: OK ✿',[],true);
+  if(!out.answer)return {error:out.error};
+  try{
+    await ensureSharedTable();
+    const enc=encryptSharedKey(code,key);
+    await sqlQuery('INSERT INTO angi_shared_ai(id,provider,salt,iv,tag,ct,updated_at) VALUES(1,$1,$2,$3,$4,$5,now()) ON CONFLICT(id) DO UPDATE SET provider=$1,salt=$2,iv=$3,tag=$4,ct=$5,updated_at=now()',
+      [provider,enc.salt,enc.iv,enc.tag,enc.ct]);
+  }catch(e){
+    return {error:[503,'shared-unavailable','Shared AI could not be saved right now. Your key still works on this phone ✿']};
+  }
+  return {ok:true,...sharedInfo(provider)};
+}
+async function unshareKey(){
+  if(!cleanDbUrl(process.env.ANGI_DB2_URL||''))
+    return {error:[503,'shared-unavailable','Shared AI storage is not ready yet ✿']};
+  try{
+    await ensureSharedTable();
+    await sqlQuery('DELETE FROM angi_shared_ai WHERE id=1',[]);
+  }catch(e){
+    return {error:[503,'shared-unavailable','Sharing could not be stopped right now. Try again in a moment ✿']};
+  }
+  return {ok:true,shared:false};
+}
+// Precedence: local header key > shared DB key > GEMINI_API_KEY env.
+async function resolveAskKey(code,headerKey,bodyProvider){
+  if(headerKey&&headerKey.length>=12&&headerKey.length<=300&&/^[A-Za-z0-9._-]+$/.test(headerKey)){
+    const provider=detectProvider(headerKey)||(PROVIDERS[bodyProvider]?bodyProvider:null);
+    if(!provider)return {error:[400,'unknown-provider','Angi could not tell which company this key belongs to. Choose it below ✿']};
+    return {key:headerKey,provider,shared:false};
+  }
+  const {row}=await getSharedRow();
+  if(row&&PROVIDERS[row.provider]){
+    try{
+      const key=decryptSharedKey(code,row);
+      if(key)return {key,provider:row.provider,shared:true};
+    }catch(e){
+      return {error:[502,'shared-locked','Shared AI could not be opened. Paste the key again and tap Share with Angi ✿']};
+    }
+  }
+  if(process.env.GEMINI_API_KEY)return {key:process.env.GEMINI_API_KEY,provider:'gemini',shared:false};
+  return {error:[400,'no-key','Paste your AI key in the AI sidebar first — or share one key for both phones 💞']};
+}
+
 module.exports = async (req, res) => {
   try {
     res.setHeader('Cache-Control', 'no-store');
@@ -206,53 +361,46 @@ module.exports = async (req, res) => {
     if (crypto.createHash('sha256').update(code).digest('hex') !== CODE_HASH)
       return res.status(401).json({ error: 'wrong code' });
     if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
-    if (rateLimited(CODE_HASH))
-      return res.status(429).json({ error: 'rate', message: 'Too many questions in one minute. Breathe a little, then ask again ✿' });
-
     const body = req.body || {};
     const headerKey = String(req.headers['x-ai-key'] || '').trim();
-    let key = '', provider = null;
-    if (headerKey && headerKey.length >= 12 && headerKey.length <= 300 && /^[A-Za-z0-9._-]+$/.test(headerKey)) {
-      key = headerKey;
-      provider = detectProvider(key);
-      if (!provider && PROVIDERS[body.provider]) provider = body.provider; // picker choice, remembered on phone
-      if (!provider) return res.status(400).json({ error: 'unknown-provider', message: 'Angi could not tell which company this key belongs to. Choose it below ✿' });
-    } else if (process.env.GEMINI_API_KEY) {
-      key = process.env.GEMINI_API_KEY; provider = 'gemini';
+    // Status is a quiet check on sidebar open — never counts as an ask.
+    if (body.action === 'shared-status') return res.json(await sharedStatus());
+    if (rateLimited(CODE_HASH))
+      return res.status(429).json({ error: 'rate', message: 'Too many questions in one minute. Breathe a little, then ask again \u273f' });
+
+    if (body.action === 'share-key') {
+      if (!headerKey || headerKey.length < 12 || headerKey.length > 300 || !/^[A-Za-z0-9._-]+$/.test(headerKey))
+        return res.status(400).json({ error: 'no-key', message: 'Paste the key first, then tap Share with Angi \u2764' });
+      const provider = detectProvider(headerKey) || (PROVIDERS[body.provider] ? body.provider : null);
+      if (!provider) return res.status(400).json({ error: 'unknown-provider', message: 'Angi could not tell which company this key belongs to. Choose it below \u273f' });
+      const out = await shareKey(code, headerKey, provider);
+      if (out.error) return res.status(out.error[0]).json({ error: out.error[1], message: out.error[2], provider });
+      return res.json(out);
     }
-    if (!key) return res.status(400).json({ error: 'no-key', message: 'Paste your AI key in the AI sidebar first — it stays only on this phone.' });
+    if (body.action === 'unshare-ai') {
+      const out = await unshareKey();
+      if (out.error) return res.status(out.error[0]).json({ error: out.error[1], message: out.error[2] });
+      return res.json(out);
+    }
+
+    const resolved = await resolveAskKey(code, headerKey, body.provider);
+    if (resolved.error) return res.status(resolved.error[0]).json({ error: resolved.error[1], message: resolved.error[2] });
+    const { key, provider, shared } = resolved;
 
     const isTest = !!body.test;
-    const prompt = isTest ? 'Say only: OK ✿' : String(body.prompt || '').trim();
-    if (!prompt) return res.status(400).json({ error: 'empty', message: 'Write a question first ✿' });
+    const prompt = isTest ? 'Say only: OK \u273f' : String(body.prompt || '').trim();
+    if (!prompt) return res.status(400).json({ error: 'empty', message: 'Write a question first \u273f' });
     if (prompt.length > 16000) return res.status(400).json({ error: 'too-long', message: 'That is too long for one question. Make it shorter.' });
     const history = (Array.isArray(body.history) ? body.history.slice(-12) : [])
       .map(h => ({ role: h && h.role === 'model' ? 'model' : 'user', text: String((h && h.text) || '').slice(0, 4000).trim() }))
       .filter(h => h.text);
 
-    // Auto free-model choice, verified against the provider's models list.
-    let model = await resolveModel(provider, key);
-    const prefs = PROVIDERS[provider].models;
-    const tryModels = [model, ...prefs.filter(m => m !== model)];
-    let lastErr = null;
-    for (const m of tryModels) {
-      try {
-        const out = await askProvider(provider, key, m, prompt, isTest ? [] : history, isTest ? 32 : 1024);
-        if (out.answer) {
-          modelCache.set(cacheId(provider, key), { model: m, at: Date.now() });
-          return res.json({ ok: true, answer: out.answer, provider, model: out.usedModel || m,
-            providerLabel: PROVIDERS[provider].label, freeLabel: PROVIDERS[provider].freeLabel });
-        }
-        lastErr = out.error;
-        if (out.status !== 404 && out.status !== 429) break; // model-not-found or quota: try next free model
-      } catch (e) {
-        if (e && e.name === 'AbortError')
-          return res.status(504).json({ error: 'timeout', message: PROVIDERS[provider].label + ' is taking too long. Check internet and try again.' });
-        return res.status(502).json({ error: 'network', message: 'Could not reach ' + PROVIDERS[provider].label + '. Check internet and try again.' });
-      }
-    }
-    const [st, err, msg] = lastErr || [502, 'upstream', 'The AI could not answer right now.'];
-    return res.status(st).json({ error: err, message: msg, provider });
+    const out = await askWithFallback(provider, key, prompt, history, isTest);
+    if (out.answer)
+      return res.json({ ok: true, answer: out.answer, provider, model: out.usedModel, shared: !!shared,
+        providerLabel: PROVIDERS[provider].label, freeLabel: PROVIDERS[provider].freeLabel });
+    const [st, err, msg] = out.error;
+    return res.status(st).json({ error: err, message: msg, provider, shared: !!shared });
   } catch (e) {
     return res.status(500).json({ error: 'ai error', message: 'Something stopped the AI. Try again.' });
   }
@@ -262,3 +410,9 @@ module.exports.PROVIDERS = PROVIDERS;
 module.exports.plainError = plainError;
 module.exports.resolveModel = resolveModel;
 module.exports.askProvider = askProvider;
+module.exports.encryptSharedKey = encryptSharedKey;
+module.exports.decryptSharedKey = decryptSharedKey;
+module.exports.sharedStatus = sharedStatus;
+module.exports.shareKey = shareKey;
+module.exports.unshareKey = unshareKey;
+module.exports.resolveAskKey = resolveAskKey;

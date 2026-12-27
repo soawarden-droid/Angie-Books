@@ -554,6 +554,7 @@ body.chat-open{background:#180d14}
 #aiSetup .row{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
 #aiSetup .feel{background:rgba(255,255,255,.10);border:1px solid rgba(255,170,200,.32);color:#ffeef5}
 #aiSetup .feel.main{background:linear-gradient(135deg,#e06a9a,#8a5cf6);border-color:transparent;color:#fff;font-weight:700}
+#aiSharedState{font-size:12.5px;color:#ffd7e8;margin-top:8px;line-height:1.5}#aiSharedState:empty{display:none}
 #aiKeyState{font-size:12.5px;color:#b8e6c8;margin-top:8px;min-height:16px;line-height:1.5}
 #aiDetect{font-size:13px;color:#ffd7e8;margin-top:9px;line-height:1.5;min-height:18px}
 #aiDetect .warn{color:#ffcf9e}
