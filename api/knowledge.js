@@ -41,6 +41,19 @@ const BOXING_COACHES = [
   { id: 'mma', name: 'Modern Martial Artist', channelId: 'UC0fO5nom2mxbZ_7hjChKm4Q' }
 ];
 
+// Angi TRX coaches (v160): channel IDs verified 2026-12-27 by handle
+// page browseId + RSS author/title check (never guessed).
+const TRX_COACHES = [
+  { id: 'trx', name: 'TRXtraining', channelId: 'UCj6D4e-PJshZgffpLS0Iu2w' },
+  { id: 'andrea', name: 'Andrea Toth TRX', channelId: 'UCqoW2a23RYNvyjWMTjwydMg' },
+  { id: 'amy', name: 'BodyFit By Amy', channelId: 'UCA9k6Z3B9ywXmwKh-zpBwfw' },
+  { id: 'larie', name: 'Larie Midkiff', channelId: 'UC8pE4eKOA-KLZosVMgl3ddg' },
+  { id: 'fdmx', name: 'FDMX Fitness', channelId: 'UCPN52wLdvOy9xwRVx1F6joQ' },
+  { id: 'shana', name: 'Shana Verstegen', channelId: 'UCZ7ncHV2o70aIjuWhYfKseQ' },
+  { id: 'privategym', name: 'Private GYM Fitness', channelId: 'UCxFdlIvaEKY6gDWrPY877Zg' },
+  { id: 'fitnessfaqs', name: 'FitnessFAQs', channelId: 'UC1CVzH-XVr3E-kTT6D8hhfg' }
+];
+
 const ELEMENTS = ('hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminium aluminum silicon phosphorus sulfur sulphur chlorine argon potassium calcium scandium titanium vanadium chromium manganese iron cobalt nickel copper zinc gallium germanium arsenic selenium bromine krypton rubidium strontium yttrium zirconium niobium molybdenum technetium ruthenium rhodium palladium silver cadmium indium tin antimony tellurium iodine xenon caesium cesium barium lanthanum cerium praseodymium neodymium promethium samarium europium gadolinium terbium dysprosium holmium erbium thulium ytterbium lutetium hafnium tantalum tungsten rhenium osmium iridium platinum gold mercury thallium lead bismuth polonium astatine radon francium radium actinium thorium protactinium uranium neptunium plutonium').split(' ');
 
 function cleanQuery(raw) {
@@ -303,6 +316,21 @@ async function boxingPanel() {
   return out;
 }
 
+async function trxPanel() {
+  const cached = cacheGet('trx', 6 * 3600000);
+  if (cached) return cached;
+  const coaches = await Promise.all(TRX_COACHES.map(async c => {
+    try {
+      const r = await fetchText('https://www.youtube.com/feeds/videos.xml?channel_id=' + c.channelId, 8000);
+      if (!r.ok) return { id: c.id, latest: null };
+      return { id: c.id, latest: parseYouTubeRSS(r.txt) };
+    } catch (e) { return { id: c.id, latest: null }; }
+  }));
+  const out = { ok: true, coaches, fetchedAt: new Date().toISOString() };
+  cacheSet('trx', out);
+  return out;
+}
+
 const hits = new Map();
 function rateLimited(id) {
   const now = Date.now();
@@ -325,6 +353,7 @@ module.exports = async (req, res) => {
     const body = req.body || {};
     if (body.action === 'panel') return res.json(await knowledgePanel());
     if (body.action === 'boxing') return res.json(await boxingPanel());
+    if (body.action === 'trx') return res.json(await trxPanel());
     if (body.action === 'search') {
       const q = cleanQuery(body.query);
       if (!q) return res.status(400).json({ error: 'empty', message: 'Write a topic first ✿' });
@@ -348,3 +377,5 @@ module.exports.knowledgeSearch = knowledgeSearch;
 module.exports.knowledgePanel = knowledgePanel;
 module.exports.BOXING_COACHES = BOXING_COACHES;
 module.exports.boxingPanel = boxingPanel;
+module.exports.TRX_COACHES = TRX_COACHES;
+module.exports.trxPanel = trxPanel;

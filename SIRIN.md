@@ -399,3 +399,28 @@ Dropped after checking (never faked):
   on-phone for offline reading; audio/prayer need internet (honest
   note). Proof: noor.test.js 51/51, contracts 50 pass / 1 known pause
   fail, spot suites pass. Phone verdict owed.
+- v160 (2026-12-27): 💪 Angi TRX — whole-screen rose/gold panel (home +
+  Sirin chip), parallel to Zain Boxing (his words: "I am doing boxing
+  angi is doing TRX"). English Angi only, no Zain/ADIN name inside, her
+  body/health never assumed, no calorie/weight-loss promises. 3-day
+  gentle full-body rotation A strength / B legs+core / C flow, any days
+  she chooses, 25–35 min, warm-up/cooldown, exercise checks + mark done
+  + streak, all localStorage per phone only. 11-exercise library (row,
+  chest press, squat, split lunge, hamstring curl, plank, pike, biceps
+  curl, triceps press, Y-fly, atomic progression) with animated ribbon
+  figure per pattern, muscles/cues/strap length/beginner→harder/common
+  mistake. ⚛️ Angle Physics: body-angle slider → % bodyweight model
+  88·cos(θ)^1.3 labelled teaching estimate (research: angle sets load,
+  no validated % prescription — SciELO), gravity arrow, walk-feet rule.
+  Principles vector/stability/pendulum (TRX official). ⏱ interval timer
+  40/20 beginner (+30/30, 45/15), bell/vibration. 🎓 8 YouTube coaches
+  (TRXtraining official, Andrea Toth, BodyFit By Amy, Larie Midkiff,
+  FDMX, Shana Verstegen, Private GYM, FitnessFAQs) IDs verified
+  2026-12-27 handle browseId + RSS author/title, latest via
+  api/knowledge action trx cached 6h, nocookie embed. 📈 log: sessions,
+  checks, feel 🌸/💪/🔥, notes — private. Safety card always: anchor +
+  door check every time, strap inspection, warm-up, pain/dizziness =
+  stop, doctor/physio general note, beginner angle, form over reps.
+  Data `data/trx.json` lazy with sources/dates. Proof: trx.test.js
+  50/50, draw harness 11 exercises ×3 phases + angles, contracts 51
+  pass / 1 known pause fail, spot suites pass. Phone verdict owed.
