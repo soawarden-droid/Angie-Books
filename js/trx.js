@@ -1,4 +1,4 @@
-// 🌱 Angi TRX (v161): suspension training for Angi — gentle full-body
+// 🌱 Angi TRX (v162): suspension training for Angi — gentle full-body
 // plan, exercise library with animated figures, angle-physics model,
 // interval timer, YouTube coaches, private local log. English Angi only.
 // Her body/health are hers: no assumptions, no promises, form first.

@@ -70,6 +70,28 @@ function physSampleOrbital(key,count,rng){
   const s=Math.sqrt(Math.max(0,1-u*u)),ph=rng()*Math.PI*2;
   pts.push({x:r*s*Math.cos(ph),y:r*u,z:r*s*Math.sin(ph),r:r,sign:sign});}
  return pts;}
+// --- Hydrogen light: Rydberg formula, real measured lines (v162) ---
+// 1/lambda = R_H (1/nf^2 - 1/ni^2), R_H for hydrogen (finite proton mass).
+// Vacuum wavelengths; in air each line is ~0.03% shorter (H-alpha 656.3 nm).
+const PHYS_RH=1.0967758e7,PHYS_HC_EV_NM=1239.84193;
+function physLevelEv(n){return -13.598/(n*n);}
+function physHydrogenLine(ni,nf){
+ if(!(ni>nf&&nf>=1))return null;
+ const lambdaNm=1e9/(PHYS_RH*(1/(nf*nf)-1/(ni*ni)));
+ const series=nf===1?'Lyman':nf===2?'Balmer':nf===3?'Paschen':'Series nf='+nf;
+ const region=lambdaNm<380?'ultraviolet — invisible':lambdaNm<=750?'visible light':'infrared — invisible';
+ const names={'3-2':'Hα','4-2':'Hβ','5-2':'Hγ','6-2':'Hδ','2-1':'Lyα','4-3':'Paα'};
+ return{ni:ni,nf:nf,lambdaNm:lambdaNm,energyEv:PHYS_HC_EV_NM/lambdaNm,
+  series:series,region:region,name:names[ni+'-'+nf]||('n'+ni+'→'+nf)};}
+function physWavelengthColor(nm){ // approximate visible colour (Bruton-style)
+ if(nm<380)return'rgb(120,90,200)';if(nm>750)return'rgb(150,60,60)';
+ let r=0,g=0,b=0;
+ if(nm<440){r=(440-nm)/60;b=1;}else if(nm<490){g=(nm-440)/50;b=1;}
+ else if(nm<510){g=1;b=(510-nm)/20;}else if(nm<580){r=(nm-510)/70;g=1;}
+ else if(nm<645){r=1;g=(645-nm)/65;}else{r=1;}
+ const f=nm<420?0.55+0.45*(nm-380)/40:nm>700?0.55+0.45*(750-nm)/50:1;
+ const c=v=>Math.round(255*Math.pow(v*f,0.8));
+ return'rgb('+c(r)+','+c(g)+','+c(b)+')';}
 /*PHYS-CORE-END*/
 
 // ---------- Lab UI ----------
@@ -89,12 +111,17 @@ const LAB_INFO={
  molecule:{title:'🧬 Molecule 3D — real coordinates',
   eq:'Ball-and-stick · CPK colours · Ångström scale',
   body:'These are not drawings. Atom positions are real computed 3D coordinates from PubChem (the world chemistry database), in Ångströms — drag to turn the molecule in your hand, pinch to zoom, tap any atom to name it. Water’s bend, caffeine’s rings, glucose the sugar fuel, aspirin the medicine: chemistry is geometry, and geometry is destiny.',
-  src:'Measured/computed data: PubChem PUG REST 3D SDF, fetched 2026-12-27, CID on each card.'}};
+  src:'Measured/computed data: PubChem PUG REST 3D SDF, fetched 2026-12-27, CID on each card.'},
+ light:{title:'🌈 Hydrogen Light — one atom, exact colours',
+  eq:'1/λ = R_H(1/n_f² − 1/n_i²)  ·  E_n = −13.598 eV / n²',
+  body:'Hydrogen does not shine every colour. Its electron lives only on certain energy steps, and when it falls from one step to a lower one, the lost energy leaves as one photon of one exact colour. Fall 3→2: deep red H-alpha, 656 nm — the red glow of nebulae where stars are born. 4→2: blue-green. 5→2 and 6→2: violet. In 1885 a schoolteacher, Johann Balmer, found the pattern in four measured colours with no theory at all; in 1913 Bohr explained it with energy steps, and Schrödinger’s quantum mechanics kept the steps and replaced the orbits with the cloud you saw in the Hydrogen tab. Astronomers read these lines in starlight to learn what a star is made of — and when the whole pattern is shifted red, the star or galaxy is rushing away. Honest notes: wavelengths here are vacuum values from the Rydberg formula; in air H-alpha measures 656.3 nm. The level picture is true in energy, but the electron is a cloud, not a ball on a step.',
+  src:'Formula + levels: OpenStax/LibreTexts Bohr theory of hydrogen, checked 2026-12-27. Measured air lines 656.3 / 486.1 / 434.0 / 410.2 nm (Balmer series).'}};
 let labMode='gravity',labOpen=false,labPlaying=true,labSpeed=1,labRaf=0,labLast=0;
 let labPreset='sem',labBodies=[],labE0=0,labTrails={},labThrow=null,labScale=1;
 let fabMasses=[],fabBall=null,fabYaw=0.6,fabPitch=0.95,fabZoom=1;
 let atomKey='1s',atomPts=[],atomYaw=0.4,atomPitch=0.35,atomZoom=1;
 let molData=null,molIdx=1,molYaw=0.5,molPitch=0.3,molZoom=1,molLoading=false;
+let lightNi=3,lightNf=2,lightPhase=0;
 const labReduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
 function labEl(id){return document.getElementById(id);}
 function openPhysicsLab(){const p=labEl('labPage');if(!p)return;
@@ -117,6 +144,7 @@ function labCycleSpeed(){labSpeed=labSpeed>=4?0.5:labSpeed*2;labRenderControls()
 function labReset(){if(labMode==='gravity')labResetGravity(labPreset);
  else if(labMode==='fabric')labResetFabric();
  else if(labMode==='atom')labSetOrbital(atomKey);
+ else if(labMode==='light'){lightNi=3;lightNf=2;labRenderControls();}
  else{molYaw=0.5;molPitch=0.3;molZoom=1;}
  labDraw(0);}
 function labToggleInfo(){const i=labEl('labInfo');const inf=LAB_INFO[labMode];
@@ -137,6 +165,10 @@ function labRenderControls(){
  }else if(labMode==='atom'){
   h=Object.keys(PHYS_ORBITALS).map(k=>'<button class="'+(atomKey===k?'on':'')+'" onclick="labSetOrbital(\''+k+'\')">'+k+'</button>').join('');
   labEl('labHint').textContent='Drag = turn the cloud · pinch = zoom · tap = story';
+ }else if(labMode==='light'){
+  h=[[3,2,'🔴 Hα 3→2'],[4,2,'🩵 Hβ 4→2'],[5,2,'🔵 Hγ 5→2'],[6,2,'🟣 Hδ 6→2'],[2,1,'☀️ Lyα 2→1 UV'],[4,3,'🌡️ Paα 4→3 IR']]
+   .map(p=>'<button class="'+(lightNi===p[0]&&lightNf===p[1]?'on':'')+'" onclick="labSetLine('+p[0]+','+p[1]+')">'+p[2]+'</button>').join('');
+  labEl('labHint').textContent='Tap a jump — the electron falls, one exact colour leaves · tap model = story';
  }else{
   h=molData?molData.molecules.map((m,i)=>'<button class="'+(molIdx===i?'on':'')+'" onclick="labSetMolecule('+i+')">'+m.name+'</button>').join('')
            :'<button>Loading molecules…</button>';
@@ -170,6 +202,8 @@ function fabStep(dt){if(!fabBall)return;const sub=4;
 function labSetOrbital(k){atomKey=k;
  atomPts=physSampleOrbital(k,2400,Math.random);
  labRenderControls();labDraw(0);}
+// --- hydrogen light state ---
+function labSetLine(ni,nf){lightNi=ni;lightNf=nf;labRenderControls();labDraw(0);}
 // --- molecule state ---
 function labLoadMolecules(){if(molData||molLoading)return;molLoading=true;
  fetch('/data/molecules.json').then(r=>r.json()).then(d=>{molData=d;molLoading=false;
@@ -193,6 +227,7 @@ function labLoopStart(){if(labRaf)return;labLast=performance.now();
    else if(labMode==='fabric')fabStep(dt*labSpeed*0.55);
    else if(labMode==='atom'&&!labReduced())atomYaw+=dt*0.25*labSpeed;
    else if(labMode==='molecule'&&!labReduced())molYaw+=dt*0.45*labSpeed;
+   else if(labMode==='light')lightPhase+=dt*7*labSpeed;
    labDraw(dt);}
   labRaf=requestAnimationFrame(tick);};
  labRaf=requestAnimationFrame(tick);}
@@ -215,6 +250,7 @@ function labDraw(dt){const c=labEl('labCanvas');if(!c||!labOpen)return;
  if(labMode==='gravity')labDrawGravity(ctx,W,H);
  else if(labMode==='fabric')labDrawFabric(ctx,W,H);
  else if(labMode==='atom')labDrawAtom(ctx,W,H);
+ else if(labMode==='light')labDrawLight(ctx,W,H);
  else labDrawMolecule(ctx,W,H);}
 function labReadout(t){const r=labEl('labReadout');if(r&&r.textContent!==t)r.textContent=t;}
 function labDrawGravity(ctx,W,H){
@@ -296,6 +332,56 @@ function labDrawMolecule(ctx,W,H){
   mol.atoms[i]._sx=P[i][0];mol.atoms[i]._sy=P[i][1];mol.atoms[i]._sr=r;});
  labReadout(mol.name+' '+mol.formula+' · '+mol.atoms.length+' atoms · PubChem CID '+
   mol.cid+' · real 3D coordinates (Å)');}
+function labDrawLight(ctx,W,H){
+ const line=physHydrogenLine(lightNi,lightNf);
+ const col=physWavelengthColor(line.lambdaNm);
+ const x0=W*0.16,x1=W*0.56,yTop=H*0.13,yBot=H*0.74;
+ const yOf=n=>yBot-(physLevelEv(n)+13.598)/13.598*(yBot-yTop);
+ ctx.font='700 13px system-ui';ctx.textAlign='right';
+ for(let n=1;n<=6;n++){const y=yOf(n),hot=(n===lightNi||n===lightNf);
+  ctx.strokeStyle=hot?col:'rgba(190,200,255,.45)';ctx.lineWidth=hot?3.4:1.6;
+  ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
+  ctx.fillStyle=hot?'#ffffff':'rgba(220,228,255,.75)';
+  ctx.fillText('n='+n,x0-9,y+4);
+  ctx.textAlign='left';ctx.fillStyle='rgba(190,200,255,.6)';
+  ctx.fillText(physLevelEv(n).toFixed(2)+' eV',x1+9,y+4);ctx.textAlign='right';}
+ ctx.fillStyle='rgba(220,228,255,.75)';ctx.textAlign='left';
+ ctx.fillText('free electron · 0 eV',x0,yTop-12);
+ // electron falls, photon wave leaves to the right
+ const ax=(x0+x1)/2,yi=yOf(lightNi),yf=yOf(lightNf);
+ ctx.strokeStyle=col;ctx.lineWidth=3;ctx.setLineDash([7,6]);
+ ctx.beginPath();ctx.moveTo(ax,yi);ctx.lineTo(ax,yf);ctx.stroke();ctx.setLineDash([]);
+ ctx.beginPath();ctx.moveTo(ax-8,yf-13);ctx.lineTo(ax+8,yf-13);ctx.lineTo(ax,yf-1);
+ ctx.closePath();ctx.fillStyle=col;ctx.fill();
+ ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(ax,yi,6,0,7);ctx.fill();
+ ctx.font='800 13px system-ui';ctx.fillStyle='#ffffff';
+ ctx.fillText('e⁻ falls '+lightNi+'→'+lightNf,ax+14,(yi+yf)/2+4);
+ const wy=(yi+yf)/2,wx0=x1+86,wx1=W*0.97;
+ if(wx1>wx0+30){ctx.strokeStyle=col;ctx.lineWidth=3.2;ctx.beginPath();
+  for(let x=wx0;x<=wx1;x+=3){const y=wy+Math.sin((x-wx0)/13-lightPhase)*11;
+   x===wx0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+  ctx.stroke();
+  ctx.fillStyle=col;ctx.font='900 17px system-ui';ctx.textAlign='center';
+  ctx.fillText(line.name+' · '+line.lambdaNm.toFixed(1)+' nm',(wx0+wx1)/2,wy-26);
+  ctx.fillStyle='rgba(255,255,255,.88)';ctx.font='700 12px system-ui';
+  ctx.fillText(line.energyEv.toFixed(2)+' eV photon',(wx0+wx1)/2,wy+34);}
+ // spectrum strip, log scale 90..2200 nm: UV | visible rainbow | IR
+ const sx0=W*0.07,sx1=W*0.93,sy=H*0.86,sh=Math.max(16,H*0.035);
+ const xOf=nm=>sx0+(Math.log(nm/90)/Math.log(2200/90))*(sx1-sx0);
+ ctx.fillStyle='rgba(120,90,200,.35)';ctx.fillRect(sx0,sy,xOf(380)-sx0,sh);
+ for(let nm=380;nm<750;nm+=4){ctx.fillStyle=physWavelengthColor(nm);
+  ctx.fillRect(xOf(nm),sy,xOf(nm+4)-xOf(nm)+1,sh);}
+ ctx.fillStyle='rgba(150,60,60,.35)';ctx.fillRect(xOf(750),sy,sx1-xOf(750),sh);
+ const mx=xOf(line.lambdaNm);
+ ctx.strokeStyle='#ffffff';ctx.lineWidth=2.6;
+ ctx.beginPath();ctx.moveTo(mx,sy-9);ctx.lineTo(mx,sy+sh+9);ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,.9)';ctx.font='700 11px system-ui';ctx.textAlign='center';
+ ctx.fillText('UV',(sx0+xOf(380))/2,sy+sh+22);
+ ctx.fillText('visible',(xOf(380)+xOf(750))/2,sy+sh+22);
+ ctx.fillText('infrared',(xOf(750)+sx1)/2,sy+sh+22);
+ labReadout(line.name+' · '+line.series+' series · λ = '+line.lambdaNm.toFixed(1)+
+  ' nm (vacuum) · E = '+line.energyEv.toFixed(2)+' eV · '+line.region+
+  ' · levels true in energy');}
 // --- pointer: drag / pinch / tap per model ---
 (function(){const c=document.getElementById('labCanvas');if(!c)return;
  const ptrs=new Map();let start=null,pinchD=0,dragMass=null;
