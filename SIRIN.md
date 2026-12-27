@@ -436,3 +436,15 @@ Dropped after checking (never faked):
   exercise (13 moves incl. fallout+bridge), schedule Mon/Wed/Fri default
   (changeable in app), rest days 🌙, A/B/C disjoint exercises, week-2
   variation B. Geometry tests + PIL pose proof inspected.
+- v165 (2026-12-28): 🌍 Angi Feed — Zain: feed section, world/about
+  everything; name Angi Feed. api/feed.js secret-code auth, RSS
+  server-side 30-min cache: BBC News/World/Science/Tech/Health/Culture/
+  Sport/Persian (RTL), Al Jazeera, NASA + NASA Science, ScienceDaily —
+  all verified live 2026-12-28 (148 items, 120 images). Categories
+  ✨For You mixed / World / Science / Space / Technology / Health /
+  Culture / Sport / Saved. Immersive crystal hero (BBC 1280px), glass
+  cards (800px), published clock + minutes-ago + fetched time, ●Just in
+  <15m / ●Fresh <60m (never LIVE), future stamps clamped, >14d dropped,
+  dedupe link+title. Search, 🔄, 🔖 save + read marks local, ✨Explain
+  simple sources ON, 🌸Gentle keyword filter default OFF, offline saved
+  copy with honest time. Back/GPS/seen audit rules, SW precache.
