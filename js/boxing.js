@@ -91,14 +91,14 @@ function boxTodayKey(){try{return new Intl.DateTimeFormat('en-CA',
  {timeZone:'Asia/Kabul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
  catch(e){return new Date().toISOString().slice(0,10);}}
 
-async function openBoxing(){const p=$('boxPage');if(!p)return;p.hidden=false;
+async function openBoxing(){const p=$('boxPage');if(!p)return;p.hidden=false;angiPanelOpen('boxPage');
  requestAnimationFrame(()=>p.classList.add('open'));
  if(!boxData){try{boxData=await(await fetch('/data/boxing.json')).json();}catch(e){}}
  renderBoxing();loadBoxCoaches();}
-function closeBoxing(){const p=$('boxPage');if(!p)return;
+function closeBoxing(){const p=$('boxPage');if(!p)return;angiPanelClose('boxPage',()=>{
  boxStopAnim();boxTimerPause();
  const v=$('boxVideo');if(v){v.hidden=true;v.innerHTML='';}
- p.classList.remove('open');setTimeout(()=>{p.hidden=true;},320);}
+ p.classList.remove('open');setTimeout(()=>{p.hidden=true;angiPanelsChanged();},320);});}
 async function loadBoxCoaches(){
  if(boxCoaches)return;
  try{const d=await knowledgeFetch({action:'boxing'});
@@ -374,7 +374,7 @@ function boxHtmlShelf(){
  h+=boxData.coaches.filter(match).map(c=>{
   const latest=boxLatest(c.id);
   let lh='<p class="knowlic">Latest video loads from YouTube…</p>';
-  if(boxCoaches&&!latest)lh='<p class="knowlic">Latest video could not load — open the channel.</p>';
+  if(boxCoaches&&!latest)lh='<p class="knowlic">Latest video could not load — if you have not opened Our chat on this phone yet, open it once with your code, then come back. Channel link still works.</p>';
   if(latest)lh='<button class="knowlatest" onclick="boxPlayVideo(\''+esc(latest.videoId)+'\')">'
    +(latest.thumb?'<img src="'+esc(latest.thumb)+'" alt="" loading="lazy">':'')
    +'<span><b>▶ Latest · '+esc(latest.published)+'</b>'+esc(latest.title)+'</span></button>';

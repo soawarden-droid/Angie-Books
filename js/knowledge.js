@@ -40,7 +40,7 @@ const KNOW_LECTURERS=[
 ];
 /*KNOW-DATA-END*/
 
-let knowShelf='All',knowPanelData=null,knowPanelPromise=null,knowQuery='';
+let knowShelf='All',knowPanelData=null,knowPanelPromise=null,knowQuery='',knowPanelError='';
 function aiSourcesOn(){try{return localStorage.getItem('angi-ai-sources')==='1';}catch(e){return false;}}
 function refreshSourcesBtn(){const b=$('aiSourcesBtn');if(!b)return;const on=aiSourcesOn();
  b.textContent=on?'🔭 Sources ON':'🔭 Sources OFF';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');}
@@ -56,7 +56,7 @@ async function knowledgeFetch(payload){
    headers:{'Content-Type':'application/json','x-angi-code':typed||savedCode()},
    body:JSON.stringify(payload)});
   let d=null;try{d=await r.json();}catch(e){}
-  if(!r.ok)throw new Error((d&&d.message)||'Sources could not be reached.');
+  if(!r.ok)throw new Error(r.status===401?'Open Our chat once with your code, then latest videos and research will load.':((d&&d.message)||'Sources could not be reached.'));
   return d;
  }finally{if(to)clearTimeout(to);}}
 // Called by sendAI (app.js) only for normal asks / explicit Explain —
@@ -76,19 +76,19 @@ function aiRenderSourceLinks(div,links){
  div.appendChild(box);
  const msgs=$('aiMsgs');if(msgs)msgs.scrollTop=msgs.scrollHeight;}
 
-function openKnowledge(){const p=$('knowPage');if(!p)return;p.hidden=false;
+function openKnowledge(){const p=$('knowPage');if(!p)return;p.hidden=false;angiPanelOpen('knowPage');
  requestAnimationFrame(()=>p.classList.add('open'));
  renderKnowledge();loadKnowledgePanel();}
-function closeKnowledge(){const p=$('knowPage');if(!p)return;
+function closeKnowledge(){const p=$('knowPage');if(!p)return;angiPanelClose('knowPage',()=>{
  const v=$('knowVideo');if(v){v.hidden=true;v.innerHTML='';}
- p.classList.remove('open');setTimeout(()=>{p.hidden=true;},320);}
+ p.classList.remove('open');setTimeout(()=>{p.hidden=true;angiPanelsChanged();},320);});}
 function knowSetShelf(s){knowShelf=s;renderKnowledge();}
 function knowSearch(v){knowQuery=String(v||'').toLowerCase();renderKnowledgeGrid();}
 async function loadKnowledgePanel(){
  if(knowPanelData)return knowPanelData;
  if(knowPanelPromise)return knowPanelPromise;
- knowPanelPromise=knowledgeFetch({action:'panel'}).then(d=>{knowPanelData=d;renderKnowledge();return d;})
-  .catch(()=>null).finally(()=>{knowPanelPromise=null;});
+ knowPanelPromise=knowledgeFetch({action:'panel'}).then(d=>{knowPanelData=d;knowPanelError='';renderKnowledge();return d;})
+  .catch(e=>{knowPanelError=String(e&&e.message||e);renderKnowledge();return null;}).finally(()=>{knowPanelPromise=null;});
  return knowPanelPromise;}
 function knowLatest(id){const l=knowPanelData&&knowPanelData.lecturers&&knowPanelData.lecturers.find(x=>x.id===id);
  return l?l.latest:null;}
@@ -101,7 +101,8 @@ function knowCardBook(b,i){
 function knowCardLecturer(l){
  const latest=knowLatest(l.id);
  let latestHtml='<p class="knowlic">Latest lecture loads from YouTube…</p>';
- if(knowPanelData&&!latest)latestHtml='<p class="knowlic">Latest lecture could not load — open the channel.</p>';
+ if(!latest&&knowPanelError)latestHtml='<p class="knowlic">'+esc(knowPanelError)+' Channel link below still works.</p>';
+ else if(knowPanelData&&!latest)latestHtml='<p class="knowlic">Latest lecture could not load — open the channel.</p>';
  if(latest)latestHtml='<button class="knowlatest" onclick="knowPlayVideo(\''+esc(latest.videoId)+'\')">'
    +(latest.thumb?'<img src="'+esc(latest.thumb)+'" alt="" loading="lazy">':'')
    +'<span><b>▶ Latest · '+esc(latest.published)+'</b>'+esc(latest.title)+'</span></button>';

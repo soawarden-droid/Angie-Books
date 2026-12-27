@@ -94,14 +94,14 @@ function noorYesterdayKey(tz){const d=new Date(Date.now()-864e5);
   year:'numeric',month:'2-digit',day:'2-digit'}).format(d);}
  catch(e){return d.toISOString().slice(0,10);}}
 
-async function openNoor(){const p=$('noorPage');if(!p)return;p.hidden=false;
+async function openNoor(){const p=$('noorPage');if(!p)return;p.hidden=false;angiPanelOpen('noorPage');
  requestAnimationFrame(()=>p.classList.add('open'));
  if(!noorMeta){try{noorMeta=await(await fetch('/data/noor-surahs.json')).json();}
   catch(e){noorMeta={surahs:[]};}}
  renderNoor();}
-function closeNoor(){const p=$('noorPage');if(!p)return;noorStopAudio();
+function closeNoor(){const p=$('noorPage');if(!p)return;angiPanelClose('noorPage',()=>{noorStopAudio();
  if(noorPrayerTimer){clearInterval(noorPrayerTimer);noorPrayerTimer=null;}
- p.classList.remove('open');setTimeout(()=>{p.hidden=true;},320);}
+ p.classList.remove('open');setTimeout(()=>{p.hidden=true;angiPanelsChanged();},320);});}
 function noorSetTab(t){noorTab=t;noorStopAudio();renderNoor();
  if(t==='prayer')noorLoadPrayer();
  if(t==='dua'&&!noorDuaData)noorLoadDuas();}

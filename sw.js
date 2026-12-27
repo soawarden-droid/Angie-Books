@@ -1,6 +1,15 @@
-const C='angi-v162';
+const C='angi-v163';
 const TILEC='angi-tiles-v1'; // v148: map tiles cached on phone — repeat zoom paints instantly
-self.addEventListener('install',e=>{self.skipWaiting();});
+// v163 audit: precache the whole app shell + panel scripts/data so a
+// first offline open after an update never has dead chips/panels.
+const PRECACHE=['/','/index.html','/manifest.webmanifest','/css/angi.css?v=163',
+ '/js/boot.js?v=163','/js/chat-core.js?v=163','/js/app.js?v=163','/js/call.js?v=163',
+ '/js/movie.js?v=163','/js/yalda.js?v=163','/js/knowledge.js?v=163','/js/physics-lab.js?v=163',
+ '/js/boxing.js?v=163','/js/noor.js?v=163','/js/trx.js?v=163',
+ '/data/daily.json','/data/archive.json','/data/verses.json','/data/movies.json',
+ '/data/boxing.json','/data/noor-surahs.json','/data/trx.json','/data/real-stars.json','/data/molecules.json',
+ '/assets/icon-192.png','/assets/icon-512.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.allSettled(PRECACHE.map(u=>c.add(u)))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==TILEC).map(k=>caches.delete(k)))).then(()=>clients.claim()));});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
 if(e.request.method!=='GET')return;
@@ -24,7 +33,7 @@ if(TILE_HOSTS.includes(u.hostname)){
 if(u.origin!==self.location.origin||u.pathname.startsWith('/api/'))return;
 if(e.request.mode==='navigate'||u.pathname==='/'||u.pathname==='/index.html'){e.respondWith(fetch(e.request).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put('/',cp));}return res;}).catch(()=>caches.match('/')));return;}
 if(u.pathname==='/sw.js'){e.respondWith(fetch(e.request));return;}
-if(u.pathname==='/data/daily.json'){e.respondWith(fetch(e.request).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put('/data/daily.json',cp));}return res;}).catch(()=>caches.match('/data/daily.json')));return;}
+if(['/data/daily.json','/data/movies.json','/data/archive.json','/data/verses.json'].includes(u.pathname)){e.respondWith(fetch(e.request).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(u.pathname,cp));}return res;}).catch(()=>caches.match(u.pathname)));return;}
 if(u.pathname.startsWith('/data/')){ // stale-while-revalidate: instant books, fresh copy behind
  e.respondWith(caches.open(C).then(async c=>{const hit=await c.match(e.request);
   const net=fetch(e.request).then(res=>{if(res.ok)c.put(e.request,res.clone());return res;}).catch(()=>hit);

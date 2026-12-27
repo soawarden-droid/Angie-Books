@@ -1,7 +1,15 @@
 try{if(new URLSearchParams(location.search).has('reset')){['angi-pin-hash','angi-chat-code','angi-chat-who'].forEach(k=>localStorage.removeItem(k));history.replaceState(null,'','/');}}catch(e){}
 const safeParse=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'');return v==null?d:v;}catch(e){return d;}};
 let today=[],library=[],filter='today',currentId=null,fs=18.5;
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);window.$=$;
+// v163 audit: new panels (Knowledge/Physics/Boxing/Noor/TRX/BH/Quadrantids)
+// join the phone-back stack + covered-chat + GPS-pill rules like older pages.
+const ANGI_PANELS=['trxPage','noorPage','boxPage','labPage','knowPage','bhScene','quadScene'];
+function angiPanelOpen(id){try{if(!(history.state&&history.state.panel===id))history.pushState({panel:id},'','#'+id);}catch(e){}angiPanelsChanged();}
+function angiPanelClose(id,hide){if(history.state&&history.state.panel===id){window.__angiPanelHide=hide;history.back();}else{hide();angiPanelsChanged();}}
+function angiAnyPanelOpen(){return ANGI_PANELS.some(id=>{const el=$(id);return el&&!el.hidden;});}
+function angiPanelsChanged(){if(typeof gpsPillSync==='function')angiSafe(gpsPillSync);angiMaybeApplyUpdate();}
+function angiMaybeApplyUpdate(){try{if(!window.__angiUpdatePending)return;const busy=angiAnyPanelOpen()||!$('chatMain').hidden||!$('universePage').hidden||!$('earthPage').hidden||($('aiWrap')&&!$('aiWrap').hidden);if(!busy){window.__angiUpdatePending=false;angiUpdateReload();}}catch(e){}}
 const saved=()=>safeParse('angi-saved',[]);
 const readSet=()=>safeParse('angi-read',[]);
 
@@ -112,6 +120,11 @@ function toggleDoor(which){const rows=$(which==='lib'?'libRows':'verseRows');con
 function closeDoors(){$('libRows').hidden=true;$('libHead').hidden=true;$('verseRows').hidden=true;$('libArrow').textContent='›';$('verseArrow').textContent='›';}
 
 window.addEventListener('popstate',()=>{
+ const _panel=ANGI_PANELS.find(id=>{const el=$(id);return el&&!el.hidden;});
+ if(_panel){const hide=window.__angiPanelHide;window.__angiPanelHide=null;
+  if(hide)hide();else{const el=$(_panel);el.classList.remove('open');el.hidden=true;
+   if(_panel==='bhScene')angiSafe(closeBlackHoleDrama);if(_panel==='quadScene')angiSafe(closeQuadrantids);}
+  angiPanelsChanged();return;}
  const _pv=$('photoViewer');if(_pv&&_pv.classList.contains('open')){closeViewer();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}
  const _ab=$('askBox');if(_ab&&!_ab.hidden){askDone(false);if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}
  const _pp2=$('pinPad');if(_pp2&&!_pp2.hidden){pinCancel();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}
@@ -146,7 +159,7 @@ function handleState(state){
 // chat open + page visible. Failed POST retries; 60s heartbeat re-sends
 // the same cursor so a DB1/DB2 switch cannot strand the receipt.
 let _seenSent=0,_seenAckAt=0,_seenBusy=false,_seenTimer=null,_seenFails=0,_seenQueued=false;
-function chatCovered(){return ['drawPage','handPage','dreamPage','skyPage','universePage','earthPage','aiWrap'].some(id=>{const el=$(id);return el&&!el.hidden;})||!!document.querySelector('#photoViewer.open,#pinPad:not([hidden])');}
+function chatCovered(){return ['drawPage','handPage','dreamPage','skyPage','universePage','earthPage','aiWrap','knowPage','labPage','boxPage','noorPage','trxPage','bhScene','quadScene'].some(id=>{const el=$(id);return el&&!el.hidden;})||!!document.querySelector('#photoViewer.open,#pinPad:not([hidden])');}
 function viewedSeenUpTo(){
  const box=$('chatMsgs');if(!box||$('chatMain').hidden||document.hidden||chatCovered())return 0;
  const br=box.getBoundingClientRect();
@@ -212,7 +225,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v162';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v163';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -245,7 +258,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v162</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v163</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -521,7 +534,7 @@ function refreshMsg(m){m=normalizeMsg(m);const _old=msgStore[m.id];msgStore[m.id
 // and only when chat/draw/hand are closed; otherwise reload on chat close.
 function angiReloadAllowed(){try{const last=parseInt(sessionStorage.getItem('angi-update-reload')||'0');if(Date.now()-last<60000)return false;sessionStorage.setItem('angi-update-reload',String(Date.now()));return true;}catch(e){return true;}}
 function angiUpdateReload(){if(angiReloadAllowed())location.reload();}
-if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;if(!$('chatMain').hidden||!$('drawPage').hidden||!$('handPage').hidden||!$('dreamPage').hidden||!$('skyPage').hidden||!$('universePage').hidden||!$('earthPage').hidden||($('reader')&&$('reader').style.display==='block')||($('aiWrap')&&!$('aiWrap').hidden)){window.__angiUpdatePending=true;return;}reloaded=true;angiUpdateReload();});}
+if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;if(angiAnyPanelOpen()||!$('chatMain').hidden||!$('drawPage').hidden||!$('handPage').hidden||!$('dreamPage').hidden||!$('skyPage').hidden||!$('universePage').hidden||!$('earthPage').hidden||($('reader')&&$('reader').style.display==='block')||($('aiWrap')&&!$('aiWrap').hidden)){window.__angiUpdatePending=true;return;}reloaded=true;angiUpdateReload();});}
 // v69: fit chat to the VISUAL viewport (Android URL bar / keyboard / nav bar)
 function angiFitViewport(){try{const vv=window.visualViewport;const h=vv?vv.height:window.innerHeight;const t=vv?(vv.offsetTop||0):0;if(h>0){document.documentElement.style.setProperty('--vvh',Math.round(h)+'px');document.documentElement.style.setProperty('--vvt',Math.round(t)+'px');}}catch(e){}}
 angiFitViewport();
@@ -1193,7 +1206,7 @@ function openUniverse(){$('chatMenu').hidden=true;const pp=$('profilePanel');if(
  cancelAnimationFrame(uniRAF);uniRAF=requestAnimationFrame(uniFrame);
  gpsPillSync();clearInterval(uniSyncTimer);uniLoadSync(true);uniSyncTimer=setInterval(()=>{if(!$('universePage').hidden)uniLoadSync();},2500);if(typeof gpsMaybeResume==='function'){gpsEnsureTimers();gpsMaybeResume();gpsPoll();}}
 function uniFlySaturn(){const p=UNI_PLANETS.find(x=>x.name==='Saturn');if(p){uniMode='solar';uniFlyTo({kind:'planet',name:'Saturn',p:p});}}
-function closeUniverse(){if(typeof gpsHideNow==='function')angiSafe(gpsHideNow);if(typeof closeEarth==='function'&&!$('earthPage').hidden)closeEarth();$('universePage').hidden=true;if(typeof gpsPillSync==='function')gpsPillSync();cancelAnimationFrame(uniRAF);uniRAF=null;clearInterval(uniSyncTimer);uniSyncTimer=null;}
+function closeUniverse(){if(typeof gpsHideNow==='function')angiSafe(gpsHideNow);if(typeof closeEarth==='function'&&!$('earthPage').hidden)closeEarth();$('universePage').hidden=true;if(typeof gpsPillSync==='function')gpsPillSync();cancelAnimationFrame(uniRAF);uniRAF=null;clearInterval(uniSyncTimer);uniSyncTimer=null;angiMaybeApplyUpdate();}
 function uniBind(){const cv=$('uniCanvas');if(!cv||cv.__uniBound)return;cv.__uniBound=true;
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);uniPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});uniMoved=0;
   if(uniPointers.size===2){const a=[...uniPointers.values()];uniPinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}});
@@ -3520,7 +3533,7 @@ function gpsPanelHtml(){
 }
 function gpsFlyToMe(){if(!gpsMe)return;if($('earthPage').hidden)openEarth('map');if(earthMode!=='map')earthSetMode('map');earthFlyMap(gpsMe.lat,gpsMe.lon,16);}
 function gpsPillTap(){if(gpsSharing)gpsStop(true);else gpsStart(true);}
-function gpsPillSync(){const pill=$('gpsPill');if(!pill)return;const open=(!$('universePage').hidden)||(!$('earthPage').hidden);pill.hidden=!open;}
+function gpsPillSync(){const pill=$('gpsPill');if(!pill)return;const open=((!$('universePage').hidden)||(!$('earthPage').hidden))&&!angiAnyPanelOpen();pill.hidden=!open;}
 function gpsPillRefresh(){
  const pill=$('gpsPill');if(!pill)return;gpsPillSync();
  const on=gpsIsOn();
@@ -5062,10 +5075,10 @@ function quadCountdownText(){const peak=Date.UTC(2027,0,4,3,30,0),now=Date.now()
  if(now>=peak-6*3600000&&now<=peak+6*3600000)return '✨ Peak time is now — look up tonight.';
  const ms=peak-now,d=Math.floor(ms/86400000),hh=Math.floor(ms%86400000/3600000),mm=Math.floor(ms%3600000/60000),ss=Math.floor(ms%60000/1000);
  return '⏳ '+d+' days '+hh+' hours '+mm+' min '+ss+' sec to the peak';}
-function openQuadrantids(){const s=$('quadScene');if(!s)return;s.hidden=false;$('quadInfo').hidden=true;$('quadHint').hidden=false;
+function openQuadrantids(){const s=$('quadScene');if(!s)return;s.hidden=false;angiPanelOpen('quadScene');$('quadInfo').hidden=true;$('quadHint').hidden=false;
  const tick=()=>{const c=$('quadCount');if(c)c.textContent=quadCountdownText();};tick();clearInterval(quadTimer);quadTimer=setInterval(tick,1000);
  cancelAnimationFrame(quadRAF);quadMeteors=[];quadStars=null;const frame=t=>{if($('quadScene').hidden)return;quadDraw(t);quadRAF=requestAnimationFrame(frame);};quadRAF=requestAnimationFrame(frame);}
-function closeQuadrantids(){$('quadScene').hidden=true;cancelAnimationFrame(quadRAF);quadRAF=null;clearInterval(quadTimer);quadTimer=null;}
+function closeQuadrantids(){angiPanelClose('quadScene',()=>{$('quadScene').hidden=true;cancelAnimationFrame(quadRAF);quadRAF=null;clearInterval(quadTimer);quadTimer=null;angiPanelsChanged();});}
 function quadTap(e){const info=$('quadInfo');info.hidden=!info.hidden;$('quadHint').hidden=!info.hidden;}
 function quadDraw(t){const cv=$('quadCanvas');if(!cv)return;const dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;
  if(cv.width!==Math.round(W*dpr)){cv.width=W*dpr;cv.height=H*dpr;}
@@ -5172,11 +5185,11 @@ function bhDraw(t){const cv=$('bhCanvas');if(!cv||$('bhScene').hidden)return;
   gl.drawArrays(gl.TRIANGLES,0,3);}
  if(typeof bhLabFrame==='function')bhLabFrame(t);
  bhRAF=requestAnimationFrame(bhDraw);}
-function openBlackHoleDrama(){const s=$('bhScene');if(!s)return;s.hidden=false;
+function openBlackHoleDrama(){const s=$('bhScene');if(!s)return;s.hidden=false;angiPanelOpen('bhScene');
  $('bhInfo').hidden=true;$('bhHint').hidden=false;if(typeof bhSetMode==='function')bhSetMode(bhMode);
  if(!bhInitGL()){$('bhHint').textContent='🕳️ This phone could not start 3D — tap for the story';}
  cancelAnimationFrame(bhRAF);bhRAF=requestAnimationFrame(bhDraw);}
-function closeBlackHoleDrama(){$('bhScene').hidden=true;cancelAnimationFrame(bhRAF);bhRAF=null;bhPtrs.clear();}
+function closeBlackHoleDrama(){angiPanelClose('bhScene',()=>{$('bhScene').hidden=true;cancelAnimationFrame(bhRAF);bhRAF=null;bhPtrs.clear();angiPanelsChanged();});}
 function bhToggleInfo(){const i=$('bhInfo');i.hidden=!i.hidden;$('bhHint').hidden=!i.hidden;}
 (()=>{const s=$('bhScene');if(!s)return;
  s.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.target.closest('#bhInfo'))return;

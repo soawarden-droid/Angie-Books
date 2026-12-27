@@ -79,14 +79,14 @@ function trxTodayKey(){const d=new Date();
  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')
   +'-'+String(d.getDate()).padStart(2,'0');}
 
-async function openTrx(){const p=$('trxPage');if(!p)return;p.hidden=false;
+async function openTrx(){const p=$('trxPage');if(!p)return;p.hidden=false;angiPanelOpen('trxPage');
  requestAnimationFrame(()=>p.classList.add('open'));
  if(!trxData){try{trxData=await(await fetch('/data/trx.json')).json();}catch(e){}}
  renderTrx();loadTrxCoaches();}
-function closeTrx(){const p=$('trxPage');if(!p)return;
+function closeTrx(){const p=$('trxPage');if(!p)return;angiPanelClose('trxPage',()=>{
  trxStopAnim();trxTimerPause();
  const v=$('trxVideo');if(v){v.hidden=true;v.innerHTML='';}
- p.classList.remove('open');setTimeout(()=>{p.hidden=true;},320);}
+ p.classList.remove('open');setTimeout(()=>{p.hidden=true;angiPanelsChanged();},320);});}
 async function loadTrxCoaches(){
  if(trxCoaches)return;
  try{const d=await knowledgeFetch({action:'trx'});
@@ -279,7 +279,7 @@ function trxHtmlCoaches(){
  h+=trxData.coaches.filter(match).map(c=>{
   const latest=trxLatest(c.id);
   let lh='<p class="knowlic">Latest video loads from YouTube…</p>';
-  if(trxCoaches&&!latest)lh='<p class="knowlic">Latest video could not load — open the channel.</p>';
+  if(trxCoaches&&!latest)lh='<p class="knowlic">Latest video could not load — if you have not opened Our chat on this phone yet, open it once with your code, then come back. Channel link still works.</p>';
   if(latest)lh='<button class="knowlatest" onclick="trxPlayVideo(\''+esc(latest.videoId)+'\')">'
    +(latest.thumb?'<img src="'+esc(latest.thumb)+'" alt="" loading="lazy">':'')
    +'<span><b>▶ Latest · '+esc(latest.published)+'</b>'+esc(latest.title)+'</span></button>';

@@ -125,12 +125,12 @@ let lightNi=3,lightNf=2,lightPhase=0;
 const labReduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
 function labEl(id){return document.getElementById(id);}
 function openPhysicsLab(){const p=labEl('labPage');if(!p)return;
- p.hidden=false;labOpen=true;labPlaying=!labReduced();
+ p.hidden=false;angiPanelOpen('labPage');labOpen=true;labPlaying=!labReduced();
  requestAnimationFrame(()=>p.classList.add('open'));
  labResize();labSetMode(labMode);labLoopStart();}
-function closePhysicsLab(){const p=labEl('labPage');if(!p)return;
+function closePhysicsLab(){const p=labEl('labPage');if(!p)return;angiPanelClose('labPage',()=>{
  labOpen=false;cancelAnimationFrame(labRaf);labRaf=0;
- p.classList.remove('open');setTimeout(()=>{p.hidden=true;},300);}
+ p.classList.remove('open');setTimeout(()=>{p.hidden=true;angiPanelsChanged();},300);});}
 function labSetMode(m){labMode=m;
  document.querySelectorAll('#labTabs button').forEach(b=>b.classList.toggle('on',b.dataset.lab===m));
  labEl('labInfo').hidden=true;
