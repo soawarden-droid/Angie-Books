@@ -257,3 +257,24 @@ Dropped after checking (never faked):
   and pastes inside Angi remains an option, not done.
 
 - **v149 (2026-12-26)** — Smooth continuous Earth zoom: damped finger target + inertia, focal point under fingers, globe crossfades into map (hard 2.35x jump removed), pinch-out reverses same road, double-tap smooth step, transition watchdog. Jagged stepped night edge fixed: lower-zoom NASA picture underlay under sharp tiles + polar row stretch + wider terminator blend. Black Hole practical lab: throw rock/star/light/ship by slingshot drag or buttons, gravity integration (orbit/slingshot/spaghettification/tidal stream/disk heating), light bends/loops photon ring and cannot escape horizon, escape cone, two clocks with rate sqrt(1-Rs/r) + redshift. Wormhole fly-through tunnel, honest theory-only panel (Einstein-Rosen, exotic matter, none seen). Simulation labelled, EHT 2022 credited. Phone verdict owed.
+
+- **v150 source-hunt repair (2026-12-27)** — Daily hunt health check
+  03:00Z: GOES-East picture 02:00Z, GOES-West 02:10Z, Himawari IR
+  02:20Z (all 200, CORS *), EUMETView MTG + Indian Ocean 200,
+  Planetary Computer Sentinel-2 register + Kabul tile 200 (newest
+  Kabul scene 2026-12-26, clearest 2026-12-23), Esri World Imagery
+  Kabul z14/z18 200, OpenFreeMap liberty 200. Two faults found and
+  repaired: (1) NASA VIIRS "today/default" rolls at midnight UTC
+  before overflight — Kabul tile was a blank placeholder at 03:00Z
+  while 2026-12-26 was real; VIIRS underlay now pinned to yesterday
+  UTC (newest complete day, ~375 m) and labelled yesterday, weather
+  satellites (minutes, ~1 km) stay on top. (2) Night lights: SNPP
+  Black Marble stopped at 2026-11-02; switched to NOAA-21 gap-filled
+  daily Black Marble, actual picture 2026-12-25 (200, CORS *, brighter
+  than NOAA-20 same-day), SNPP/2012 fallbacks kept, label "newest
+  daily (about 2 days old)". Hunt: Esri Dec 2026 Nearmap 20 cm (50 US
+  cities) + Airbus 30 cm (350+ cities) are flowing into the current
+  World Imagery road already used — no new road needed; NISAR /
+  Sentinel-1 radar are not keyless picture tiles; no newer free
+  legal road found. Truth kept: no free Dec-2026 street photos;
+  clouds minutes/1 km, Sentinel days/10 m, streets sharpest/oldest.

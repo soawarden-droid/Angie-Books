@@ -212,7 +212,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v149';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v150';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -245,7 +245,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v149</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v150</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -1552,11 +1552,11 @@ let earthPointers=new Map(),earthPinch=0,earthMoved=0,earthDownAt=0;
 let earthPin=null,earthPlaceTz=null,liveIss=false,liveQuake=false;
 let issData=null,quakeData=null,quakeMeta=null,wxAgeData=null,earthTimers=[];
 const EARTH_ATTRIB={
- globe:'Day: NASA Blue Marble · Night lights: NASA Black Marble, Nov 2026 · Sun line: real for this minute',
+ globe:'Day: NASA Blue Marble · Night lights: NASA Black Marble, newest daily (about 2 days old) · Sun line: real for this minute',
  mapSat:'Powered by Esri · Satellite: Esri, Maxar, Earthstar Geographics · Berlin close photo: Geoportal Berlin TrueDOP summer 2025 (20 cm) · Bavaria close photo: Bayerische Vermessungsverwaltung DOP20, CC BY 4.0 · Names/buildings: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors · Photos are not live',
  mapStreets:'OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors',
  mapNight:'OpenFreeMap © OpenMapTiles · Data © OpenStreetMap contributors',
- mapDaily:'Clouds now: GOES + Meteosat + Himawari weather satellites, new picture every 10–15 min (about 1 km, not streets) over NASA VIIRS today · Contains modified EUMETSAT Meteosat data 2026 · NASA/NOAA/JMA · Names: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors',
+ mapDaily:'Clouds now: GOES + Meteosat + Himawari weather satellites, new picture every 10–15 min (about 1 km, not streets) over NASA VIIRS yesterday (newest complete day) · Contains modified EUMETSAT Meteosat data 2026 · NASA/NOAA/JMA · Names: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors',
  mapRecent:'Recent: Copernicus Sentinel-2 (ESA), 10 m, clearest picture from the last 30 days via Microsoft Planetary Computer · Names: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors',
  moon:'Moon photo map: NASA Lunar Reconnaissance Orbiter (LRO) WAC mosaic · NASA Moon Trek'};
 function earthClampLat(v){return Math.max(-85,Math.min(85,v));}
@@ -1690,8 +1690,11 @@ async function earthLoadTextures(){
  try{
   const[day,night]=await Promise.all([
    stitchGibs('BlueMarble_NextGeneration','default',z),
-   // newest night lights: daily Black Marble (Nov 2026), 2012 only as fallback
-   stitchGibs('VIIRS_SNPP_GapFilled_BRDF_Corrected_DayNightBand_Radiance','default',z,'png')
+   // newest night lights (v150): NOAA-21 daily Black Marble (picture
+   // 2026-12-25 when checked 2026-12-27; SNPP stopped 2026-11-02),
+   // SNPP then 2012 only as fallbacks — never blank
+   stitchGibs('VIIRS_NOAA21_GapFilled_BRDF_Corrected_DayNightBand_Radiance','default',z,'png')
+    .catch(()=>stitchGibs('VIIRS_SNPP_GapFilled_BRDF_Corrected_DayNightBand_Radiance','default',z,'png'))
     .catch(()=>stitchGibs('VIIRS_CityLights_2012','2012-01-01',z))]);
   earthTex.day=day;earthTex.night=night;earthTex.src='NASA GIBS';glUploadTextures();
  }catch(e){/* local picture already showing — honest, never blank */}
@@ -1827,13 +1830,23 @@ function drawGlobeGL(W,H){
 }
 
 // ---------- street map (real tiles, zoom to buildings) ----------
+// v150: NASA VIIRS daily picture pinned to YESTERDAY (UTC). The
+// "default/today" road rolls to the new day at midnight UTC before the
+// satellite has flown over most places — checked 2026-12-27 03:00Z the
+// Kabul tile was a blank placeholder while 2026-12-26 was a real
+// picture. Yesterday is the newest COMPLETE day; the weather
+// satellites on top are minutes old. Honest label: yesterday.
+function viirsDateStr(){return new Date(Date.now()-86400000).toISOString().slice(0,10);}
+function viirsTileUrl(){return 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/'
+ +'VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/'+viirsDateStr()
+ +'/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg';}
 const TILE_LAYERS={
  sat:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
       'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],
  streets:['https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png'],
  night:['https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png'],
- daily:['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg'],
- recent:['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg']};
+ daily:[viirsTileUrl()],
+ recent:[viirsTileUrl()]};
 const TILE_MAXZ={sat:18,streets:19,night:19,daily:9,recent:14}; // v148 caps = real data, overzoom stretches
 function dailyDateStr(){const d=new Date(Date.now()-86400000);return d.toISOString().slice(0,10);}
 const tileCache=new Map();
@@ -2352,8 +2365,8 @@ async function mlBuildStyle(){
   bounds:[8.95,47.25,13.85,50.57],
   tiles:[wms('https://geoservices.bayern.de/od/wms/dop/v1/dop20','by_dop20c')]};
  style.sources['sirin-daily']={type:'raster',tileSize:256,maxzoom:9,
-  tiles:['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg'],
-  attribution:'NASA GIBS VIIRS NOAA-20, today'};
+  tiles:[viirsTileUrl()],
+  attribution:'NASA GIBS VIIRS NOAA-20, yesterday (newest complete day)'};
  // Clouds now (v147): five weather satellites watching Earth every
  // 10-15 min, ~1 km. GOES-East/West + Himawari via NASA GIBS (CORS *,
  // layer-time-actual header gives the real picture time), Meteosat
@@ -2376,10 +2389,10 @@ async function mlBuildStyle(){
   bounds:[94,-62,180,62],tiles:[gibs('Himawari_AHI_Band13_Clean_Infrared',6,'png')]};
  // Recent (v147): Copernicus Sentinel-2 10 m, clearest scene of the
  // last 30 days, mosaicked free by Microsoft Planetary Computer.
- // Tiles start as today's VIIRS; pcRecentEnsure() swaps in the real
+ // Tiles start as yesterday's VIIRS; pcRecentEnsure() swaps in the real
  // Sentinel mosaic after registering the search (keyless, CORS *).
  style.sources['sirin-recent']={type:'raster',tileSize:256,maxzoom:14, // Sentinel 10m ~z14 native; stretch beyond, never request empty tiles
-  tiles:['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg'],
+  tiles:[viirsTileUrl()],
   attribution:'Copernicus Sentinel-2 (ESA) via Microsoft Planetary Computer'};
  style.sources['sirin-dem']={type:'raster-dem',tileSize:256,maxzoom:15,encoding:'terrarium',
   tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
@@ -3174,7 +3187,7 @@ function earthInfoDefault(){
   +'<div class="uniactions"><button onclick="earthSetMode(\'map\')">🗺️ Fly to the map</button>'
   +'<button class="ghost" onclick="earthSetMode(\'moon\')">🌙 Moon close</button></div>'
   +uniQuran('Al-Anbiya 21:30','…and made from water every living thing.','From space you see it: Earth is the blue water world — oceans cover about 71% of it, and every living thing we know needs water. The day/night line above is real for this minute.')
-  +'<p class="src">Day picture: NASA Blue Marble. Night lights: NASA Black Marble, Nov 2026. '
+  +'<p class="src">Day picture: NASA Blue Marble. Night lights: NASA Black Marble, newest daily (about 2 days old). '
   +'Satellite photos are not live — usually a few years old. Weather, space station '
   +'and earthquakes show their data age — old data is marked old, never live.</p>');
 }
@@ -3197,7 +3210,7 @@ function mapInfo(){
     :earthLayer==='streets'
     ?'Live vector map: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. New map data comes every week.'
     :earthLayer==='daily'
-    ?'Clouds now: five weather satellites (GOES, Meteosat, Himawari) send a new picture every 10–15 minutes, about 1 km sharp — clouds and storms, not streets. Under them: NASA VIIRS today. Contains modified EUMETSAT Meteosat data 2026.'
+    ?'Clouds now: five weather satellites (GOES, Meteosat, Himawari) send a new picture every 10–15 minutes, about 1 km sharp — clouds and storms, not streets. Under them: NASA VIIRS yesterday, the newest complete day picture. Contains modified EUMETSAT Meteosat data 2026.'
     :earthLayer==='recent'
     ?'Recent: Copernicus Sentinel-2 (ESA) 10 m pictures, clearest scene of the last 30 days, served free by Microsoft Planetary Computer. Sharp, but days old and clouds can hide places.'
     :'Night vector map: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors.')
@@ -3209,7 +3222,7 @@ function mapInfo(){
 // Microsoft Planetary Computer: keyless mosaic of Copernicus Sentinel-2
 // (ESA, 10 m). Registering a search returns a tile road; the clearest
 // scene of the last 30 days wins each place. If it fails, the layer
-// quietly stays on today's NASA VIIRS — never blank, never stuck.
+// quietly stays on yesterday's NASA VIIRS — never blank, never stuck.
 let pcRecentState='idle';
 async function pcRecentEnsure(){
  if(pcRecentState==='done'||pcRecentState==='loading')return;
@@ -3238,13 +3251,13 @@ async function pcRecentEnsure(){
    mlMap.getSource('sirin-recent').setTiles(tiles);
   else window.__pcRecentTiles=tiles;
   pcRecentState='done';
- }catch(e){pcRecentState='failed';/* VIIRS today stays — honest fallback */}
+ }catch(e){pcRecentState='failed';/* VIIRS yesterday stays — honest fallback */}
 }
 // Real picture time from NASA GIBS itself (layer-time-actual header).
-async function gibsActualTime(layer,level,ext){
+async function gibsActualTime(layer,level,ext,date){
  try{
   const r=await fetch('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/'
-   +layer+'/default/default/GoogleMapsCompatible_Level'+level+'/2/1/2.'+ext,
+   +layer+'/default/'+(date||'default')+'/GoogleMapsCompatible_Level'+level+'/2/1/2.'+ext,
    {method:'HEAD'});
   const t=r.headers.get('layer-time-actual');
   return t?Date.parse(t):NaN;
@@ -3284,7 +3297,7 @@ async function earthToday(){
     fetch('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=40&days=21',opt)]);
    const[geoTs,viirsTs]=await Promise.all([
     gibsActualTime('GOES-East_ABI_GeoColor',7,'jpg'),
-    gibsActualTime('VIIRS_NOAA20_CorrectedReflectance_TrueColor',9,'jpg')]);
+    gibsActualTime('VIIRS_NOAA20_CorrectedReflectance_TrueColor',9,'jpg',viirsDateStr())]);
    if(to)clearTimeout(to);
    const epic=await epicR.json();const eonet=await eonetR.json();
    const last=(epic||[]).slice(-1)[0]||null;
@@ -3336,7 +3349,7 @@ async function earthToday(){
   +'watching. Tap one and the map flies there.</p>'
   +'<div class="todayev">'+(evHtml||'<p>No open events from NASA right now.</p>')+'</div>'
   +'<p class="src">Pictures: NASA EPIC / DSCOVR. Events: NASA EONET. Clouds now: '
-  +'GOES + Meteosat + Himawari weather satellites over NASA VIIRS today. '
+  +'GOES + Meteosat + Himawari weather satellites over NASA VIIRS yesterday. '
   +'Recent: Copernicus Sentinel-2 (ESA) via Microsoft Planetary Computer. Satellite pictures '
   +'are not live video — each one shows its real date. Old data is marked old, never today.</p>'
   +gpsPanelHtml(),true);
