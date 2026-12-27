@@ -278,3 +278,27 @@ Dropped after checking (never faked):
   Sentinel-1 radar are not keyless picture tiles; no newer free
   legal road found. Truth kept: no free Dec-2026 street photos;
   clouds minutes/1 km, Sentinel days/10 m, streets sharpest/oldest.
+
+- **v155 real star depth (2026-12-27, Zain order after SpecCLIP card)** —
+  SpecCLIP Catalog II (Deng et al., arXiv:2612.41001, 24 Dec 2026):
+  Bayesian distances for 1.37B Gaia DR4 stars, clean sample
+  364,026,465; catalog at nadc.china-vo.org/data/specclip (Table/ADQL/
+  download, authentication may be required) — no small public sample
+  was practically reachable without NADC access, so NO SpecCLIP data
+  is claimed in-app. Shipped sample `data/real-stars.json` (1,400
+  stars, ~64 KB, lazy-loaded only when Galaxy opens): ESA Gaia DR3
+  TAP (gaiadr3.gaia_source, bright G<5.0 + near parallax>80 mas by RA
+  chunks, parallax_over_error>3, dist_ly=3261.563776/parallax_mas;
+  794 stars) + HYG Database v4.1 (Hipparcos/Yale/Gliese) filling
+  bright/near sky Gaia rate-limit missed (606 stars, incl. Proxima
+  4.227 ly, Barnard's 5.948 ly; Sirius 8.601, Vega 25.04). Per-star
+  source flag g/h shown in tap card; names from HYG proper names.
+  Directions true (RA/Dec -> galactic J2000 rotation), radial depth
+  soft-log compressed (order/direction true, spacing compressed,
+  said in info). Pinch galaxy->home: real stars fade in around Sun,
+  near drift past faster (parallax), tap bright star -> name,
+  distance, light-travel years, source. Fake near-star labels removed.
+  Proof: sirin-stars.test.js (data, known stars, transform, draw
+  harness phone-size hits), sirin-earth/age, chat-core, contracts
+  46 pass / 1 known pause fail. No headless Chrome in VM — Zain
+  phone pinch/tap verdict owed.

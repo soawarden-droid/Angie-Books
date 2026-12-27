@@ -212,7 +212,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v154';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v155';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -245,7 +245,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v154</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v155</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -1055,6 +1055,88 @@ function uniBuildGalaxy(){if(uniGalaxy)return uniGalaxy;const rnd=skySeedRand(26
 function uniBuildBelt(){if(uniBelt)return uniBelt;const rnd=skySeedRand(3200);const pts=[];
  for(let i=0;i<900;i++){const a=rnd()*Math.PI*2,R=2.2+rnd()*1.0;pts.push({x:Math.cos(a)*R,y:Math.sin(a)*R,z:(rnd()-0.5)*0.08});}
  uniBelt=pts;return pts;}
+
+// --- v155: REAL star depth (Gaia DR3 sample, lazy-loaded) ---
+// Distances from Gaia DR3 parallaxes (distance ly = 3261.56 / parallax mas).
+// SpecCLIP (Dec 2026, arXiv:2612.41001) sharpened distances for 1.37B Gaia
+// stars, but its catalog needs NADC access, so this sample is Gaia DR3 and
+// is labelled so. Directions are true (RA/Dec -> galactic J2000 rotation);
+// radial depth is soft-log compressed so near and far share one screen —
+// order and direction stay true, spacing is compressed (said in info).
+let uniRealStars=null,uniRealLoading=false;
+const UNI_GAL_ROT=[[-0.0548755604,-0.8734370902,-0.4838350155],[0.4941094279,-0.4448296300,0.7469822445],[-0.8676661490,-0.1980763734,0.4559837762]];
+function uniEqToGal(raDeg,decDeg,distLy){
+ const ra=raDeg*Math.PI/180,dec=decDeg*Math.PI/180;
+ const x=Math.cos(dec)*Math.cos(ra),y=Math.cos(dec)*Math.sin(ra),z=Math.sin(dec);
+ const R=UNI_GAL_ROT;
+ return[(R[0][0]*x+R[0][1]*y+R[0][2]*z)*distLy,
+        (R[1][0]*x+R[1][1]*y+R[1][2]*z)*distLy,
+        (R[2][0]*x+R[2][1]*y+R[2][2]*z)*distLy];}
+function uniStarDepthR(distLy){return 0.55*Math.log10(1+Math.max(0,distLy)/10);}
+function uniStarColor(bpRp){
+ if(bpRp==null||bpRp==='')return'#ffffff';
+ const c=+bpRp;
+ return c<0?'#a9c8ff':c<0.4?'#dbeaff':c<0.8?'#ffffff':c<1.2?'#ffe9b8':c<1.8?'#ffb37a':'#ff8a5c';}
+function uniPrepareRealStars(list){
+ const out=[];
+ for(const a of list||[]){
+  const name=a[0]||'',ra=+a[1],dec=+a[2],dist=+a[3],mag=+a[4],bp=a[5];
+  if(!(dist>0)||!isFinite(ra)||!isFinite(dec))continue;
+  const g=uniEqToGal(ra,dec,dist);
+  const gl=Math.hypot(g[0],g[1],g[2])||1;
+  const rr=uniStarDepthR(dist)/gl; // compressed radius, true direction
+  out.push({name,ra,dec,dist,mag,bpRp:bp,src:a[6]||'g',gx:g[0]*rr,gy:g[1]*rr,gz:g[2]*rr,
+   c:uniStarColor(bp),r:Math.min(3.4,Math.max(0.8,3.2-mag*0.35))});}
+ out.sort((a,b)=>b.dist-a.dist); // far first, near drawn last (on top)
+ return out;}
+function uniLoadRealStars(){
+ if(uniRealStars||uniRealLoading)return;uniRealLoading=true;
+ fetch('/data/real-stars.json').then(r=>r.ok?r.json():null).then(d=>{
+  uniRealLoading=false;
+  if(d&&Array.isArray(d.stars))uniRealStars=uniPrepareRealStars(d.stars);
+ }).catch(()=>{uniRealLoading=false;});}
+function uniShowRealStar(h){
+ const st=h.star;const nm=st.name||'Gaia star';
+ const light=st.dist<10?st.dist.toFixed(2):st.dist<100?st.dist.toFixed(1):Math.round(st.dist).toLocaleString();
+ uniInfo('<h3>✨ '+esc(nm)+' — a real star</h3>'
+ +'<p>This star is <b>'+light+' light-years</b> from our Sun. '
+ +'The light you see from it left <b>'+light+' years ago</b> — you are looking into its past.</p>'
+ +'<div class="facts"><span>📏 '+light+' light-years</span><span>Brightness '+st.mag.toFixed(2)+'</span>'
+ +'<span>Direction RA '+st.ra.toFixed(2)+'° · Dec '+st.dec.toFixed(2)+'°</span></div>'
+ +'<p style="font-size:11px;color:#bda8dd">Distance measured by '+(st.src==='h'?'Hipparcos/Yale catalogues (HYG database)':'ESA Gaia DR3 parallax')+'. '
+ +'Newer research: SpecCLIP (Dec 2026) sharpened distances for 1.37 billion Gaia stars — '
+ +'this phone sample is Gaia DR3 + HYG, honestly labelled per star. Depth spacing on screen is compressed so near and far fit together; direction and order are true.</p>'
+ +'<div class="uniactions"><button class="ghost" onclick="uniInfoHide()">← Back to the galaxy</button></div>',true);
+ uniHighlight={name:nm,until:Date.now()+5000};}
+function uniDrawRealStars(ctx,W,H,cx,cy,scale,sunX,sunY,home){
+ if(!uniRealStars)return;
+ const aIn=uniSmooth(0.30,0.52,home),aOut=1-uniSmooth(0.90,0.995,home);
+ const alpha=aIn*aOut;if(alpha<0.02)return;
+ const sunAng=4.44,sunR=26;
+ const sunUx=Math.cos(sunAng)*sunR,sunUy=Math.sin(sunAng)*sunR;
+ const Ix=-Math.cos(sunAng),Iy=-Math.sin(sunAng);   // toward galactic centre
+ const Tx=-Math.sin(sunAng),Ty=Math.cos(sunAng);   // rotation direction
+ const spread=0.55+home*1.15; // pinch spreads the neighbourhood: parallax
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ let labels=0;
+ for(const st of uniRealStars){
+  const nearBoost=1+26/(26+st.dist); // near stars drift past faster
+  const k=spread*nearBoost;
+  const ux=sunUx+(st.gx*Ix+st.gy*Tx)*k;
+  const uy=sunUy+(st.gx*Iy+st.gy*Ty)*k;
+  const[sx,sy]=uniProject(ux,uy,st.gz*k,cx,cy,scale);
+  if(sx<-12||sx>W+12||sy<-12||sy>H+12)continue;
+  const bright=st.mag<2.6||st.name;
+  ctx.globalAlpha=alpha*(bright?0.95:0.55);
+  ctx.fillStyle=st.c;
+  const r=st.r*(0.75+home*0.8);
+  if(bright){ctx.beginPath();ctx.arc(sx,sy,r,0,7);ctx.fill();}
+  else ctx.fillRect(sx-r/2,sy-r/2,r,r);
+  if(alpha>0.35)uniHits.push({kind:'realstar',name:st.name||'Gaia star',x:sx,y:sy,star:st});
+  if(st.name&&labels<9&&home>0.42&&home<0.92&&(st.dist<110||st.mag<1.6)){
+   ctx.globalAlpha=alpha*0.95;uniLabel(ctx,sx,sy-15,st.name+' · '+(st.dist<10?st.dist.toFixed(2):Math.round(st.dist))+' ly',st.c);labels++;}
+ }
+ ctx.restore();ctx.globalAlpha=1;}
 let uniInfoOpen=false;
 function uniInfoSync(){const pg=$('universePage');if(pg)pg.classList.toggle('infohidden',!uniInfoOpen);
  const b=$('uniInfoBtn');if(b){b.classList.toggle('on',uniInfoOpen);b.setAttribute('aria-pressed',uniInfoOpen?'true':'false');}}
@@ -1066,7 +1148,7 @@ function uniInfo(html,show){const el=$('uniInfo');
  if(show)uniInfoShow();}
 function uniCenterY(H){return H*(uniInfoOpen?0.42:0.53);}
 function uniDefaultInfo(){if(uniMode==='solar')uniInfo('<h3>☀️ Solar System — today, real positions</h3><p>Drag to fly around. Pinch to zoom. <b>Tap the Sun, a planet or a star to fly close</b> — '+esc(otherWho())+' sees it shine too ✿</p><div class="facts"><span>📅 '+uniDateStr()+(uniSpeed?' · time flowing':' · today, paused')+'</span><span>Math: NASA/JPL Kepler elements</span><span>1 AU = 149.6M km</span></div>'+uniTimeHtml()+uniQuran('Al-Anbiya 21:33','And it is He who created the night and the day and the sun and the moon; all [heavenly bodies] in an orbit are swimming.','Every planet here truly swims in its own orbit — held by gravity, moving sideways forever, never falling in and never flying away. The positions above are computed with Kepler’s laws from NASA/JPL data.'));
- else if(uniMode==='galaxy')uniInfo('<h3>🌌 Milky Way — our galaxy</h3><p>About 100,000 light-years across, 100–400 billion stars. We live in the Orion arm, ~26,000 light-years from the centre, where Sagittarius A* — a black hole of ~4 million Suns — sleeps. Drag to turn the galaxy. <b>Pinch in, and keep pinching — you zoom through the galaxy, stars fade past you, and you arrive in our Solar System. Pinch out to return.</b></p><div class="facts"><span>☀️ = our Sun</span><span>Barred spiral</span><span>One galactic year ≈ 230M years</span><span>Sun speed 828,000 km/h</span></div>'+'<div class="uniactions"><button onclick="uniGoHome()">☀️ Or fly home slowly</button></div>'+uniQuran('Adh-Dhariyat 51:47','And the heaven We constructed with strength, and indeed, We are [its] expander.','Telescopes measure the universe expanding — distant galaxies move away, faster the farther they are (Hubble’s law, confirmed by the cosmic microwave background). Translators render the last word as expanding / making vast; either way the heaven is not small and not finished in our sight.'));
+ else if(uniMode==='galaxy')uniInfo('<h3>🌌 Milky Way — our galaxy</h3><p>About 100,000 light-years across, 100–400 billion stars. We live in the Orion arm, ~26,000 light-years from the centre, where Sagittarius A* — a black hole of ~4 million Suns — sleeps. Drag to turn the galaxy. <b>Pinch in, and keep pinching — you zoom through the galaxy, stars fade past you, and you arrive in our Solar System. Pinch out to return.</b></p><div class="facts"><span>☀️ = our Sun</span><span>Barred spiral</span><span>One galactic year ≈ 230M years</span><span>Sun speed 828,000 km/h</span><span>✨ Real star distances: Gaia DR3 + HYG sample — pinch in, tap a bright star</span></div>'+'<div class="uniactions"><button onclick="uniGoHome()">☀️ Or fly home slowly</button></div>'+uniQuran('Adh-Dhariyat 51:47','And the heaven We constructed with strength, and indeed, We are [its] expander.','Telescopes measure the universe expanding — distant galaxies move away, faster the farther they are (Hubble’s law, confirmed by the cosmic microwave background). Translators render the last word as expanding / making vast; either way the heaven is not small and not finished in our sight.'));
  else uniInfo('<h3>✨ Near Stars — real neighbours</h3><p>True directions and distances from the Sun. Tap a star to learn it — and to make it shine on '+esc(otherWho())+'’s phone.</p><div class="facts"><span>Nearest: Alpha Centauri 4.37 ly</span><span>Light-year = 9.46 trillion km</span></div>'+uniQuran('An-Nahl 16:16','And landmarks. And by the stars they are [also] guided.','For thousands of years travellers and sailors found their way by stars — Polaris marks north, and star angles give latitude. Spacecraft still navigate by star trackers today.'));}
 function uniDateStr(){const d=new Date(Date.now()+uniSimDays*86400000);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
 function uniTimeHtml(){const sp=[[0,'⏸ Now'],[1,'1 day/s'],[30,'30 days/s'],[365,'1 year/s']];
@@ -1089,7 +1171,7 @@ function uniToggleTrail(){uniTrail=!uniTrail;uniMode='solar';uniFocus=null;uniFo
  if(uniTrail)uniSunJourneyInfo();else{uniInfoHide();uniDefaultInfo();}}
 function uniSyncChips(){['Solar','Galaxy','Stars'].forEach(k=>{const b=$('uniMode'+k);if(b)b.classList.toggle('on',k.toLowerCase()===uniMode);});}
 function uniSmooth(a,b,x){const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);}
-function uniSetMode(m){uniHomeT=-1;uniJourney=m==='galaxy'?0:m==='solar'?1:uniJourney;uniMode=m;if(m!=='solar'){uniTrail=false;const tb=$('uniTrailBtn');if(tb)tb.classList.remove('on');}uniSel=null;uniFocus=null;uniFocusT=0;uniInfoHide();uniReset(true);
+function uniSetMode(m){if(m==='galaxy')uniLoadRealStars();uniHomeT=-1;uniJourney=m==='galaxy'?0:m==='solar'?1:uniJourney;uniMode=m;if(m!=='solar'){uniTrail=false;const tb=$('uniTrailBtn');if(tb)tb.classList.remove('on');}uniSel=null;uniFocus=null;uniFocusT=0;uniInfoHide();uniReset(true);
  ['Solar','Galaxy','Stars'].forEach(k=>{const b=$('uniMode'+k);if(b)b.classList.toggle('on',k.toLowerCase()===m||(m==='solar'&&k==='Solar'));});
  uniDefaultInfo();}
 function uniReset(keep){uniHomeT=-1;uniJourney=uniMode==='galaxy'?0:uniMode==='solar'?1:uniJourney;uniYaw=uniMode==='galaxy'?-0.4:-0.6;uniPitch=uniMode==='galaxy'?0.60:0.85;uniZoomVal=1;uniFocusZoom=1;if(!keep){uniFocus=null;uniFocusT=0;uniInfoHide();uniDefaultInfo();}}
@@ -1103,11 +1185,11 @@ function uniZoom(f){if(!(f>0)||f===1)return;uniHomeT=-1;
   if(uniJourney>=1){uniMode='solar';uniZoomVal=1;uniSyncChips();uniInfoHide();uniDefaultInfo();}
   return;}
  if(uniMode==='solar'&&!uniTrail){
-  if(f<1&&uniZoomVal<=1.001){uniMode='galaxy';uniZoomVal=1;uniJourney=Math.max(0,0.995+step);uniSyncChips();uniInfoHide();uniDefaultInfo();return;}
+  if(f<1&&uniZoomVal<=1.001){uniMode='galaxy';uniLoadRealStars();uniZoomVal=1;uniJourney=Math.max(0,0.995+step);uniSyncChips();uniInfoHide();uniDefaultInfo();return;}
   uniZoomVal=Math.min(14,Math.max(1,uniZoomVal*f));return;}
  uniZoomVal=Math.min(14,Math.max(0.3,uniZoomVal*f));}
 function openUniverse(){$('chatMenu').hidden=true;const pp=$('profilePanel');if(pp)pp.hidden=true;
- $('universePage').hidden=false;uniSimDays=0;uniSpeed=0;uniFocus=null;uniFocusT=0;uniInfoHide();uniDefaultInfo();uniBind();uniLastT=performance.now();
+ $('universePage').hidden=false;if(uniMode==='galaxy')uniLoadRealStars();uniSimDays=0;uniSpeed=0;uniFocus=null;uniFocusT=0;uniInfoHide();uniDefaultInfo();uniBind();uniLastT=performance.now();
  cancelAnimationFrame(uniRAF);uniRAF=requestAnimationFrame(uniFrame);
  gpsPillSync();clearInterval(uniSyncTimer);uniLoadSync(true);uniSyncTimer=setInterval(()=>{if(!$('universePage').hidden)uniLoadSync();},2500);if(typeof gpsMaybeResume==='function'){gpsEnsureTimers();gpsMaybeResume();gpsPoll();}}
 function uniFlySaturn(){const p=UNI_PLANETS.find(x=>x.name==='Saturn');if(p){uniMode='solar';uniFlyTo({kind:'planet',name:'Saturn',p:p});}}
@@ -1127,9 +1209,13 @@ function uniBind(){const cv=$('uniCanvas');if(!cv||cv.__uniBound)return;cv.__uni
  cv.addEventListener('wheel',e=>{e.preventDefault();uniZoom(e.deltaY<0?1.12:0.89);},{passive:false});}
 function uniTap(cx,cy){if(uniHomeT>=0)return;if(uniFocus){uniInfoHide();return;}
  let best=null,bd=1e9;for(const h of uniHits){const d=Math.hypot(h.x-cx,h.y-cy);if(d<bd){bd=d;best=h;}}
+ // real stars are small: a close tap on one wins over the big home beacon
+ let rs=null,rd=1e9;for(const h of uniHits){if(h.kind!=='realstar')continue;
+  const d=Math.hypot(h.x-cx,h.y-cy);if(d<rd){rd=d;rs=h;}}
+ if(rs&&rd<34){uniShowRealStar(rs);return;}
  if(!best||bd>58){uniInfoHide();return;}if(best.kind==='home'){uniGoHome();return;}uniFlyTo(best);}
 function uniFlySun(){uniMode='solar';uniFlyTo({kind:'sun',name:'Sun',fact:'Our star.'});}
-function uniFlyBlackHole(){uniMode='galaxy';uniFlyTo({kind:'blackhole',name:'Sagittarius A*',fact:'The black hole at the heart of the Milky Way.'});}
+function uniFlyBlackHole(){uniMode='galaxy';uniLoadRealStars();uniFlyTo({kind:'blackhole',name:'Sagittarius A*',fact:'The black hole at the heart of the Milky Way.'});}
 function uniGoHome(){if(uniMode!=='galaxy'){uniSetMode('galaxy');}
  uniFocus=null;uniInfoHide();uniHomeFrom=uniJourney;uniHomeT=0;uniSendSync('Milky Way');}
 function uniFlyTo(best){uniSel=best;uniFocus=best;uniFocusT=0;uniFocusZoom=1;uniHighlight={name:best.name,until:Date.now()+5000};
@@ -1345,14 +1431,8 @@ function uniDrawGalaxy(ctx,W,H){
    ctx.globalAlpha=streakA*(0.10+srnd()*0.5);ctx.lineWidth=srnd()<0.08?2:1;
    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1+Math.cos(a)*len,y1+Math.sin(a)*len*0.82);ctx.stroke();}
   ctx.restore();ctx.globalAlpha=1;}
- // near-star neighbours appear, then drift past
- const nearA=uniSmooth(0.50,0.68,home)*(1-uniSmooth(0.80,0.95,home));
- if(nearA>0.02){const near=[['Alpha Centauri · 4.37 ly',-0.62,-0.30,'#ffe9b8'],['Sirius · 8.6 ly',0.58,-0.42,'#dbeaff'],['Procyon · 11.5 ly',0.72,0.18,'#fff3d6'],['Vega · 25 ly',-0.70,0.34,'#cfe0ff'],['Altair · 16.7 ly',0.20,0.62,'#eaf2ff']];
-  const spread=0.35+uniSmooth(0.5,0.95,home)*1.5;
-  for(const[nm,ox,oy,c]of near){const x=sunX+ox*W*0.42*spread,y=sunY+oy*H*0.42*spread;
-   ctx.save();ctx.globalAlpha=nearA;uniGlow(ctx,x,y,6,c);
-   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,2.6,0,7);ctx.fill();
-   uniLabel(ctx,x,y-16,nm,c);ctx.restore();}}
+ // REAL stars (Gaia DR3) at true direction/depth around the Sun
+ uniDrawRealStars(ctx,W,H,cx,cy,scale,sunX,sunY,home);
  // Solar System itself fades in around the Sun marker — no jump, no link
  const solA=uniSmooth(0.74,0.985,home);
  if(solA>0.01){const hitsBefore=uniHits.length;
@@ -2141,7 +2221,7 @@ function earthGoSaturn(){
 }
 function openEarth(mode){
  cancelAnimationFrame(uniRAF);uniRAF=null; // Earth full-screen: universe loop must not burn battery behind it
- $('universePage').hidden=false;
+ $('universePage').hidden=false;if(uniMode==='galaxy')uniLoadRealStars();
  $('earthPage').hidden=false;
  earthToggleUi(false);gpsPillRefresh();
  earthBind();
