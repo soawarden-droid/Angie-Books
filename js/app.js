@@ -212,7 +212,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v150';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v151';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -245,7 +245,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v150</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v151</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -4620,12 +4620,13 @@ const AI_INFO={
  gemini:{label:'Gemini',free:'free model: Gemini Flash-Lite · up to ~500/day'},
  groq:{label:'Groq',free:'free model: GPT-OSS 120B'},
  openrouter:{label:'OpenRouter',free:'free model: auto-chosen free'},
+ vaaya:{label:'Vaaya',free:'free model: Vaaya free · 200k tokens/day · no training'},
  openai:{label:'OpenAI',free:'mini model',warn:'OpenAI has no free tier — this uses your paid balance.'}};
 function extractAIKey(raw){const s=String(raw||'').replace(/[\u200B-\u200D\uFEFF]/g,'').trim();
  // He may copy the whole Telegram message, not only the key. Find the key
  // inside the paste, on this phone only; the rest of the message is dropped
  // and never sent anywhere. Order matters: sk-or- before sk-.
- const pats=[/AIza[0-9A-Za-z_-]{20,}/,/AQ\.[0-9A-Za-z_-]{10,}/,/gsk_[0-9A-Za-z_-]{20,}/,/sk-or-[0-9A-Za-z_-]{20,}/,/sk-(?:proj-)?[0-9A-Za-z_-]{20,}/];
+ const pats=[/vaaya_sk_[0-9A-Za-z_-]{10,}/,/AIza[0-9A-Za-z_-]{20,}/,/AQ\.[0-9A-Za-z_-]{10,}/,/gsk_[0-9A-Za-z_-]{20,}/,/sk-or-[0-9A-Za-z_-]{20,}/,/sk-(?:proj-)?[0-9A-Za-z_-]{20,}/];
  for(const p of pats){const m=s.match(p);if(m)return m[0];}
  // Key broken across lines/spaces by Telegram copying: join and retry.
  const compact=s.replace(/\s+/g,'');
@@ -4645,6 +4646,7 @@ function aiKeyPaste(e){
  if(k&&k!==t.trim()){e.preventDefault();$('aiKeyInput').value=k;aiKeyTyped();
   toast('\u273f Angi found the key inside your paste');}}
 function detectAIProvider(k){k=extractAIKey(k);
+ if(/^vaaya_sk_/.test(k))return'vaaya';
  if(/^AIza/.test(k)||/^AQ\./.test(k))return'gemini';
  if(/^gsk_/.test(k))return'groq';
  if(/^sk-or-/.test(k))return'openrouter';
@@ -4656,7 +4658,8 @@ function aiCount(){try{const c=JSON.parse(localStorage.getItem('angi-ai-count')|
 function aiCountBump(){const n=aiCount()+1;try{localStorage.setItem('angi-ai-count',JSON.stringify({date:aiToday(),n}));}catch(e){}updateAISub();return n;}
 async function aiPrivacyOk(){if(localStorage.getItem('angi-ai-privacy-ok')==='1')return true;
  const s=aiSaved();const label=s.provider&&AI_INFO[s.provider]?AI_INFO[s.provider].label:'the AI company';
- const ok=await askBox('Privacy first ✿ What you ask here goes to '+label+'. On a free key, '+label+' may keep it, review it, or use it to improve its models. Do not send secrets, passwords, or very private things. Your key itself stays only on this phone. Send anyway?');
+ const vaayaNote=s.provider==='vaaya'?' Vaaya says your asks are never used to train AI, but Vaaya still receives them to answer.':' On a free key, '+label+' may keep it, review it, or use it to improve its models.';
+ const ok=await askBox('Privacy first ✿ What you ask here goes to '+label+'.'+vaayaNote+' Do not send secrets, passwords, or very private things. Your key itself stays only on this phone. Send anyway?');
  if(ok)try{localStorage.setItem('angi-ai-privacy-ok','1');}catch(e){}
  return ok;}
 function aiIsOpen(){const w=$('aiWrap');return!!w&&!w.hidden&&w.classList.contains('open');}

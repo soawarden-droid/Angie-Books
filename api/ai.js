@@ -45,6 +45,14 @@ const PROVIDERS = {
     chatUrl: 'https://openrouter.ai/api/v1/chat/completions',
     modelsUrl: 'https://openrouter.ai/api/v1/models'
   },
+  vaaya: {
+    label: 'Vaaya', freeLabel: 'Vaaya free · 200k tokens/day · no training',
+    // FREE ONLY, always: vaaya/free or :free ids. Never a paid fallback,
+    // even if the models list contains paid ids (v151, Zain order).
+    models: ['vaaya/free', 'deepseek/deepseek-v4.1-flash:free', 'openai/gpt-oss-120b:free', 'google/gemma-4-26b-a4b-it:free', 'openai/gpt-oss-20b:free'],
+    chatUrl: 'https://vaaya.ai/api/llm/v1/chat/completions',
+    modelsUrl: 'https://vaaya.ai/api/llm/v1/models'
+  },
   openai: {
     label: 'OpenAI', freeLabel: 'mini model · paid balance',
     models: ['gpt-5-mini', 'gpt-4.1-mini', 'gpt-4o-mini'],
@@ -55,6 +63,7 @@ const PROVIDERS = {
 
 function detectProvider(key) {
   const k = String(key || '').trim();
+  if (/^vaaya_sk_/.test(k)) return 'vaaya';
   if (/^AIza/.test(k) || /^AQ\./.test(k)) return 'gemini';
   if (/^gsk_/.test(k)) return 'groq';
   if (/^sk-or-/.test(k)) return 'openrouter';
@@ -117,6 +126,11 @@ async function resolveModel(provider, key) {
         for (const p of prefer) { const f = free.find(x => x.toLowerCase().includes(p)); if (f) { chosen = f; break; } }
         if (!chosen && free.length) chosen = free[0];
         if (!chosen) chosen = 'openrouter/free';
+      } else if (provider === 'vaaya') {
+        // Only our free list may ever be chosen; paid ids in the
+        // models list are ignored completely.
+        const found = cfg.models.find(m => ids.includes(m));
+        if (found) chosen = found;
       } else {
         const found = cfg.models.find(m => ids.includes(m));
         if (found) chosen = found;
@@ -143,8 +157,8 @@ function plainError(provider, status, upstreamText) {
       return [403, 'blocked-region', name + ' says this service is not available for this key\'s region yet.'];
     return [403, 'bad-key', 'That ' + name + ' key was not accepted. Check the key and paste it again.'];
   }
-  if (status === 402) return [402, 'quota', name + ' balance is finished. Add credit, or use a free Gemini / Groq / OpenRouter key.'];
-  if (status === 429) return [429, 'quota', 'Free limit finished. Wait a little, or paste another key ✿'];
+  if (status === 402) return [402, 'quota', name + ' balance is finished. Add credit, or use a free Vaaya / Gemini / Groq / OpenRouter key.'];
+  if (status === 429) return [429, 'quota', name + ' free limit finished for now. Wait a little, or paste another free key (Vaaya / Gemini / Groq / OpenRouter) ✿'];
   if (status === 404) return [502, 'model', 'The chosen ' + name + ' model was not found. Tap Test key again and Angi will choose another.'];
   return [502, 'upstream', name + ' could not answer right now. Try again in a moment.'];
 }
@@ -168,7 +182,7 @@ async function askProvider(provider, key, model, prompt, history, maxTokens) {
     }
     return { answer };
   }
-  // OpenAI-compatible: Groq / OpenRouter / OpenAI
+  // OpenAI-compatible: Vaaya / Groq / OpenRouter / OpenAI
   const messages = [{ role: 'system', content: SYSTEM }];
   for (const h of history) messages.push({ role: h.role === 'model' ? 'assistant' : 'user', content: h.text });
   messages.push({ role: 'user', content: prompt });
@@ -245,3 +259,6 @@ module.exports = async (req, res) => {
 };
 module.exports.detectProvider = detectProvider;
 module.exports.PROVIDERS = PROVIDERS;
+module.exports.plainError = plainError;
+module.exports.resolveModel = resolveModel;
+module.exports.askProvider = askProvider;
