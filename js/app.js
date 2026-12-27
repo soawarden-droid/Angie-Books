@@ -212,7 +212,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v153';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v154';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -245,7 +245,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v153</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v154</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -4621,6 +4621,7 @@ const AI_INFO={
  groq:{label:'Groq',free:'free model: GPT-OSS 120B'},
  openrouter:{label:'OpenRouter',free:'free model: auto-chosen free'},
  vaaya:{label:'Vaaya',free:'free model: Vaaya free · 200k tokens/day · no training'},
+ tensornet:{label:'TensorNet',free:'free backup: Qwen3 14B · no key · slower'},
  openai:{label:'OpenAI',free:'mini model',warn:'OpenAI has no free tier — this uses your paid balance.'}};
 function extractAIKey(raw){const s=String(raw||'').replace(/[\u200B-\u200D\uFEFF]/g,'').trim();
  // He may copy the whole Telegram message, not only the key. Find the key
@@ -4655,7 +4656,8 @@ function detectAIProvider(k){k=extractAIKey(k);
 function aiSaved(){return{key:localStorage.getItem('angi-ai-key')||'',provider:localStorage.getItem('angi-ai-provider')||'',model:localStorage.getItem('angi-ai-model')||''};}
 function aiSharedInfo(){try{const d=JSON.parse(localStorage.getItem('angi-ai-shared')||'null');return d&&d.shared&&AI_INFO[d.provider]?d:null;}catch(e){return null;}}
 function setAiShared(d){try{if(d&&d.shared)localStorage.setItem('angi-ai-shared',JSON.stringify({shared:true,provider:d.provider,providerLabel:d.providerLabel||'',freeLabel:d.freeLabel||''}));else localStorage.removeItem('angi-ai-shared');}catch(e){}}
-function aiEffectiveProvider(){const s=aiSaved();if(s.key&&s.provider&&AI_INFO[s.provider])return s.provider;const sh=aiSharedInfo();return sh?sh.provider:'';}
+function aiBackupOn(){try{return localStorage.getItem('angi-ai-backup')==='tensornet';}catch(e){return false;}}
+function aiEffectiveProvider(){if(aiBackupOn())return'tensornet';const s=aiSaved();if(s.key&&s.provider&&AI_INFO[s.provider])return s.provider;const sh=aiSharedInfo();return sh?sh.provider:'';}
 function aiToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function aiCount(){try{const c=JSON.parse(localStorage.getItem('angi-ai-count')||'{}');return c.date===aiToday()?(parseInt(c.n)||0):0;}catch(e){return 0;}}
 function aiCountBump(){const n=aiCount()+1;try{localStorage.setItem('angi-ai-count',JSON.stringify({date:aiToday(),n}));}catch(e){}updateAISub();return n;}
@@ -4705,19 +4707,23 @@ async function aiAppContext(){
  aiCtxCache={key,text};return text;}
 async function aiPrivacyOk(){if(localStorage.getItem('angi-ai-privacy-ok')==='1')return true;
  const s=aiSaved();const ep=aiEffectiveProvider();const label=ep?AI_INFO[ep].label:'the AI company';
- const vaayaNote=ep==='vaaya'?' Vaaya says your asks are never used to train AI, but Vaaya still receives them to answer.':' On a free key, '+label+' may keep it, review it, or use it to improve its models.';
- const keyNote=s.key?' Your key itself stays only on this phone.':' The shared key is locked on the Angi server — it is not on this phone, and you never see it.';
+ const vaayaNote=ep==='vaaya'?' Vaaya says your asks are never used to train AI, but Vaaya still receives them to answer.':ep==='tensornet'?' TensorNet needs no sign-up and says asks are not stored, but do not send personal things, passwords or secrets there.':' On a free key, '+label+' may keep it, review it, or use it to improve its models.';
+ const keyNote=ep==='tensornet'?' No key is used for the backup. Your saved key stays safe on this phone.':s.key?' Your key itself stays only on this phone.':' The shared key is locked on the Angi server — it is not on this phone, and you never see it.';
  const ok=await askBox('Privacy first ✿ What you ask here goes to '+label+'. Today\'s public book and verse titles go with your ask so AI can answer about them.'+vaayaNote+' Do not send secrets, passwords, or very private things.'+keyNote+' Send anyway?');
  if(ok)try{localStorage.setItem('angi-ai-privacy-ok','1');}catch(e){}
  return ok;}
 function aiIsOpen(){const w=$('aiWrap');return!!w&&!w.hidden&&w.classList.contains('open');}
 function updateAISub(){const s=aiSaved(),el=$('aiSub');if(!el)return;const sh=aiSharedInfo();
- if(s.key&&s.provider&&AI_INFO[s.provider])el.textContent=AI_INFO[s.provider].label+(s.model?' · '+s.model:'')+(s.provider==='openai'?' · paid':' · free')+(sh?' · shared 💞':'')+' · today '+aiCount()+' asks';
+ if(aiBackupOn())el.textContent='TensorNet backup · free · today '+aiCount()+' asks';
+ else if(s.key&&s.provider&&AI_INFO[s.provider])el.textContent=AI_INFO[s.provider].label+(s.model?' · '+s.model:'')+(s.provider==='openai'?' · paid':' · free')+(sh?' · shared 💞':'')+' · today '+aiCount()+' asks';
  else if(sh)el.textContent=AI_INFO[sh.provider].label+' · shared for both 💞 · '+(sh.provider==='openai'?'paid':'free')+' · today '+aiCount()+' asks';
  else el.textContent='free model · auto · today '+aiCount()+' asks';}
-function refreshAISetup(force){const s=aiSaved();const sh=aiSharedInfo();
+function refreshAISetup(force){const s=aiSaved();const sh=aiSharedInfo();const bk=aiBackupOn();
  if(force)aiSetupForced=true;
- $('aiSetup').hidden=!(aiSetupForced||(!s.key&&!sh));
+ $('aiSetup').hidden=!(aiSetupForced||(!s.key&&!sh&&!bk));
+ if($('aiBackupBtn'))$('aiBackupBtn').hidden=bk;
+ if($('aiBackKeyBtn'))$('aiBackKeyBtn').hidden=!bk;
+ if($('aiBackupState'))$('aiBackupState').textContent=bk?'🆓 TensorNet backup is ON — free Qwen, no key, slower, sometimes pauses. Do not send personal things or secrets. Your saved key is still safe on this phone.':'';
  $('aiKeyRemove').hidden=!s.key;
  if($('aiShareBtn'))$('aiShareBtn').hidden=!!sh;
  if($('aiUnshareBtn'))$('aiUnshareBtn').hidden=!sh;
@@ -4751,14 +4757,18 @@ function aiKeyTyped(){const raw=$('aiKeyInput').value.trim();const k=extractAIKe
 function aiPickProvider(p){aiPickedProvider=p;$('aiPicker').hidden=true;
  $('aiDetect').innerHTML='✓ <b>'+AI_INFO[p].label+' key</b> (your choice) — '+esc(AI_INFO[p].free)+(AI_INFO[p].warn?' <span class="warn">⚠ '+esc(AI_INFO[p].warn)+'</span>':'');}
 async function aiActionFetch(payload,keyOverride,providerOverride){
- const s=aiSaved();const key=keyOverride!==undefined?keyOverride:s.key;
+ const s=aiSaved();
+ // Manual backup tap only (v154): asks go to TensorNet with NO key sent.
+ // Test/share/status pass an explicit keyOverride and are never rerouted.
+ const useBackup=aiBackupOn()&&keyOverride===undefined;
+ const key=useBackup?'':(keyOverride!==undefined?keyOverride:s.key);
  // No local key: send no key and no provider — server uses the shared key.
- const provider=providerOverride||(key?(s.provider||detectAIProvider(key)||''):'');
+ const provider=useBackup?'tensornet':(providerOverride||(key?(s.provider||detectAIProvider(key)||'') :''));
  const typed=($('chatCode')&&$('chatCode').value||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();
  const headers={'Content-Type':'application/json','x-angi-code':typed||savedCode()};
  if(key)headers['x-ai-key']=key;
  const ctl=('AbortController' in window)?new AbortController():null;
- const to=ctl?setTimeout(()=>ctl.abort(),30000):null;
+ const to=ctl?setTimeout(()=>ctl.abort(),provider==='tensornet'?50000:30000):null;
  try{const r=await fetch('/api/ai',{method:'POST',cache:'no-store',signal:ctl?ctl.signal:undefined,headers,
    body:JSON.stringify({...payload,provider:provider||undefined})});
   let d=null;try{d=await r.json();}catch(e){}
@@ -4793,12 +4803,23 @@ async function unshareAI(){const state=$('aiKeyState');
  try{await aiActionFetch({action:'unshare-ai'},'','');setAiShared(null);refreshAISetup(true);
   state.textContent='Sharing stopped. The key is only on this phone now.';toast('Sharing stopped');
  }catch(e){state.textContent='🥀 '+e.message;}}
+async function useTensorNetBackup(){
+ const ok=await askBox('Use TensorNet backup? 🆓\n\nFree Qwen AI, no sign-up, no key. It is slower and sometimes pauses. Your asks go to TensorNet — they say asks are not stored, but do not send personal things, passwords or secrets.\n\nYour saved key stays safe on this phone. Tap Back to my key anytime to return.');
+ if(!ok)return;
+ try{localStorage.setItem('angi-ai-backup','tensornet');}catch(e){}
+ aiSetupForced=false;refreshAISetup(false);updateAISub();
+ toast('🆓 TensorNet backup on — ask below');}
+function backToMyKey(){try{localStorage.removeItem('angi-ai-backup');}catch(e){}
+ refreshAISetup(true);updateAISub();
+ const st=$('aiKeyState');if(st)st.textContent=aiSaved().key?'Back to your saved key ✿':'Backup off. Paste a key, or share one for both phones 💞';
+ toast('Back to my key ✿');}
 async function testSaveKey(){const k=extractAIKey($('aiKeyInput').value);const state=$('aiKeyState');
  if(!k){state.textContent='Paste the key first ✿';return;}
  const provider=detectAIProvider(k)||aiPickedProvider;
  if(!provider){$('aiPicker').hidden=false;state.textContent='Choose which company this key is from — Angi will remember.';return;}
  const btn=$('aiKeyTest');btn.disabled=true;btn.textContent='Testing…';
  try{const d=await aiFetch({test:true},k,provider);
+  try{localStorage.removeItem('angi-ai-backup');}catch(e){}
   localStorage.setItem('angi-ai-key',k);
   localStorage.setItem('angi-ai-provider',d.provider||provider);
   if(d.model)localStorage.setItem('angi-ai-model',d.model);
@@ -4815,7 +4836,8 @@ function removeKey(){localStorage.removeItem('angi-ai-key');localStorage.removeI
 function aiBubble(cls,text){const box=$('aiMsgs');const hello=box.querySelector('.aihello');if(hello)hello.remove();
  const div=document.createElement('div');div.className='aimsg '+cls;div.textContent=text;
  box.appendChild(div);box.scrollTop=box.scrollHeight;return div;}
-function aiAnswerBubble(text){const div=aiBubble('ai',text);const idx=aiAnswers.push(text)-1;
+function aiAnswerBubble(text,provider){const div=aiBubble('ai',text);const idx=aiAnswers.push(text)-1;
+ if(provider==='tensornet'){const lab=document.createElement('div');lab.className='aibackuplab';lab.textContent='· TensorNet backup';div.appendChild(lab);}
  const b=document.createElement('button');b.className='aicopy';b.textContent='Copy answer';
  b.onclick=()=>copyAIAnswer(idx);div.appendChild(b);
  $('aiMsgs').scrollTop=$('aiMsgs').scrollHeight;return div;}
@@ -4834,14 +4856,14 @@ async function sendAI(promptOverride,displayText){
  const load=aiBubble('ai','');load.innerHTML='<span class="aipetals"><i></i><i></i><i></i></span>';
  aiBusy=true;$('aiSend').disabled=true;
  try{const context=await aiAppContext().catch(()=>'');const d=await aiFetch({prompt,history:aiHistory,context:context||undefined});
-  load.remove();aiAnswerBubble(d.answer);
+  load.remove();aiAnswerBubble(d.answer,d.provider);
   aiHistory.push({role:'user',text:prompt.slice(0,4000)},{role:'model',text:String(d.answer).slice(0,4000)});
   aiHistory=aiHistory.slice(-12);
   if(d.shared&&d.provider)setAiShared(d);
-  if(aiSaved().key&&d.provider)localStorage.setItem('angi-ai-provider',d.provider);
-  if(aiSaved().key&&d.model)localStorage.setItem('angi-ai-model',d.model);
+  if(aiSaved().key&&d.provider&&d.provider!=='tensornet')localStorage.setItem('angi-ai-provider',d.provider);
+  if(aiSaved().key&&d.model&&d.provider!=='tensornet')localStorage.setItem('angi-ai-model',d.model);
   updateAISub();
- }catch(e){load.remove();aiBubble('err','🥀 '+e.message);
+ }catch(e){load.remove();aiBubble('err','🥀 '+e.message+(e.code==='quota'&&!aiBackupOn()?' Backup is in 🔑 Key: 🆓 TensorNet, no key needed.':''));
   if(e.code==='no-key'||e.code==='unknown-provider'||e.code==='bad-key')refreshAISetup(true);
  }finally{aiBusy=false;$('aiSend').disabled=false;}}
 function aiChip(kind){
@@ -4857,7 +4879,10 @@ function aiChip(kind){
  try{const pos=kind==='meaning'?pre.indexOf('""')+1:pre.length;$('aiInput').setSelectionRange(pos,pos);}catch(e){}}
 async function aiSummarizeToday(){
  const ep=aiEffectiveProvider();const label=ep?AI_INFO[ep].label:'your AI provider';
- if(localStorage.getItem('angi-ai-summary-ok')!=='1'){
+ if(ep==='tensornet'){
+  const okB=await askBox('Careful 🆓 Today\'s messages would go to the TensorNet backup — a free no-key service. Do not send personal things there. Continue, or tap Back to my key first?');
+  if(!okB)return;
+ }else if(localStorage.getItem('angi-ai-summary-ok')!=='1'){
   const ok=await askBox('Today\'s messages will go to '+label+' — Continue?');
   if(!ok)return;localStorage.setItem('angi-ai-summary-ok','1');}
  const now=new Date();const sameDay=d=>d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate();

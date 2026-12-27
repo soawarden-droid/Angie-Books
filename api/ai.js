@@ -12,6 +12,9 @@
 // context (today's books/verse/movie/library titles) with an ask; it is
 // injected into the system prompt for that ask only — never stored,
 // never logged. No chat messages, code, key, PIN or GPS in context.
+// v154 TensorNet MANUAL backup (Zain order): no-key Qwen3 14B, only on
+// explicit user tap (body.provider='tensornet'), never silent fallback.
+// Placeholder key is server-side only; never share/store it.
 // Same secret-code auth as api/chat.js.
 const crypto = require('crypto');
 const CODE_HASH = "41769ec600c038324bb55b308db4101ad2b4e913be8ba591e6347627d6fc135d";
@@ -79,6 +82,14 @@ const PROVIDERS = {
     chatUrl: 'https://vaaya.ai/api/llm/v1/chat/completions',
     modelsUrl: 'https://vaaya.ai/api/llm/v1/models'
   },
+  tensornet: {
+    label: 'TensorNet', freeLabel: 'Qwen3 14B \u00b7 free backup \u00b7 no key',
+    // Manual backup only. One fixed free model; answers can be slow
+    // (3-25s) and the service pauses sometimes (503).
+    models: ['qwen/qwen3-14b'],
+    chatUrl: 'https://api.tensornet.app/v1/chat/completions',
+    modelsUrl: 'https://api.tensornet.app/v1/models'
+  },
   openai: {
     label: 'OpenAI', freeLabel: 'mini model · paid balance',
     models: ['gpt-5-mini', 'gpt-4.1-mini', 'gpt-4o-mini'],
@@ -134,6 +145,7 @@ async function fetchJson(url, opts, timeoutMs) {
 // Ask the provider which models exist; pick the best free/cheap one.
 // Any failure here is non-fatal — preference list + 404 fallback still work.
 async function resolveModel(provider, key) {
+  if (provider === 'tensornet') return PROVIDERS.tensornet.models[0]; // fixed model, no lookup
   const id = cacheId(provider, key);
   const hit = modelCache.get(id);
   if (hit && Date.now() - hit.at < 3600000) return hit.model;
@@ -174,6 +186,8 @@ async function resolveModel(provider, key) {
 
 function plainError(provider, status, upstreamText) {
   const name = PROVIDERS[provider].label;
+  if (provider === 'tensornet' && (status === 429 || status === 503))
+    return [503, 'backup-busy', 'TensorNet backup is busy or paused right now. Try again later, or tap Back to my key and use your Gemini key \u273f'];
   const t = String(upstreamText || '').toLowerCase();
   if (status === 400 && (t.includes('api key') || t.includes('api_key') || t.includes('invalid_api_key')))
     return [400, 'bad-key', 'That ' + name + ' key was not accepted. Check the key and paste it again.'];
@@ -208,7 +222,7 @@ async function askProvider(provider, key, model, prompt, history, maxTokens, con
     }
     return { answer };
   }
-  // OpenAI-compatible: Vaaya / Groq / OpenRouter / OpenAI
+  // OpenAI-compatible: TensorNet / Vaaya / Groq / OpenRouter / OpenAI
   const messages = [{ role: 'system', content: systemWithContext(context) }];
   for (const h of history) messages.push({ role: h.role === 'model' ? 'assistant' : 'user', content: h.text });
   messages.push({ role: 'user', content: prompt });
@@ -217,7 +231,7 @@ async function askProvider(provider, key, model, prompt, history, maxTokens, con
   else payload.max_tokens = maxTokens;
   const r = await fetchJson(PROVIDERS[provider].chatUrl,
     { method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders(provider, key) },
-      body: JSON.stringify(payload) });
+      body: JSON.stringify(payload) }, provider === 'tensornet' ? 45000 : undefined);
   if (!r.ok) return { error: plainError(provider, r.status, r.txt), status: r.status };
   const answer = r.json && r.json.choices && r.json.choices[0] && r.json.choices[0].message
     ? String(r.json.choices[0].message.content || '').trim() : '';
@@ -318,7 +332,7 @@ async function askWithFallback(provider,key,prompt,history,isTest,context){
       if(out.status!==404&&out.status!==429)break;
     }catch(e){
       if(e&&e.name==='AbortError')
-        return {error:[504,'timeout',PROVIDERS[provider].label+' is taking too long. Check internet and try again.']};
+        return {error:[504,'timeout',provider==='tensornet'?'TensorNet backup is very slow right now. Try again, or tap Back to my key \u273f':PROVIDERS[provider].label+' is taking too long. Check internet and try again.']};
       return {error:[502,'network','Could not reach '+PROVIDERS[provider].label+'. Check internet and try again.']};
     }
   }
@@ -331,6 +345,8 @@ async function sharedStatus(){
   return {ok:true,shared:false,dbReady};
 }
 async function shareKey(code,key,provider){
+  if(provider==='tensornet')
+    return {error:[400,'no-key-needed','TensorNet needs no key \u2014 nothing to share \u273f']};
   if(!cleanDbUrl(process.env.ANGI_DB2_URL||''))
     return {error:[503,'shared-unavailable','Shared AI storage is not ready yet. Your key still works on this phone ✿']};
   // Test first — only a working key is ever stored.
@@ -359,6 +375,9 @@ async function unshareKey(){
 }
 // Precedence: local header key > shared DB key > GEMINI_API_KEY env.
 async function resolveAskKey(code,headerKey,bodyProvider){
+  // Manual backup tap only. Placeholder stays server-side; a real local/
+  // shared key is never forwarded to TensorNet.
+  if(bodyProvider==='tensornet')return {key:'angi-free',provider:'tensornet',shared:false,backup:true};
   if(headerKey&&headerKey.length>=12&&headerKey.length<=300&&/^[A-Za-z0-9._-]+$/.test(headerKey)){
     const provider=detectProvider(headerKey)||(PROVIDERS[bodyProvider]?bodyProvider:null);
     if(!provider)return {error:[400,'unknown-provider','Angi could not tell which company this key belongs to. Choose it below ✿']};
@@ -392,6 +411,8 @@ module.exports = async (req, res) => {
       return res.status(429).json({ error: 'rate', message: 'Too many questions in one minute. Breathe a little, then ask again \u273f' });
 
     if (body.action === 'share-key') {
+      if (body.provider === 'tensornet')
+        return res.status(400).json({ error: 'no-key-needed', message: 'TensorNet needs no key \u2014 nothing to share \u273f' });
       if (!headerKey || headerKey.length < 12 || headerKey.length > 300 || !/^[A-Za-z0-9._-]+$/.test(headerKey))
         return res.status(400).json({ error: 'no-key', message: 'Paste the key first, then tap Share with Angi \u2764' });
       const provider = detectProvider(headerKey) || (PROVIDERS[body.provider] ? body.provider : null);
