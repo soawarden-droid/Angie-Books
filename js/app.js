@@ -212,7 +212,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v152';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v153';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -245,7 +245,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v152</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v153</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -4659,11 +4659,55 @@ function aiEffectiveProvider(){const s=aiSaved();if(s.key&&s.provider&&AI_INFO[s
 function aiToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function aiCount(){try{const c=JSON.parse(localStorage.getItem('angi-ai-count')||'{}');return c.date===aiToday()?(parseInt(c.n)||0):0;}catch(e){return 0;}}
 function aiCountBump(){const n=aiCount()+1;try{localStorage.setItem('angi-ai-count',JSON.stringify({date:aiToday(),n}));}catch(e){}updateAISub();return n;}
+// v153 app-awareness bridge (Zain order): AI knows today's books, verse,
+// movie and library titles. PUBLIC app content only — no chat messages,
+// no secret code/key/PIN/GPS, no personal notes. Compact, hard-capped.
+/*AI-CTX-PURE-START*/
+function aiBuildContext(d){d=d||{};const cut=(x,n)=>String(x==null?'':x).replace(/\s+/g,' ').trim().slice(0,n);
+ const lines=[];const items=Array.isArray(d.today)?d.today:[];
+ if(d.date||d.label)lines.push('Angi app today: '+cut([d.date,d.label].filter(Boolean).join(' · '),160));
+ if(items.length){lines.push("Today's books:");
+  for(const it of items.slice(0,6)){if(!it||!it.title)continue;
+   const about=cut(it.summary||(Array.isArray(it.body)?it.body.join(' '):it.body),600);
+   let line='- ['+cut(it.category||'Book',30)+'] '+cut(it.title,140)+(it.subtitle?' — '+cut(it.subtitle,140):'')+(about?'. '+about:'');
+   if(Array.isArray(it.terms)&&it.terms.length){const t=it.terms.slice(0,5).map(x=>cut(x&&x[0],40)+' = '+cut(x&&x[1],90)).filter(x=>x.length>3).join('; ');if(t)line+=' Words: '+cut(t,300);}
+   lines.push(line);}}
+ const v=d.verse;
+ if(v&&(v.translation||v.source))lines.push('Verse of the day: '+cut(v.source,80)+' — "'+cut(v.translation,400)+'"'+(v.meaning?' Deep meaning: '+cut(v.meaning,500):''));
+ const m=d.movie;
+ if(m&&m.title)lines.push("Today's movie: "+cut(m.title,120)+(m.year?' ('+cut(m.year,10)+')':'')+(m.genre?' · '+cut(m.genre,60):'')+(m.point?'. Point: '+cut(m.point,350):'')+(m.moral?' Moral: '+cut(m.moral,350):''));
+ const lib=Array.isArray(d.library)?d.library:[];
+ if(lib.length)lines.push('Library: '+lib.length+' books. Newest: '+lib.slice(0,12).map(it=>'['+cut((it&&it.category)||'Book',30)+'] '+cut(it&&it.title,110)+((it&&it.date)?' ('+cut(it.date,12)+')':'')).join('; '));
+ return lines.join('\n').slice(0,6000);}
+/*AI-CTX-PURE-END*/
+let aiCtxExtra=null,aiCtxPromise=null,aiCtxCache={key:'',text:''};
+function aiMoviesNow(){try{return (typeof movies!=='undefined'&&Array.isArray(movies))?movies:[];}catch(e){return[];}}
+function aiWarmContext(){if(aiCtxPromise)return aiCtxPromise;
+ aiCtxPromise=(async()=>{const extra={verse:null,movie:null,daily:null,library:null};
+  const grab=async url=>{try{return await(await fetch(url)).json();}catch(e){return null;}};
+  const jobs=[grab('/data/verses.json').then(d=>{if(d&&d.items&&d.items[0])extra.verse=d.items[0];})];
+  if(!today.length)jobs.push(grab('/data/daily.json').then(d=>{if(d)extra.daily=d;}));
+  if(!aiMoviesNow().length)jobs.push(grab('/data/movies.json').then(d=>{if(d&&d.items&&d.items.length)extra.movie=d.items.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];}));
+  if(!library.length)jobs.push(grab('/data/archive.json').then(d=>{if(d&&d.items)extra.library=d.items;}));
+  await Promise.all(jobs);aiCtxExtra=extra;return extra;})().catch(()=>null);
+ return aiCtxPromise;}
+async function aiAppContext(){
+ try{await Promise.race([aiWarmContext(),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
+ const ex=aiCtxExtra||{};const mv=aiMoviesNow();
+ const items=today.length?today:((ex.daily&&ex.daily.items)||[]);
+ const date=(items[0]&&items[0].date)||(ex.daily&&ex.daily.date)||aiToday();
+ const label=(($('todayLabel')&&$('todayLabel').textContent)||'').trim()||(ex.daily&&ex.daily.label)||'';
+ const verse=ex.verse||null;const movie=mv[0]||ex.movie||null;
+ const lib=library.length?library:(ex.library||[]);
+ const key=[date,verse&&verse.date,movie&&movie.date,lib.length,items.map(i=>i.title).join('|')].join('~');
+ if(aiCtxCache.key===key&&aiCtxCache.text)return aiCtxCache.text;
+ const text=aiBuildContext({date,label,today:items,verse,movie,library:lib});
+ aiCtxCache={key,text};return text;}
 async function aiPrivacyOk(){if(localStorage.getItem('angi-ai-privacy-ok')==='1')return true;
  const s=aiSaved();const ep=aiEffectiveProvider();const label=ep?AI_INFO[ep].label:'the AI company';
  const vaayaNote=ep==='vaaya'?' Vaaya says your asks are never used to train AI, but Vaaya still receives them to answer.':' On a free key, '+label+' may keep it, review it, or use it to improve its models.';
  const keyNote=s.key?' Your key itself stays only on this phone.':' The shared key is locked on the Angi server — it is not on this phone, and you never see it.';
- const ok=await askBox('Privacy first ✿ What you ask here goes to '+label+'.'+vaayaNote+' Do not send secrets, passwords, or very private things.'+keyNote+' Send anyway?');
+ const ok=await askBox('Privacy first ✿ What you ask here goes to '+label+'. Today\'s public book and verse titles go with your ask so AI can answer about them.'+vaayaNote+' Do not send secrets, passwords, or very private things.'+keyNote+' Send anyway?');
  if(ok)try{localStorage.setItem('angi-ai-privacy-ok','1');}catch(e){}
  return ok;}
 function aiIsOpen(){const w=$('aiWrap');return!!w&&!w.hidden&&w.classList.contains('open');}
@@ -4684,7 +4728,7 @@ function toggleAISetup(){const p=$('aiSetup');const show=p.hidden;aiSetupForced=
 function openAI(prefill){const w=$('aiWrap');if(!w)return;angiFitViewport();
  aiCloseToken++;w.hidden=false;aiSetupForced=false;
  requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('open')));
- refreshAISetup(false);checkSharedAI();
+ refreshAISetup(false);checkSharedAI();aiWarmContext();
  if(!$('aiMsgs').children.length)aiHello();
  if(prefill!=null){$('aiInput').value=prefill;}
  if(!aiSwipeBound){aiSwipeBound=true;let sx=null;const side=$('aiSide');
@@ -4695,7 +4739,7 @@ function closeAI(instant){const w=$('aiWrap');if(!w||w.hidden)return;
  w.classList.remove('open');
  if(instant){w.hidden=true;return;}
  const tok=++aiCloseToken;setTimeout(()=>{if(tok===aiCloseToken)w.hidden=true;},420);}
-function aiHello(){$('aiMsgs').innerHTML='<div class="aihello"><div class="big">✨</div>Assalamu alaikum ✿<br>Ask me a word meaning, a translation,<br>a poem, or help with a reply.</div>';}
+function aiHello(){$('aiMsgs').innerHTML='<div class="aihello"><div class="big">✨</div>Assalamu alaikum ✿<br>I know the books, verse and movie of today 📚<br>Ask me about them, a word meaning,<br>a translation, a poem, or help with a reply.</div>';}
 function clearAI(){aiHistory=[];aiAnswers=[];aiHello();toast('AI chat cleared');}
 function aiKeyTyped(){const raw=$('aiKeyInput').value.trim();const k=extractAIKey(raw);const det=$('aiDetect'),pick=$('aiPicker');
  if(!raw){det.textContent='';pick.hidden=true;aiPickedProvider='';return;}
@@ -4789,7 +4833,7 @@ async function sendAI(promptOverride,displayText){
  aiBubble('me',displayText||prompt);
  const load=aiBubble('ai','');load.innerHTML='<span class="aipetals"><i></i><i></i><i></i></span>';
  aiBusy=true;$('aiSend').disabled=true;
- try{const d=await aiFetch({prompt,history:aiHistory});
+ try{const context=await aiAppContext().catch(()=>'');const d=await aiFetch({prompt,history:aiHistory,context:context||undefined});
   load.remove();aiAnswerBubble(d.answer);
   aiHistory.push({role:'user',text:prompt.slice(0,4000)},{role:'model',text:String(d.answer).slice(0,4000)});
   aiHistory=aiHistory.slice(-12);
@@ -4801,6 +4845,7 @@ async function sendAI(promptOverride,displayText){
   if(e.code==='no-key'||e.code==='unknown-provider'||e.code==='bad-key')refreshAISetup(true);
  }finally{aiBusy=false;$('aiSend').disabled=false;}}
 function aiChip(kind){
+ if(kind==='today'){sendAI("What is in Angi today? Tell me today's books, verse and movie in simple words.",'📚 Today in Angi');return;}
  if(kind==='summary'){aiSummarizeToday();return;}
  const pre={
   meaning:'What does the word "" mean? Simple meaning, one easy example, and Dari meaning.',

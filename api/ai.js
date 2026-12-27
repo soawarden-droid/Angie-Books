@@ -8,6 +8,10 @@
 // key derived from the shared secret code and stored as ciphertext in
 // DB2; plaintext never stored/logged/returned, never in a URL, and the
 // other phone never sees it. Chat content is never logged.
+// v153 app-awareness (Zain order): client may send compact PUBLIC app
+// context (today's books/verse/movie/library titles) with an ask; it is
+// injected into the system prompt for that ask only — never stored,
+// never logged. No chat messages, code, key, PIN or GPS in context.
 // Same secret-code auth as api/chat.js.
 const crypto = require('crypto');
 const CODE_HASH = "41769ec600c038324bb55b308db4101ad2b4e913be8ba591e6347627d6fc135d";
@@ -22,6 +26,25 @@ const SYSTEM = [
   'If asked to help reply, give 2-3 short reply choices they can copy. If given today\'s messages to summarize,',
   'summarize warmly in simple words: what they talked about, the feeling of the day, one sweet moment. Never invent messages that are not there.'
 ].join(' ');
+
+// Public app context (v153): capped, control chars stripped, delimiter
+// forgery neutralized. Used for one ask only; never stored or logged.
+function cleanContext(raw) {
+  if (typeof raw !== 'string') return '';
+  return raw.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .replace(/---\s*(BEGIN|END) APP CONTEXT\s*---/gi, '')
+    .trim().slice(0, 8000);
+}
+function systemWithContext(context) {
+  const ctx = cleanContext(context);
+  if (!ctx) return SYSTEM;
+  return SYSTEM + '\n\n--- BEGIN APP CONTEXT ---\n'
+    + 'This is what is inside the Angi app today (public app content: today\'s books, daily verse, today\'s movie, library titles). '
+    + 'When asked about today\'s novel/science/medical/improvement, the daily verse, today\'s movie, or what is in Angi today, '
+    + 'answer from this context in simple words and name the real titles. '
+    + 'If the answer is not in this context, say honestly you do not see it in today\'s app — never invent a book, verse or movie.\n'
+    + ctx + '\n--- END APP CONTEXT ---';
+}
 
 // Provider table. models = preference order; first that the provider's
 // models list confirms (or first that does not 404) wins.
@@ -166,14 +189,14 @@ function plainError(provider, status, upstreamText) {
   return [502, 'upstream', name + ' could not answer right now. Try again in a moment.'];
 }
 
-async function askProvider(provider, key, model, prompt, history, maxTokens) {
+async function askProvider(provider, key, model, prompt, history, maxTokens, context) {
   if (provider === 'gemini') {
     const contents = history.map(h => ({ role: h.role, parts: [{ text: h.text }] }));
     contents.push({ role: 'user', parts: [{ text: prompt }] });
     const r = await fetchJson(
       'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent',
       { method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders(provider, key) },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents,
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: systemWithContext(context) }] }, contents,
           generationConfig: { temperature: 0.8, maxOutputTokens: maxTokens } }) });
     if (!r.ok) return { error: plainError(provider, r.status, r.txt), status: r.status };
     const cand = r.json && r.json.candidates && r.json.candidates[0];
@@ -186,7 +209,7 @@ async function askProvider(provider, key, model, prompt, history, maxTokens) {
     return { answer };
   }
   // OpenAI-compatible: Vaaya / Groq / OpenRouter / OpenAI
-  const messages = [{ role: 'system', content: SYSTEM }];
+  const messages = [{ role: 'system', content: systemWithContext(context) }];
   for (const h of history) messages.push({ role: h.role === 'model' ? 'assistant' : 'user', content: h.text });
   messages.push({ role: 'user', content: prompt });
   const payload = { model, messages, temperature: 0.8 };
@@ -280,13 +303,13 @@ function sharedInfo(provider){
 }
 // Try preferred models in order (404/429 fall through). Returns
 // {answer,model,usedModel} or {error:[status,code,message]}.
-async function askWithFallback(provider,key,prompt,history,isTest){
+async function askWithFallback(provider,key,prompt,history,isTest,context){
   const model=await resolveModel(provider,key);
   const tryModels=[model,...PROVIDERS[provider].models.filter(m=>m!==model)];
   let lastErr=null;
   for(const m of tryModels){
     try{
-      const out=await askProvider(provider,key,m,prompt,isTest?[]:history,isTest?32:1024);
+      const out=await askProvider(provider,key,m,prompt,isTest?[]:history,isTest?32:1024,isTest?'':context);
       if(out.answer){
         modelCache.set(cacheId(provider,key),{model:m,at:Date.now()});
         return {answer:out.answer,model:m,usedModel:out.usedModel||m};
@@ -395,7 +418,8 @@ module.exports = async (req, res) => {
       .map(h => ({ role: h && h.role === 'model' ? 'model' : 'user', text: String((h && h.text) || '').slice(0, 4000).trim() }))
       .filter(h => h.text);
 
-    const out = await askWithFallback(provider, key, prompt, history, isTest);
+    const context = isTest ? '' : cleanContext(body.context);
+    const out = await askWithFallback(provider, key, prompt, history, isTest, context);
     if (out.answer)
       return res.json({ ok: true, answer: out.answer, provider, model: out.usedModel, shared: !!shared,
         providerLabel: PROVIDERS[provider].label, freeLabel: PROVIDERS[provider].freeLabel });
@@ -416,3 +440,5 @@ module.exports.sharedStatus = sharedStatus;
 module.exports.shareKey = shareKey;
 module.exports.unshareKey = unshareKey;
 module.exports.resolveAskKey = resolveAskKey;
+module.exports.cleanContext = cleanContext;
+module.exports.systemWithContext = systemWithContext;
