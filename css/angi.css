@@ -1480,3 +1480,12 @@ body.dark #rtBar button{background:#2b1d28}
  background:linear-gradient(180deg,rgba(4,18,31,.88),rgba(4,18,31,.55) 80%,transparent);
  backdrop-filter:blur(12px)}
 @media (prefers-reduced-motion:reduce){.feedhero{animation:none}#feedPage{scroll-behavior:auto}}
+
+/* v167 🎙 Noor Say it — voice hifz */
+.noorsay{line-height:2.1;padding:8px 0 4px;overflow-wrap:anywhere}
+.noorword{font:inherit;color:rgba(253,246,227,.55);background:rgba(255,255,255,.06);
+ border:1px solid rgba(253,230,138,.25);border-radius:12px;padding:1px 10px;margin:2px;
+ cursor:pointer;min-height:44px}
+.noorword.hint{color:#fde68a;border-color:rgba(245,158,11,.7)}
+.noorword.ok{color:#052e16;background:linear-gradient(135deg,#86efac,#22c55e);border-color:transparent;font-weight:800}
+.sepia .noorword{color:rgba(58,42,18,.6)}

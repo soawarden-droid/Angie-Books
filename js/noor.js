@@ -78,11 +78,36 @@ function noorStateParse(raw){
     days:+d.streak.days||0}:e.streak,
    memorize:!!d.memorize};
  }catch(err){return e;}}
+
+// ---- voice hifz (Say it): pure Arabic matching ----
+function noorNormArabic(text){
+ return String(text||'')
+  .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'')
+  .replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+  .replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+  .replace(/[^\u0621-\u064A\s]/g,' ')
+  .replace(/\s+/g,' ').trim();}
+function noorWords(text){
+ const raw=String(text||'').trim().split(/\s+/).filter(Boolean);
+ return raw.map(w=>({raw:w,norm:noorNormArabic(w)})).filter(w=>w.norm);}
+function noorMatchSpoken(ayahText,transcript){
+ const target=noorWords(ayahText).map(w=>w.norm);
+ const spoken=noorNormArabic(transcript).split(' ').filter(Boolean);
+ let i=0;
+ for(const tok of spoken){
+  if(i<target.length&&tok===target[i])i++;
+  else if(i+1<target.length&&tok===target[i+1])i+=2; // skipped one word, recover
+ }
+ const total=target.length;
+ return{matched:Math.min(i,total),total:total,
+  pct:total?Math.round(Math.min(i,total)/total*100):0,
+  complete:total>0&&i>=total};}
 /*NOOR-PURE-END*/
 
 let noorMeta=null,noorTab='read',noorSurah=null,noorAyahs=null,noorQuery='';
 let noorCurrent=0,noorPlaying=false,noorRepeatLeft=0,noorDuaData=null;
 let noorPrayer=null,noorPrayerTimer=null,noorRevealed={};
+let noorSayAyah=-1,noorSayMatched=0,noorSayHint={},noorRec=null,noorListening=false,noorSayMsg='';
 function noorState(){try{return noorStateParse(localStorage.getItem('angi-noor-v1'));}
  catch(e){return noorStateEmpty();}}
 function noorSave(s){try{localStorage.setItem('angi-noor-v1',JSON.stringify(s));}catch(e){}}
@@ -99,10 +124,10 @@ async function openNoor(){const p=$('noorPage');if(!p)return;p.hidden=false;angi
  if(!noorMeta){try{noorMeta=await(await fetch('/data/noor-surahs.json')).json();}
   catch(e){noorMeta={surahs:[]};}}
  renderNoor();}
-function closeNoor(){const p=$('noorPage');if(!p)return;angiPanelClose('noorPage',()=>{noorStopAudio();
+function closeNoor(){const p=$('noorPage');if(!p)return;noorStopSay();angiPanelClose('noorPage',()=>{noorStopAudio();
  if(noorPrayerTimer){clearInterval(noorPrayerTimer);noorPrayerTimer=null;}
  p.classList.remove('open');setTimeout(()=>{p.hidden=true;angiPanelsChanged();},320);});}
-function noorSetTab(t){noorTab=t;noorStopAudio();renderNoor();
+function noorSetTab(t){noorTab=t;noorStopAudio();noorStopSay();renderNoor();
  if(t==='prayer')noorLoadPrayer();
  if(t==='dua'&&!noorDuaData)noorLoadDuas();}
 function noorSearch(v){noorQuery=String(v||'').toLowerCase();renderNoorList();}
@@ -202,30 +227,33 @@ function noorHtmlSurah(s){
   +'<button class="knowbtn" onclick="noorCycleReciter()">🎙 '+esc((NOOR_RECITERS.find(r=>r.id===s.reciter)||{}).name||'')+'</button>'
   +'<button class="knowbtn" onclick="noorMarkSurahRead()">✓ Mark surah read</button></div>'
   +'<p class="knowby">Tap an ayah to select it. 🔖 saves your place. ✓ marks read for your khatm.'
-  +(s.memorize?' 🧠 Memorize ON: Arabic is hidden — tap an ayah to reveal. First words are your hint.':'')
+  +(s.memorize?' 🧠 Memorize ON: words are hidden as dots. 🎙 Say it and matched words turn green. Tap a dot for a hint.':'')
   +'</p><audio id="noorAudio" preload="none"></audio></article>';
  h+=noorAyahs.map((a,i)=>{
   const hidden=s.memorize&&!noorRevealed[i];
   return '<article class="knowcard noorayah'+(s.theme==='sepia'?' sepia':'')
    +(i===noorCurrent?' current':'')+'" id="noorAyah'+i+'" onclick="noorSelectAyah('+i+')">'
    +'<div class="knowkick">Ayah '+a.inSurah+' · '+noorSurah.n+':'+a.inSurah+'</div>'
-   +(hidden?'<div class="noorhint" dir="rtl" lang="ar">'+esc(noorFirstWords(a.ar,3))+'</div>'
-     +'<p class="knowby">Tap to reveal 🌙</p>'
+   +(hidden?noorHtmlSayWords(a,i,s)
      :'<div class="noorarb" dir="rtl" lang="ar" style="font-size:'+s.font+'px">'+esc(a.ar)+'</div>')
    +'<p class="noortr">'+esc(a.en)+'</p>'
    +(a.fa?'<p class="noorfa" dir="rtl" lang="fa">'+esc(a.fa)+'</p>':'')
-   +'<div class="knowbtns"><button class="knowbtn" onclick="event.stopPropagation();noorPlayAyah('+i+')">▶ Play</button>'
+   +'<div class="knowbtns">'
+   +(hidden?'<button class="knowbtn main" id="noorSayBtn'+i+'" onclick="event.stopPropagation();noorSayIt('+i+')">'
+     +(noorListening&&noorSayAyah===i?'⏹ Listening… tap to stop':'🎙 Say it')+'</button>'
+     +'<button class="knowbtn" onclick="event.stopPropagation();noorSayReset('+i+')">↺ Reset</button>':'')
+   +'<button class="knowbtn" onclick="event.stopPropagation();noorPlayAyah('+i+')">▶ Play</button>'
    +'<button class="knowbtn" onclick="event.stopPropagation();noorBookmark('+i+')">🔖 Bookmark</button>'
    +'<button class="knowbtn" onclick="event.stopPropagation();noorToggleRead('+i+')">'
    +(readSet.has(a.global)?'✓ Read':'○ Mark read')+'</button>'
    +'<button class="knowbtn" onclick="event.stopPropagation();noorAskAI('+i+')">✨ Ask Noor AI</button>'
    +'</div></article>';}).join('');
  return h;}
-function noorBackList(){noorStopAudio();noorSurah=null;noorAyahs=null;renderNoor();}
+function noorBackList(){noorStopAudio();noorStopSay();noorSayAyah=-1;noorSayMatched=0;noorSayHint={};noorSurah=null;noorAyahs=null;renderNoor();}
 function noorSelectAyah(i){noorCurrent=i;
  const s=noorState();
- if(s.memorize&&!noorRevealed[i]){noorRevealed[i]=true;renderNoor();
-  const cur=$('noorAyah'+i);if(cur)cur.scrollIntoView({block:'center'});return;}
+ if(s.memorize&&!noorRevealed[i]){noorCurrent=i;
+  document.querySelectorAll('.noorayah').forEach((el,j)=>el.classList.toggle('current',j===i));return;}
  document.querySelectorAll('.noorayah').forEach((el,j)=>
   el.classList.toggle('current',j===i));}
 function noorBookmark(i){const a=noorAyahs[i];if(!a)return;
@@ -245,7 +273,7 @@ function noorTheme(){const s=noorState();s.theme=s.theme==='sepia'?'night':'sepi
  noorSave(s);renderNoor();}
 function noorToggleGentle(){const s=noorState();s.gentle=!s.gentle;noorSave(s);renderNoor();}
 function noorToggleMemorize(){const s=noorState();s.memorize=!s.memorize;noorSave(s);
- noorRevealed={};renderNoor();}
+ noorRevealed={};noorSayAyah=-1;noorSayMatched=0;noorSayHint={};noorStopSay();renderNoor();}
 function noorCycleRepeat(){const s=noorState();
  s.repeat=s.repeat===1?3:(s.repeat===3?5:1);noorSave(s);renderNoor();}
 function noorCycleSpeed(){const s=noorState();
@@ -254,6 +282,84 @@ function noorCycleSpeed(){const s=noorState();
 function noorCycleReciter(){const s=noorState();
  const i=NOOR_RECITERS.findIndex(r=>r.id===s.reciter);
  s.reciter=NOOR_RECITERS[(i+1)%NOOR_RECITERS.length].id;noorSave(s);renderNoor();}
+
+
+// ---- 🎙 Say it: voice hifz test (Utlu pattern, honest privacy) ----
+function noorSpeechSupported(){
+ return typeof window!=='undefined'&&!!(window.SpeechRecognition||window.webkitSpeechRecognition);}
+function noorHtmlSayWords(a,i,s){
+ const words=noorWords(a.ar);
+ const matched=(noorSayAyah===i)?noorSayMatched:0;
+ const spans=words.map((w,j)=>{
+  const hint=noorSayHint[i+':'+j];
+  const cls=j<matched?'noorword ok':(hint?'noorword hint':'noorword');
+  const label=j<matched||hint?esc(w.raw):'•••';
+  return '<button type="button" class="'+cls+'" data-ayah="'+i+'" data-word="'+j+'" '
+   +'onclick="event.stopPropagation();noorWordHint('+i+','+j+')" aria-label="word '+(j+1)+'">'+label+'</button>';}).join(' ');
+ const pct=words.length?Math.round(matched/words.length*100):0;
+ return '<div class="noorsay" dir="rtl" lang="ar" style="font-size:'+s.font+'px">'+spans+'</div>'
+  +'<p class="knowby" id="noorSayScore'+i+'">🎙 Say it: '+matched+' / '+words.length+' words · '+pct+'%'
+  +(matched>=words.length&&words.length?' · 🌙 Complete! Next ayah is ready.':'')+'</p>'
+  +(noorSayAyah===i&&noorSayMsg?'<p class="knowby" id="noorSayMsg'+i+'">'+esc(noorSayMsg)+'</p>':'')
+  +'<p class="knowby">Angi does not record or save your voice. Your phone browser does the listening — on some phones that uses internet.</p>';}
+function noorWordHint(i,j){noorSayHint[i+':'+j]=true;renderNoor();
+ const cur=$('noorAyah'+i);if(cur)cur.scrollIntoView({block:'center'});}
+function noorSayReset(i){noorStopSay();noorSayAyah=i;noorSayMatched=0;noorSayMsg='';
+ Object.keys(noorSayHint).forEach(k=>{if(k.startsWith(i+':'))delete noorSayHint[k];});
+ renderNoor();const cur=$('noorAyah'+i);if(cur)cur.scrollIntoView({block:'center'});}
+function noorStopSay(){if(noorRec){try{noorRec.onresult=null;noorRec.onerror=null;noorRec.onend=null;noorRec.stop();}catch(e){}noorRec=null;}
+ noorListening=false;}
+function noorSayPaint(i){
+ const a=noorAyahs&&noorAyahs[i];if(!a)return;
+ const words=noorWords(a.ar);
+ document.querySelectorAll('.noorword[data-ayah="'+i+'"]').forEach((el,j)=>{
+  if(j<noorSayMatched){el.classList.add('ok');el.textContent=words[j].raw;}});
+ const sc=$('noorSayScore'+i);
+ if(sc)sc.textContent='🎙 Say it: '+noorSayMatched+' / '+words.length+' words · '
+  +(words.length?Math.round(noorSayMatched/words.length*100):0)+'%'
+  +(noorSayMatched>=words.length&&words.length?' · 🌙 Complete! Next ayah is ready.':'');
+ const mg=$('noorSayMsg'+i);if(mg)mg.textContent=noorSayMsg;}
+function noorSayIt(i){
+ if(noorListening&&noorSayAyah===i){noorStopSay();noorSayMsg='Stopped. Tap 🎙 Say it to try again.';renderNoor();return;}
+ const a=noorAyahs&&noorAyahs[i];if(!a)return;
+ noorStopAudio();noorCurrent=i;
+ if(noorSayAyah!==i){noorSayAyah=i;noorSayMatched=0;}
+ if(!noorSpeechSupported()){
+  noorSayMsg='Voice listening is not available in this browser. Tap a dot to reveal a word hint — tap-reveal still works 🌙';
+  renderNoor();const cur=$('noorAyah'+i);if(cur)cur.scrollIntoView({block:'center'});return;}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ let rec;try{rec=new SR();}catch(e){noorSayMsg='Voice listening could not start. Tap a dot for a hint 🌙';renderNoor();return;}
+ noorRec=rec;rec.lang='ar-SA';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+ let finalText='';
+ rec.onresult=(ev)=>{
+  let interim='';
+  for(let k=ev.resultIndex;k<ev.results.length;k++){
+   const t=ev.results[k][0].transcript;
+   if(ev.results[k].isFinal)finalText+=' '+t;else interim+=' '+t;}
+  const m=noorMatchSpoken(a.ar,finalText+' '+interim);
+  if(m.matched>noorSayMatched)noorSayMatched=m.matched;
+  noorSayMsg='Listening… keep going 🌙';
+  noorSayPaint(i);
+  if(m.complete){noorStopSay();noorSayMatched=m.total;
+   noorSayMsg='🌙 Complete — beautiful. Next ayah is ready below.';
+   try{if(navigator.vibrate)navigator.vibrate([60,40,60]);}catch(e){}
+   renderNoor();
+   const nxt=$('noorAyah'+(i+1))||$('noorAyah'+i);
+   if(nxt)nxt.scrollIntoView({block:'center',behavior:'smooth'});}};
+ rec.onerror=(ev)=>{
+  noorListening=false;
+  noorSayMsg=(ev&&ev.error==='not-allowed')
+   ?'Microphone permission was not given. Allow the mic, or tap a dot for a hint 🌙'
+   :'Listening stopped ('+((ev&&ev.error)||'error')+'). Tap 🎙 Say it to try again, or tap a dot for a hint.';
+  renderNoor();};
+ rec.onend=()=>{if(noorListening){noorListening=false;
+  if(noorSayMatched<noorWords(a.ar).length)noorSayMsg='Stopped. Tap 🎙 Say it to continue from where you reached.';
+  renderNoor();}};
+ noorListening=true;noorSayMsg='Listening… say the ayah from your heart 🌙';
+ renderNoor();
+ const cur=$('noorAyah'+i);if(cur)cur.scrollIntoView({block:'center'});
+ try{rec.start();}catch(e){noorListening=false;
+  noorSayMsg='Voice listening could not start. Tap a dot for a hint 🌙';renderNoor();}}
 
 // ---- audio ----
 function noorAudioEl(){return $('noorAudio');}
