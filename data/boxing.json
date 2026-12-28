@@ -419,10 +419,47 @@
    "name": "Tony Jeffries — Your Perfect Boxing Stance",
    "note": "video title/author verified via YouTube oEmbed 2026-12-28; stance checkpoints cross-checked Precision Striking basic stance",
    "url": "https://www.youtube.com/watch?v=PLU3-tlD3y4"
+  },
+  {
+   "name": "Boxing footwork basics — step-drag & pivot",
+   "note": "closest-foot-first rule, never cross, line drill; cross-checked 3 coaching guides 2026-12-28",
+   "url": "https://www.boxerguy.com/blog/boxing-footwork-basics/"
+  },
+  {
+   "name": "Corbett vs Sullivan 1892 — Britannica / encyclopedia.com",
+   "note": "7 Sep 1892, 21 rounds, New Orleans, scientific boxing; checked 2026-12-28",
+   "url": "https://www.Encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/corbett-james-john"
   }
  ],
  "version": 1,
  "lessons": [
+  {
+   "n": 2,
+   "date": "2026-12-28",
+   "forDay": "Thursday 2026-12-31 · Defense & Ring Craft",
+   "focus": "Footwork is the first defense: move, do not be there",
+   "title": "Lesson 2 — Step-Drag: Move Without Losing Your Stance",
+   "simple": "Thursday is defense day, and the best defense is not being where the punch lands. You do not walk like normal. You step-drag: the foot closest to where you go moves first, the other foot follows the same small distance. Your stance stays the same shape, so you can punch or defend at every moment.",
+   "steps": [
+    "Golden rule: closest foot first. Forward — lead foot steps, rear foot follows. Back — rear foot steps, lead foot follows.",
+    "Sideways: toward your lead side, lead foot first; toward your rear side, rear foot first. Same small distance each time.",
+    "Small steps, about half a foot. Feet stay close to the floor, on the balls of the feet, knees soft.",
+    "Never cross your feet and never bring them together. Crossed feet = no balance = easy to fall.",
+    "Hands stay home and chin stays down while you move. Moving is not a rest for your guard.",
+    "Finish every step back in your Lesson 1 stance: same width, same shape, ready."
+   ],
+   "drill": "Line drill, 3 × 2 minutes: put a line on the floor (tape or tile edge) between your feet. Step-drag forward 4, back 4, lead side 4, rear side 4 — slow, checking your stance never changes. Rest 1 minute between rounds. Slow and clean beats fast and crossed.",
+   "check": "Coach check Thursday: ask your coach to call directions — forward, back, left, right — while you step-drag and keep your guard home.",
+   "rotate": {
+    "kind": "history",
+    "title": "1892 — Gentleman Jim Corbett beats John L. Sullivan",
+    "why": "Corbett, a bank clerk, knocked out the great Sullivan in 21 rounds in New Orleans on 7 September 1892 — the first heavyweight title fight with gloves under Queensberry rules. Britannica says he led the move to scientific boxing: quick feet and timing beat brute strength. Your footwork lesson is 134 years old.",
+    "url": "https://www.Encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/corbett-james-john",
+    "verified": "Britannica Corbett entry + encyclopedia.com checked 2026-12-28"
+   },
+   "safety": "Coach supervision always. Medical check before any sparring. No weight-cutting, ever — sleep and food are training.",
+   "next": "Next lesson: straight punches — the jab goes out and comes home to your chin."
+  },
   {
    "n": 1,
    "date": "2026-12-28",

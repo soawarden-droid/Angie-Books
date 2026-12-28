@@ -71,15 +71,33 @@ function boxLogParse(raw){
    weights:Array.isArray(d.weights)?d.weights.filter(w=>w&&w.date&&isFinite(w.kg)).slice(-60):[],
    rounds:(d.rounds&&typeof d.rounds==='object')?d.rounds:{},
    notes:String(d.notes||'').slice(0,500)};}catch(e){return boxLogEmpty();}}
-function boxLessonsSorted(lessons){ // newest first, archive never repeats a date
+function boxLessonsSorted(lessons){ // newest first, never repeat a lesson
  if(!Array.isArray(lessons))return[];
  const seen={},out=[];
  lessons.filter(l=>l&&l.date&&l.title).slice()
-  .sort((a,b)=>String(b.date).localeCompare(String(a.date)))
-  .forEach(l=>{if(!seen[l.date]){seen[l.date]=1;out.push(l);}});
+  .sort((a,b)=>String(b.date).localeCompare(String(a.date))
+   ||((b.n||0)-(a.n||0)))
+  .forEach(l=>{const k=l.n?('n'+l.n):(l.date+'|'+l.title);
+   if(!seen[k]){seen[k]=1;out.push(l);}});
  return out;}
 function boxLatestLesson(lessons){const s=boxLessonsSorted(lessons);
  return s.length?s[0]:null;}
+function boxLessonForDate(l){const m=String((l&&l.forDay)||'')
+ .match(/\d{4}-\d{2}-\d{2}/);return m?m[0]:'';}
+// Tonight = the lesson for the next training day still ahead (so a future
+// lesson never buries the one for tomorrow); else the newest lesson.
+function boxTonightLesson(lessons,todayKey){
+ const s=boxLessonsSorted(lessons);if(!s.length)return null;
+ const ahead=s.filter(l=>boxLessonForDate(l)>=(todayKey||''))
+  .sort((a,b)=>boxLessonForDate(a).localeCompare(boxLessonForDate(b)));
+ return ahead.length?ahead[0]:s[0];}
+// Step-drag: the foot closest to the direction moves first (v183).
+const BOX_STEPDRAG={
+ forward:{label:'⬆ Forward',first:'Lead foot steps first',follow:'Rear foot follows the same small distance',why:'Push off the rear foot. Do not lean in — step in balance.'},
+ back:{label:'⬇ Back',first:'Rear foot steps first',follow:'Lead foot follows the same small distance',why:'This is defense: leave the punch’s home, guard still up.'},
+ lead:{label:'⬅ Lead side',first:'Lead foot steps first',follow:'Rear foot follows — feet never come together',why:'Circle away from the power hand, stay at an angle.'},
+ rear:{label:'➡ Rear side',first:'Rear foot steps first',follow:'Lead foot follows — feet never cross',why:'Small step, same stance width when you land.'}};
+function boxStepDrag(dir){return BOX_STEPDRAG[dir]||BOX_STEPDRAG.forward;}
 function boxWeekCount(log,now){ // sessions done in current Sun-start week
  const d=new Date(now||Date.now());const start=new Date(d);
  start.setDate(d.getDate()-d.getDay());start.setHours(0,0,0,0);
@@ -91,6 +109,7 @@ function boxWeekCount(log,now){ // sessions done in current Sun-start week
 let boxData=null,boxTab='today',boxCoaches=null,boxQuery='';
 let boxTimer=boxTimerInit(180,60,3),boxTimerInt=null;
 let boxPunchType='cross',boxAnim=null,boxFoot='stepdrag',boxFootSpeed=1;
+let boxStepDir='forward';
 let boxGame={cue:'jab',score:0,streak:0,best:0,lastMs:null,shownAt:0,playing:false};
 
 function boxLog(){try{return boxLogParse(localStorage.getItem('zain-boxing-log-v1'));}
@@ -136,7 +155,7 @@ function boxSafetyHtml(){
 function boxLessonHtml(){
  const lessons=boxLessonsSorted(boxData.lessons);
  if(!lessons.length)return '';
- const l=lessons[0],r=l.rotate||{};
+ const l=boxTonightLesson(boxData.lessons,boxTodayKey()),r=l.rotate||{};
  let h='<article class="knowcard boxlesson"><div class="knowkick">📖 Tonight\'s Lesson · '
   +esc(l.date)+' · for '+esc(l.forDay)+'</div><h3>'+esc(l.title)+'</h3>'
   +'<p><b>'+esc(l.focus)+'</b></p><p>'+esc(l.simple)+'</p>'
@@ -151,8 +170,9 @@ function boxLessonHtml(){
   +'</div><div id="boxVideo" hidden></div>';
  h+='<p class="knowlic">🛡 '+esc(l.safety)+'</p>'
   +(l.next?'<p class="knowlic">'+esc(l.next)+'</p>':'')+'</article>';
- if(lessons.length>1)h+='<article class="knowcard"><div class="knowkick">📚 Lesson archive</div>'
-  +lessons.slice(1).map(x=>'<p><b>'+esc(x.date)+'</b> · '+esc(x.title)
+ const others=lessons.filter(x=>x!==l);
+ if(others.length)h+='<article class="knowcard"><div class="knowkick">📚 More lessons</div>'
+  +others.map(x=>'<p><b>'+esc(x.date)+'</b> · '+esc(x.title)
    +' <span class="knowlic">for '+esc(x.forDay)+'</span></p>').join('')+'</article>';
  return h;}
 function boxHtmlToday(){
@@ -263,6 +283,15 @@ function boxHtmlModels(){
   +'<button class="knowbtn" onclick="boxFootSpeed=boxFootSpeed===1?0.4:1;renderBoxing()">'
   +(boxFootSpeed===1?'🐢 Slow':'⚡ Fast')+'</button></div>'
   +'<p class="knowlic">Top-down ring. Gold dot = Zain. Move first, punch second, leave at an angle.</p></article>'
+  +'<h2 class="knowh">👣 Step-drag trainer — Lesson 2</h2>'
+  +'<article class="knowcard"><p><b>Golden rule:</b> the foot closest to where you go moves first. The other foot follows the same small distance. Never cross, never together.</p>'
+  +'<div class="knowbtns">'+Object.keys(BOX_STEPDRAG).map(k=>
+    '<button class="knowbtn'+(k===boxStepDir?' main':'')+'" onclick="boxSetStep(\''+k+'\')">'
+    +BOX_STEPDRAG[k].label+'</button>').join('')+'</div>'
+  +'<div class="boxout"><b>1.</b> '+esc(boxStepDrag(boxStepDir).first)
+  +'<br><b>2.</b> '+esc(boxStepDrag(boxStepDir).follow)
+  +'<br><span class="knowlic">'+esc(boxStepDrag(boxStepDir).why)+'</span></div>'
+  +'<p class="knowlic">Tap a direction, say it out loud, then do it slow on a floor line. Hands home, chin down.</p></article>'
   +'<h2 class="knowh">🛡 Defense game</h2>'
   +'<article class="knowcard"><div id="boxGameCue" class="boxcue">'
   +(boxGame.playing?esc(BOX_DEFENSE[boxGame.cue].cue):'Tap Start — defend the punch!')+'</div>'
@@ -277,6 +306,7 @@ function boxHtmlModels(){
   +'<p class="knowlic">Jab→parry · Cross→slip · Hook→roll · Body→block. Reaction first, ego never.</p></article>';}
 function boxSetPunch(k){boxPunchType=k;renderBoxing();}
 function boxSetFoot(k){boxFoot=k;renderBoxing();}
+function boxSetStep(k){boxStepDir=k;renderBoxing();}
 function boxPunchPaint(){
  const out=$('boxPunchOut');if(!out)return;
  const speed=parseFloat(($('boxSpeed')||{}).value||BOX_PUNCHES[boxPunchType].speed);
@@ -470,4 +500,5 @@ if(typeof module!=='undefined'&&module.exports){
  module.exports={boxPlanForDay,boxKabulDay,boxBMI,BOX_PUNCHES,boxPunch,
   boxTimerInit,boxTimerTick,boxFmt,BOX_DEFENSE,boxDefenseScore,
   boxFootwork,boxLogEmpty,boxLogParse,boxWeekCount,
-  boxLessonsSorted,boxLatestLesson};}
+  boxLessonsSorted,boxLatestLesson,boxTonightLesson,boxLessonForDate,
+  BOX_STEPDRAG,boxStepDrag};}
