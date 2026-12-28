@@ -1869,3 +1869,11 @@ body.dark #rtBar button{background:#2b1d28}
  padding:2px 4px 6px;color:#ffd7e8;font-size:13px;font-weight:700}
 #emojiGrid .emojihead button{font-size:12px!important;padding:5px 10px!important;border-radius:999px;
  background:rgba(255,255,255,.08);color:#ffeef5}
+
+/* v178 reply jump: quoted reply is tappable, original flashes */
+.quotejump{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.quotejump:active{filter:brightness(1.25)}
+.quotejump:focus-visible{outline:2px solid rgba(255,214,120,.9);outline-offset:1px}
+#chatMsgs .msg.jumpflash{animation:jumpflash 1.7s ease}
+@keyframes jumpflash{0%,55%{outline:3px solid rgba(255,205,90,.95);outline-offset:3px;filter:brightness(1.35)}100%{outline:3px solid transparent;outline-offset:3px;filter:none}}
+@media (prefers-reduced-motion:reduce){#chatMsgs .msg.jumpflash{animation:none;outline:3px solid rgba(255,205,90,.95);outline-offset:3px}}

@@ -1,4 +1,4 @@
-// Angi v177
+// Angi v178
 const crypto=require('crypto');
 const BLOB="/pQf3Q1x/z/FCzwPYsv5S5C34vR3DsBsNyZAZE0DxnA2COv3InwasI0w4GkdpqXuJNvtMqqzmUZ4f1LDvMgjuuO86LIAS0Xn5lzDH4KYaojBDHoian0INi78yhNcI+usWDSh00vUeufEpJnC/iR08UQfZOYvHva9XybbtJy6hGOj5e+HgybQRNWlNIApU2WMb8/0b6glhUs0W64FUzkM+ZdC2VX81SgmS0oPbfaOPkxfJ9qBhYeiNCAWecRxOV3qF+c5Kz1uLLeytWml";
 const CODE_HASH="41769ec600c038324bb55b308db4101ad2b4e913be8ba591e6347627d6fc135d";
@@ -620,6 +620,12 @@ module.exports=async(req,res)=>{
     if(!od.rows.length)return res.status(404).json({error:'gone'});
     const msg=od.rows[0];if(r.old)msg.id=(parseInt(msg.id)||0)-OLD_OFFSET;
     return res.json({message:msg});}
+   if(req.query&&req.query.before){ // v178 reply jump: older page before id
+    const beforeId=parseInt(req.query.before,10)||0;
+    const blim=Math.min(100,Math.max(10,parseInt(req.query.limit||'50',10)||50));
+    if(beforeId<=0)return res.json({messages:[],before:beforeId});
+    const bd=await sql(url,listQuery('WHERE id<$1::bigint','id DESC',blim,0),[beforeId],{attempts:1,timeoutMs:6000});
+    return res.json({messages:bd.rows||[],before:beforeId});}
    if(req.query&&req.query.journal){await ensureJournal(url);
     const jd=await sql(url,"SELECT id,kind,sender,title,text,mood,created_at FROM angi_journal WHERE kind='dream' ORDER BY id DESC LIMIT 200",[]);
     const jg=await sql(url,"SELECT id,kind,sender,title,text,mood,created_at FROM angi_journal WHERE kind='grat' ORDER BY id ASC LIMIT 500",[]);
