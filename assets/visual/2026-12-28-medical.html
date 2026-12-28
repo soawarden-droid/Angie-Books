@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Breath Is a Message — see how it works</title>
+<style>
+:root{--bg:#fff;--ink:#161616;--muted:#6b6b6b;--line:#e4e4e4;--accent:#b8860b;--soft:#f5f5f3}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--ink:#f2f2f2;--muted:#a8a8a8;--line:#2e2e2e;--accent:#e3b341;--soft:#1e1e1e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:14px 14px 16px}
+h1{font-size:16px;margin:0 0 2px;font-weight:700}.sub{font-size:13px;color:var(--muted);margin:0 0 10px}
+canvas{width:100%;height:250px;display:block;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.controls{display:flex;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#stepText{font-size:15.5px;line-height:1.65;margin:0 0 12px;min-height:50px}
+#stepText b{color:var(--accent)}
+.labels{display:grid;gap:6px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.labels b{color:var(--ink)}
+</style></head><body>
+<h1>Every Breath Is a Message</h1>
+<p class="sub">See how it works — one breath stretches a tiny air sac, and its cells feel it.</p>
+<canvas id="c" aria-label="Animation: a tiny lung air sac inflates with a breath, a thin AT1 cell stretches and glows, then sends message pulses to neighbour cells"></canvas>
+<div class="controls">
+<button id="play" class="on">⏸ Pause</button>
+<button data-step="1">1 · Breath in</button>
+<button data-step="2">2 · Cell feels stretch</button>
+<button data-step="3">3 · Message to neighbours</button>
+</div>
+<p id="stepText"></p>
+<div class="labels">
+<div><b>alveoli</b> = millions of tiny air sacs in the lungs</div>
+<div><b>AT1 cell</b> = a very thin, flat cell that feels the stretch of breathing</div>
+<div><b>AT2 cell</b> = a neighbour cell that helps repair the air sac</div>
+<div><b>fibrosis</b> = scarring that makes soft tissue stiff</div>
+</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+const ink=dark?'#f2f2f2':'#161616',muted=dark?'#a8a8a8':'#6b6b6b',accent=dark?'#e3b341':'#b8860b',line=dark?'#3a3a3a':'#d8d8d8';
+const steps={
+1:'<b>Step 1 — Breath in.</b> Air comes down the tube and the tiny air sac grows, like a small balloon. Breath out, it shrinks again.',
+2:'<b>Step 2 — The cell feels it.</b> The thin AT1 cell on the sac wall is stretched by every breath. It senses the stretch — watch it glow gold.',
+3:'<b>Step 3 — Message to neighbours.</b> The AT1 cell passes the feeling on: to the AT2 repair cell and to the tiny blood vessel. One breath becomes a message for the whole neighbourhood.'};
+let playing=true,step=0,t=0,last=performance.now();
+const txt=document.getElementById('stepText');
+function setStep(s){step=s;txt.innerHTML=s?steps[s]:steps[1];
+ document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('on',+b.dataset.step===s));}
+setStep(0);
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>setStep(+b.dataset.step));
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'⏸ Pause':'▶ Play';playBtn.classList.toggle('on',playing);};
+function draw(now){
+ const dt=Math.min(50,now-last);last=now;if(playing)t+=dt/1000;
+ const W=cv.clientWidth,H=cv.clientHeight,dpr=devicePixelRatio||1;
+ if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const phase=step||(1+Math.floor(t/3.2)%3);
+ if(!step&&txt.dataset.p!=phase){txt.dataset.p=phase;txt.innerHTML=steps[phase];}
+ const cx=W*0.42,cy=H*0.56;
+ const breath=(Math.sin(t*1.5-Math.PI/2)+1)/2; // 0..1 inhale
+ const r=52+breath*20;
+ // airway tube
+ ctx.strokeStyle=muted;ctx.lineWidth=13;ctx.lineCap='round';ctx.beginPath();
+ ctx.moveTo(cx,6);ctx.lineTo(cx,cy-r+8);ctx.stroke();
+ ctx.fillStyle=muted;ctx.font='12px -apple-system,sans-serif';ctx.textAlign='left';
+ ctx.fillText(breath>0.55?'air in ↓':'air out ↑',cx+14,26);
+ // air sac
+ const g=ctx.createRadialGradient(cx-r*0.3,cy-r*0.3,6,cx,cy,r);
+ g.addColorStop(0,dark?'#3d3d3d':'#ffffff');g.addColorStop(1,dark?'#262626':'#e2e2e2');
+ ctx.fillStyle=g;ctx.strokeStyle=muted;ctx.lineWidth=2;ctx.beginPath();
+ ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();ctx.stroke();
+ ctx.fillStyle=ink;ctx.font='600 12px -apple-system,sans-serif';ctx.textAlign='center';
+ ctx.fillText('air sac',cx,cy+4);
+ ctx.font='11px -apple-system,sans-serif';ctx.fillStyle=muted;
+ ctx.fillText('(alveolus)',cx,cy+19);
+ // AT1 thin cell: glowing arc on right wall, glow grows with stretch
+ const glow=phase>=2?0.35+breath*0.65:0.18;
+ ctx.strokeStyle=accent;ctx.globalAlpha=glow;ctx.lineWidth=7;ctx.lineCap='round';
+ ctx.beginPath();ctx.arc(cx,cy,r-1,-0.85,0.55);ctx.stroke();ctx.globalAlpha=1;
+ const ax=cx+Math.cos(-0.15)*(r+4),ay=cy+Math.sin(-0.15)*(r+4);
+ ctx.fillStyle=accent;ctx.font='700 12px -apple-system,sans-serif';ctx.textAlign='left';
+ ctx.fillText('AT1 cell',ax+8,ay-6);
+ ctx.font='11px -apple-system,sans-serif';ctx.fillStyle=muted;
+ ctx.fillText('feels stretch',ax+8,ay+9);
+ // AT2 neighbour cell (cube) bottom right
+ const bx=Math.min(W-58,cx+r+34),by=cy+r*0.55;
+ ctx.fillStyle=dark?'#333':'#ececec';ctx.strokeStyle=muted;ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.roundRect(bx-17,by-17,34,34,9);ctx.fill();ctx.stroke();
+ ctx.fillStyle=ink;ctx.font='700 11px -apple-system,sans-serif';ctx.textAlign='center';
+ ctx.fillText('AT2',bx,by+1);ctx.font='10px -apple-system,sans-serif';ctx.fillStyle=muted;
+ ctx.fillText('repair',bx,by+13);
+ // tiny blood vessel bottom
+ ctx.strokeStyle=muted;ctx.lineWidth=6;ctx.beginPath();
+ ctx.moveTo(18,H-22);ctx.quadraticCurveTo(W*0.45,H-38,W-18,H-20);ctx.stroke();
+ ctx.fillStyle=muted;ctx.font='11px -apple-system,sans-serif';ctx.textAlign='left';
+ ctx.fillText('tiny blood vessel',18,H-42);
+ // message pulses phase 3
+ if(phase>=3){
+  for(let i=0;i<3;i++){const p=((t*0.55)+i/3)%1;
+   const x=ax+(bx-ax)*p,y=ay+(by-ay)*p-Math.sin(p*Math.PI)*14;
+   ctx.fillStyle=accent;ctx.globalAlpha=1-p*0.5;ctx.beginPath();
+   ctx.arc(x,y,4.5,0,Math.PI*2);ctx.fill();}
+  for(let i=0;i<3;i++){const p=((t*0.55)+i/3)%1;
+   const x=cx+r*0.4+(W*0.62-cx)*p,y=cy+r*0.75+((H-28)-(cy+r*0.75))*p;
+   ctx.fillStyle=accent;ctx.globalAlpha=1-p*0.5;ctx.beginPath();
+   ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();}
+  ctx.globalAlpha=1;}
+ requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+</script></body></html>

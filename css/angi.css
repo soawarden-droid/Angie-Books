@@ -68,6 +68,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;line-height:1.9;margi
 #rdebatelines p{line-height:1.85;font-size:16.5px;margin:0 0 14px}
 #rdebatelines b{color:var(--rose)}
 body.dark .listenbox{background:#2b1d28}
+#rvisual{width:100%;height:560px;border:0;border-radius:14px;background:transparent}
+@media(max-width:640px){#rvisual{height:600px}}
 @media(max-width:640px){
 .topin{padding:10px 16px}.brand{font-size:32px}.top img{width:36px;height:36px}
 .wrap{padding:0 16px 80px}.hero{padding:34px 4px 18px}.hero h1{font-size:40px}.hero p{font-size:16px}

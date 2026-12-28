@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Drop That Walks — see how it works</title>
+<style>
+:root{--bg:#fff;--ink:#161616;--muted:#6b6b6b;--line:#e4e4e4;--accent:#b8860b;--soft:#f5f5f3}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--ink:#f2f2f2;--muted:#a8a8a8;--line:#2e2e2e;--accent:#e3b341;--soft:#1e1e1e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:14px 14px 16px}
+h1{font-size:16px;margin:0 0 2px;font-weight:700}.sub{font-size:13px;color:var(--muted);margin:0 0 10px}
+canvas{width:100%;height:250px;display:block;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.controls{display:flex;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#stepText{font-size:15.5px;line-height:1.65;margin:0 0 12px;min-height:50px}
+#stepText b{color:var(--accent)}
+.labels{display:grid;gap:6px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.labels b{color:var(--ink)}
+</style></head><body>
+<h1>The Drop That Walks Without Being Touched</h1>
+<p class="sub">See how it works — electricity moves the drop, no hand touches it.</p>
+<canvas id="c" aria-label="Animation: a tiny drop slides on an oily surface of tiny pillars, pulled by electricity and slowed by drag"></canvas>
+<div class="controls">
+<button id="play" class="on">⏸ Pause</button>
+<button data-step="1">1 · The road</button>
+<button data-step="2">2 · Electric pull</button>
+<button data-step="3">3 · Drag slows it</button>
+</div>
+<p id="stepText"></p>
+<div class="labels">
+<div><b>micropillar</b> = a tiny pillar, too small to see clearly</div>
+<div><b>lubricant</b> = a slippery liquid, like oil, that helps things slide</div>
+<div><b>electric field</b> = an invisible area where electric force can push or pull</div>
+<div><b>drag force</b> = the force that slows a moving thing down</div>
+</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+const ink=dark?'#f2f2f2':'#161616',muted=dark?'#a8a8a8':'#6b6b6b',accent=dark?'#e3b341':'#b8860b',line=dark?'#3a3a3a':'#d8d8d8';
+const steps={
+1:'<b>Step 1 — The road.</b> The surface is a tiny forest of pillars, with thin oil sitting inside it. The drop rests on this slippery road, almost floating.',
+2:'<b>Step 2 — Electric pull.</b> Electricity makes an invisible field. The field pulls the drop forward — no hand, no wind, nothing touches it.',
+3:'<b>Step 3 — Drag slows it.</b> As the drop moves, drag pulls it back, like water slowing a swimmer. Pull against drag decides the speed — and scientists can now predict it with formulas.'};
+let playing=true,step=0,t=0,last=performance.now();
+const txt=document.getElementById('stepText');
+function setStep(s){step=s;txt.innerHTML=s?steps[s]:steps[1];
+ document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('on',+b.dataset.step===s));}
+setStep(0);
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{setStep(+b.dataset.step);});
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'⏸ Pause':'▶ Play';playBtn.classList.toggle('on',playing);};
+function arrow(x,y,len,color,label,dir){
+ ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2.5;ctx.beginPath();
+ ctx.moveTo(x,y);ctx.lineTo(x+dir*len,y);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x+dir*(len+9),y);ctx.lineTo(x+dir*len,y-5);ctx.lineTo(x+dir*len,y+5);ctx.closePath();ctx.fill();
+ ctx.font='600 12px -apple-system,sans-serif';ctx.textAlign=dir>0?'left':'right';
+ ctx.fillText(label,x+dir*(len+14),y+4);}
+function draw(now){
+ const dt=Math.min(50,now-last);last=now;if(playing)t+=dt/1000;
+ const W=cv.clientWidth,H=cv.clientHeight,dpr=devicePixelRatio||1;
+ if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const baseY=H-58,phase=step||(1+Math.floor(t/3.2)%3);
+ if(!step&&txt.dataset.p!=phase){txt.dataset.p=phase;txt.innerHTML=steps[phase];}
+ // pillars + oil
+ ctx.fillStyle=line;
+ for(let x=14;x<W-10;x+=26)ctx.fillRect(x,baseY,7,34);
+ ctx.fillRect(0,baseY+34,W,3);
+ ctx.strokeStyle=accent;ctx.lineWidth=2;ctx.beginPath();
+ for(let x=0;x<=W;x+=6){const y=baseY+7+Math.sin(x/22+t*2)*1.6;x?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+ ctx.stroke();
+ ctx.font='12px -apple-system,sans-serif';ctx.fillStyle=muted;ctx.textAlign='left';
+ ctx.fillText('tiny pillars + oil',14,baseY+52);
+ // drop: moves right in phase 2-3, gentle in 1
+ const cycle=(t%9.6)/9.6;
+ let prog=phase===1?0.12:phase===2?0.12+0.3*((t%3.2)/3.2):0.42+0.42*((t%3.2)/3.2);
+ if(!step)prog=0.1+0.74*cycle;
+ const dx=40+prog*(W-110),dy=baseY-26+Math.sin(t*3)*1.5;
+ const g=ctx.createRadialGradient(dx-10,dy-12,4,dx,dy,34);
+ g.addColorStop(0,dark?'#5a5a5a':'#ffffff');g.addColorStop(1,dark?'#2c2c2c':'#c9c9c9');
+ ctx.fillStyle=g;ctx.strokeStyle=muted;ctx.lineWidth=1.5;ctx.beginPath();
+ ctx.ellipse(dx,dy,30,26,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+ ctx.fillStyle=ink;ctx.font='600 12px -apple-system,sans-serif';ctx.textAlign='center';
+ ctx.fillText('drop',dx,dy+4);
+ if(phase>=2)arrow(dx+38,dy-34,44,accent,'electric pull →',1);
+ if(phase>=3)arrow(dx-38,dy+18,40,muted,'← drag',-1);
+ if(phase===1){ctx.fillStyle=muted;ctx.font='12px -apple-system,sans-serif';
+  ctx.fillText('slippery road',dx,dy-42);}
+ requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+</script></body></html>
