@@ -230,7 +230,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v176';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v177';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -263,7 +263,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v176</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v177</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -357,7 +357,44 @@ function msgDayLabel(ts){const d=new Date(ts),now=new Date();const day=x=>x.getF
 function bubbleMeta(m){const seen=m.sender===chatWho&&AngiCore.tickFor(m.id,otherSeenUpTo)==='✓✓';return '<small><span class="mtime">'+new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</span>'+(m.sender===chatWho?'<span class="ticks'+(seen?' seen':'')+'">'+AngiCore.tickFor(m.id,otherSeenUpTo)+'</span>':'')+'</small>';}
 function updateTicks(seenUpTo){otherSeenUpTo=AngiCore.mergeSeen(otherSeenUpTo,seenUpTo);Object.values(msgEls).forEach(el=>{if(!el.classList.contains('me'))return;const t=el.querySelector('.ticks');if(!t)return;const txt=AngiCore.tickFor(el.dataset.id,otherSeenUpTo);if(t.textContent!==txt)t.textContent=txt;t.classList.toggle('seen',txt==='✓✓');});
  if($('seenLine'))$('seenLine').textContent=(lastMyId&&otherSeenUpTo>=lastMyId)?'✓✓ Seen':'';}
-function addMsg(m){m=normalizeMsg(m);chatLast=Math.max(chatLast,parseInt(m.id)||0);const _empty=$('chatEmpty');if(_empty)_empty.remove();if(hiddenSet().has(String(m.id)))return;try{const _p=JSON.parse(m.body);if(_p.exp&&Date.now()>_p.exp){const _el=msgEls[m.id];if(_el){_el.remove();delete msgEls[m.id];}return;}}catch(e){}const _prevLast=chatLast;chatLast=Math.max(chatLast,parseInt(m.id));try{const _cp=JSON.parse(m.body);if(_cp.cid){removeTmpBubble(_cp.cid);const _dup=Object.values(msgStore).find(x=>String(x.id)!==String(m.id)&&(()=>{try{return JSON.parse(x.body).cid===_cp.cid;}catch(e){return false;}})());if(_dup)return;}}catch(e){}if(msgEls[m.id]){if(!msgStore[m.id]||msgStore[m.id].body!==m.body)refreshMsg(m);return;}if(m.sender===chatWho)lastMyId=m.id;const div=document.createElement('div');div.dataset.sender=m.sender;div.dataset.id=m.id;msgStore[m.id]=m;msgEls[m.id]=div;let pressTimer;div.addEventListener('touchstart',()=>{pressTimer=setTimeout(()=>{div.dataset.longpress=Date.now();showActions(msgStore[m.id]||m,div);},450);},{passive:true});div.addEventListener('touchend',()=>clearTimeout(pressTimer));div.addEventListener('touchmove',()=>clearTimeout(pressTimer),{passive:true});div.addEventListener('contextmenu',e=>{e.preventDefault();showActions(msgStore[m.id]||m,div);});div.onclick=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('audio,video,button,a,input'))return;if(div.dataset.longpress&&Date.now()-parseInt(div.dataset.longpress)<700)return;if(selectMode){if(m.sender!==chatWho){$('selCount').textContent='Only your own messages can be deleted';return;}const id=parseInt(m.id);if(selected.has(id)){selected.delete(id);div.classList.remove('selected');}else{selected.add(id);div.classList.add('selected');}updSel();}else{try{const pp=JSON.parse(m.body);if(pp.t==='photo'&&(pp.d||pp.th)){if(pp.d)openViewer(pp.d);else revealMedia(m.id).then(mm=>{try{openViewer(JSON.parse(mm.body).d);}catch(e){}});return;}}catch(e){}showActions(msgStore[m.id]||m,div);}};div.className='msg '+(m.sender===chatWho?'me':'her')+(bulkLoading?' noanim':'');let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='call')inner='<span class="callentry">'+esc(p.d||'📞 Voice call')+'</span>'+reactHtml(p);else if(p.t==='text')inner=(p.reply?'<div class="quote" dir="auto">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+'<span class="msgtext" dir="auto">'+esc(p.d)+'</span>'+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='feed')inner='<a class="feedmsgcard" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<span class="feedmsgcat">🌻 Angi Feed'+(p.cat?' · '+esc(p.cat):'')+'</span><b>'+esc(p.title)+'</b>'+(p.simple?'<span class="feedmsgsimple">🌸 '+esc(p.simple)+'</span>':'')+'<small>'+esc(p.source)+' ↗</small></a>'+reactHtml(p);else if(['photo','voice','audio','video','file'].includes(p.t)){if(p.t==='photo'&&(p.d||p.th))div.classList.add('photo');if(p.t!=='photo')div.classList.add('attach');inner=mediaInner(p,m.id)+reactHtml(p);}}catch(e){}
+
+// v177 swipe-to-reply (Telegram/Messenger feel): horizontal lock only,
+// vertical scroll and long-press keep working. Threshold 55px.
+function swipeReplyDecision(dx,dy){const ax=Math.abs(dx),ay=Math.abs(dy);
+ const locked=ax>10&&ax>ay*1.4;
+ return {locked,trigger:locked&&ax>=55,offset:Math.max(-76,Math.min(76,dx))};}
+function attachSwipeReply(div,m){
+ let sx=0,sy=0,pid=null,locked=false,triggered=false;
+ const reset=()=>{div.style.transition='transform .28s cubic-bezier(.22,1.35,.36,1)';
+  div.style.transform='';div.style.removeProperty('--swipe-o');
+  div.classList.remove('swiping','swipe-left','swipe-right');
+  setTimeout(()=>{div.style.transition='';},300);};
+ div.addEventListener('pointerdown',e=>{
+  if(selectMode||e.button>0)return;
+  if(e.target&&e.target.closest&&e.target.closest('audio,video,button,a,input,textarea'))return;
+  sx=e.clientX;sy=e.clientY;pid=e.pointerId;locked=false;triggered=false;});
+ div.addEventListener('pointermove',e=>{
+  if(pid!==e.pointerId)return;
+  const dx=e.clientX-sx,dy=e.clientY-sy,d=swipeReplyDecision(dx,dy);
+  if(!locked&&!d.locked)return;
+  if(!locked){locked=true;div.dataset.swiping='1';closeActions();
+   try{div.setPointerCapture(pid);}catch(_){}}
+  e.preventDefault();
+  div.classList.add('swiping');
+  div.classList.toggle('swipe-right',dx>0);div.classList.toggle('swipe-left',dx<0);
+  div.style.transition='none';
+  div.style.transform='translateX('+d.offset+'px)';
+  div.style.setProperty('--swipe-o',Math.min(1,Math.abs(dx)/55));
+  if(d.trigger&&!triggered){triggered=true;
+   try{if(navigator.vibrate)navigator.vibrate(12);}catch(_){}}});
+ const end=e=>{
+  if(pid!==e.pointerId)return;pid=null;
+  if(locked){div.dataset.swipedAt=Date.now();delete div.dataset.swiping;reset();
+   if(triggered)startReply(m.id);}
+  locked=false;triggered=false;};
+ div.addEventListener('pointerup',end);
+ div.addEventListener('pointercancel',end);}
+function addMsg(m){m=normalizeMsg(m);chatLast=Math.max(chatLast,parseInt(m.id)||0);const _empty=$('chatEmpty');if(_empty)_empty.remove();if(hiddenSet().has(String(m.id)))return;try{const _p=JSON.parse(m.body);if(_p.exp&&Date.now()>_p.exp){const _el=msgEls[m.id];if(_el){_el.remove();delete msgEls[m.id];}return;}}catch(e){}const _prevLast=chatLast;chatLast=Math.max(chatLast,parseInt(m.id));try{const _cp=JSON.parse(m.body);if(_cp.cid){removeTmpBubble(_cp.cid);const _dup=Object.values(msgStore).find(x=>String(x.id)!==String(m.id)&&(()=>{try{return JSON.parse(x.body).cid===_cp.cid;}catch(e){return false;}})());if(_dup)return;}}catch(e){}if(msgEls[m.id]){if(!msgStore[m.id]||msgStore[m.id].body!==m.body)refreshMsg(m);return;}if(m.sender===chatWho)lastMyId=m.id;const div=document.createElement('div');div.dataset.sender=m.sender;div.dataset.id=m.id;msgStore[m.id]=m;msgEls[m.id]=div;let pressTimer;div.addEventListener('touchstart',()=>{pressTimer=setTimeout(()=>{if(div.dataset.swiping)return;div.dataset.longpress=Date.now();showActions(msgStore[m.id]||m,div);},450);},{passive:true});div.addEventListener('touchend',()=>clearTimeout(pressTimer));div.addEventListener('touchmove',()=>clearTimeout(pressTimer),{passive:true});div.addEventListener('contextmenu',e=>{e.preventDefault();showActions(msgStore[m.id]||m,div);});div.onclick=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('audio,video,button,a,input'))return;if(div.dataset.swipedAt&&Date.now()-parseInt(div.dataset.swipedAt)<700)return;if(div.dataset.longpress&&Date.now()-parseInt(div.dataset.longpress)<700)return;if(selectMode){if(m.sender!==chatWho){$('selCount').textContent='Only your own messages can be deleted';return;}const id=parseInt(m.id);if(selected.has(id)){selected.delete(id);div.classList.remove('selected');}else{selected.add(id);div.classList.add('selected');}updSel();}else{try{const pp=JSON.parse(m.body);if(pp.t==='photo'&&(pp.d||pp.th)){if(pp.d)openViewer(pp.d);else revealMedia(m.id).then(mm=>{try{openViewer(JSON.parse(mm.body).d);}catch(e){}});return;}}catch(e){}showActions(msgStore[m.id]||m,div);}};attachSwipeReply(div,m);div.className='msg '+(m.sender===chatWho?'me':'her')+(bulkLoading?' noanim':'');let inner=esc(m.body);try{const p=JSON.parse(m.body);if(p.t==='call')inner='<span class="callentry">'+esc(p.d||'📞 Voice call')+'</span>'+reactHtml(p);else if(p.t==='text')inner=(p.reply?'<div class="quote" dir="auto">'+esc(p.reply.sender)+': '+esc(p.reply.text)+'</div>':'')+'<span class="msgtext" dir="auto">'+esc(p.d)+'</span>'+(p.edited?' <span class="edited">(edited)</span>':'')+reactHtml(p);else if(p.t==='feed')inner='<a class="feedmsgcard" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<span class="feedmsgcat">🌻 Angi Feed'+(p.cat?' · '+esc(p.cat):'')+'</span><b>'+esc(p.title)+'</b>'+(p.simple?'<span class="feedmsgsimple">🌸 '+esc(p.simple)+'</span>':'')+'<small>'+esc(p.source)+' ↗</small></a>'+reactHtml(p);else if(['photo','voice','audio','video','file'].includes(p.t)){if(p.t==='photo'&&(p.d||p.th))div.classList.add('photo');if(p.t!=='photo')div.classList.add('attach');inner=mediaInner(p,m.id)+reactHtml(p);}}catch(e){}
  div.innerHTML=inner+bubbleMeta(m);try{const _pw=div.querySelector('.photowrap');if(_pw&&_pw.style.getPropertyValue('--pw'))div.style.setProperty('--pw',_pw.style.getPropertyValue('--pw'));}catch(e){}
  const box=$('chatMsgs');const nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<240;
  let ref=null;
@@ -457,12 +494,13 @@ async function sendChat(){restoreIdentity();if(!chatWho){changeWho();return;}
  if(disappearHrs)payload.exp=Date.now()+disappearHrs*3600000;
  if(replyTo)payload.reply={sender:replyTo.sender,text:msgText(replyTo).slice(0,80)};
  payload.cid=AngiCore.newCid();
+ try{(v.match(/\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*/gu)||[]).slice(0,8).reverse().forEach(emojiTouchRecent);}catch(_){}
  $('chatInput').value='';growComposer();clearDraft();cancelReplyKeepInput();
  makeTmpBubble(payload);queueSend(payload);}
 
 
 let emojiCloseTimer=null;
-function openEmoji(){const b=$('emojiBar');if(!b||emojiOpen)return;emojiOpen=true;clearTimeout(emojiCloseTimer);renderEmoji();
+function openEmoji(){const b=$('emojiBar');if(!b||emojiOpen)return;emojiOpen=true;clearTimeout(emojiCloseTimer);try{if(emojiFavorites().length)emojiCat='favorites';else if(emojiRecent().length)emojiCat='recent';}catch(_){}renderEmoji();
  $('chatInput').blur();b.hidden=false;requestAnimationFrame(()=>b.classList.add('open'));
  const btn=$('emojiBtn');if(btn)btn.textContent='⌨️';
  const box=$('chatMsgs');if(box&&box.scrollHeight-box.scrollTop-box.clientHeight<320)setTimeout(()=>scrollChatBottom(true),300);}
@@ -3988,7 +4026,7 @@ function renderSummary(){const s=todaySummaryData();const other=otherWho();
   +'<div class="swarm">'+esc(warm)+'</div>'
   +'<div class="snote">Private summary, made on this phone only. No AI company, no API — your chat never leaves Angi.</div>';}
 
-async function reactMsg(id,emoji){closeActions();try{const d=await chatFetch('POST',{sender:chatWho,action:'react',id,emoji});refreshMsg(d.message);}catch(e){}}
+async function reactMsg(id,emoji){closeActions();try{emojiTouchRecent(emoji);}catch(_){}try{const d=await chatFetch('POST',{sender:chatWho,action:'react',id,emoji});refreshMsg(d.message);}catch(e){}}
 function reactHtml(p){if(!p.react)return'';const vals=Object.values(p.react);return vals.length?'<div class="reactline">'+vals.map(esc).join(' ')+'</div>':'';}
 
 
@@ -4100,6 +4138,7 @@ function deleteForMe(id){closeActions();hiddenSet().add(String(id));localStorage
 // --- v72: full emoji categories (Recent, Smileys, People, Animals,
 // Food & fruits, Travel, Activities, Objects, Symbols, Flags) ---
 const EMOJI_CATS=[
+ {id:'favorites',icon:'❤️',label:'Favorites',list:''},
  {id:'recent',icon:'🕘',label:'Recent',list:''},
  {id:'smileys',icon:'😀',label:'Smileys',list:'😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 🤨 🧐 🤓 😎 🥸 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😠 😡 🤬 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🤭 🤫 🤥 😶 😐 😑 😬 🙄 😯 😦 😧 😮 😲 🥱 😴 🤤 😪 😵 🤐 🥴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 😈 👿 👹 👺 🤡 💩 👻 💀 ☠️ 👽 👾 🤖 🎃 😺 😸 😹 😻 😼 😽 🙀 😿 😾 🫠 🫡 🫥 🫤 🥹 🫣'},
  {id:'people',icon:'👋',label:'People',list:'👋 🤚 🖐️ ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🫰 🤟 🤘 🤙 👈 👉 👆 🖕 👇 ☝️ 🫵 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 🫶 👐 🤲 🤝 🙏 ✍️ 💅 🤳 💪 🦾 🦵 🦶 👂 🦻 👃 🧠 🫀 👀 👁️ 👅 👄 🫦 👶 🧒 👦 👧 🧑 👱 👨 🧔 👩 🧓 👴 👵 🙍 🙎 🙅 🙆 💁 🙋 🧏 🙇 🤦 🤷 👮 🕵️ 💂 🥷 👷 🤴 👸 👳 👲 🧕 🤵 👰 🤰 🤱 👼 🎅 🤶 🦸 🦹 🧙 🧚 🧛 🧜 🧝 🧞 🧟 💆 💇 🚶 🧍 🧎 🏃 💃 🕺 👯 🧖 🧗 🤺 🏇 ⛷️ 🏂 🏌️ 🏄 🚣 🏊 ⛹️ 🏋️ 🚴 🚵 🤸 🤼 🤽 🤾 🤹 🧘 🛀 🛌 👭 👫 👬 💏 💑 👪 🗣️ 👤 👥 🫂'},
@@ -4112,30 +4151,55 @@ const EMOJI_CATS=[
  {id:'flags',icon:'🏳️',label:'Flags',list:'🏳️ 🏴 🏁 🚩 🏳️‍🌈 🏳️‍⚧️ 🏴‍☠️ 🇦🇫 🇮🇷 🇵🇰 🇮🇳 🇹🇷 🇸🇦 🇦🇪 🇶🇦 🇰🇼 🇮🇶 🇸🇾 🇱🇧 🇯🇴 🇪🇬 🇱🇾 🇲🇦 🇩🇿 🇹🇳 🇾🇪 🇴🇲 🇧🇭 🇵🇸 🇮🇱 🇨🇳 🇯🇵 🇰🇷 🇹🇭 🇻🇳 🇮🇩 🇲🇾 🇸🇬 🇵🇭 🇧🇩 🇳🇵 🇱🇰 🇲🇲 🇰🇭 🇱🇦 🇲🇳 🇰🇿 🇺🇿 🇹🇲 🇹🇯 🇰🇬 🇦🇿 🇬🇪 🇦🇲 🇷🇺 🇺🇦 🇧🇾 🇵🇱 🇩🇪 🇫🇷 🇮🇹 🇪🇸 🇵🇹 🇳🇱 🇧🇪 🇨🇭 🇦🇹 🇸🇪 🇳🇴 🇩🇰 🇫🇮 🇮🇪 🇬🇧 🇺🇸 🇨🇦 🇲🇽 🇧🇷 🇦🇷 🇨🇱 🇨🇴 🇵🇪 🇿🇦 🇳🇬 🇰🇪 🇪🇹 🇬🇭 🇦🇺 🇳🇿'}
 ];
 let emojiCat='smileys';
-function emojiRecent(){try{return JSON.parse(localStorage.getItem('angi-emoji-recent')||'[]');}catch(e){return[];}}
+function emojiListGet(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v.filter(x=>typeof x==='string'):[];}catch(e){return[];}}
+function emojiRecent(){return emojiListGet('angi-emoji-recent');}
+function emojiFavorites(){return emojiListGet('angi-emoji-favorites');}
+function emojiRecentAdd(list,e){return [e,...(list||[]).filter(x=>x!==e)].slice(0,24);}
+function emojiFavToggleList(list,e){return (list||[]).includes(e)?list.filter(x=>x!==e):[e,...(list||[])].slice(0,48);}
+function emojiTouchRecent(e){try{localStorage.setItem('angi-emoji-recent',JSON.stringify(emojiRecentAdd(emojiRecent(),e)));}catch(_){}}
+function toggleEmojiFav(e,ev){if(ev){ev.preventDefault();ev.stopPropagation();}
+ try{const favs=emojiFavToggleList(emojiFavorites(),e);
+  localStorage.setItem('angi-emoji-favorites',JSON.stringify(favs));
+  toast(favs.includes(e)?'❤️ Saved to favorites':'Removed from favorites');}catch(_){}
+ Object.keys(emojiGridCache).forEach(k=>delete emojiGridCache[k]);renderEmoji();}
+async function clearEmojiList(kind){
+ const label=kind==='favorites'?'favorites':'recent emojis';
+ if(!(await askBox('Remove all '+label+'?')))return;
+ try{localStorage.removeItem(kind==='favorites'?'angi-emoji-favorites':'angi-emoji-recent');}catch(_){}
+ Object.keys(emojiGridCache).forEach(k=>delete emojiGridCache[k]);
+ toast(kind==='favorites'?'Favorites cleared':'Recent emojis cleared');renderEmoji();}
 function emojiCatList(id){
  if(id==='recent')return emojiRecent();
+ if(id==='favorites')return emojiFavorites();
  const c=EMOJI_CATS.find(x=>x.id===id);return c?c.list.split(' ').filter(Boolean):[];}
 const emojiGridCache={};
+function emojiCellHtml(e,favs){
+ const fav=favs.includes(e);
+ return '<span class="emojicell"><button class="emojimain" onclick="addEmoji(\''+e+'\')" aria-label="emoji '+e+'">'+e+'</button>'
+ +'<button class="emojifav'+(fav?' on':'')+'" onclick="toggleEmojiFav(\''+e+'\',event)" aria-label="'+(fav?'Remove from favorites':'Add to favorites')+'" title="Favorite">'+(fav?'♥':'♡')+'</button></span>';}
 function renderEmoji(){
  const tabs=$('emojiTabs'),grid=$('emojiGrid');if(!tabs||!grid)return;
- if(emojiCat==='recent'&&!emojiRecent().length)emojiCat='smileys';
+ if(emojiCat==='recent'&&!emojiRecent().length&&emojiFavorites().length)emojiCat='favorites';
+ if(emojiCat==='favorites'&&!emojiFavorites().length&&emojiRecent().length)emojiCat='recent';
+ if((emojiCat==='recent'&&!emojiRecent().length)||(emojiCat==='favorites'&&!emojiFavorites().length))emojiCat='smileys';
  if(!tabs.children.length)tabs.innerHTML=EMOJI_CATS.map(c=>'<button data-cat="'+c.id
   +'" title="'+c.label+'" aria-label="'+c.label+'" onclick="setEmojiCat(\''+c.id+'\')">'+c.icon+'</button>').join('');
  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.cat===emojiCat));
- if(emojiCat!=='recent'&&emojiGridCache[emojiCat]){grid.innerHTML=emojiGridCache[emojiCat];}
- else{const list=emojiCatList(emojiCat);
-  const html=list.length
-   ?list.map(e=>'<button onclick="addEmoji(\''+e+'\')" aria-label="emoji">'+e+'</button>').join('')
-   :'<div class="emojinote">No recent emojis yet — pick one ✿</div>';
-  if(emojiCat!=='recent')emojiGridCache[emojiCat]=html;
+ const dynamic=(emojiCat==='recent'||emojiCat==='favorites');
+ if(!dynamic&&emojiGridCache[emojiCat]){grid.innerHTML=emojiGridCache[emojiCat];}
+ else{const list=emojiCatList(emojiCat),favs=emojiFavorites();
+  let head='';
+  if(emojiCat==='favorites')head='<div class="emojihead"><span>❤️ Favorites</span>'+(list.length?'<button onclick="clearEmojiList(\'favorites\')">🗑 Clear favorites</button>':'')+'</div>';
+  if(emojiCat==='recent')head='<div class="emojihead"><span>🕘 Recent</span>'+(list.length?'<button onclick="clearEmojiList(\'recent\')">🗑 Clear recent</button>':'')+'</div>';
+  const html=head+(list.length?list.map(e=>emojiCellHtml(e,favs)).join('')
+   :'<div class="emojinote">'+(emojiCat==='favorites'?'No favorites yet — tap ♡ on any emoji ✿':'No recent emojis yet — pick one ✿')+'</div>');
+  if(!dynamic)emojiGridCache[emojiCat]=html;
   grid.innerHTML=html;}
  grid.scrollTop=0;}
 function setEmojiCat(id){emojiCat=id;renderEmoji();}
-const EMOJIS=EMOJI_CATS.slice(1).flatMap(c=>c.list.split(' '));
-function addEmoji(e){try{const r=[e,...emojiRecent().filter(x=>x!==e)].slice(0,24);
- localStorage.setItem('angi-emoji-recent',JSON.stringify(r));
- if(emojiCat==='recent')renderEmoji();}catch(_){}
+const EMOJIS=EMOJI_CATS.slice(2).flatMap(c=>c.list.split(' '));
+function addEmoji(e){emojiTouchRecent(e);
+ if(emojiCat==='recent')renderEmoji();
  const inp=$('chatInput');const st=(inp.selectionStart==null?inp.value.length:inp.selectionStart);
  const en=(inp.selectionEnd==null?st:inp.selectionEnd);
  inp.value=inp.value.slice(0,st)+e+inp.value.slice(en);
