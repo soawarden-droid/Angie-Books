@@ -10,7 +10,7 @@ if(typeof window.toggleChat!=='function'){window.toggleChat=function(){window.__
 
  // v163: if a panel script is still loading or failed, a chip tap says so
  // honestly instead of dying silently. Real scripts overwrite these.
- ['openUniverse','openBoxing','openNoor','openTrx','openKnowledge','openPhysicsLab','openEarth','openQuadrantids','openBlackHoleDrama','openFeed'].forEach(function(n){
+ ['openUniverse','openBoxing','openNoor','openTrx','openKnowledge','openPhysicsLab','openEarth','openQuadrantids','openBlackHoleDrama','openFeed','openOurWorld'].forEach(function(n){
   if(typeof window[n]!=='function')window[n]=function(){var t=document.getElementById('toast');
    if(t){t.textContent='Still loading… wait a breath, then tap again ✿';t.hidden=false;setTimeout(function(){t.hidden=true;},2600);}
    else alert('Still loading… wait a breath, then tap again.');};});

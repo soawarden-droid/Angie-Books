@@ -1877,3 +1877,138 @@ body.dark #rtBar button{background:#2b1d28}
 #chatMsgs .msg.jumpflash{animation:jumpflash 1.7s ease}
 @keyframes jumpflash{0%,55%{outline:3px solid rgba(255,205,90,.95);outline-offset:3px;filter:brightness(1.35)}100%{outline:3px solid transparent;outline-offset:3px;filter:none}}
 @media (prefers-reduced-motion:reduce){#chatMsgs .msg.jumpflash{animation:none;outline:3px solid rgba(255,205,90,.95);outline-offset:3px}}
+
+/* v179 💞 Our World — private social platform, black/white/grey + tiny gold */
+#socialPage{position:fixed;inset:0;z-index:1740;overflow-y:auto;overflow-x:hidden;
+ background:#000;color:#f5f5f5;opacity:0;transform:translateY(2%);transition:.28s ease;
+ -webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+#socialPage[hidden]{display:none!important}
+#socialPage.open{opacity:1;transform:none}
+.sochead{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;
+ padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:rgba(0,0,0,.86);
+ backdrop-filter:blur(14px);border-bottom:1px solid #1f1f1f}
+.sochead b{font-size:17px;display:block}
+.sochead small{display:block;color:#8a8a8a;font-size:12px;margin-top:1px}
+.sochead .artbtn{background:transparent;border:1px solid #2a2a2a;color:#f5f5f5;box-shadow:none}
+.socrefresh{margin-left:auto;background:transparent;border:1px solid #2a2a2a;color:#d4d4d4;
+ border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+#socialBody{max-width:640px;margin:0 auto;padding:14px 16px calc(40px + env(safe-area-inset-bottom))}
+.soclocked{text-align:center;padding:64px 22px;color:#d4d4d4}
+.soclocked h2{color:#f5f5f5;font-size:24px;margin:14px 0 8px}
+.soclocked p{color:#8a8a8a;line-height:1.6;max-width:380px;margin:0 auto 20px}
+.soclock{font-size:52px}
+.socbtn{background:transparent;border:1px solid #333;color:#f5f5f5;border-radius:999px;
+ padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer}
+.socbtn.main{background:#f5f5f5;color:#000;border-color:#f5f5f5}
+.socbtn:disabled{opacity:.5}
+.socskel{height:150px;border-radius:18px;background:#111;margin-bottom:14px;animation:socpulse 1.4s ease infinite}
+@keyframes socpulse{0%,100%{opacity:.55}50%{opacity:1}}
+.socprofiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+@media(max-width:430px){.socprofiles{grid-template-columns:1fr 1fr;gap:9px}}
+.socprofile{position:relative;border-radius:18px;overflow:hidden;border:1px solid #232323;
+ min-height:168px;display:flex;align-items:flex-end}
+.socprofile.cover-gold{background:linear-gradient(150deg,#2a2110,#141007 70%)}
+.socprofile.cover-rose{background:linear-gradient(150deg,#2b1420,#140a10 70%)}
+.socprofile.cover-night{background:linear-gradient(150deg,#101623,#070a12 70%)}
+.socprofile.cover-sky{background:linear-gradient(150deg,#10202b,#08131a 70%)}
+.socprofile.cover-green{background:linear-gradient(150deg,#10251a,#08130d 70%)}
+.socprofile.cover-violet{background:linear-gradient(150deg,#20142e,#100a18 70%)}
+.socprofileveil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.82))}
+.socprofilein{position:relative;padding:14px;width:100%}
+.socprofilein b{display:block;font-size:17px;margin-top:8px}
+.socprofilein p{color:#c9c9c9;font-size:13px;line-height:1.45;margin:4px 0 10px;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.socprofilebtns{display:flex;gap:7px;flex-wrap:wrap}
+.socprofilebtns button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+ color:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
+.socavatar{border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;
+ background:#1c1c1c;color:#e8b84b;font-weight:800;flex:none;border:2px solid rgba(255,255,255,.25)}
+.socerror{color:#e8b84b;font-size:13px}
+.socsection{margin-top:22px}
+.socsection h2{font-size:16px;font-weight:800;margin:0 0 4px}
+.socsectionsub{color:#8a8a8a;font-size:13px;margin:0 0 10px}
+.socday{color:#8a8a8a;font-size:12px;font-weight:700;letter-spacing:.05em;
+ text-transform:uppercase;margin:18px 0 2px}
+.soccomposer{border:1px solid #232323;border-radius:18px;padding:14px;background:#0a0a0a}
+.soccomposerhead{display:flex;gap:11px;align-items:flex-start}
+.soccomposer textarea{flex:1;background:transparent;border:0;color:#f5f5f5;font:inherit;
+ font-size:16px;line-height:1.5;resize:none;outline:none;padding-top:7px}
+.soccomposer textarea::placeholder{color:#666}
+.socpreview{position:relative;margin-top:12px}
+.socpreview img{width:100%;border-radius:14px;display:block;max-height:340px;object-fit:cover}
+.socpreview button{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;
+ border:0;background:rgba(0,0,0,.72);color:#fff;font-size:15px;cursor:pointer}
+.socmoods{display:flex;gap:2px;flex-wrap:wrap;margin-top:10px}
+.socmoods button{background:transparent;border:0;font-size:20px;padding:6px;cursor:pointer;
+ opacity:.5;filter:grayscale(.6);border-radius:50%}
+.socmoods button.on{opacity:1;filter:none;background:#1c1a12;box-shadow:inset 0 0 0 1px #e8b84b}
+.soccomposerrow{display:flex;gap:9px;align-items:center;margin-top:12px}
+.soccomposerrow input{flex:1;min-width:0;background:#141414;border:1px solid #262626;color:#f5f5f5;
+ border-radius:999px;padding:10px 14px;font-size:13.5px;outline:none}
+.socnote{color:#666;font-size:12px;margin:10px 0 0}
+.socempty{text-align:center;color:#8a8a8a;padding:42px 20px;border:1px dashed #2a2a2a;border-radius:18px}
+.socempty div{font-size:40px}.socempty b{color:#f5f5f5;display:block;margin:10px 0 5px;font-size:16px}
+.socempty p{line-height:1.55;margin:0}
+.socpost{padding:16px 0;border-bottom:1px solid #1f1f1f;animation:socfade .35s ease}
+@keyframes socfade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.socpost header{display:flex;gap:11px;align-items:center}
+.socpostwho{flex:1;min-width:0}
+.socpostwho b{font-size:15px;display:block}
+.socpostwho small{color:#8a8a8a;font-size:12.5px}
+.socposttools{display:flex;gap:2px}
+.socposttools button{background:transparent;border:0;font-size:15px;padding:7px;cursor:pointer;opacity:.65}
+.socposttools button:active{opacity:1}
+.socpostbody{font-size:15.5px;line-height:1.6;margin:11px 0 0;white-space:pre-wrap;word-break:break-word}
+.socpostimg{width:100%;border-radius:16px;margin-top:12px;display:block;max-height:520px;object-fit:cover;cursor:pointer}
+.socfeedcard{display:block;text-decoration:none;color:inherit;border:1px solid #262626;
+ border-radius:16px;overflow:hidden;margin-top:12px;background:#0d0d0d}
+.socfeedcard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#141414}
+.socfeedcard b{display:block;font-size:16px;line-height:1.4;padding:12px 14px 0}
+.socfeedcat{display:block;color:#e8b84b;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:12px 14px 0}
+.socfeedcat+b{padding-top:5px}
+.socfeedsimple{display:block;color:#bdbdbd;font-size:13.5px;line-height:1.55;
+ border-left:2px solid #e8b84b;margin:9px 14px 0;padding-left:10px}
+.socfeedcard small{display:block;color:#8a8a8a;font-weight:600;font-size:12.5px;padding:10px 14px 13px}
+.socactions{display:flex;align-items:center;gap:8px;margin-top:12px}
+.socreacts{display:inline-flex;gap:2px}
+.socreacts button{background:transparent;border:0;font-size:18px;padding:6px 8px;cursor:pointer;
+ opacity:.5;filter:grayscale(.7);border-radius:999px;color:#f5f5f5}
+.socreacts button small{font-size:12px;margin-left:3px;color:#d4d4d4}
+.socreacts button.on{opacity:1;filter:none;background:#1c1a12;box-shadow:inset 0 0 0 1px rgba(232,184,75,.55)}
+.soccommentbtn{background:transparent;border:0;color:#a3a3a3;font-size:13.5px;font-weight:600;
+ padding:8px;cursor:pointer}
+.socreactwho{color:#777;font-size:12px;margin:5px 0 0}
+.soccomments{margin-top:12px;border-left:2px solid #232323;padding-left:13px}
+.soccomment{display:flex;gap:9px;align-items:flex-start;padding:8px 0}
+.soccomment>div{flex:1;min-width:0}
+.soccomment b{font-size:13.5px}.soccomment small{color:#777;font-size:11.5px}
+.soccomment p{margin:2px 0 0;font-size:14px;line-height:1.5;color:#e5e5e5;word-break:break-word}
+.soccomment>button{background:transparent;border:0;font-size:13px;opacity:.55;cursor:pointer;padding:5px}
+.soccommentrow{display:flex;gap:8px;margin-top:10px}
+.soccommentrow input{flex:1;min-width:0;background:#141414;border:1px solid #262626;color:#f5f5f5;
+ border-radius:999px;padding:11px 15px;font-size:14px;outline:none}
+.soccommentrow button{background:#f5f5f5;color:#000;border:0;border-radius:999px;
+ padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer}
+.socfoot{color:#666;font-size:12.5px;line-height:1.6;text-align:center;margin-top:30px}
+#socialSheet{position:fixed;inset:0;z-index:1900}
+#socialSheet[hidden]{display:none}
+#socialSheet .feedsheetback{opacity:0}
+#socialSheet.open .feedsheetback{opacity:1}
+#socialSheet .feedsheetcard{transform:translateY(105%)}
+#socialSheet.open .feedsheetcard{transform:none}
+.socfield{display:block;color:#a3a3a3;font-size:13px;font-weight:600;margin-top:6px}
+.socfield input{display:block;width:100%;box-sizing:border-box;margin-top:7px;background:#161616;
+ border:1px solid #2a2a2a;color:#f5f5f5;border-radius:13px;padding:13px 14px;font-size:15px;outline:none}
+.socfieldlabel{color:#a3a3a3;font-size:13px;font-weight:600;margin:16px 0 8px}
+.soccoverpick{display:flex;gap:8px;flex-wrap:wrap}
+.soccoverpick button{border:1px solid #2f2f2f;color:#f5f5f5;border-radius:12px;
+ padding:11px 13px;font-size:13px;font-weight:600;cursor:pointer;background:#161616}
+.soccoverpick button.cover-gold{background:linear-gradient(140deg,#3a2c10,#171106)}
+.soccoverpick button.cover-rose{background:linear-gradient(140deg,#3a1a28,#180c12)}
+.soccoverpick button.cover-night{background:linear-gradient(140deg,#16203a,#0a0f1c)}
+.soccoverpick button.cover-sky{background:linear-gradient(140deg,#16303f,#0b1922)}
+.soccoverpick button.cover-green{background:linear-gradient(140deg,#163324,#0b1a12)}
+.soccoverpick button.cover-violet{background:linear-gradient(140deg,#2c1c44,#140d22)}
+.soccoverpick button.on{box-shadow:inset 0 0 0 2px #e8b84b}
+.soccoverpreview{width:100%;height:110px;object-fit:cover;border-radius:13px;margin-top:11px;display:block}
+@media (prefers-reduced-motion:reduce){#socialPage,.socpost,.socskel{animation:none;transition:none}}

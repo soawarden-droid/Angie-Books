@@ -252,9 +252,14 @@ function feedShare(i){const it=feedVisible()[i];if(!it)return;feedSheetItem=it;
  feedSheet('<div class="feedsheetgrab"></div><h3>Share this story</h3>'
   +'<p class="feedsheettitle">'+esc(it.title)+'</p>'
   +'<button class="feedsheetbtn main" onclick="feedSendToAngi()">💬 Send to '+other+' in Our chat</button>'
+  +'<button class="feedsheetbtn" onclick="feedPostToWorld()">💞 Post to Our World</button>'
   +'<button class="feedsheetbtn" onclick="feedCopyLink()">📋 Copy link</button>'
   +'<button class="feedsheetbtn" onclick="feedPhoneShare()">↗ Phone share…</button>'
   +'<button class="feedsheetbtn quiet" onclick="feedCloseSheet()">Cancel</button>');}
+async function feedPostToWorld(){const it=feedSheetItem;if(!it)return;
+ feedCloseSheet();
+ if(typeof socialPostFeed==='function')await socialPostFeed(it);
+ else toast('💞 Our World is still loading — try again in a breath.');}
 async function feedCopyLink(){const it=feedSheetItem;if(!it)return;
  try{await navigator.clipboard.writeText(feedShareText(it));toast('📋 Copied — paste it anywhere');}
  catch(e){toast(it.link);}feedCloseSheet();}
