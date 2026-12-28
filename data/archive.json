@@ -1,6 +1,116 @@
 {
   "items": [
     {
+      "date": "2026-12-28",
+      "category": "Science",
+      "title": "The Drop That Walks Without Being Touched",
+      "subtitle": "New research · Communications Physics, 23 Dec 2026",
+      "body": [
+        "What is going on",
+        "Put a drop of water on a dry table. It sits there. To move it, you must touch it, tilt the table, or blow on it. Now imagine a special surface, covered with tiny pillars, like a forest too small to see, and filled with a thin oil. A drop can rest on this oily surface and slide very easily, almost without sticking. Scientists call it a lubricant-infused surface. Lubricant is a slippery liquid, like oil. Infused means filled into the surface.",
+        "Such surfaces could be useful where tiny drops must go to exact places: making medicines drop by drop, printing very small things, or testing a drop of blood or water in a small lab on a chip. But there is a problem. A drop on oil does not always sit in the same way. Sometimes it floats on the oil. Sometimes it sinks a little between the tiny pillars. Each way of sitting changes how hard the drop is to move. So engineers often had to guess, try, fail, and try again.",
+        "A team led by Geng Wang, Kai Li, Kai Luo and co-workers, in China and Britain, built a careful computer model of this small world. The model follows the drop, the oil, the air, and the tiny pillars together. Then the team added an electric field. An electric field is an invisible push that can act on a charged or polar drop without touching it, like a hand you cannot see.",
+        "With the model and with mathematics, they wrote clear formulas for two forces: the electric force that pulls the drop forward, and the drag force that holds it back, like water holding back a swimmer. Then they showed the model can predict the drop's movement well, including moving back and forth in a regular rhythm and travelling a long distance across the surface, step by planned step.",
+        "So the drop can, in a sense, walk without being touched, and now scientists can calculate its walk before they build the road.",
+        "The benefit",
+        "The benefit is control without guessing. If you can calculate exactly how strong the electric push must be, and how much drag will slow the drop, you can design small machines that move drops on purpose: the right drop, to the right place, at the right time.",
+        "That matters in daily life more than it seems. Medicines, inks, glues, paints, and tests for illness are all, at heart, drops that must go to the right place in the right amount. Better drop control can one day mean cleaner printing, less wasted medicine, and smaller, cheaper tests.",
+        "NOT benefit — the honest limits",
+        "Now the honest part. This is a model and a calculation, tested in computer simulations. It is not a finished machine you can buy, and it does not move drops on an ordinary table. It works for this special kind of oily, tiny-pillared surface, and real drops in real factories can be dirty, mixed, or uneven in ways a clean model is not.",
+        "Also, an electric field needs equipment and power. The study does not prove this way is cheaper or better than every other way to move drops. It proves the movement can now be predicted, which is the first step, not the last.",
+        "What we can do concretely",
+        "Watch drops in daily life with new eyes. On a waxed car or a lotus leaf, drops roll because the surface holds them weakly. On rough glass, they stick. The surface decides the journey as much as the drop does.",
+        "One small action: today, put one drop of water on a smooth plate and one on a rough cloth, tilt both slowly, and watch which drop walks first. One sleep question: where in my life am I pushing hard, when a smoother road would let things move by themselves?"
+      ],
+      "note": "Angi — even a drop of water moves best when nothing rough holds it back; some days, being gentle is the strongest way to move.",
+      "terms": [
+        [
+          "droplet",
+          "a very small drop of liquid."
+        ],
+        [
+          "lubricant",
+          "a slippery liquid, like oil, that helps things slide."
+        ],
+        [
+          "micropillar",
+          "a tiny pillar, far too small to see clearly, standing on a surface."
+        ],
+        [
+          "electric field",
+          "an invisible area where electric force can push or pull."
+        ],
+        [
+          "drag force",
+          "the force that slows a moving thing down, like water slowing a swimmer."
+        ],
+        [
+          "simulation",
+          "a computer copy of a real thing, used to test what would happen."
+        ]
+      ],
+      "minutes": 3
+    },
+    {
+      "date": "2026-12-28",
+      "category": "Medical",
+      "title": "Every Breath Is a Message",
+      "subtitle": "New research · Nature Cell Biology, 11 Dec 2026",
+      "body": [
+        "What is going on",
+        "This week the Body School opens a new road: the lungs and breath. First, the organ in simple words. The lungs are two soft, spongy organs in the chest. Air travels down the windpipe, through branching tubes, and ends in millions of tiny air sacs called alveoli. Each sac is wrapped in tiny blood vessels. There, oxygen from the air passes into the blood, and carbon dioxide, the body's waste gas, passes out. Every breath stretches these tiny sacs a little, then lets them relax, thousands of times a day.",
+        "For a long time, breathing looked like simple plumbing: air in, air out. A new study says it is also a message. The walls of the air sacs are lined with very thin, flat cells called AT1 cells. A team led by Chen Shen, Michael Morley and co-workers found that AT1 cells feel the stretch of each breath, like skin feels a touch, and pass that feeling on to their neighbours: the AT2 cells that can repair the sac, the support cells, and the tiny blood-vessel cells.",
+        "In mice, the team gently blocked the movement of one lung for a time with a small clip, then removed the clip so breathing movement returned. Blood still flowed; only the movement stopped. Many neighbour cells changed which genes they used, and some changes stayed even after movement came back. When the team weakened the stretch-sensing inside AT1 cells only, the neighbours changed in a similar way, and the blood-vessel cells entered a new, lasting state. The signal travelled through a known path between cells, involving integrin and TGF-beta, two messenger systems.",
+        "The team also looked at human lung data. In COPD, a long-term lung disease that makes breathing hard, the AT1 stretch signal looked stronger than normal. In idiopathic pulmonary fibrosis, where the lung slowly scars and stiffens, it looked weaker. Opposite directions, in two different diseases.",
+        "The benefit",
+        "The benefit is a new way to understand lung health. The lung is not kept healthy only by clean air and blood. The movement of breathing itself helps organise the cells, breath after breath, like a quiet daily instruction: stay in your place, keep your shape, remember your job.",
+        "One day, this may help doctors read lung disease earlier, by looking at these stretch signals, or design treatments that protect the message, not only the airways. That day is not today, but the map is now clearer.",
+        "NOT benefit — the honest limits",
+        "Now the honest part. The movement experiments were in mice, not people. The human part looked at existing cell data; it shows a link, not proof that weak or strong stretch signals cause COPD or fibrosis. This study gives no new medicine, no breathing exercise cure, and no test you can ask for today.",
+        "It also does not mean deep breathing fixes lung disease. Breathing is a message the body sends itself; forcing the breath is not the same thing, and people with lung illness should follow their doctor, not a headline. This edition is education, not medical advice.",
+        "What we can do concretely",
+        "Three daily-life uses of this knowledge. One: move your body a little every day, as you are able, walking is enough; regular movement and regular breathing go together. Two: protect the air you breathe; avoid cigarette and vape smoke and heavy dust where you can, and let fresh air into rooms. Three: take a long cough, wheezing, or growing breathlessness seriously and see a doctor early, instead of waiting and hoping.",
+        "Warning signs that need a doctor soon, or urgent care: breathlessness at rest, lips or face turning blue or grey, chest pain, coughing blood, wheezing that does not ease, or being unable to speak a full sentence because of breath.",
+        "One small action: today, walk gently for ten minutes in the cleanest air you can find, and simply notice your breathing. One sleep question: when today did my breath feel calm and free, and what was I doing then?"
+      ],
+      "note": "Angi — we do not notice most of our breaths, yet each one is quietly telling the body: I am still here, keep going.",
+      "terms": [
+        [
+          "alveoli",
+          "millions of tiny air sacs in the lungs where oxygen enters the blood."
+        ],
+        [
+          "AT1 cell",
+          "a very thin, flat cell lining the air sacs; it feels the stretch of breathing."
+        ],
+        [
+          "AT2 cell",
+          "a neighbour cell that can help repair the air sacs."
+        ],
+        [
+          "oxygen",
+          "the part of air the body needs to live and make energy."
+        ],
+        [
+          "carbon dioxide",
+          "the waste gas the body breathes out."
+        ],
+        [
+          "COPD",
+          "a long-term lung disease that slowly makes breathing harder."
+        ],
+        [
+          "fibrosis",
+          "scarring that makes soft tissue stiff."
+        ],
+        [
+          "gene",
+          "an instruction inside a cell that tells it what to make and do."
+        ]
+      ],
+      "minutes": 3
+    },
+    {
       "date": "2026-12-27",
       "category": "Science",
       "title": "The Clock That Remembered the Song",
