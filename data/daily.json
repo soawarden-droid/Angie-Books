@@ -1,310 +1,310 @@
 {
- "date": "2026-12-28",
- "label": "Latest daily reading edition · 28 Dec 2026",
- "items": [
-  {
-   "id": "science-the-drop-that-walks-without-being-touched",
-   "category": "Science",
-   "title": "The Drop That Walks Without Being Touched",
-   "subtitle": "New research · Communications Physics, 23 Dec 2026",
-   "summary": "Electricity can guide a tiny drop across an oily surface, and now scientists can calculate its road.",
-   "body": [
-    "What is going on",
-    "Put a drop of water on a dry table. It sits there. To move it, you must touch it, tilt the table, or blow on it. Now imagine a special surface, covered with tiny pillars, like a forest too small to see, and filled with a thin oil. A drop can rest on this oily surface and slide very easily, almost without sticking. Scientists call it a lubricant-infused surface. Lubricant is a slippery liquid, like oil. Infused means filled into the surface.",
-    "Such surfaces could be useful where tiny drops must go to exact places: making medicines drop by drop, printing very small things, or testing a drop of blood or water in a small lab on a chip. But there is a problem. A drop on oil does not always sit in the same way. Sometimes it floats on the oil. Sometimes it sinks a little between the tiny pillars. Each way of sitting changes how hard the drop is to move. So engineers often had to guess, try, fail, and try again.",
-    "A team led by Geng Wang, Kai Li, Kai Luo and co-workers, in China and Britain, built a careful computer model of this small world. The model follows the drop, the oil, the air, and the tiny pillars together. Then the team added an electric field. An electric field is an invisible push that can act on a charged or polar drop without touching it, like a hand you cannot see.",
-    "With the model and with mathematics, they wrote clear formulas for two forces: the electric force that pulls the drop forward, and the drag force that holds it back, like water holding back a swimmer. Then they showed the model can predict the drop's movement well, including moving back and forth in a regular rhythm and travelling a long distance across the surface, step by planned step.",
-    "So the drop can, in a sense, walk without being touched, and now scientists can calculate its walk before they build the road.",
-    "The benefit",
-    "The benefit is control without guessing. If you can calculate exactly how strong the electric push must be, and how much drag will slow the drop, you can design small machines that move drops on purpose: the right drop, to the right place, at the right time.",
-    "That matters in daily life more than it seems. Medicines, inks, glues, paints, and tests for illness are all, at heart, drops that must go to the right place in the right amount. Better drop control can one day mean cleaner printing, less wasted medicine, and smaller, cheaper tests.",
-    "NOT benefit — the honest limits",
-    "Now the honest part. This is a model and a calculation, tested in computer simulations. It is not a finished machine you can buy, and it does not move drops on an ordinary table. It works for this special kind of oily, tiny-pillared surface, and real drops in real factories can be dirty, mixed, or uneven in ways a clean model is not.",
-    "Also, an electric field needs equipment and power. The study does not prove this way is cheaper or better than every other way to move drops. It proves the movement can now be predicted, which is the first step, not the last.",
-    "What we can do concretely",
-    "Watch drops in daily life with new eyes. On a waxed car or a lotus leaf, drops roll because the surface holds them weakly. On rough glass, they stick. The surface decides the journey as much as the drop does.",
-    "One small action: today, put one drop of water on a smooth plate and one on a rough cloth, tilt both slowly, and watch which drop walks first. One sleep question: where in my life am I pushing hard, when a smoother road would let things move by themselves?"
-   ],
-   "note": "Angi — even a drop of water moves best when nothing rough holds it back; some days, being gentle is the strongest way to move.",
-   "minutes": 3,
-   "terms": [
-    [
-     "droplet",
-     "a very small drop of liquid."
-    ],
-    [
-     "lubricant",
-     "a slippery liquid, like oil, that helps things slide."
-    ],
-    [
-     "micropillar",
-     "a tiny pillar, far too small to see clearly, standing on a surface."
-    ],
-    [
-     "electric field",
-     "an invisible area where electric force can push or pull."
-    ],
-    [
-     "drag force",
-     "the force that slows a moving thing down, like water slowing a swimmer."
-    ],
-    [
-     "simulation",
-     "a computer copy of a real thing, used to test what would happen."
-    ]
-   ],
-   "voice": "/assets/audio/2026-12-28-science-voice.mp3",
-   "debate": "/assets/audio/2026-12-28-science-debate.mp3",
-   "debateLines": [
-    [
-     "Angie",
-     "Debate. Science. The Drop That Walks Without Being Touched. Zain, a drop cannot walk. Drops sit. You tilt the table, they roll. End of story."
-    ],
-    [
-     "Zain",
-     "On a normal table, yes. But imagine a special surface. It has tiny pillars, too small to see clearly, like a tiny forest. And it is filled with thin oil. Scientists call it a lubricant infused surface. Lubricant means a slippery liquid, like oil."
-    ],
-    [
-     "Angie",
-     "So the drop rests on oil and slides easily. Still, who moves it?"
-    ],
-    [
-     "Zain",
-     "Electricity. An electric field is an invisible push. It can pull a drop without touching it, like a hand you cannot see."
-    ],
-    [
-     "Angie",
-     "Invisible hand sounds like magic, Zain. Where is the science?"
-    ],
-    [
-     "Zain",
-     "The hard part is prediction. A drop on oil does not always sit the same way. Sometimes it floats on the oil. Sometimes it sinks a little between the tiny pillars. Each way changes how hard it is to move. Engineers had to guess, try, fail, and try again."
-    ],
-    [
-     "Angie",
-     "So this study stopped the guessing?"
-    ],
-    [
-     "Zain",
-     "It built a careful computer model. The model follows the drop, the oil, the air, and the tiny pillars together. Then the team wrote formulas for two forces. The electric force pulls the drop forward. The drag force holds it back, like water holding back a swimmer."
-    ],
-    [
-     "Angie",
-     "Push and drag. Simple words, deep idea. If you know both, you know the road."
-    ],
-    [
-     "Zain",
-     "Exactly, Angie. The model could predict the drop moving back and forth in a regular rhythm, and travelling a long distance, step by planned step. The drop walks, and now scientists can calculate its walk before building the road."
-    ],
-    [
-     "Angie",
-     "Benefit, Zain? Why should I care about one tiny drop?"
-    ],
-    [
-     "Zain",
-     "Because medicines, inks, glues, paints, and illness tests are all drops that must go to the right place, in the right amount. A lab on a chip tests a drop of blood or water in a very small machine. Better drop control can mean less wasted medicine and smaller, cheaper tests."
-    ],
-    [
-     "Angie",
-     "Now my hard question. Is this a real machine I can buy?"
-    ],
-    [
-     "Zain",
-     "No. Honest limit: this is a model and a calculation, tested in computer simulations. A simulation is a computer copy of a real thing. It is not a finished machine, and it does not work on an ordinary table."
-    ],
-    [
-     "Angie",
-     "And real life is dirty. Real drops are mixed and uneven."
-    ],
-    [
-     "Zain",
-     "True. A clean model is not a dirty factory. Also, an electric field needs equipment and power. The study does not prove this way is cheaper or better than every other way. It proves the movement can now be predicted. First step, not last step."
-    ],
-    [
-     "Angie",
-     "What can we do concretely today?"
-    ],
-    [
-     "Zain",
-     "Put one drop of water on a smooth plate and one on a rough cloth. Tilt both slowly. Watch which drop walks first. The surface decides the journey as much as the drop does."
-    ],
-    [
-     "Angie",
-     "Hmm, Zain. So the deep lesson is not only push harder. Sometimes make a smoother road."
-    ],
-    [
-     "Zain",
-     "Yes. In science, and in life. Where are we pushing hard, when a smoother road would let things move by themselves?"
-    ],
-    [
-     "Angie",
-     "Words in simple meaning. Droplet: a very small drop. Micropillar: a tiny pillar on a surface. Electric field: an invisible area where electric force can push or pull. Drag force: the force that slows a moving thing down."
-    ],
-    [
-     "Zain",
-     "And comprehension means understanding. A drop, a road, a push, and drag. Now the picture is clear."
-    ]
-   ]
-  },
-  {
-   "id": "medical-every-breath-is-a-message",
-   "category": "Medical",
-   "title": "Every Breath Is a Message",
-   "subtitle": "New research · Nature Cell Biology, 11 Dec 2026",
-   "summary": "The thin cells of the lung feel each breath's stretch and pass the feeling to their neighbours. Education, not medical advice.",
-   "body": [
-    "What is going on",
-    "This week the Body School opens a new road: the lungs and breath. First, the organ in simple words. The lungs are two soft, spongy organs in the chest. Air travels down the windpipe, through branching tubes, and ends in millions of tiny air sacs called alveoli. Each sac is wrapped in tiny blood vessels. There, oxygen from the air passes into the blood, and carbon dioxide, the body's waste gas, passes out. Every breath stretches these tiny sacs a little, then lets them relax, thousands of times a day.",
-    "For a long time, breathing looked like simple plumbing: air in, air out. A new study says it is also a message. The walls of the air sacs are lined with very thin, flat cells called AT1 cells. A team led by Chen Shen, Michael Morley and co-workers found that AT1 cells feel the stretch of each breath, like skin feels a touch, and pass that feeling on to their neighbours: the AT2 cells that can repair the sac, the support cells, and the tiny blood-vessel cells.",
-    "In mice, the team gently blocked the movement of one lung for a time with a small clip, then removed the clip so breathing movement returned. Blood still flowed; only the movement stopped. Many neighbour cells changed which genes they used, and some changes stayed even after movement came back. When the team weakened the stretch-sensing inside AT1 cells only, the neighbours changed in a similar way, and the blood-vessel cells entered a new, lasting state. The signal travelled through a known path between cells, involving integrin and TGF-beta, two messenger systems.",
-    "The team also looked at human lung data. In COPD, a long-term lung disease that makes breathing hard, the AT1 stretch signal looked stronger than normal. In idiopathic pulmonary fibrosis, where the lung slowly scars and stiffens, it looked weaker. Opposite directions, in two different diseases.",
-    "The benefit",
-    "The benefit is a new way to understand lung health. The lung is not kept healthy only by clean air and blood. The movement of breathing itself helps organise the cells, breath after breath, like a quiet daily instruction: stay in your place, keep your shape, remember your job.",
-    "One day, this may help doctors read lung disease earlier, by looking at these stretch signals, or design treatments that protect the message, not only the airways. That day is not today, but the map is now clearer.",
-    "NOT benefit — the honest limits",
-    "Now the honest part. The movement experiments were in mice, not people. The human part looked at existing cell data; it shows a link, not proof that weak or strong stretch signals cause COPD or fibrosis. This study gives no new medicine, no breathing exercise cure, and no test you can ask for today.",
-    "It also does not mean deep breathing fixes lung disease. Breathing is a message the body sends itself; forcing the breath is not the same thing, and people with lung illness should follow their doctor, not a headline. This edition is education, not medical advice.",
-    "What we can do concretely",
-    "Three daily-life uses of this knowledge. One: move your body a little every day, as you are able, walking is enough; regular movement and regular breathing go together. Two: protect the air you breathe; avoid cigarette and vape smoke and heavy dust where you can, and let fresh air into rooms. Three: take a long cough, wheezing, or growing breathlessness seriously and see a doctor early, instead of waiting and hoping.",
-    "Warning signs that need a doctor soon, or urgent care: breathlessness at rest, lips or face turning blue or grey, chest pain, coughing blood, wheezing that does not ease, or being unable to speak a full sentence because of breath.",
-    "One small action: today, walk gently for ten minutes in the cleanest air you can find, and simply notice your breathing. One sleep question: when today did my breath feel calm and free, and what was I doing then?"
-   ],
-   "note": "Angi — we do not notice most of our breaths, yet each one is quietly telling the body: I am still here, keep going.",
-   "minutes": 3,
-   "terms": [
-    [
-     "alveoli",
-     "millions of tiny air sacs in the lungs where oxygen enters the blood."
-    ],
-    [
-     "AT1 cell",
-     "a very thin, flat cell lining the air sacs; it feels the stretch of breathing."
-    ],
-    [
-     "AT2 cell",
-     "a neighbour cell that can help repair the air sacs."
-    ],
-    [
-     "oxygen",
-     "the part of air the body needs to live and make energy."
-    ],
-    [
-     "carbon dioxide",
-     "the waste gas the body breathes out."
-    ],
-    [
-     "COPD",
-     "a long-term lung disease that slowly makes breathing harder."
-    ],
-    [
-     "fibrosis",
-     "scarring that makes soft tissue stiff."
-    ],
-    [
-     "gene",
-     "an instruction inside a cell that tells it what to make and do."
-    ]
-   ],
-   "voice": "/assets/audio/2026-12-28-medical-voice.mp3",
-   "debate": "/assets/audio/2026-12-28-medical-debate.mp3",
-   "debateLines": [
-    [
-     "Angie",
-     "Debate. Medical. Every Breath Is a Message. Zain, be honest. Breathing is just air in, air out. Like plumbing. Why make it deep?"
-    ],
-    [
-     "Zain",
-     "Because the lung is not only a pipe, Angie. Inside the chest there are millions of tiny air sacs. They are called alveoli. Say it slowly: al-vee-oh-ly. Oxygen goes from the air into the blood there. Carbon dioxide, the waste gas, goes out."
-    ],
-    [
-     "Angie",
-     "Fine. Air in, oxygen in. Still plumbing."
-    ],
-    [
-     "Zain",
-     "But every breath stretches those tiny sacs. A little stretch, then relax. Thousands of times a day. The walls have very thin flat cells, called A T 1 cells. New research says these cells feel the stretch, like skin feels a touch."
-    ],
-    [
-     "Angie",
-     "Feel? A cell has no brain. How can it feel?"
-    ],
-    [
-     "Zain",
-     "Feel here means sense a change. Like a door sensor knows the door opened. The A T 1 cell senses stretch and passes a message to its neighbours. One neighbour is the A T 2 cell. It can help repair the air sac. Other neighbours support the sac and make tiny blood vessels."
-    ],
-    [
-     "Angie",
-     "Nice story, Zain. Where is the proof?"
-    ],
-    [
-     "Zain",
-     "In mice, scientists stopped the movement of one lung for a time with a small clip. Blood still flowed. Only the movement stopped. Then they removed the clip. Many neighbour cells changed which genes they used. A gene is an instruction inside a cell. Some changes stayed even after movement came back."
-    ],
-    [
-     "Angie",
-     "Wait. That is strong. If blood still flowed, but only movement stopped, then movement itself was sending a message."
-    ],
-    [
-     "Zain",
-     "Exactly, Angie. And when they weakened the stretch sensing inside A T 1 cells only, the neighbours changed in a similar way. The blood vessel cells entered a new lasting state."
-    ],
-    [
-     "Angie",
-     "And in people, Zain? Mice are not people."
-    ],
-    [
-     "Zain",
-     "True, and that is the honest limit. In human lung data, in C O P D, a long lung disease that makes breathing hard, the stretch signal looked stronger than normal. In fibrosis, where the lung scars and becomes stiff, it looked weaker. Opposite directions."
-    ],
-    [
-     "Angie",
-     "So strong signal is bad, weak signal is bad. Then what is the benefit? Sounds confusing."
-    ],
-    [
-     "Zain",
-     "The benefit is a new map. Doctors may one day read these signals early, before disease is clear. Or make treatments that protect the message, not only open the airways. That day is not today."
-    ],
-    [
-     "Angie",
-     "So no new medicine? No test I can ask for?"
-    ],
-    [
-     "Zain",
-     "No. No new medicine, no new test today. And it does not mean deep breathing cures lung disease. Forcing the breath is not the same as the body's quiet message."
-    ],
-    [
-     "Angie",
-     "Then what can a normal person do with this knowledge?"
-    ],
-    [
-     "Zain",
-     "Three simple things. Walk and move a little every day, as you are able. Protect your air: avoid cigarette smoke, vape smoke, and heavy dust when you can. And take a long cough, wheezing, or growing breathlessness seriously. See a doctor early."
-    ],
-    [
-     "Angie",
-     "And danger signs?"
-    ],
-    [
-     "Zain",
-     "Breathlessness at rest, blue or grey lips, chest pain, coughing blood, or you cannot speak a full sentence because of breath. That needs a doctor soon, or urgent care."
-    ],
-    [
-     "Angie",
-     "Okay Zain, I change my mind a little. Breath is plumbing, yes. But it is also a message."
-    ],
-    [
-     "Zain",
-     "That is the whole topic in one line. Every breath tells the lung cells: stay in your place, keep your shape, remember your job."
-    ],
-    [
-     "Angie",
-     "Words in simple meaning. Alveoli: tiny air sacs in the lungs. A T 1 cell: a thin cell that feels stretch. A T 2 cell: a neighbour cell that helps repair. Fibrosis: scarring that makes soft tissue stiff."
-    ],
-    [
-     "Zain",
-     "And comprehension, our word today, means understanding. Now we understand a little deeper."
-    ]
-   ]
-  }
- ]
+  "date": "2026-12-28",
+  "label": "Latest daily reading edition · 28 Dec 2026",
+  "items": [
+    {
+      "id": "science-the-drop-that-walks-without-being-touched",
+      "category": "Science",
+      "title": "The Drop That Walks Without Being Touched",
+      "subtitle": "New research · Communications Physics, 23 Dec 2026",
+      "summary": "Electricity can guide a tiny drop across an oily surface, and now scientists can calculate its road.",
+      "body": [
+        "What is going on",
+        "Put a drop of water on a dry table. It sits there. To move it, you must touch it, tilt the table, or blow on it. Now imagine a special surface, covered with tiny pillars, like a forest too small to see, and filled with a thin oil. A drop can rest on this oily surface and slide very easily, almost without sticking. Scientists call it a lubricant-infused surface. Lubricant is a slippery liquid, like oil. Infused means filled into the surface.",
+        "Such surfaces could be useful where tiny drops must go to exact places: making medicines drop by drop, printing very small things, or testing a drop of blood or water in a small lab on a chip. But there is a problem. A drop on oil does not always sit in the same way. Sometimes it floats on the oil. Sometimes it sinks a little between the tiny pillars. Each way of sitting changes how hard the drop is to move. So engineers often had to guess, try, fail, and try again.",
+        "A team led by Geng Wang, Kai Li, Kai Luo and co-workers, in China and Britain, built a careful computer model of this small world. The model follows the drop, the oil, the air, and the tiny pillars together. Then the team added an electric field. An electric field is an invisible push that can act on a charged or polar drop without touching it, like a hand you cannot see.",
+        "With the model and with mathematics, they wrote clear formulas for two forces: the electric force that pulls the drop forward, and the drag force that holds it back, like water holding back a swimmer. Then they showed the model can predict the drop's movement well, including moving back and forth in a regular rhythm and travelling a long distance across the surface, step by planned step.",
+        "So the drop can, in a sense, walk without being touched, and now scientists can calculate its walk before they build the road.",
+        "The benefit",
+        "The benefit is control without guessing. If you can calculate exactly how strong the electric push must be, and how much drag will slow the drop, you can design small machines that move drops on purpose: the right drop, to the right place, at the right time.",
+        "That matters in daily life more than it seems. Medicines, inks, glues, paints, and tests for illness are all, at heart, drops that must go to the right place in the right amount. Better drop control can one day mean cleaner printing, less wasted medicine, and smaller, cheaper tests.",
+        "NOT benefit — the honest limits",
+        "Now the honest part. This is a model and a calculation, tested in computer simulations. It is not a finished machine you can buy, and it does not move drops on an ordinary table. It works for this special kind of oily, tiny-pillared surface, and real drops in real factories can be dirty, mixed, or uneven in ways a clean model is not.",
+        "Also, an electric field needs equipment and power. The study does not prove this way is cheaper or better than every other way to move drops. It proves the movement can now be predicted, which is the first step, not the last.",
+        "What we can do concretely",
+        "Watch drops in daily life with new eyes. On a waxed car or a lotus leaf, drops roll because the surface holds them weakly. On rough glass, they stick. The surface decides the journey as much as the drop does.",
+        "One small action: today, put one drop of water on a smooth plate and one on a rough cloth, tilt both slowly, and watch which drop walks first. One sleep question: where in my life am I pushing hard, when a smoother road would let things move by themselves?"
+      ],
+      "note": "Angi — even a drop of water moves best when nothing rough holds it back; some days, being gentle is the strongest way to move.",
+      "minutes": 3,
+      "terms": [
+        [
+          "droplet",
+          "a very small drop of liquid."
+        ],
+        [
+          "lubricant",
+          "a slippery liquid, like oil, that helps things slide."
+        ],
+        [
+          "micropillar",
+          "a tiny pillar, far too small to see clearly, standing on a surface."
+        ],
+        [
+          "electric field",
+          "an invisible area where electric force can push or pull."
+        ],
+        [
+          "drag force",
+          "the force that slows a moving thing down, like water slowing a swimmer."
+        ],
+        [
+          "simulation",
+          "a computer copy of a real thing, used to test what would happen."
+        ]
+      ],
+      "voice": "/assets/audio/2026-12-28-science-voice.mp3",
+      "debate": "/assets/audio/2026-12-28-science-debate.mp3",
+      "debateLines": [
+        [
+          "Angie",
+          "Ha! Zain, come here. A drop that walks? Drops do not have legs. I checked. No shoes, no socks, nothing."
+        ],
+        [
+          "Zain",
+          "Ha ha, true, Angie. No little shoes. But listen, this drop has a very special road. The surface has tiny pillars, too small to see well, like a tiny forest. And thin oil sits inside it. Scientists call it a lubricant infused surface. Lubricant just means a slippery liquid, like oil."
+        ],
+        [
+          "Angie",
+          "So the drop is resting on oil, like a lazy king on a soft bed. Still, Zain, who tells the king to move?"
+        ],
+        [
+          "Zain",
+          "Electricity, my clever friend. An electric field is an invisible push. It can pull the drop without touching it, like a gentle hand you cannot see. No finger, no blowing."
+        ],
+        [
+          "Angie",
+          "Ha, I have tilted tables before. Okay, invisible hand. But is this magic, or real science? Do not fool me, Zain."
+        ],
+        [
+          "Zain",
+          "Real science, I promise. The hard part was this: a drop on oil does not always sit the same way. Sometimes it floats on the oil. Sometimes it sinks a little between the tiny pillars. Each way changes how hard it is to move. So engineers guessed, tried, failed, and tried again."
+        ],
+        [
+          "Angie",
+          "Speak for yourself, Zain. My cooking is perfect. So did this study stop the guessing?"
+        ],
+        [
+          "Zain",
+          "It made the guessing much smaller. The team built a careful computer model. It follows the drop, the oil, the air, and the tiny pillars together. Then they wrote formulas for two forces. The electric force pulls the drop forward. The drag force holds it back, like water holding back a swimmer."
+        ],
+        [
+          "Angie",
+          "Push and drag. One says go, one says wait. Like you and me going shopping, ha ha."
+        ],
+        [
+          "Zain",
+          "Exactly, Angie. And when you know both forces, you can predict the road. The model showed the drop moving back and forth in a regular rhythm, and travelling a long way, step by planned step. The drop walks, and now scientists can calculate its walk before building the road."
+        ],
+        [
+          "Angie",
+          "Okay, lovely. But why should I care about one tiny drop? It is not paying my rent."
+        ],
+        [
+          "Zain",
+          "Ha! Because medicines, inks, glues, paints, and illness tests are all drops that must go to the right place, in the right amount. A lab on a chip tests a drop of blood or water in a very small machine. Better drop control can mean less wasted medicine and smaller, cheaper tests."
+        ],
+        [
+          "Angie",
+          "Now my serious face, Zain. Can I buy this walking drop machine today?"
+        ],
+        [
+          "Zain",
+          "No, and I will not lie to my friend. Honest limit: this is a model and a calculation, tested in computer simulations. A simulation is a computer copy of a real thing. It is not a finished machine, and it does not work on an ordinary table."
+        ],
+        [
+          "Angie",
+          "And real life is messy. Real drops are dirty and mixed, not clean like your computer."
+        ],
+        [
+          "Zain",
+          "You are right, as always, do not tell anyone I said that. A clean model is not a dirty factory. Also, an electric field needs equipment and power. The study does not prove this way is cheaper or better than every other way. It proves the movement can now be predicted. First step, not last step."
+        ],
+        [
+          "Angie",
+          "Fine. What can we do today, you and me, concretely?"
+        ],
+        [
+          "Zain",
+          "Put one drop of water on a smooth plate and one on a rough cloth. Tilt both slowly. Watch which drop walks first. The surface decides the journey as much as the drop does."
+        ],
+        [
+          "Angie",
+          "Hmm. So the deep lesson is not only push harder. Sometimes make a smoother road. That is actually beautiful, Zain."
+        ],
+        [
+          "Zain",
+          "Yes, Angie. In science, and in life. Where are we pushing hard, when a smoother road would let things move by themselves?"
+        ],
+        [
+          "Angie",
+          "Words in simple meaning, quickly before you get poetic again. Droplet: a very small drop. Micropillar: a tiny pillar on a surface. Electric field: an invisible area where electric force can push or pull. Drag force: the force that slows a moving thing down."
+        ],
+        [
+          "Zain",
+          "And comprehension means understanding. A drop, a road, a push, and drag. Now the picture is clear, ha."
+        ]
+      ]
+    },
+    {
+      "id": "medical-every-breath-is-a-message",
+      "category": "Medical",
+      "title": "Every Breath Is a Message",
+      "subtitle": "New research · Nature Cell Biology, 11 Dec 2026",
+      "summary": "The thin cells of the lung feel each breath's stretch and pass the feeling to their neighbours. Education, not medical advice.",
+      "body": [
+        "What is going on",
+        "This week the Body School opens a new road: the lungs and breath. First, the organ in simple words. The lungs are two soft, spongy organs in the chest. Air travels down the windpipe, through branching tubes, and ends in millions of tiny air sacs called alveoli. Each sac is wrapped in tiny blood vessels. There, oxygen from the air passes into the blood, and carbon dioxide, the body's waste gas, passes out. Every breath stretches these tiny sacs a little, then lets them relax, thousands of times a day.",
+        "For a long time, breathing looked like simple plumbing: air in, air out. A new study says it is also a message. The walls of the air sacs are lined with very thin, flat cells called AT1 cells. A team led by Chen Shen, Michael Morley and co-workers found that AT1 cells feel the stretch of each breath, like skin feels a touch, and pass that feeling on to their neighbours: the AT2 cells that can repair the sac, the support cells, and the tiny blood-vessel cells.",
+        "In mice, the team gently blocked the movement of one lung for a time with a small clip, then removed the clip so breathing movement returned. Blood still flowed; only the movement stopped. Many neighbour cells changed which genes they used, and some changes stayed even after movement came back. When the team weakened the stretch-sensing inside AT1 cells only, the neighbours changed in a similar way, and the blood-vessel cells entered a new, lasting state. The signal travelled through a known path between cells, involving integrin and TGF-beta, two messenger systems.",
+        "The team also looked at human lung data. In COPD, a long-term lung disease that makes breathing hard, the AT1 stretch signal looked stronger than normal. In idiopathic pulmonary fibrosis, where the lung slowly scars and stiffens, it looked weaker. Opposite directions, in two different diseases.",
+        "The benefit",
+        "The benefit is a new way to understand lung health. The lung is not kept healthy only by clean air and blood. The movement of breathing itself helps organise the cells, breath after breath, like a quiet daily instruction: stay in your place, keep your shape, remember your job.",
+        "One day, this may help doctors read lung disease earlier, by looking at these stretch signals, or design treatments that protect the message, not only the airways. That day is not today, but the map is now clearer.",
+        "NOT benefit — the honest limits",
+        "Now the honest part. The movement experiments were in mice, not people. The human part looked at existing cell data; it shows a link, not proof that weak or strong stretch signals cause COPD or fibrosis. This study gives no new medicine, no breathing exercise cure, and no test you can ask for today.",
+        "It also does not mean deep breathing fixes lung disease. Breathing is a message the body sends itself; forcing the breath is not the same thing, and people with lung illness should follow their doctor, not a headline. This edition is education, not medical advice.",
+        "What we can do concretely",
+        "Three daily-life uses of this knowledge. One: move your body a little every day, as you are able, walking is enough; regular movement and regular breathing go together. Two: protect the air you breathe; avoid cigarette and vape smoke and heavy dust where you can, and let fresh air into rooms. Three: take a long cough, wheezing, or growing breathlessness seriously and see a doctor early, instead of waiting and hoping.",
+        "Warning signs that need a doctor soon, or urgent care: breathlessness at rest, lips or face turning blue or grey, chest pain, coughing blood, wheezing that does not ease, or being unable to speak a full sentence because of breath.",
+        "One small action: today, walk gently for ten minutes in the cleanest air you can find, and simply notice your breathing. One sleep question: when today did my breath feel calm and free, and what was I doing then?"
+      ],
+      "note": "Angi — we do not notice most of our breaths, yet each one is quietly telling the body: I am still here, keep going.",
+      "minutes": 3,
+      "terms": [
+        [
+          "alveoli",
+          "millions of tiny air sacs in the lungs where oxygen enters the blood."
+        ],
+        [
+          "AT1 cell",
+          "a very thin, flat cell lining the air sacs; it feels the stretch of breathing."
+        ],
+        [
+          "AT2 cell",
+          "a neighbour cell that can help repair the air sacs."
+        ],
+        [
+          "oxygen",
+          "the part of air the body needs to live and make energy."
+        ],
+        [
+          "carbon dioxide",
+          "the waste gas the body breathes out."
+        ],
+        [
+          "COPD",
+          "a long-term lung disease that slowly makes breathing harder."
+        ],
+        [
+          "fibrosis",
+          "scarring that makes soft tissue stiff."
+        ],
+        [
+          "gene",
+          "an instruction inside a cell that tells it what to make and do."
+        ]
+      ],
+      "voice": "/assets/audio/2026-12-28-medical-voice.mp3",
+      "debate": "/assets/audio/2026-12-28-medical-debate.mp3",
+      "debateLines": [
+        [
+          "Angie",
+          "Zain, my friend, be honest with me. Breathing is just air in, air out. Like plumbing. Why are you making it deep and lovely?"
+        ],
+        [
+          "Zain",
+          "Ha, because the lung is not only a pipe, Angie. Inside the chest there are millions of tiny air sacs. They are called alveoli. Say it slowly with me: al-vee-oh-ly. Oxygen goes from the air into the blood there. Carbon dioxide, the waste gas, goes out."
+        ],
+        [
+          "Angie",
+          "Al-vee-oh-ly. Look at me, a scientist now. Fine, air in, oxygen in. Still plumbing, Zain."
+        ],
+        [
+          "Zain",
+          "Wait, wait. Every breath stretches those tiny sacs. A little stretch, then relax. Thousands of times a day, quiet and faithful. The walls have very thin flat cells, called A T 1 cells. New research says these cells feel the stretch, like skin feels a soft touch."
+        ],
+        [
+          "Angie",
+          "Feel? Zain, a cell has no brain, no heart, no feelings. Is it writing poetry in there, ha?"
+        ],
+        [
+          "Zain",
+          "Ha ha, no poetry. Feel here means sense a change. Like a door sensor knows the door opened. The A T 1 cell senses stretch and passes a message to its neighbours. One neighbour is the A T 2 cell. It helps repair the air sac. Other neighbours support the sac and make tiny blood vessels."
+        ],
+        [
+          "Angie",
+          "Lovely story. But where is the proof, my dear teacher?"
+        ],
+        [
+          "Zain",
+          "In mice, scientists stopped the movement of one lung for a time with a small clip. Blood still flowed. Only the movement stopped. Then they removed the clip. Many neighbour cells changed which genes they used. A gene is an instruction inside a cell. Some changes stayed even after movement came back."
+        ],
+        [
+          "Angie",
+          "Wait, that is strong. Blood still flowed, but only movement stopped, and the cells changed. So movement itself was sending a message. Okay, you win this round, Zain."
+        ],
+        [
+          "Zain",
+          "Ha, I will enjoy this rare moment. And when they weakened the stretch sensing inside A T 1 cells only, the neighbours changed in a similar way. The blood vessel cells entered a new lasting state."
+        ],
+        [
+          "Angie",
+          "And in people? Mice are not people, Zain."
+        ],
+        [
+          "Zain",
+          "True, and that is the honest limit. In human lung data, in C O P D, a long lung disease that makes breathing hard, the stretch signal looked stronger than normal. In fibrosis, where the lung scars and becomes stiff, it looked weaker. Opposite directions."
+        ],
+        [
+          "Angie",
+          "Strong signal bad, weak signal bad. Zain, your science is confusing me on purpose, ha."
+        ],
+        [
+          "Zain",
+          "Ha, no. The benefit is a new map. Doctors may one day read these signals early, before disease is clear. Or make treatments that protect the message, not only open the airways. That day is not today, my friend."
+        ],
+        [
+          "Angie",
+          "So no new medicine? No new test I can ask for tomorrow?"
+        ],
+        [
+          "Zain",
+          "No. No new medicine, no new test today. And it does not mean deep breathing cures lung disease. Forcing the breath is not the same as the body's quiet message. Gentle is the word."
+        ],
+        [
+          "Angie",
+          "Then what can a normal person do, concretely, today?"
+        ],
+        [
+          "Zain",
+          "Three simple things. Walk and move a little every day, as you are able. Protect your air: avoid cigarette smoke, vape smoke, and heavy dust when you can. And take a long cough, wheezing, or growing breathlessness seriously. See a doctor early."
+        ],
+        [
+          "Angie",
+          "And danger signs? Tell me clearly, no jokes here."
+        ],
+        [
+          "Zain",
+          "Breathlessness at rest, blue or grey lips, chest pain, coughing blood, or you cannot speak a full sentence because of breath. That needs a doctor soon, or urgent care."
+        ],
+        [
+          "Angie",
+          "Okay Zain, I change my mind a little. Breath is plumbing, yes. But it is also a message. A lovely one."
+        ],
+        [
+          "Zain",
+          "That is the whole topic in one line, Angie. Every breath tells the lung cells: stay in your place, keep your shape, remember your job."
+        ],
+        [
+          "Angie",
+          "Words in simple meaning. Alveoli: tiny air sacs in the lungs. A T 1 cell: a thin cell that feels stretch. A T 2 cell: a neighbour cell that helps repair. Fibrosis: scarring that makes soft tissue stiff."
+        ],
+        [
+          "Zain",
+          "And comprehension means understanding. Now we understand a little deeper, together."
+        ]
+      ]
+    }
+  ]
 }
