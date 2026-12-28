@@ -58,6 +58,16 @@ footer{text-align:center;color:var(--muted);font-size:14px;line-height:1.9;margi
 .terms h3{font-family:'Playfair Display',serif;color:#9a6a2f;margin:0 0 12px;font-size:23px}
 .terms li{line-height:1.9}.terms b{color:var(--ink)}
 .note{border-left:3px solid var(--rose2);background:#fff0f5;border-radius:0 16px 16px 0;padding:14px 18px;font-style:italic;color:#8a4a63;line-height:1.8}
+#rlisten{margin:18px 0 26px;display:grid;gap:12px}
+.listenbox{border:1px solid var(--line);background:var(--card,#fff);border-radius:18px;padding:14px 16px}
+.listentitle{font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)}
+.listenbox audio{width:100%;height:40px}
+#rdebatewords{margin-top:10px}
+#rdebatewords summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
+#rdebatelines{margin-top:12px}
+#rdebatelines p{line-height:1.85;font-size:16.5px;margin:0 0 14px}
+#rdebatelines b{color:var(--rose)}
+body.dark .listenbox{background:#2b1d28}
 @media(max-width:640px){
 .topin{padding:10px 16px}.brand{font-size:32px}.top img{width:36px;height:36px}
 .wrap{padding:0 16px 80px}.hero{padding:34px 4px 18px}.hero h1{font-size:40px}.hero p{font-size:16px}
