@@ -218,12 +218,116 @@ function feedExplain(i){const it=feedVisible()[i];if(!it)return;
  openAI();
  sendAI(feedExplainPrompt(it),'✨ Explain: '+it.title.slice(0,80),{sources:false});}
 
-async function feedShare(i){const it=feedVisible()[i];if(!it)return;
- const text=it.title+' — '+it.source+' · via Angi Feed 🌻';
- try{if(navigator.share){await navigator.share({title:it.title,text,url:it.link});return;}}
+
+// v176 own platform: Telegram reactions (small set, local only),
+// Substack/Apple-News reader sheet inside the app, share sheet with
+// Send to Angi in Our chat through the real authenticated chat road.
+const FEED_REACTIONS=['❤️','😂','😮'];
+function feedReacts(){try{return JSON.parse(localStorage.getItem('angi-feed-reacts')||'{}');}catch(e){return{};}}
+function feedReact(link,emoji){const r=feedReacts();
+ r[link]=(r[link]===emoji?'':emoji);if(!r[link])delete r[link];
+ try{localStorage.setItem('angi-feed-reacts',JSON.stringify(r));}catch(e){}
+ renderFeedGrid();const rd=$('feedReader');if(rd&&!rd.hidden)feedRenderReader();}
+function feedReactHtml(it){const cur=feedReacts()[it.link]||'';
+ return '<span class="feedreacts">'+FEED_REACTIONS.map(e=>
+  '<button class="'+(cur===e?'on':'')+'" onclick="feedReact(\''+it.link.replace(/'/g,"\\'")+'\',\''+e+'\')" aria-label="React '+e+'" aria-pressed="'+(cur===e)+'">'+e+'</button>').join('')+'</span>';}
+function feedShareCard(it){
+ return {t:'feed',title:String(it.title||'').slice(0,220),source:String(it.source||''),
+  link:String(it.link||''),simple:feedSimpleLine(it).slice(0,220),
+  cat:FEED_CAT_LABEL[it.cat]||it.cat||'',img:it.img?feedImgCard(it.img):''};}
+function feedShareText(it){const c=feedShareCard(it);
+ return '🌻 Angi Feed\n'+c.title+'\n'+(c.simple?'🌸 '+c.simple+'\n':'')+'— '+c.source+'\n'+c.link;}
+let feedSheetItem=null,feedReaderItem=null;
+function feedSheet(html){let s=$('feedSheet');
+ if(!s){s=document.createElement('div');s.id='feedSheet';
+  s.innerHTML='<div class="feedsheetback" onclick="feedCloseSheet()"></div><div class="feedsheetcard" role="dialog" aria-modal="true"></div>';
+  $('feedPage').appendChild(s);}
+ s.querySelector('.feedsheetcard').innerHTML=html;s.hidden=false;
+ requestAnimationFrame(()=>s.classList.add('open'));}
+function feedCloseSheet(){const s=$('feedSheet');if(!s)return;
+ s.classList.remove('open');setTimeout(()=>{s.hidden=true;},220);}
+function feedShare(i){const it=feedVisible()[i];if(!it)return;feedSheetItem=it;
+ const who=(typeof savedWho==='function'&&savedWho())||'';
+ const other=who==='Angi'?'Zain':'Angi';
+ feedSheet('<div class="feedsheetgrab"></div><h3>Share this story</h3>'
+  +'<p class="feedsheettitle">'+esc(it.title)+'</p>'
+  +'<button class="feedsheetbtn main" onclick="feedSendToAngi()">💬 Send to '+other+' in Our chat</button>'
+  +'<button class="feedsheetbtn" onclick="feedCopyLink()">📋 Copy link</button>'
+  +'<button class="feedsheetbtn" onclick="feedPhoneShare()">↗ Phone share…</button>'
+  +'<button class="feedsheetbtn quiet" onclick="feedCloseSheet()">Cancel</button>');}
+async function feedCopyLink(){const it=feedSheetItem;if(!it)return;
+ try{await navigator.clipboard.writeText(feedShareText(it));toast('📋 Copied — paste it anywhere');}
+ catch(e){toast(it.link);}feedCloseSheet();}
+async function feedPhoneShare(){const it=feedSheetItem;if(!it)return;feedCloseSheet();
+ try{if(navigator.share){await navigator.share({title:it.title,text:feedShareText(it),url:it.link});return;}}
  catch(e){if(e&&e.name==='AbortError')return;}
- try{await navigator.clipboard.writeText(text+' '+it.link);toast('↗ Story copied — paste it anywhere');}
- catch(e){toast(text);}}
+ try{await navigator.clipboard.writeText(feedShareText(it));toast('↗ Story copied — paste it anywhere');}
+ catch(e){toast(feedShareText(it));}}
+async function feedSendToAngi(){const it=feedSheetItem;if(!it)return;
+ const who=(typeof savedWho==='function'&&savedWho())||(typeof chatWho!=='undefined'?chatWho:'');
+ const code=(typeof savedCode==='function'&&savedCode())||'';
+ if(!who||!code){feedCloseSheet();
+  toast('💬 Open Our chat once with your code — then sharing to Angi works from Feed.');
+  closeFeed();setTimeout(()=>{const s=$('chatSec');if(s)s.scrollIntoView({behavior:'smooth'});toggleChat();},380);
+  return;}
+ const other=who==='Angi'?'Zain':'Angi';
+ feedSheet('<div class="feedsheetgrab"></div><h3>Sending to '+other+'…</h3><p class="feedsheettitle">'+esc(it.title)+'</p>');
+ try{
+  const payload=Object.assign(feedShareCard(it),{cid:AngiCore.newCid()});
+  const d=await chatFetch('POST',{sender:who,body:JSON.stringify(payload)},null,14000);
+  if(!d||!d.message)throw new Error('no message came back');
+  feedCloseSheet();toast('💬 Sent to '+other+' in Our chat 🌻');
+  if(!$('chatMain').hidden&&typeof addMsg==='function')addMsg(d.message);
+ }catch(e){
+  feedSheet('<div class="feedsheetgrab"></div><h3>Not sent</h3>'
+   +'<p class="feedsheettitle">The story did not reach Our chat ('+esc(String(e&&e.message||e))+'). Nothing was faked.</p>'
+   +'<button class="feedsheetbtn main" onclick="feedSendToAngi()">Try again</button>'
+   +'<button class="feedsheetbtn" onclick="feedCopyLink()">📋 Copy link instead</button>'
+   +'<button class="feedsheetbtn quiet" onclick="feedCloseSheet()">Cancel</button>');}}
+function feedReader(i){const it=feedVisible()[i];if(!it)return;
+ feedReaderItem=it;feedMarkRead(it.link);feedRenderReader();}
+function feedRenderReader(){const it=feedReaderItem;if(!it)return;
+ let r=$('feedReader');
+ if(!r){r=document.createElement('div');r.id='feedReader';$('feedPage').appendChild(r);}
+ const i=feedVisible().indexOf(it),simple=feedSimpleOn(),words=feedHardWords(it);
+ r.innerHTML='<div class="feedreaderbar"><button onclick="feedCloseReader()" aria-label="Back to feed">←</button>'
+  +'<span>'+esc(it.source)+'</span>'
+  +'<button onclick="feedShare('+i+')" aria-label="Share story">↗</button></div>'
+  +'<div class="feedreaderbody">'
+  +(it.img?'<img class="feedreaderimg" src="'+esc(it.img)+'" alt="" onerror="this.remove()">':'')
+  +'<p class="feedreadermeta">'+esc(FEED_CAT_LABEL[it.cat]||it.cat||'')+' · '+esc(it.source)
+  +(it.at?' · '+esc(feedTimeAgo(it.at))+' · published '+esc(feedClock(it.at)):'')+'</p>'
+  +'<h1'+(it.rtl?' dir="rtl" lang="fa"':'')+'>'+esc(it.title)+'</h1>'
+  +(simple&&feedSimpleLine(it)&&!it.rtl?'<p class="xsimple">'+esc(feedSimpleLine(it))+'</p>':'')
+  +(it.desc?'<p class="feedreaderdesc"'+(it.rtl?' dir="rtl" lang="fa"':'')+'>'+esc(it.desc)+'</p>':'')
+  +(words.length?'<div class="feedwords">'+words.map(w=>'<button class="feedword" onclick="feedWordTap(\''+w+'\')">'+esc(w)+' = '+esc(FEED_GLOSSARY[w])+'</button>').join('')+'</div>':'')
+  +'<div class="feedreaderactions">'+feedReactHtml(it)
+  +'<button onclick="feedExplain('+i+')">✨ Explain simple</button>'
+  +'<button onclick="feedToggleSave(\''+it.link.replace(/'/g,"\\'")+'\')">'+(feedSaved().includes(it.link)?'🔖 Saved':'🔖 Save')+'</button>'
+  +'<button onclick="feedShare('+i+')">↗ Share</button></div>'
+  +'<button class="feedreaderread" onclick="feedOpenItem('+i+')">Read full story at '+esc(it.source)+' ↗</button>'
+  +'<p class="feedreadernote">Headline and words are from '+esc(it.source)+' itself. Angi Feed never rewrites the news.</p>'
+  +'</div>';
+ r.hidden=false;r.scrollTop=0;requestAnimationFrame(()=>r.classList.add('open'));}
+function feedCloseReader(){const r=$('feedReader');if(!r)return;
+ r.classList.remove('open');setTimeout(()=>{r.hidden=true;},240);renderFeedGrid();}
+// Reading progress + pull-to-refresh feel (Instagram/Substack calm).
+function feedWireScroll(){const p=$('feedPage');if(!p||p.dataset.wired)return;p.dataset.wired='1';
+ let bar=$('feedProgress');
+ if(!bar){bar=document.createElement('div');bar.id='feedProgress';bar.innerHTML='<i></i>';p.appendChild(bar);}
+ let pull=$('feedPull');
+ if(!pull){pull=document.createElement('div');pull.id='feedPull';pull.textContent='🌻 Pull to refresh';p.appendChild(pull);}
+ p.addEventListener('scroll',()=>{const max=p.scrollHeight-p.clientHeight;
+  bar.firstChild.style.width=(max>0?Math.min(100,p.scrollTop/max*100):0)+'%';},{passive:true});
+ let startY=0,pulling=false;
+ p.addEventListener('touchstart',e=>{if(p.scrollTop<=0){startY=e.touches[0].clientY;pulling=true;}},{passive:true});
+ p.addEventListener('touchmove',e=>{if(!pulling)return;
+  const dy=e.touches[0].clientY-startY;
+  if(dy>10&&p.scrollTop<=0){pull.classList.add('show');
+   pull.textContent=dy>72?'🌻 Let go — fresh stories':'🌻 Pull to refresh';}},{passive:true});
+ p.addEventListener('touchend',e=>{if(!pulling)return;pulling=false;
+  const dy=(e.changedTouches[0].clientY-startY);pull.classList.remove('show');
+  if(dy>72&&p.scrollTop<=0)feedRefresh();},{passive:true});}
 
 async function feedFetch(force){
  if(feedLoading)return;feedLoading=true;feedError='';renderFeed();
@@ -247,7 +351,7 @@ async function feedFetch(force){
  }finally{if(to)clearTimeout(to);feedLoading=false;renderFeed();}}
 function feedRefresh(){feedFetch(true);}
 
-function openFeed(){const p=$('feedPage');if(!p)return;p.hidden=false;angiPanelOpen('feedPage');
+function openFeed(){const p=$('feedPage');if(!p)return;p.hidden=false;angiPanelOpen('feedPage');feedWireScroll();
  requestAnimationFrame(()=>p.classList.add('open'));
  renderFeed();
  if(!feedData)feedFetch(false);
@@ -415,12 +519,13 @@ function renderFeedGridX(el,items,saved,read){
   return '<article class="xpost'+(isRead?' read':'')+'">'
   +feedXHead(feedPublisher(it)||it.source,(FEED_CAT_LABEL[it.cat]||it.cat||'').replace(/^\S+\s/,''),it.at)
   +'<div class="xbody">'
-  +'<p class="xtitle"'+(it.rtl?' dir="rtl" lang="fa"':'')+'><button class="feedtitle" onclick="feedOpenItem('+i+')">'+esc(it.title)+'</button></p>'
+  +'<p class="xtitle"'+(it.rtl?' dir="rtl" lang="fa"':'')+'><button class="feedtitle" onclick="feedReader('+i+')">'+esc(it.title)+'</button></p>'
   +(it.desc?'<p class="xtext xclamp"'+(it.rtl?' dir="rtl" lang="fa"':'')+'>'+esc(it.desc)+'</p>':'')
   +simpleHtml(it)
   +(fresh?'<p class="xfresh">'+esc(fresh)+' · published '+esc(feedClock(it.at))+'</p>':'')
-  +(it.img?'<button class="ximg" onclick="feedOpenItem('+i+')" aria-label="Open story"><img loading="lazy" decoding="async" src="'+esc(feedImgCard(it.img))+'" alt="" onerror="this.parentNode.remove()"></button>':'')
+  +(it.img?'<button class="ximg" onclick="feedReader('+i+')" aria-label="Open story"><img loading="lazy" decoding="async" src="'+esc(feedImgCard(it.img))+'" alt="" onerror="this.parentNode.remove()"></button>':'')
   +'<div class="xactions">'
+  +feedReactHtml(it)
   +'<button onclick="feedExplain('+i+')" aria-label="Explain in simple words">💬</button>'
   +'<button onclick="feedExplain('+i+')" aria-label="Explain in simple words">✨ Explain</button>'
   +'<button class="'+(saved.includes(it.link)?'on':'')+'" onclick="feedToggleSave(\''+it.link.replace(/'/g,"\\'")+'\')" aria-label="Save story">🔖'+(saved.includes(it.link)?' Saved':'')+'</button>'
@@ -464,7 +569,7 @@ function renderFeedGrid(){
  const meta=(it)=>'<span class="feedcat">'+esc(FEED_CAT_LABEL[it.cat]||it.cat)+'</span>'
   +(feedFreshLabel(it.at)?'<span class="feedfresh">'+esc(feedFreshLabel(it.at))+'</span>':'')
   +'<span class="feedsrc">'+esc(it.source)+'</span><span>'+(it.at?'published '+esc(feedClock(it.at))+' · '+esc(feedTimeAgo(it.at)):'')+'</span>';
- const btns=(it,i)=>'<div class="knowbtns">'
+ const btns=(it,i)=>'<div class="knowbtns">'+feedReactHtml(it)
   +'<button class="knowbtn" onclick="feedExplain('+i+')" aria-label="Explain in simple words">💬</button>'
   +(simple?'<button class="knowbtn main feedexplainbig" onclick="feedExplain('+i+')">✨ Explain in very simple words</button>'
     :'<button class="knowbtn" onclick="feedExplain('+i+')">✨ Explain simple</button>')
@@ -477,16 +582,16 @@ function renderFeedGrid(){
   +'<img class="feedheroimg feedfade" src="'+esc(hero.img)+'" alt="" fetchpriority="high" decoding="async" onload="this.classList.add(\'in\')" onerror="this.remove()">'
   +'<div class="feedheroshade"></div><div class="feedheropad">'
   +'<div class="feedmeta">'+meta(hero)+(isRead?'<span>✓ read</span>':'')+'</div>'
-  +'<h2'+(hero.rtl?' dir="rtl" lang="fa"':'')+'><button class="feedtitle" onclick="feedOpenItem('+i+')">'+esc(hero.title)+'</button></h2>'
+  +'<h2'+(hero.rtl?' dir="rtl" lang="fa"':'')+'><button class="feedtitle" onclick="feedReader('+i+')">'+esc(hero.title)+'</button></h2>'
   +(hero.desc?'<p class="feeddesc"'+(hero.rtl?' dir="rtl" lang="fa"':'')+'>'+esc(hero.desc)+'</p>':'')
   +simpleHtml(hero)
   +btns(hero,i)+'</div></article>';}
  const cards=rest.map(it=>{const i=items.indexOf(it),isRead=read.includes(it.link);
   return '<article class="feedcard'+(isRead?' read':'')+'">'
-  +(it.img?'<button class="feedimg" onclick="feedOpenItem('+i+')" aria-label="Open story"><img loading="lazy" decoding="async" src="'+esc(feedImgCard(it.img))+'" alt="" onerror="this.parentNode.remove()"></button>'
+  +(it.img?'<button class="feedimg" onclick="feedReader('+i+')" aria-label="Open story"><img loading="lazy" decoding="async" src="'+esc(feedImgCard(it.img))+'" alt="" onerror="this.parentNode.remove()"></button>'
     :'<div class="feednoimg" aria-hidden="true"><span>'+esc((FEED_CAT_LABEL[it.cat]||'🌍').split(' ')[0])+'</span></div>')
   +'<div class="feedpad"><div class="feedmeta">'+meta(it)+(isRead?'<span>✓ read</span>':'')+'</div>'
-  +'<h3'+(it.rtl?' dir="rtl" lang="fa"':'')+'><button class="feedtitle" onclick="feedOpenItem('+i+')">'+esc(it.title)+'</button></h3>'
+  +'<h3'+(it.rtl?' dir="rtl" lang="fa"':'')+'><button class="feedtitle" onclick="feedReader('+i+')">'+esc(it.title)+'</button></h3>'
   +(it.desc?'<p class="feeddesc"'+(it.rtl?' dir="rtl" lang="fa"':'')+'>'+esc(it.desc)+'</p>':'')
   +simpleHtml(it)
   +btns(it,i)+'</div></article>';});
