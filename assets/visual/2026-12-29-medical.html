@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Quiet Check — see how it works</title>
+<style>
+:root{--bg:#fff;--ink:#161616;--muted:#6b6b6b;--line:#e4e4e4;--accent:#b8860b;--soft:#f5f5f3}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--ink:#f2f2f2;--muted:#a8a8a8;--line:#2e2e2e;--accent:#e3b341;--soft:#1e1e1e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:14px 14px 16px}
+h1{font-size:16px;margin:0 0 2px;font-weight:700}.sub{font-size:13px;color:var(--muted);margin:0 0 10px}
+canvas{width:100%;height:250px;display:block;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.controls{display:flex;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#stepText{font-size:15.5px;line-height:1.65;margin:0 0 12px;min-height:50px}
+#stepText b{color:var(--accent)}
+.labels{display:grid;gap:6px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.labels b{color:var(--ink)}
+</style></head><body>
+<h1>The Quiet Check That Helped Breathing</h1>
+<p class="sub">See how it works — a pharmacist watched inhaler technique twice, and more medicine reached the lungs. Education, not medical advice.</p>
+<canvas id="c" aria-label="Animation: inhaler medicine particles mostly miss the airway with poor technique, a pharmacist corrects the angle and breath, then particles reach the tiny air sacs and disease control rises"></canvas>
+<div class="controls">
+<button id="play" class="on">⏸ Pause</button>
+<button data-step="1">1 · Technique wastes</button>
+<button data-step="2">2 · Pharmacist checks</button>
+<button data-step="3">3 · Control rises</button>
+</div>
+<p id="stepText"></p>
+<div class="labels">
+<div><b>inhaler</b> = small device sending medicine into the lungs as you breathe in</div>
+<div><b>pharmacist</b> = the medicine expert who advises on safe medicine use</div>
+<div><b>medicines use review</b> = a calm talk checking how each medicine is used</div>
+<div><b>disease control</b> = symptoms kept quiet and steady, fewer bad days</div>
+<div><b>asthma / COPD</b> = illnesses where air tubes narrow or are damaged</div>
+</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+const ink=dark?'#f2f2f2':'#161616',muted=dark?'#a8a8a8':'#6b6b6b',accent=dark?'#e3b341':'#b8860b',line=dark?'#3a3a3a':'#d8d8d8';
+const steps={
+1:'<b>Step 1 — Technique wastes medicine.</b> Wrong angle or breath speed, and much of the inhaler medicine never reaches the lungs. Nobody watches, so nobody corrects it.',
+2:'<b>Step 2 — The pharmacist checks.</b> In two calm medicines use reviews (a structured talk about each medicine), the pharmacist watches the technique and corrects it gently: like this, slower.',
+3:'<b>Step 3 — Control rises.</b> More medicine reaches the tiny air sacs. After one year, disease control (symptoms quiet and steady) rose 6.3 percentage points with reviews, and fell 1.4 with usual care. Modest, real — not a cure.'};
+let playing=true,step=0,t=0,last=performance.now();
+const txt=document.getElementById('stepText');
+function setStep(s){step=s;txt.innerHTML=s?steps[s]:steps[1];
+ document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('on',+b.dataset.step===s));}
+setStep(0);
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>setStep(+b.dataset.step));
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'⏸ Pause':'▶ Play';playBtn.classList.toggle('on',playing);};
+function draw(now){
+ const dt=Math.min(50,now-last);last=now;if(playing)t+=dt/1000;
+ const W=cv.clientWidth,H=cv.clientHeight,dpr=devicePixelRatio||1;
+ if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const phase=step||(1+Math.floor(t/3.6)%3);
+ if(!step&&txt.dataset.p!=phase){txt.dataset.p=phase;txt.innerHTML=steps[phase];}
+ const good=phase>=2;
+ // inhaler (left)
+ const ix=W*0.14,iy=H*0.34;
+ ctx.save();ctx.translate(ix,iy);ctx.rotate(good?0:-0.5);
+ ctx.fillStyle=dark?'#333':'#ececec';ctx.strokeStyle=muted;ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.roundRect(-13,-34,26,52,7);ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.roundRect(10,-2,22,13,5);ctx.fill();ctx.stroke();
+ ctx.restore();
+ ctx.fillStyle=ink;ctx.font='700 11px -apple-system,sans-serif';ctx.textAlign='center';
+ ctx.fillText('inhaler',ix,iy+40);
+ ctx.fillStyle=muted;ctx.font='10px -apple-system,sans-serif';
+ ctx.fillText(good?'right angle':'wrong angle',ix,iy+54);
+ // airway tree (centre-right)
+ const tx=W*0.58,ty=H*0.30;
+ ctx.strokeStyle=muted;ctx.lineCap='round';
+ ctx.lineWidth=11;ctx.beginPath();ctx.moveTo(tx,ty-58);ctx.lineTo(tx,ty);ctx.stroke();
+ ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(tx-W*0.13,ty+42);
+ ctx.moveTo(tx,ty);ctx.lineTo(tx+W*0.13,ty+42);ctx.stroke();
+ ctx.lineWidth=4;
+ [[-0.13,42,-0.20,78],[-0.13,42,-0.06,80],[0.13,42,0.06,80],[0.13,42,0.20,78]].forEach(b=>{
+  ctx.beginPath();ctx.moveTo(tx+W*b[0],ty+b[1]);ctx.lineTo(tx+W*b[2],ty+b[3]);ctx.stroke();});
+ // air sacs
+ const sacs=[[-0.20,86],[-0.06,88],[0.06,88],[0.20,86]];
+ sacs.forEach((s,i)=>{
+  const r=13+Math.sin(t*1.6+i)*2.5;
+  ctx.fillStyle=phase===3?'rgba(227,179,65,0.28)':(dark?'#2c2c2c':'#e8e8e8');
+  ctx.strokeStyle=phase===3?accent:muted;ctx.lineWidth=1.8;
+  ctx.beginPath();ctx.arc(tx+W*s[0],ty+s[1],r,0,Math.PI*2);ctx.fill();ctx.stroke();});
+ ctx.fillStyle=muted;ctx.font='11px -apple-system,sans-serif';ctx.textAlign='center';
+ ctx.fillText('air tubes',tx,ty-68);
+ ctx.fillText('tiny air sacs',tx,ty+122);
+ // medicine particles: poor technique mostly scatter up/miss; good flows to sacs
+ for(let i=0;i<16;i++){
+  const p=((t*0.45)+i/16)%1;
+  let x,y;
+  if(good){
+   const s=sacs[i%4];
+   const mx=tx,my=ty-30;
+   if(p<0.45){const q=p/0.45;x=ix+34+(mx-ix-34)*q;y=iy+(my-iy)*q-Math.sin(q*Math.PI)*8;}
+   else{const q=(p-0.45)/0.55;x=mx+(tx+W*s[0]-mx)*q;y=my+(ty+s[1]-my)*q;}
+   ctx.fillStyle=accent;
+  }else{
+   const spread=((i*37)%10)/10-0.5;
+   x=ix+30+p*W*0.30;y=iy-6-p*70+spread*90*p;
+   ctx.fillStyle=muted;
+  }
+  ctx.globalAlpha=1-p*0.35;ctx.beginPath();ctx.arc(x,y,3.2,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
+ ctx.fillStyle=muted;ctx.font='11px -apple-system,sans-serif';ctx.textAlign='left';
+ ctx.fillText(good?'medicine reaches the lungs':'much medicine is wasted',16,22);
+ // pharmacist check badge step2 / result bars step3
+ if(phase===2){
+  ctx.fillStyle=accent;ctx.font='700 12px -apple-system,sans-serif';ctx.textAlign='center';
+  ctx.fillText('✓ pharmacist watches: “like this, slower”',W/2,H-16);
+ }
+ if(phase===3){
+  const bx=W*0.80,by=H-58;
+  ctx.fillStyle=accent;ctx.fillRect(bx,by-34,16,34);
+  ctx.fillStyle=muted;ctx.fillRect(bx+26,by-6,16,6);
+  ctx.fillStyle=ink;ctx.font='700 10px -apple-system,sans-serif';ctx.textAlign='center';
+  ctx.fillText('+6.3',bx+8,by-40);ctx.fillText('−1.4',bx+34,by-12);
+  ctx.fillStyle=muted;ctx.font='10px -apple-system,sans-serif';
+  ctx.fillText('control, 1 year',bx+21,H-10);
+ }
+ requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+</script></body></html>

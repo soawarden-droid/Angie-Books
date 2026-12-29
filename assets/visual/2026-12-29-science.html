@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Link Life Uses — see how it works</title>
+<style>
+:root{--bg:#fff;--ink:#161616;--muted:#6b6b6b;--line:#e4e4e4;--accent:#b8860b;--soft:#f5f5f3}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--ink:#f2f2f2;--muted:#a8a8a8;--line:#2e2e2e;--accent:#e3b341;--soft:#1e1e1e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:14px 14px 16px}
+h1{font-size:16px;margin:0 0 2px;font-weight:700}.sub{font-size:13px;color:var(--muted);margin:0 0 10px}
+canvas{width:100%;height:250px;display:block;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.controls{display:flex;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#stepText{font-size:15.5px;line-height:1.65;margin:0 0 12px;min-height:50px}
+#stepText b{color:var(--accent)}
+.labels{display:grid;gap:6px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.labels b{color:var(--ink)}
+</style></head><body>
+<h1>The Link Life Uses, Made Without Life</h1>
+<p class="sub">See how it works — a drying pool on the asteroid Bennu pressed simple chemicals together until life's C–O–P link formed.</p>
+<canvas id="c" aria-label="Animation: water in a rock pool dissolves phosphate, the pool dries, phosphate and alcohol are pressed close, and a carbon oxygen phosphorus link forms"></canvas>
+<div class="controls">
+<button id="play" class="on">⏸ Pause</button>
+<button data-step="1">1 · Water dissolves</button>
+<button data-step="2">2 · Pool dries</button>
+<button data-step="3">3 · Link forms</button>
+</div>
+<p id="stepText"></p>
+<div class="labels">
+<div><b>asteroid</b> = a rocky body travelling around the Sun (Bennu)</div>
+<div><b>phosphate</b> = phosphorus + oxygen compound; cells use it to carry energy</div>
+<div><b>alcohol</b> (chemistry) = small carbon molecules; methanol is the simplest</div>
+<div><b>phosphoester</b> = a molecule carrying the C–O–P link life uses in DNA</div>
+<div><b>abiotic</b> = made without living things, by plain chemistry</div>
+</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+const ink=dark?'#f2f2f2':'#161616',muted=dark?'#a8a8a8':'#6b6b6b',accent=dark?'#e3b341':'#b8860b',line=dark?'#3a3a3a':'#d8d8d8';
+const steps={
+1:'<b>Step 1 — Water dissolves.</b> Long ago, water inside Bennu\'s parent rock dissolved phosphate (phosphorus + oxygen) out of the stone. Simple alcohols — small carbon molecules — floated in the same pool.',
+2:'<b>Step 2 — The pool dries.</b> As the water slowly dried, everything dissolved in it was pressed closer and closer together. Drying does not only remove water — it pushes things together.',
+3:'<b>Step 3 — The link forms.</b> Pressed close, phosphate and alcohol joined into a phosphoester: the carbon–oxygen–phosphorus (C–O–P) link that now holds DNA together. No life made it — plain chemistry did.'};
+let playing=true,step=0,t=0,last=performance.now();
+const txt=document.getElementById('stepText');
+function setStep(s){step=s;txt.innerHTML=s?steps[s]:steps[1];
+ document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('on',+b.dataset.step===s));}
+setStep(0);
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>setStep(+b.dataset.step));
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'⏸ Pause':'▶ Play';playBtn.classList.toggle('on',playing);};
+// fixed particle seeds
+const seeds=[];for(let i=0;i<26;i++){seeds.push({x:Math.random(),y:Math.random(),phos:i%2===0,ph:Math.random()*6.28});}
+function draw(now){
+ const dt=Math.min(50,now-last);last=now;if(playing)t+=dt/1000;
+ const W=cv.clientWidth,H=cv.clientHeight,dpr=devicePixelRatio||1;
+ if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const phase=step||(1+Math.floor(t/3.6)%3);
+ if(!step&&txt.dataset.p!=phase){txt.dataset.p=phase;txt.innerHTML=steps[phase];}
+ const local=step?0.65:((t%3.6)/3.6); // progress inside phase
+ const cx=W/2,base=H-46;
+ // rock bowl
+ ctx.strokeStyle=muted;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();
+ ctx.moveTo(cx-W*0.42,base-70);ctx.quadraticCurveTo(cx,base+34,cx+W*0.42,base-70);ctx.stroke();
+ ctx.fillStyle=muted;ctx.font='11px -apple-system,sans-serif';ctx.textAlign='center';
+ ctx.fillText('rock of Bennu (asteroid = rocky body around the Sun)',cx,H-14);
+ // pool level: step1 full, step2 shrinking, step3 nearly dry film
+ let level=1;
+ if(phase===2)level=1-local*0.72; else if(phase===3)level=0.28-local*0.1;
+ const poolW=W*0.42*(0.45+0.55*level),poolTop=base-70*level+6;
+ ctx.fillStyle=dark?'rgba(227,179,65,0.13)':'rgba(184,134,11,0.10)';
+ ctx.beginPath();ctx.moveTo(cx-poolW,poolTop);
+ ctx.quadraticCurveTo(cx,base+26,cx+poolW,poolTop);ctx.closePath();ctx.fill();
+ ctx.strokeStyle=accent;ctx.globalAlpha=0.55;ctx.lineWidth=1.5;ctx.beginPath();
+ ctx.moveTo(cx-poolW,poolTop);ctx.quadraticCurveTo(cx,poolTop+10,cx+poolW,poolTop);ctx.stroke();ctx.globalAlpha=1;
+ ctx.fillStyle=muted;ctx.font='11px -apple-system,sans-serif';
+ ctx.fillText(phase===1?'pool of water':phase===2?'drying… water leaving ↑':'almost dry',cx,poolTop-10);
+ // evaporation wisps step2
+ if(phase===2){ctx.strokeStyle=muted;ctx.globalAlpha=0.6;ctx.lineWidth=1.5;
+  for(let i=-2;i<=2;i++){const x=cx+i*W*0.11,y=poolTop-16-((t*22+i*13)%34);
+   ctx.beginPath();ctx.moveTo(x,y+12);ctx.quadraticCurveTo(x+5,y+5,x,y-4);ctx.stroke();}
+  ctx.globalAlpha=1;}
+ // particles squeezed toward centre as level falls
+ const squeeze=0.25+0.75*level;
+ seeds.forEach((s,i)=>{
+  const px=cx+(s.x-0.5)*2*poolW*0.92*squeeze+Math.sin(t*1.4+s.ph)*2;
+  const py=poolTop+14+s.y*(base-poolTop-16)*Math.max(level,0.22);
+  if(phase===3&&i<8)return; // first pairs become the big link
+  ctx.fillStyle=s.phos?accent:muted;ctx.globalAlpha=0.9;
+  ctx.beginPath();ctx.arc(px,py,s.phos?4:3,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;});
+ ctx.fillStyle=accent;ctx.font='700 11px -apple-system,sans-serif';ctx.textAlign='left';
+ ctx.fillText('● phosphate',16,22);
+ ctx.fillStyle=muted;ctx.fillText('● alcohol (small carbon molecule)',16,38);
+ // big C-O-P link step3
+ if(phase===3){
+  const gy=poolTop+34,grow=Math.min(1,local*1.6);
+  const atoms=[['C',-52,muted],['O',0,accent],['P',52,accent]];
+  ctx.strokeStyle=accent;ctx.lineWidth=4;ctx.globalAlpha=grow;ctx.beginPath();
+  ctx.moveTo(cx-52,gy);ctx.lineTo(cx+52,gy);ctx.stroke();
+  atoms.forEach(a=>{ctx.fillStyle=dark?'#262626':'#fff';ctx.strokeStyle=a[2];ctx.lineWidth=2.5;
+   ctx.beginPath();ctx.arc(cx+a[1],gy,16*grow+2,0,Math.PI*2);ctx.fill();ctx.stroke();
+   ctx.fillStyle=ink;ctx.font='700 14px -apple-system,sans-serif';ctx.textAlign='center';
+   ctx.fillText(a[0],cx+a[1],gy+5);});
+  ctx.globalAlpha=1;ctx.fillStyle=ink;ctx.font='700 12px -apple-system,sans-serif';
+  ctx.fillText('C–O–P link formed — the link inside DNA',cx,gy+40);
+  ctx.fillStyle=muted;ctx.font='11px -apple-system,sans-serif';
+  ctx.fillText('phosphoester = molecule carrying this link · abiotic = made without life',cx,gy+57);
+ }
+ requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+</script></body></html>

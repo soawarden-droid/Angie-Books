@@ -61,7 +61,116 @@
      "alcohol",
      "in chemistry, a family of small carbon molecules; methanol is the simplest one."
     ]
-   ]
+   ],
+   "voice": "/assets/audio/2026-12-29-science-voice.mp3",
+   "debate": "/assets/audio/2026-12-29-science-debate.mp3",
+   "debateLines": [
+    [
+     "Angie",
+     "Ha! Zain, a link made without life? Did the rock take chemistry lessons while nobody was looking?"
+    ],
+    [
+     "Zain",
+     "Ha ha, maybe, Angie. Inside every living cell there is a tiny link: carbon, oxygen, phosphorus, in a line. Scientists write it C, O, P. It holds DNA together. DNA is the long instruction book inside cells."
+    ],
+    [
+     "Angie",
+     "Wait, slow down, professor. And ATP? You always throw letters at me like confetti."
+    ],
+    [
+     "Zain",
+     "Fair, my clever friend. ATP is the cell's fuel molecule, its little energy coin. The same C, O, P link helps carry that energy, and it is also in the thin skin around every cell. So this link is everywhere in life."
+    ],
+    [
+     "Angie",
+     "Okay. So where is the drama, Zain? Life uses it, end of story, tea time?"
+    ],
+    [
+     "Zain",
+     "The drama is the beginning. Before life, how did this link first form? People could make it in laboratories, with careful chemistry. But nobody had found nature making it without life. Made without living things — that word is abiotic. A-biotic, simply: no life made it."
+    ],
+    [
+     "Angie",
+     "Then a space rock walked in, ha?"
+    ],
+    [
+     "Zain",
+     "Exactly, Angie. Bennu, an asteroid — a rocky body around the Sun. NASA's Osiris Rex brought its dust to Earth; a team in Japan tested two tiny samples, each less than a pinch of salt."
+    ],
+    [
+     "Angie",
+     "And they found your precious link hiding in space dust? Zain, where is the proof? Do not fool me."
+    ],
+    [
+     "Zain",
+     "They found phosphoesters. Wait, I see your face. Phosphoester simply means a molecule carrying that same C, O, P link. Two kinds: methyl phosphate and ethyl phosphate. Phosphate is a compound with phosphorus and oxygen; cells use it to carry energy."
+    ],
+    [
+     "Angie",
+     "How much?"
+    ],
+    [
+     "Zain",
+     "Ha, almost nothing. About 30 to 200 picomoles per gram. A picomole is a trillionth of a mole — an almost-nothing amount. But the machines saw it clearly, and clean test samples with no Bennu dust showed nothing. So it most likely came from Bennu, not a dirty lab."
+    ],
+    [
+     "Angie",
+     "Fine, detective. But how did a dead rock cook this link, Zain?"
+    ],
+    [
+     "Zain",
+     "With water, then drying. Long ago, the bigger rock Bennu broke from held liquid water. The water dissolved phosphate from the rocks. Then the water slowly dried. Drying pressed the phosphate and simple alcohols close together, and the link formed."
+    ],
+    [
+     "Angie",
+     "Alcohol? On an asteroid? Ha! Space party?"
+    ],
+    [
+     "Zain",
+     "Ha ha, no party, Angie. In chemistry, alcohol is a family of small carbon molecules. Methanol is the simplest one. In the lab, drying phosphate and methanol in water made methyl phosphate the same way. A drying pool did a small piece of what life now does everywhere."
+    ],
+    [
+     "Angie",
+     "Beautiful. But benefit, Zain?"
+    ],
+    [
+     "Zain",
+     "Because one of life's hardest first steps no longer needs a miracle or a perfect laboratory. A salty pool that dries can do it. Such pools may have existed on young Earth, and asteroids may have carried these compounds here."
+    ],
+    [
+     "Angie",
+     "Now my serious face. Does this prove life began this way? Yes or no, Zain."
+    ],
+    [
+     "Zain",
+     "No, and I will not lie to you. It does not show life on Bennu; it shows the opposite, the link can form without life. It does not prove how life began on Earth. One piece, not the whole story. Tiny amounts, only two samples, nobody filmed the pool — best explanation, not filmed fact."
+    ],
+    [
+     "Angie",
+     "Good. Honest Zain is my favourite Zain. So what can we do today, concretely?"
+    ],
+    [
+     "Zain",
+     "Let a spoon of salty water dry on a dark plate. Watch the white patterns. Drying does not only remove water; it pushes dissolved things together, and new things can form."
+    ],
+    [
+     "Angie",
+     "Hmm. Small, quiet steps holding big things together. Like us, ha?"
+    ],
+    [
+     "Zain",
+     "Exactly, Angie. Words in simple meaning, together now. Phosphoester: a molecule with the carbon, oxygen, phosphorus link life uses in DNA. DNA: the instruction book inside cells. ATP: the cell's fuel molecule. Asteroid: a rocky body around the Sun. Abiotic: made without living things. Picomole: an almost-nothing amount. Alcohol, in chemistry: small carbon molecules like methanol."
+    ],
+    [
+     "Angie",
+     "And phosphate: phosphorus and oxygen, carrying energy. See, Zain, I was listening."
+    ],
+    [
+     "Zain",
+     "You always are, Angie. That is why I explain slowly."
+    ]
+   ],
+   "visual": "/assets/visual/2026-12-29-science.html"
   },
   {
    "id": "medical-the-quiet-check-that-helped-breathing",
@@ -122,7 +231,108 @@
      "percentage point",
      "the simple difference between two percentages."
     ]
-   ]
+   ],
+   "voice": "/assets/audio/2026-12-29-medical-voice.mp3",
+   "debate": "/assets/audio/2026-12-29-medical-debate.mp3",
+   "debateLines": [
+    [
+     "Angie",
+     "Ha! Zain, a quiet check helped breathing? Just talking? Talk is cheap — I talk all day."
+    ],
+    [
+     "Zain",
+     "Ha ha, beautifully, Angie. Your lungs take air through branching tubes, like an upside-down tree, ending in tiny air sacs where oxygen enters the blood. In asthma, the tubes are sensitive and can narrow suddenly. Asthma, simply: air tubes narrow easily, breathing gets hard at times."
+    ],
+    [
+     "Angie",
+     "And COPD? Another alphabet soup, Zain. Explain before I run away."
+    ],
+    [
+     "Zain",
+     "Stay, stay. COPD is a long-term lung illness. The tubes and air sacs are slowly damaged, so breathing is hard every day. For both, daily inhaler medicines matter. An inhaler is the small device that sends medicine into the lungs as you breathe in."
+    ],
+    [
+     "Angie",
+     "So people breathe the medicine, finished. Where is the problem?"
+    ],
+    [
+     "Zain",
+     "Technique, Angie. The angle, the speed of the breath, remembering every dose — all change how much medicine truly reaches the lungs. Many people waste much of it, quietly, and nobody ever watches and corrects them."
+    ],
+    [
+     "Angie",
+     "So who watched them, Zain?"
+    ],
+    [
+     "Zain",
+     "The pharmacist. A pharmacist is the medicine expert who prepares medicines and advises on safe use. Researchers ran a randomised controlled trial in 100 pharmacies in Sicily, Italy, with 835 adults."
+    ],
+    [
+     "Angie",
+     "Wait, randomised controlled trial. Slowly, professor."
+    ],
+    [
+     "Zain",
+     "Simply, a fair test: people join groups by chance, like drawing lots, so groups start fair. One group got usual care. The other had two medicines use reviews, one at the start, one six months later. A medicines use review is a calm, structured talk: show me your inhaler technique, what troubles you, what do you forget?"
+    ],
+    [
+     "Angie",
+     "Two calm talks in a year. And, Zain? Proof, please."
+    ],
+    [
+     "Zain",
+     "After one year, disease control rose 6.3 percentage points in the pharmacist group, and fell 1.4 in usual care. Disease control means symptoms quiet and steady, without frequent bad days. Percentage point is just the simple difference between two percentages. They also estimated money was likely saved, but that part was less certain."
+    ],
+    [
+     "Angie",
+     "Six points. Not magic, ha. But real?"
+    ],
+    [
+     "Zain",
+     "Real and modest, Angie. That is the benefit: being watched, listened to, corrected gently, twice a year. No new drug, no new machine. And pharmacists are near; the pharmacy is the health door people pass most often. Help earlier can stop small problems becoming hospital visits."
+    ],
+    [
+     "Angie",
+     "Now honest limits, Zain. No selling me dreams."
+    ],
+    [
+     "Zain",
+     "Never to you. About six points is not a cure. Asthma and COPD were not healed. It was one region, Sicily; other places may differ. The money saving was an uncertain estimate. A review only helps if the person can get and afford the right medicines. It does not replace a doctor, and it tells nobody which medicine to take. Education, not medical advice."
+    ],
+    [
+     "Angie",
+     "Good. So what can we do concretely, today, you and me?"
+    ],
+    [
+     "Zain",
+     "Three things. If someone near you uses an inhaler, ask a pharmacist or nurse to watch the technique once. Keep one clean list of every medicine, dose, and time, and bring it to visits. And notice warning signs: rescue inhaler needed more often, waking coughing at night, doing less before breathlessness."
+    ],
+    [
+     "Angie",
+     "And danger signs, Zain? Say them clearly."
+    ],
+    [
+     "Zain",
+     "Breathlessness worse day by day, blue lips or fingers, chest pain, coughing blood, or a rescue inhaler that no longer helps — doctor soon, urgent care in an emergency. One small action today: write that medicine list, name and time, one clean page."
+    ],
+    [
+     "Angie",
+     "Hmm. Sometimes care is not a new thing. It is one person saying, like this, slower. I like that, Zain."
+    ],
+    [
+     "Zain",
+     "Me too, Angie. Words in simple meaning. Asthma: tubes narrow easily. COPD: long-term damaged tubes, hard breathing daily. Inhaler: device sending medicine into lungs. Pharmacist: the medicine expert. Medicines use review: a calm talk checking medicine use. Randomised controlled trial: a fair test, groups by chance. Disease control: symptoms quiet and steady. Percentage point: simple difference between percentages."
+    ],
+    [
+     "Angie",
+     "And my sleep question: which small habit of mine has nobody gently checked? Ha, Zain, do not answer too fast."
+    ],
+    [
+     "Zain",
+     "Ha ha. I will check it gently, Angie. Like this, slower."
+    ]
+   ],
+   "visual": "/assets/visual/2026-12-29-medical.html"
   }
  ]
 }
