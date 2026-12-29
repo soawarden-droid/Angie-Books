@@ -92,6 +92,21 @@ function physWavelengthColor(nm){ // approximate visible colour (Bruton-style)
  const f=nm<420?0.55+0.45*(nm-380)/40:nm>700?0.55+0.45*(750-nm)/50:1;
  const c=v=>Math.round(255*Math.pow(v*f,0.8));
  return'rgb('+c(r)+','+c(g)+','+c(b)+')';}
+
+// --- Time dilation: orbiting clocks vs a ground clock (v186) ---
+// Weak-field relativity, per day: gravity term +GM(1/R - 1/r)/c^2 (higher =
+// weaker gravity = faster clock), speed term -v^2/(2c^2), v = sqrt(GM/r)
+// for a circular orbit. Spherical Earth; ground rotation/geoid ignored
+// (stated in app). GPS: +45.7 - 7.2 = +38.5 us/day, NIST says ~38.
+const PHYS_GM_EARTH=3.986004418e14,PHYS_C=299792458,PHYS_R_EARTH=6371000;
+function physClockOrbit(altKm){
+ const r=PHYS_R_EARTH+altKm*1000;
+ const v=Math.sqrt(PHYS_GM_EARTH/r);
+ const day=86400e6; // microseconds per day factor
+ const gravityUs=PHYS_GM_EARTH*(1/PHYS_R_EARTH-1/r)/(PHYS_C*PHYS_C)*day;
+ const speedUs=-v*v/(2*PHYS_C*PHYS_C)*day;
+ return{altKm:altKm,radiusKm:r/1000,speedKms:v/1000,
+  gravityUsDay:gravityUs,speedUsDay:speedUs,netUsDay:gravityUs+speedUs};}
 /*PHYS-CORE-END*/
 
 // ---------- Lab UI ----------
@@ -112,6 +127,10 @@ const LAB_INFO={
   eq:'Ball-and-stick · CPK colours · Ångström scale',
   body:'These are not drawings. Atom positions are real computed 3D coordinates from PubChem (the world chemistry database), in Ångströms — drag to turn the molecule in your hand, pinch to zoom, tap any atom to name it. Water’s bend, caffeine’s rings, glucose the sugar fuel, aspirin the medicine: chemistry is geometry, and geometry is destiny.',
   src:'Measured/computed data: PubChem PUG REST 3D SDF, fetched 2026-12-27, CID on each card.'},
+ time:{title:'🕰️ Time Itself — Einstein in your pocket',
+  eq:'Δf/f ≈ GM(1/R − 1/r)/c² − v²/2c²  ·  microseconds per day',
+  body:'Time is not one river for everyone. A clock high above Earth, in weaker gravity, ticks faster. A clock moving fast ticks slower. Both are real, and your phone proves it every day: GPS satellites fly about 20,200 km up at 3.9 km every second. Weaker gravity makes their clocks gain about 45 microseconds a day; their speed makes them lose about 7. Net: about 38 microseconds a day faster than clocks on Earth — NIST, the keeper of US time, says exactly this. Engineers tune the satellite clocks slow before launch, or the blue dot on your phone would drift kilometres wrong. Tap the Space Station: low and very fast, so speed wins and its clock loses about 25 microseconds a day. Higher still, gravity wins more. Honest notes: this model uses a round Earth and a circular orbit, and ignores Earth’s spin — the real GPS correction is finer, but the two fighting effects and their sizes are true.',
+  src:'NIST, Putting Einstein to the Test (checked 2026-12-29): GPS clocks −7 µs/day speed, +45 µs/day gravity, net +38 µs/day. Formula: weak-field relativity, GM and c as in code.'},
  light:{title:'🌈 Hydrogen Light — one atom, exact colours',
   eq:'1/λ = R_H(1/n_f² − 1/n_i²)  ·  E_n = −13.598 eV / n²',
   body:'Hydrogen does not shine every colour. Its electron lives only on certain energy steps, and when it falls from one step to a lower one, the lost energy leaves as one photon of one exact colour. Fall 3→2: deep red H-alpha, 656 nm — the red glow of nebulae where stars are born. 4→2: blue-green. 5→2 and 6→2: violet. In 1885 a schoolteacher, Johann Balmer, found the pattern in four measured colours with no theory at all; in 1913 Bohr explained it with energy steps, and Schrödinger’s quantum mechanics kept the steps and replaced the orbits with the cloud you saw in the Hydrogen tab. Astronomers read these lines in starlight to learn what a star is made of — and when the whole pattern is shifted red, the star or galaxy is rushing away. Honest notes: wavelengths here are vacuum values from the Rydberg formula; in air H-alpha measures 656.3 nm. The level picture is true in energy, but the electron is a cloud, not a ball on a step.',
@@ -122,6 +141,7 @@ let fabMasses=[],fabBall=null,fabYaw=0.6,fabPitch=0.95,fabZoom=1;
 let atomKey='1s',atomPts=[],atomYaw=0.4,atomPitch=0.35,atomZoom=1;
 let molData=null,molIdx=1,molYaw=0.5,molPitch=0.3,molZoom=1,molLoading=false;
 let lightNi=3,lightNf=2,lightPhase=0;
+let timeAlt=20200,timePhase=0;
 const labReduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
 function labEl(id){return document.getElementById(id);}
 function openPhysicsLab(){const p=labEl('labPage');if(!p)return;
@@ -145,6 +165,7 @@ function labReset(){if(labMode==='gravity')labResetGravity(labPreset);
  else if(labMode==='fabric')labResetFabric();
  else if(labMode==='atom')labSetOrbital(atomKey);
  else if(labMode==='light'){lightNi=3;lightNf=2;labRenderControls();}
+ else if(labMode==='time'){timeAlt=20200;labRenderControls();}
  else{molYaw=0.5;molPitch=0.3;molZoom=1;}
  labDraw(0);}
 function labToggleInfo(){const i=labEl('labInfo');const inf=LAB_INFO[labMode];
@@ -169,6 +190,10 @@ function labRenderControls(){
   h=[[3,2,'🔴 Hα 3→2'],[4,2,'🩵 Hβ 4→2'],[5,2,'🔵 Hγ 5→2'],[6,2,'🟣 Hδ 6→2'],[2,1,'☀️ Lyα 2→1 UV'],[4,3,'🌡️ Paα 4→3 IR']]
    .map(p=>'<button class="'+(lightNi===p[0]&&lightNf===p[1]?'on':'')+'" onclick="labSetLine('+p[0]+','+p[1]+')">'+p[2]+'</button>').join('');
   labEl('labHint').textContent='Tap a jump — the electron falls, one exact colour leaves · tap model = story';
+ }else if(labMode==='time'){
+  h=[[400,'🛰️ Space Station 400 km'],[20200,'📍 GPS 20,200 km'],[35786,'🌐 GEO 35,786 km']]
+   .map(p=>'<button class="'+(timeAlt===p[0]?'on':'')+'" onclick="labSetTime('+p[0]+')">'+p[1]+'</button>').join('');
+  labEl('labHint').textContent='Tap a height — gravity and speed fight over the clock · tap model = story';
  }else{
   h=molData?molData.molecules.map((m,i)=>'<button class="'+(molIdx===i?'on':'')+'" onclick="labSetMolecule('+i+')">'+m.name+'</button>').join('')
            :'<button>Loading molecules…</button>';
@@ -204,6 +229,7 @@ function labSetOrbital(k){atomKey=k;
  labRenderControls();labDraw(0);}
 // --- hydrogen light state ---
 function labSetLine(ni,nf){lightNi=ni;lightNf=nf;labRenderControls();labDraw(0);}
+function labSetTime(alt){timeAlt=alt;labRenderControls();labDraw(0);}
 // --- molecule state ---
 function labLoadMolecules(){if(molData||molLoading)return;molLoading=true;
  fetch('/data/molecules.json').then(r=>r.json()).then(d=>{molData=d;molLoading=false;
@@ -228,6 +254,7 @@ function labLoopStart(){if(labRaf)return;labLast=performance.now();
    else if(labMode==='atom'&&!labReduced())atomYaw+=dt*0.25*labSpeed;
    else if(labMode==='molecule'&&!labReduced())molYaw+=dt*0.45*labSpeed;
    else if(labMode==='light')lightPhase+=dt*7*labSpeed;
+   else if(labMode==='time')timePhase+=dt*0.5*labSpeed;
    labDraw(dt);}
   labRaf=requestAnimationFrame(tick);};
  labRaf=requestAnimationFrame(tick);}
@@ -251,6 +278,7 @@ function labDraw(dt){const c=labEl('labCanvas');if(!c||!labOpen)return;
  else if(labMode==='fabric')labDrawFabric(ctx,W,H);
  else if(labMode==='atom')labDrawAtom(ctx,W,H);
  else if(labMode==='light')labDrawLight(ctx,W,H);
+ else if(labMode==='time')labDrawTime(ctx,W,H);
  else labDrawMolecule(ctx,W,H);}
 function labReadout(t){const r=labEl('labReadout');if(r&&r.textContent!==t)r.textContent=t;}
 function labDrawGravity(ctx,W,H){
@@ -382,6 +410,49 @@ function labDrawLight(ctx,W,H){
  labReadout(line.name+' · '+line.series+' series · λ = '+line.lambdaNm.toFixed(1)+
   ' nm (vacuum) · E = '+line.energyEv.toFixed(2)+' eV · '+line.region+
   ' · levels true in energy');}
+
+function labDrawTime(ctx,W,H){
+ const o=physClockOrbit(timeAlt);
+ const cx=W/2,cy=H*0.40,earthR=Math.min(W,H)*0.16;
+ const orbitR=earthR+Math.min(W,H)*0.20;
+ // orbit ring + satellite
+ ctx.strokeStyle='rgba(125,211,252,.45)';ctx.lineWidth=1.6;ctx.setLineDash([5,6]);
+ ctx.beginPath();ctx.arc(cx,cy,orbitR,0,7);ctx.stroke();ctx.setLineDash([]);
+ const sx=cx+Math.cos(timePhase)*orbitR,sy=cy+Math.sin(timePhase)*orbitR*0.42;
+ ctx.font='26px system-ui';ctx.textAlign='center';
+ ctx.fillText(timeAlt===400?'🛰️':'📡',sx,sy+9);
+ // Earth
+ const gr=ctx.createRadialGradient(cx-earthR*0.35,cy-earthR*0.35,2,cx,cy,earthR);
+ gr.addColorStop(0,'#7dd3fc');gr.addColorStop(0.6,'#2563eb');gr.addColorStop(1,'#172554');
+ ctx.fillStyle=gr;ctx.beginPath();ctx.arc(cx,cy,earthR,0,7);ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,.95)';ctx.font='800 13px system-ui';
+ ctx.fillText('🌍 Earth clock',cx,cy+4);
+ ctx.fillStyle='rgba(220,228,255,.85)';ctx.font='700 12px system-ui';
+ const name=timeAlt===400?'Space Station':timeAlt===20200?'GPS satellite':'GEO satellite';
+ ctx.fillText(name+' · '+o.altKm.toLocaleString()+' km up · '+o.speedKms.toFixed(1)+' km/s',cx,cy-earthR-34);
+ // two fighting bars + net, scale 55 us/day = half width
+ const bx=W*0.10,bw=W*0.80,mid=bx+bw/2,scale=(bw/2)/55;
+ const rows=[['Gravity: higher = faster',o.gravityUsDay,'#34d399'],
+             ['Speed: faster = slower',o.speedUsDay,'#f472b6'],
+             ['Net vs Earth clock',o.netUsDay,'#fbbf24']];
+ let y=H*0.68;
+ ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1;
+ rows.forEach(r=>{
+  ctx.fillStyle='rgba(255,255,255,.92)';ctx.font='700 12px system-ui';ctx.textAlign='left';
+  ctx.fillText(r[0],bx,y-6);
+  ctx.textAlign='right';ctx.fillStyle=r[2];ctx.font='900 14px system-ui';
+  ctx.fillText((r[1]>=0?'+':'')+r[1].toFixed(1)+' µs/day',bx+bw,y-6);
+  ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(bx,y,bw,13);
+  ctx.fillStyle=r[2];
+  if(r[1]>=0)ctx.fillRect(mid,y,r[1]*scale,13);
+  else ctx.fillRect(mid+r[1]*scale,y,-r[1]*scale,13);
+  y+=H*0.085;});
+ ctx.beginPath();ctx.moveTo(mid,H*0.66);ctx.lineTo(mid,y-H*0.05);ctx.stroke();
+ labReadout(name+' clock '+(o.netUsDay>=0?'gains ':'loses ')+
+  Math.abs(o.netUsDay).toFixed(1)+' µs/day vs Earth · gravity +'+
+  o.gravityUsDay.toFixed(1)+' · speed '+o.speedUsDay.toFixed(1)+
+  ' · round-Earth model, labelled');}
+
 // --- pointer: drag / pinch / tap per model ---
 (function(){const c=document.getElementById('labCanvas');if(!c)return;
  const ptrs=new Map();let start=null,pinchD=0,dragMass=null;
