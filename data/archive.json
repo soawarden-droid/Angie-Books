@@ -1,6 +1,126 @@
 {
  "items": [
   {
+   "date": "2026-12-29",
+   "category": "Science",
+   "title": "The Link Life Uses, Made Without Life",
+   "subtitle": "New research · Nature, 2 Dec 2026",
+   "body": [
+    "What is going on",
+    "Inside every living cell there is a small, strong link made of three atoms in a line: carbon, oxygen, phosphorus. Scientists write it C–O–P. This link holds DNA together. DNA is the long instruction book inside cells. The same kind of link helps carry energy in ATP, the cell's fuel molecule. It is also part of the thin skin around every cell.",
+    "For a long time, one question had no answer. Before life began, how did this link first form? In laboratories, scientists could make it with careful chemistry. But nobody had found it made by nature, without life, on Earth or in space.",
+    "Then came dust from Bennu. Bennu is an asteroid, a rocky body that travels around the Sun. NASA's OSIRIS-REx spacecraft brought a small amount of its dust back to Earth. A team led by Yuta Hirakawa in Japan studied two tiny samples, each about 20 milligrams — less than a pinch of salt. They washed the powder with water, then with hot water, and tested the liquid with very sensitive machines.",
+    "They found two simple compounds called phosphoesters: methyl phosphate and ethyl phosphate. A phosphoester is a molecule that carries that same C–O–P link. The amounts were tiny, about 30 to 200 picomoles per gram. A picomole is a trillionth of a mole, so this is almost nothing by weight. But the machines could still see it clearly, and clean test samples with no Bennu dust showed nothing. So the compounds most likely came from Bennu itself, not from a dirty laboratory.",
+    "How did they form, with no life there? Long ago, Bennu's parent body — the bigger rock Bennu broke from — held liquid water. The water dissolved phosphate, a phosphorus compound, from the rocks. Then the water slowly dried up. As it dried, the phosphate and simple alcohols, small carbon molecules, were pressed close together, and the link formed. In the laboratory, the team showed that drying phosphate and methanol in water can make methyl phosphate in the same way.",
+    "So a drying pool on a dead rock did, by plain chemistry, a small piece of what life now does everywhere.",
+    "The benefit",
+    "The benefit is a clearer story of beginnings. One of life's hardest first steps — making the phosphorus link — no longer needs a miracle or a perfect laboratory. A salty pool that dries can do it. Similar drying pools may have existed on the young Earth, and asteroids like Bennu may have carried such compounds to Earth long ago.",
+    "It also helps scientists know where to look next. Other asteroid samples, and other drying places in space, may hold the same quiet chemistry.",
+    "NOT benefit — the honest limits",
+    "Now the honest part. This does not show that life existed on Bennu. It shows the opposite: this link can form without life. It also does not prove how life began on Earth. It is one piece, not the whole story.",
+    "The amounts were extremely small, and only two small samples were tested. One compound, methyl phosphate, was too faint for one extra confirming test. The drying-pool idea is supported by laboratory work, but nobody watched it happen on Bennu. It is the best explanation the team has, not a filmed fact.",
+    "What we can do concretely",
+    "Look at drying in daily life with new eyes. When salty water dries on a plate, it leaves crystals behind. Drying does not only remove water — it pushes dissolved things together and can make new compounds. Much of chemistry, in kitchens and in cells, is about what happens when things are brought close.",
+    "One small action: today, let a spoon of salty water dry on a dark plate and look at the white patterns it leaves. One sleep question: what small, quiet step in my life might one day hold something much bigger together?"
+   ],
+   "note": "Angi — a drying pool on a silent rock made the link that now holds your heartbeat's instructions; small things, given time, can carry a whole life.",
+   "terms": [
+    [
+     "phosphoester",
+     "a molecule with a carbon–oxygen–phosphorus link, the same link life uses in DNA."
+    ],
+    [
+     "phosphate",
+     "a compound containing phosphorus and oxygen; cells use it to carry energy."
+    ],
+    [
+     "DNA",
+     "the long instruction molecule inside cells that guides how a living thing grows."
+    ],
+    [
+     "ATP",
+     "the main fuel molecule cells spend to do work."
+    ],
+    [
+     "asteroid",
+     "a rocky body that travels around the Sun, smaller than a planet."
+    ],
+    [
+     "abiotic",
+     "made without living things, by plain chemistry or physics."
+    ],
+    [
+     "picomole",
+     "a trillionth of a mole, an almost-nothing amount of a substance."
+    ],
+    [
+     "alcohol",
+     "in chemistry, a family of small carbon molecules; methanol is the simplest one."
+    ]
+   ],
+   "minutes": 3
+  },
+  {
+   "date": "2026-12-29",
+   "category": "Medical",
+   "title": "The Quiet Check That Helped Breathing",
+   "subtitle": "New research · British Journal of General Practice, 11 Dec 2026",
+   "body": [
+    "What is going on",
+    "Your lungs take in air through branching tubes, like an upside-down tree. At the ends are millions of tiny air sacs where oxygen passes into the blood. In asthma, these air tubes become sensitive and can narrow suddenly, making breathing hard and wheezy. In COPD — chronic obstructive pulmonary disease, a long-term lung illness — the tubes and air sacs are slowly damaged, so breathing stays difficult every day.",
+    "For both illnesses, daily inhaler medicines matter. An inhaler is a small device that sends medicine into the lungs as you breathe in. But using an inhaler well is not automatic. The angle, the speed of the breath, and remembering every dose all change how much medicine truly reaches the lungs. Many people quietly use their inhaler in a way that wastes much of the medicine, and nobody ever watches and corrects them.",
+    "Researchers asked a simple question: can the pharmacist — the medicine expert in the local pharmacy — help? They ran a randomised controlled trial across 100 community pharmacies in Sicily, Italy. Randomised means people were placed into groups by chance, like drawing lots, so the groups start fair. In total, 835 adults with asthma or COPD took part.",
+    "One group received usual care. The other group had two pharmacist-led medicines use reviews: one at the start, and one six months later. A medicines use review is a calm, structured talk: How do you use each medicine? Show me your inhaler technique. What troubles you? What do you forget? Then they followed everyone for one year.",
+    "The result was clear and modest. Disease control — meaning symptoms kept quiet and steady — rose by 6.3 percentage points in the pharmacist group, while it fell by 1.4 percentage points in the usual-care group. The team also estimated the reviews likely saved money overall, though that part was less certain.",
+    "The benefit",
+    "The benefit is that a small, human thing worked: being watched, listened to, and corrected gently, twice in a year. No new drug. No new machine. Just expert eyes on a daily habit.",
+    "It also matters because pharmacists are near. In many places, the pharmacy is the health door people pass most often. If that door can also check inhaler technique and medicine use, more people get help earlier, before small problems become hospital visits.",
+    "NOT benefit — the honest limits",
+    "Now the honest part. The improvement was real but not huge: about 6 percentage points, not a cure. Asthma and COPD were not healed. The study was in one region, Sicily, so other places with different pharmacies may see different results.",
+    "The money saving was an estimate with wide uncertainty; the true cost could be a little higher or lower. And a review only helps if the person can then get and afford the right medicines. This study does not replace a doctor, and it does not tell any one person what medicine to take.",
+    "What we can do concretely",
+    "Three daily-life uses. First, if you or someone near you uses an inhaler, ask a pharmacist or nurse to watch the technique once — small corrections can matter. Second, keep a simple list of every medicine, its dose, and its time, and bring the list to every pharmacy or clinic visit. Third, notice your breathing pattern: needing a rescue inhaler more often, waking at night coughing, or doing less before breathlessness are signs control may be slipping.",
+    "Warning signs that need a doctor soon: breathlessness that is getting worse day by day, lips or fingers looking blue, chest pain, coughing blood, or a rescue inhaler that no longer helps. In an emergency, seek urgent care at once.",
+    "One small action: today, write down every medicine in your home with its name and time, in one clean list. One sleep question: which small daily habit of mine has nobody ever gently checked?"
+   ],
+   "note": "Angi — sometimes care is not a new medicine; it is one person sitting beside you, watching how you breathe, and quietly saying: like this, slower.",
+   "terms": [
+    [
+     "asthma",
+     "an illness where air tubes narrow easily, making breathing hard at times."
+    ],
+    [
+     "COPD",
+     "a long-term lung illness where damaged air tubes make breathing hard every day."
+    ],
+    [
+     "inhaler",
+     "a small device that sends medicine into the lungs as you breathe in."
+    ],
+    [
+     "pharmacist",
+     "the medicine expert who prepares medicines and advises on their safe use."
+    ],
+    [
+     "medicines use review",
+     "a calm, structured talk checking how a person uses each medicine."
+    ],
+    [
+     "randomised controlled trial",
+     "a fair test where people join groups by chance, so results can be trusted more."
+    ],
+    [
+     "disease control",
+     "symptoms kept quiet and steady, without frequent bad days."
+    ],
+    [
+     "percentage point",
+     "the simple difference between two percentages."
+    ]
+   ],
+   "minutes": 3
+  },
+  {
    "date": "2026-12-28",
    "category": "Science",
    "title": "The Drop That Walks Without Being Touched",
