@@ -462,15 +462,16 @@ function deltaQuery(keep){
   +"COALESCE((SELECT id||':'||state||':'||seq||':'||EXTRACT(EPOCH FROM updated_at)::bigint FROM angi_call ORDER BY updated_at DESC LIMIT 1),'') AS call_sig";
 }
 function deriveExtras(stateRows){
- const moods={},hugs={},bios={};let pinned=null;
+ const moods={},hugs={},bios={},giftPins={};let pinned=null;
  const MOODS=['rose','violet','blue','green','amber','grey','none'];
  for(const r of stateRows||[]){
   if(r.sender==='__pin__')pinned=String(r.last_seen);
   if(String(r.sender).startsWith('__mood__')){const who=String(r.sender).slice(8);if(['Zain','Angi'].includes(who)&&MOODS.includes(r.status))moods[who]=r.status;}
   if(String(r.sender).startsWith('__hug__')){const who=String(r.sender).slice(7);const at=parseInt(r.status)||0;if(['Zain','Angi'].includes(who)&&at)hugs[who]=at;}
   if(String(r.sender).startsWith('__bio__')){const who=String(r.sender).slice(7);if(['Zain','Angi'].includes(who))bios[who]=String(r.status||'').slice(0,80);}
+  if(String(r.sender).startsWith('__giftpin__')){const who=String(r.sender).slice(11);if(['Zain','Angi'].includes(who)){try{const v=JSON.parse(r.status||'[]');if(Array.isArray(v))giftPins[who]=v.slice(0,3);}catch(e){}}}
  }
- return{moods,hugs,bios,pinned,
+ return{moods,hugs,bios,giftPins,pinned,
   state:(stateRows||[]).filter(r=>!String(r.sender).startsWith('__'))};
 }
 async function waitDelta(sqlFn,url,after,keep,clientSig,opts){
@@ -496,7 +497,7 @@ async function waitDelta(sqlFn,url,after,keep,clientSig,opts){
   const elapsed=nowFn()-t0;
   if(messages.length||sig!==(clientSig||'')||elapsed>=waitMs){
    const ex=deriveExtras(stateRows);
-   return{messages,state:ex.state,moods:ex.moods,hugs:ex.hugs,bios:ex.bios,
+   return{messages,state:ex.state,moods:ex.moods,hugs:ex.hugs,bios:ex.bios,giftPins:ex.giftPins,
     pinned:ex.pinned,stateSig:sig,callSig:row.call_sig||'',deletedCount,degraded:false,
     reads:Array.isArray(row.reads)?row.reads:[],
     waitedMs:elapsed,checks};
@@ -717,7 +718,7 @@ module.exports=async(req,res)=>{
    // v114: ALL optional processing is fenced — a JS/SQL failure in state,
    // deleted, meta or capsules can no longer take chat open down with it.
    let state=[],deleted=null,meta=null,capsules=null,pinned=null,reads=[];
-   const moods={},hugs={},bios={};
+   const moods={},hugs={},bios={},giftPins={};
    try{
    const opt=async(q,params)=>{if(core.degraded)return{rows:[]};try{const r=await sql(url,q,params||[],{attempts:1});return{rows:(r&&r.rows)||[]};}catch(e){console.error('angi optional',e&&e.message);return{rows:[]};}};
    const [st,del,metaQ,capsuleQ,readsQ]=await Promise.all([
@@ -732,7 +733,8 @@ module.exports=async(req,res)=>{
    const MOODS=['rose','violet','blue','green','amber','grey','none'];
    for(const r of st.rows){if(String(r.sender).startsWith('__mood__')){const who=String(r.sender).slice(8);if(['Zain','Angi'].includes(who)&&MOODS.includes(r.status))moods[who]=r.status;}
     if(String(r.sender).startsWith('__hug__')){const who=String(r.sender).slice(7);const at=parseInt(r.status)||0;if(['Zain','Angi'].includes(who)&&at)hugs[who]=at;}
-    if(String(r.sender).startsWith('__bio__')){const who=String(r.sender).slice(7);if(['Zain','Angi'].includes(who))bios[who]=String(r.status||'').slice(0,80);}}
+    if(String(r.sender).startsWith('__bio__')){const who=String(r.sender).slice(7);if(['Zain','Angi'].includes(who))bios[who]=String(r.status||'').slice(0,80);}
+    if(String(r.sender).startsWith('__giftpin__')){const who=String(r.sender).slice(11);if(['Zain','Angi'].includes(who)){try{const v=JSON.parse(r.status||'[]');if(Array.isArray(v))giftPins[who]=v.slice(0,3);}catch(e){}}}}
    meta=(req.query&&req.query.meta)?metaQ.rows.reverse():null;
    state=st.rows.filter(r=>!String(r.sender).startsWith('__'));
    deleted=(req.query&&req.query.full)?del.rows.map(r=>String(r.id)):null;
@@ -761,7 +763,7 @@ module.exports=async(req,res)=>{
     merge={oldStatus:old.info.oldStatus,oldCount:old.info.oldCount,
      oldFirst:old.info.oldFirst,oldLast:old.info.oldLast,newCount:d.rows.length};
    }
-   return res.json({messages,meta,state,reads,moods,hugs,bios,capsules,counts,pinned,deleted,merge,
+   return res.json({messages,meta,state,reads,moods,hugs,bios,giftPins,capsules,counts,pinned,deleted,merge,
     degraded:core.degraded,tier:core.tier,diag:core.diag||null});
   }
   if(req.method==='POST'){stage='post';
@@ -870,6 +872,12 @@ module.exports=async(req,res)=>{
     const bio=String(req.body.bio||'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,80);
     await sql(url,'INSERT INTO angi_chat_state(sender,status) VALUES($1,$2) ON CONFLICT(sender) DO UPDATE SET status=$2',['__bio__'+sender,bio]);
     return res.json({ok:true,bio});
+   }
+   if(action==='giftpin'){
+    const pins=Array.isArray(req.body.pins)?req.body.pins.slice(0,3).map(x=>({msgId:String(x&&x.msgId||'').slice(0,20),gift:(x&&x.gift&&typeof x.gift==='object')?x.gift:{},from:String(x&&x.from||'').slice(0,20),at:String(x&&x.at||'').slice(0,40)})).filter(x=>x.msgId):[];
+    const raw=JSON.stringify(pins);if(raw.length>6000)return res.status(400).json({error:'too big'});
+    await sql(url,'INSERT INTO angi_chat_state(sender,status) VALUES($1,$2) ON CONFLICT(sender) DO UPDATE SET status=$2',['__giftpin__'+sender,raw]);
+    return res.json({ok:true,pins});
    }
    if(action==='skyShine'){
     const x=Math.min(1,Math.max(0,parseFloat(req.body.x)));

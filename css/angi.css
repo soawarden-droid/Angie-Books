@@ -1892,3 +1892,50 @@ body.dark #rtBar button{background:#2b1d28}
 @keyframes jumpflash{0%,55%{outline:3px solid rgba(255,205,90,.95);outline-offset:3px;filter:brightness(1.35)}100%{outline:3px solid transparent;outline-offset:3px;filter:none}}
 @media (prefers-reduced-motion:reduce){#chatMsgs .msg.jumpflash{animation:none;outline:3px solid rgba(255,205,90,.95);outline-offset:3px}}
 
+
+/* v191 Angi Gifts */
+#giftBtn{filter:drop-shadow(0 0 7px rgba(255,190,80,.85))}
+.msg.giftmsg{background:transparent!important;box-shadow:none!important;padding:2px}
+.giftcard{position:relative;display:block;width:218px;max-width:68vw;overflow:hidden;text-align:center;color:#fff;border-radius:24px;padding:18px 14px 14px;background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.28),transparent 42%),linear-gradient(160deg,var(--giftbg),#120812 78%);box-shadow:0 12px 34px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.16),0 0 28px rgba(255,190,100,.18);cursor:pointer}
+.giftpattern{position:absolute;inset:-12px;font-size:34px;line-height:1.45;letter-spacing:18px;opacity:.13;transform:rotate(-12deg);pointer-events:none;word-break:break-all}
+.giftart{width:132px;height:132px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45)) drop-shadow(0 0 18px rgba(255,220,130,.45))}
+.giftart.big{width:210px;height:210px}
+.giftfloat{animation:giftfloat 3.2s ease-in-out infinite;transform-origin:60px 60px}
+.giftspark{animation:giftspark 1.8s ease-in-out infinite}
+@keyframes giftfloat{0%,100%{transform:translateY(2px) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+@keyframes giftspark{0%,100%{opacity:.25}50%{opacity:1}}
+.giftcard b{display:block;font-size:17px;margin-top:2px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.giftcard small{display:block;opacity:.82;margin-top:3px;font-weight:600}
+.giftnote{display:block;margin-top:8px;font-style:italic;opacity:.94}
+#giftLayer{position:fixed;inset:0;z-index:2400}
+#giftLayer[hidden],#giftCelebrate[hidden]{display:none}
+.giftback{position:absolute;inset:0;background:rgba(5,2,8,.72);backdrop-filter:blur(8px)}
+.giftsheet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:92dvh;overflow-y:auto;color:#fff;background:linear-gradient(180deg,#241126,#120812);border-radius:28px 28px 0 0;padding:14px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -18px 60px rgba(0,0,0,.55);animation:giftup .32s cubic-bezier(.22,1.2,.36,1)}
+@keyframes giftup{from{transform:translate(-50%,45px);opacity:0}}
+.giftgrab{width:42px;height:5px;border-radius:99px;background:rgba(255,255,255,.35);margin:0 auto 14px}
+.gifthead{display:flex;align-items:center;justify-content:space-between}.gifthead b{font-size:22px}.gifthead small{display:block;opacity:.75;margin-top:3px}
+.gifthead button,.giftclose{width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer}
+.giftsheet h3{margin:20px 2px 10px;font-size:16px}
+.giftgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.giftpick{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:14px 8px 12px;color:#fff;background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.25),transparent 45%),linear-gradient(160deg,var(--giftbg),#120812);cursor:pointer}
+.giftpick:active{transform:scale(.97)}.giftpick .giftart{width:104px;height:104px}.giftpick b{display:block}.giftpick small{opacity:.75}
+.giftpreview,.giftdetail{text-align:center;background:radial-gradient(circle at 50% 24%,rgba(255,255,255,.3),transparent 42%),linear-gradient(170deg,var(--giftbg),#120812 76%)}
+.giftpreview .giftclose,.giftdetail .giftclose{position:absolute;top:14px;left:14px;z-index:2}
+.giftpreview h2,.giftdetail h2{margin:4px 0;font-size:27px}.giftpreview p,.giftdetail p{opacity:.85}
+.giftchance{font-size:13px}.giftdnote{font-style:italic;font-size:17px}
+#giftNote{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.28);color:#fff;border-radius:16px;padding:14px;font-size:16px;margin:12px 0}
+.giftsend{width:100%;border:0;border-radius:17px;padding:15px;background:linear-gradient(135deg,#ff5f96,#f59e0b);color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(255,95,150,.35)}
+.giftrows{margin:16px 0;text-align:left;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:hidden}
+.giftrow{display:flex;justify-content:space-between;gap:14px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.09)}
+.giftrow:last-child{border-bottom:0}.giftrow span{opacity:.72}.giftrow em{font-style:normal;color:#7dd3fc;background:rgba(56,189,248,.16);border-radius:99px;padding:2px 7px;font-size:12px}
+.giftshelf{margin:12px 0;text-align:left}.giftshelf>b{display:block;margin-bottom:8px;color:#ffd7e8}
+.giftshelfrow{display:flex;gap:10px}.giftshelfitem{flex:1;border:1px solid rgba(255,255,255,.16);border-radius:18px;color:#fff;padding:8px 4px;background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.25),transparent 45%),linear-gradient(160deg,var(--giftbg),#120812);cursor:pointer}
+.giftshelfitem .giftart{width:72px;height:72px}.giftshelfitem small{display:block;font-weight:700}
+#giftCelebrate{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;background:rgba(5,2,8,.68);backdrop-filter:blur(7px);overflow:hidden}
+.giftcelecard{position:relative;text-align:center;color:#fff;width:min(360px,88vw);border-radius:30px;padding:24px 18px;background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.32),transparent 44%),linear-gradient(165deg,var(--giftbg),#120812);box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 55px rgba(255,190,100,.35);animation:giftpop .55s cubic-bezier(.22,1.45,.36,1)}
+@keyframes giftpop{from{transform:scale(.65) translateY(50px);opacity:0}}
+.giftcelecard h2{margin:2px 0}.giftcelecard button{border:0;border-radius:99px;padding:12px 24px;background:#fff;color:#831843;font-weight:800;cursor:pointer}
+.giftburst i{position:absolute;left:50%;top:50%;width:8px;height:14px;border-radius:4px;background:linear-gradient(#fde68a,#ff5f96);animation:giftburst 1.5s ease-out forwards;transform:rotate(calc(var(--i)*13deg)) translateY(-42vh)}
+.giftburst i:nth-child(odd){background:linear-gradient(#67e8f9,#a855f7)}
+@keyframes giftburst{from{transform:rotate(0) translateY(0);opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.giftfloat,.giftspark,.giftsheet,.giftcelecard{animation:none}}
