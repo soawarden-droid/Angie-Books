@@ -247,6 +247,7 @@ body.dark .chatpage,body.dark #chatMain{background:linear-gradient(180deg,rgba(3
 #pinPad .keys{display:grid;grid-template-columns:repeat(3,74px);gap:12px}
 #pinPad .keys button{height:74px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:26px}
 #pinPad .keys button:active{background:rgba(255,160,190,.45)}
+#angiUpdateBar{position:fixed;z-index:2003;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(43,20,36,.94);color:#ffeef5;border:1px solid rgba(255,170,200,.5);padding:9px 12px;border-radius:999px;box-shadow:0 12px 34px rgba(0,0,0,.45);font-size:14px;max-width:94vw;white-space:nowrap}#angiUpdateBar[hidden]{display:none}#angiUpdateBar button{border:0;border-radius:999px;padding:7px 13px;font-weight:800;background:linear-gradient(135deg,#e06a9a,#9a4a8a);color:#fff;cursor:pointer}#angiUpdateBar button.ghost{background:rgba(255,255,255,.14)}
 #toast{position:fixed;z-index:2002;left:50%;bottom:110px;transform:translateX(-50%);background:#2b1622;color:#ffeef5;border:1px solid rgba(255,170,200,.4);padding:12px 20px;border-radius:999px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:88vw;text-align:center}
 #askBox{position:fixed;inset:0;z-index:2001;background:rgba(10,4,8,.72);display:flex;align-items:center;justify-content:center}
 #askBox .card{background:#24121d;color:#ffeef5;border-radius:24px;padding:26px;width:min(86vw,340px);text-align:center;border:1px solid rgba(255,170,200,.35)}
@@ -462,6 +463,7 @@ body.chat-open{background:#180d14}
 .actionbar{left:auto;right:auto;bottom:auto;transform:none;flex-direction:column;align-items:stretch;border-radius:22px;padding:7px;max-width:min(94vw,360px);overflow:visible;animation:actIn .26s cubic-bezier(.22,1.35,.36,1);transform-origin:50% 100%}
 .actionbar.flip{transform-origin:50% 0}
 @keyframes actIn{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+.actionbar .actinfo{display:flex;justify-content:space-between;gap:14px;padding:7px 10px 8px;font-size:13px;color:#e5b9cb;border-bottom:1px solid rgba(255,170,200,.18)}.actionbar .actinfo b{color:#8ee6b0;font-weight:700;white-space:nowrap}
 .actionbar .actreact{display:flex;gap:2px;justify-content:space-between;padding:1px 4px 6px;border-bottom:1px solid rgba(255,170,200,.18)}
 .actionbar .actreact button{font-size:21px;padding:5px 9px;border-radius:999px}
 .actionbar .actrow{display:flex;flex-wrap:wrap;gap:2px;padding-top:6px}

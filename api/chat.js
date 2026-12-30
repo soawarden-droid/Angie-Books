@@ -120,6 +120,9 @@ async function ensureCoreInner(url,_h){
  for(const col of ['last_seen BIGINT DEFAULT 0','seen_at TIMESTAMPTZ','typing_until TIMESTAMPTZ','avatar TEXT','status TEXT','last_active TIMESTAMPTZ'])
   await sql(url,'ALTER TABLE angi_chat_state ADD COLUMN IF NOT EXISTS '+col,[]);
  await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat_deleted(id BIGINT PRIMARY KEY)',[]);
+ // v187 per-message seen time (Zain: tap message, exact seen time like Telegram)
+ try{await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat_reads(reader TEXT NOT NULL,msg_id BIGINT NOT NULL,seen_at TIMESTAMPTZ DEFAULT now(),PRIMARY KEY(reader,msg_id))',[]);
+  await sql(url,'CREATE INDEX IF NOT EXISTS angi_chat_reads_msg_idx ON angi_chat_reads(msg_id)',[]);}catch(e){console.error('angi reads ensure',e&&e.message);}
  // v123 client message id: additive, old rows keep client_id NULL.
  try{await sql(url,'ALTER TABLE angi_chat ADD COLUMN IF NOT EXISTS rev BIGINT DEFAULT 0',[]);}catch(e){}
  try{await sql(url,'ALTER TABLE angi_chat ADD COLUMN IF NOT EXISTS client_id TEXT',[]);
@@ -370,12 +373,22 @@ async function insertMessage(sqlFn,url,sender,body,ensureFn){
   throw e;
  }
 }
-const SEEN_SQL=`INSERT INTO angi_chat_state(sender,last_seen,seen_at,last_active)
+// v187: one statement — prev cursor snapshot, monotonic cursor update, and
+// a per-message read row (exact seen_at) for every other-person message in
+// (prev, new]. Replays/backward cursors insert nothing; ON CONFLICT keeps
+// the FIRST seen time forever.
+const SEEN_SQL=`WITH prev AS (SELECT COALESCE((SELECT last_seen FROM angi_chat_state WHERE sender=$1),0) AS v),
+upd AS (INSERT INTO angi_chat_state(sender,last_seen,seen_at,last_active)
  VALUES($1,$2::bigint,CASE WHEN $2::bigint>0 THEN now() END,now())
  ON CONFLICT(sender) DO UPDATE SET
   seen_at=CASE WHEN $2::bigint>angi_chat_state.last_seen THEN now() ELSE angi_chat_state.seen_at END,
   last_seen=GREATEST(angi_chat_state.last_seen,$2::bigint),last_active=now()
- RETURNING last_seen,seen_at,last_active`;
+ RETURNING last_seen,seen_at,last_active),
+ins AS (INSERT INTO angi_chat_reads(reader,msg_id,seen_at)
+ SELECT $1,m.id,now() FROM angi_chat m,prev
+ WHERE m.sender<>$1 AND m.id>prev.v AND m.id<=$2::bigint
+ ON CONFLICT(reader,msg_id) DO NOTHING RETURNING msg_id)
+SELECT last_seen,seen_at,last_active,(SELECT COUNT(*)::int FROM ins) AS reads_added FROM upd`;
 // v127 merge-history (Zain approved): DB1 old + DB2 new = ONE timeline.
 // Writes stay pinned to DB2; DB1 is read-only here, neither DB deleted.
 // Old ids are offset negative (id-1e9) so client id-order = chronology
@@ -443,6 +456,7 @@ function deltaQuery(keep){
   +") x),'[]'::json) AS messages,"
   +"COALESCE((SELECT json_agg(s) FROM (SELECT sender,last_seen,seen_at,typing_until,status,last_active,length(COALESCE(avatar,'')) AS avatar_len FROM angi_chat_state) s),'[]'::json) AS state,"
   +"(SELECT COUNT(*)::int FROM angi_chat_deleted) AS deleted_count,"
+  +"COALESCE((SELECT json_agg(r) FROM (SELECT msg_id,seen_at FROM angi_chat_reads ORDER BY seen_at DESC LIMIT 50) r),'[]'::json) AS reads,"
   +"COALESCE((SELECT MAX(rev) FROM angi_chat),0)::bigint AS rev_max,"
   +"COALESCE((SELECT MAX(id) FROM angi_capsule),0)::bigint AS capsule_max,"
   +"COALESCE((SELECT id||':'||state||':'||seq||':'||EXTRACT(EPOCH FROM updated_at)::bigint FROM angi_call ORDER BY updated_at DESC LIMIT 1),'') AS call_sig";
@@ -484,6 +498,7 @@ async function waitDelta(sqlFn,url,after,keep,clientSig,opts){
    const ex=deriveExtras(stateRows);
    return{messages,state:ex.state,moods:ex.moods,hugs:ex.hugs,bios:ex.bios,
     pinned:ex.pinned,stateSig:sig,callSig:row.call_sig||'',deletedCount,degraded:false,
+    reads:Array.isArray(row.reads)?row.reads:[],
     waitedMs:elapsed,checks};
   }
   await sleepFn(Math.min(stepMs,Math.max(0,waitMs-elapsed)));
@@ -701,15 +716,16 @@ module.exports=async(req,res)=>{
    const d={rows:core.rows};
    // v114: ALL optional processing is fenced — a JS/SQL failure in state,
    // deleted, meta or capsules can no longer take chat open down with it.
-   let state=[],deleted=null,meta=null,capsules=null,pinned=null;
+   let state=[],deleted=null,meta=null,capsules=null,pinned=null,reads=[];
    const moods={},hugs={},bios={};
    try{
    const opt=async(q,params)=>{if(core.degraded)return{rows:[]};try{const r=await sql(url,q,params||[],{attempts:1});return{rows:(r&&r.rows)||[]};}catch(e){console.error('angi optional',e&&e.message);return{rows:[]};}};
-   const [st,del,metaQ,capsuleQ]=await Promise.all([
+   const [st,del,metaQ,capsuleQ,readsQ]=await Promise.all([
     opt('SELECT sender,last_seen,seen_at,typing_until,'+(wantAvatar?'avatar':'NULL AS avatar')+',status,last_active FROM angi_chat_state'),
     (req.query&&req.query.full)?opt('SELECT id FROM angi_chat_deleted ORDER BY id DESC LIMIT 500'):Promise.resolve({rows:[]}),
     (req.query&&req.query.meta)?opt(metaQuery()):Promise.resolve({rows:[]}),
     (req.query&&(req.query.full||after===0))?opt('SELECT id,sender,text,open_at,opened,created_at FROM angi_capsule ORDER BY id DESC LIMIT 50'):Promise.resolve({rows:[]}),
+    opt('SELECT msg_id,seen_at FROM angi_chat_reads ORDER BY seen_at DESC LIMIT 200'),
    ]);
    const pinRow=st.rows.find(r=>r.sender==='__pin__');
    pinned=pinRow?String(pinRow.last_seen):null;
@@ -723,6 +739,7 @@ module.exports=async(req,res)=>{
    // v75 time capsules: sealed text is NEVER sent before its open time.
    capsules=(req.query&&(req.query.full||after===0))?capsuleQ.rows.reverse().map(r=>{const opened=!!r.opened||new Date(r.open_at)<=new Date();
     return{id:r.id,sender:r.sender,open_at:r.open_at,opened,created_at:r.created_at,text:opened?r.text:null};}):null;
+   reads=(readsQ&&readsQ.rows)||[];
    }catch(e){console.error('angi optionals fenced',e&&e.message);}
    // v72 love counter: real totals from the server, never fake numbers.
    // Only on first load / explicit counts request, not every poll.
@@ -744,7 +761,7 @@ module.exports=async(req,res)=>{
     merge={oldStatus:old.info.oldStatus,oldCount:old.info.oldCount,
      oldFirst:old.info.oldFirst,oldLast:old.info.oldLast,newCount:d.rows.length};
    }
-   return res.json({messages,meta,state,moods,hugs,bios,capsules,counts,pinned,deleted,merge,
+   return res.json({messages,meta,state,reads,moods,hugs,bios,capsules,counts,pinned,deleted,merge,
     degraded:core.degraded,tier:core.tier,diag:core.diag||null});
   }
   if(req.method==='POST'){stage='post';
