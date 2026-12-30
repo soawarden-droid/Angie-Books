@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Guards Who Travel From Gut to Lung — see how it works</title>
+<style>
+:root{--bg:#fff;--ink:#161616;--muted:#6b6b6b;--line:#e4e4e4;--accent:#b8860b;--soft:#f5f5f3}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--ink:#f2f2f2;--muted:#a8a8a8;--line:#2e2e2e;--accent:#e3b341;--soft:#1e1e1e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:14px}
+h1{font-size:16px;margin:0 0 2px}.sub{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+canvas{width:100%;height:260px;display:block;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.controls{display:flex;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}
+#stepText{font-size:15.5px;line-height:1.65;margin:0 0 12px;min-height:50px}#stepText b{color:var(--accent)}
+.labels{display:grid;gap:6px;font-size:13.5px;line-height:1.55;color:var(--muted)}.labels b{color:var(--ink)}
+</style></head><body>
+<h1>The Guards Who Travel From Gut to Lung</h1><p class="sub">See how it works — allergic airway inflammation calls IgA guard cells from the colon to the lung; the gut feels their absence. Education, not medical advice.</p>
+<canvas id="c" aria-label="Animation: IgA plasma guard cells leave the colon, travel through the blood to the lung, calming airway inflammation while the colon is left with fewer guards."></canvas>
+<div class="controls"><button id="play" class="on">⏸ Pause</button>
+<button data-step="1">1 · Guards in colon</button><button data-step="2">2 · Travel in blood</button><button data-step="3">3 · Lung gains, gut loses</button></div>
+<p id="stepText"></p><div class="labels"><div><b>mucosa</b> = the soft, wet lining inside the gut and airways</div>
+<div><b>IgA</b> = an antibody type that guards wet body surfaces</div>
+<div><b>plasma cell</b> = an immune cell that makes antibodies</div>
+<div><b>antibody</b> = a small protein that tags germs for removal</div>
+<div><b>colon</b> = the large intestine, the last part of the gut</div>
+<div><b>inflammation</b> = swelling and heat when the immune system reacts</div>
+<div><b>neutrophil</b> = a fast-acting immune cell</div>
+<div><b>trade-off</b> = gaining one thing while losing another</div></div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+const ink=dark?'#f2f2f2':'#161616',muted=dark?'#a8a8a8':'#6b6b6b',accent=dark?'#e3b341':'#b8860b';
+const steps={1:'<b>Step 1 — Guards in the colon.</b> IgA plasma cells — guard cells that make antibodies, small proteins that tag germs — are trained in the colon, the large intestine, watching gut bacteria.',
+2:'<b>Step 2 — Travel in blood.</b> Allergic inflammation — swelling and heat from an immune over-reaction — calls the guards out of the colon; signal molecules help direct them to the lung.',
+3:'<b>Step 3 — A trade-off.</b> In the lung they calm harsh neutrophil-driven swelling (neutrophil = fast-acting immune cell), but the colon has fewer guards. Trade-off means gaining one thing while losing another. Proven mainly in mice.'};
+let playing=true,step=0,t=0,last=performance.now();
+const txt=document.getElementById('stepText');
+function setStep(s){step=s;txt.innerHTML=steps[s||1];document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('on',+b.dataset.step===s));}
+setStep(0);
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>setStep(+b.dataset.step));
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'⏸ Pause':'▶ Play';playBtn.classList.toggle('on',playing);};
+
+function draw(now){const dt=Math.min(50,now-last);last=now;if(playing)t+=dt/1000;
+const W=cv.clientWidth,H=cv.clientHeight,dpr=devicePixelRatio||1;
+if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+const phase=step||(1+Math.floor(t/3.8)%3);
+if(!step&&txt.dataset.p!=phase){txt.dataset.p=phase;txt.innerHTML=steps[phase];}
+const local=step?0.7:((t%3.8)/3.8);
+ctx.textAlign='center';
+// lung left, colon right
+const lx=W*.24,rx=W*.76,cy=105;
+ctx.strokeStyle=muted;ctx.lineWidth=2.5;
+[-1,1].forEach(s=>{ctx.beginPath();ctx.ellipse(lx+s*34,cy,30,52,s*.25,0,7);ctx.stroke();});
+ctx.beginPath();ctx.moveTo(lx,28);ctx.lineTo(lx,70);ctx.stroke();
+ctx.fillStyle=ink;ctx.font='700 12px sans-serif';ctx.fillText('LUNG',lx,182);
+ctx.fillStyle=muted;ctx.font='11px sans-serif';ctx.fillText(phase===1?'allergic inflammation calls':'calmer airway',lx,198);
+// colon as U tube
+ctx.strokeStyle=muted;ctx.lineWidth=13;ctx.lineCap='round';ctx.beginPath();
+ctx.moveTo(rx-42,55);ctx.lineTo(rx-42,140);ctx.quadraticCurveTo(rx-42,165,rx,165);
+ctx.quadraticCurveTo(rx+42,165,rx+42,140);ctx.lineTo(rx+42,55);ctx.stroke();
+ctx.fillStyle=ink;ctx.font='700 12px sans-serif';ctx.fillText('COLON',rx,192);
+ctx.fillStyle=muted;ctx.font='11px sans-serif';ctx.fillText('large intestine',rx,208);
+// blood path
+ctx.strokeStyle=accent;ctx.globalAlpha=.55;ctx.lineWidth=2;ctx.setLineDash([5,5]);
+ctx.beginPath();ctx.moveTo(rx-50,80);ctx.quadraticCurveTo(W/2,30,lx+55,70);ctx.stroke();
+ctx.setLineDash([]);ctx.globalAlpha=1;
+ctx.fillStyle=muted;ctx.font='11px sans-serif';ctx.fillText('blood',W/2,42);
+// guard cells: in colon phase1, travelling phase2, in lung phase3
+const n=14;
+for(let i=0;i<n;i++){let x,y;
+ const a=i/n*Math.PI*2;
+ if(phase===1){x=rx+Math.cos(a)*42;y=110+Math.sin(a)*48;}
+ else if(phase===2){const p=((local+i/n)%1);x=rx-50+(lx+55-(rx-50))*p;y=80-38*Math.sin(p*Math.PI)+Math.sin(i*3+t*2)*4;}
+ else{x=lx+Math.cos(a)*46;y=cy+Math.sin(a)*42;}
+ ctx.fillStyle=accent;ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();
+ ctx.fillStyle=dark?'#141414':'#fff';ctx.beginPath();ctx.arc(x,y,2,0,7);ctx.fill();}
+ctx.fillStyle=accent;ctx.font='700 11px sans-serif';ctx.textAlign='left';
+ctx.fillText('● IgA plasma cell = guard cell making antibodies',14,22);ctx.textAlign='center';
+if(phase===3){ctx.fillStyle=ink;ctx.font='700 12px sans-serif';
+ ctx.fillText('trade-off: lung gains guards, colon loses guards',W/2,232);
+ ctx.fillStyle=muted;ctx.font='11px sans-serif';
+ ctx.fillText('trade-off = gaining one thing while losing another · proven mainly in mice',W/2,250);}
+else{ctx.fillStyle=muted;ctx.font='11px sans-serif';
+ ctx.fillText(phase===1?'mucosa = soft, wet lining of gut and airways':'signals IL-5, CCL20, MMP-10 help direct the journey',W/2,238);}
+requestAnimationFrame(draw);}
+
+requestAnimationFrame(draw);
+</script></body></html>

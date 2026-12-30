@@ -1,128 +1,298 @@
 {
- "date": "2026-12-30",
- "label": "Latest daily reading edition · 30 Dec 2026",
- "items": [
-  {
-   "id": "science-four-teeth-two-lost-peoples",
-   "category": "Science",
-   "title": "Four Teeth, Two Lost Peoples",
-   "subtitle": "New research · Nature, 25 Nov 2026",
-   "summary": "In warm caves in southern China, four ancient teeth say Denisovans lived there — beside another human kind we still cannot name.",
-   "body": [
-    "What is going on",
-    "Long ago, we were not alone. Other kinds of humans walked the Earth beside our ancestors. Two famous ones are the Neanderthals, who lived in cold Europe and west Asia, and the Denisovans, a mysterious group first found from a finger bone in a Siberian cave. A hominin is any member of the human family tree, living or extinct.",
-    "Now four small teeth have changed the map. In 2021, scientists found two teeth in Chuanshandong cave and two in Longchuandong cave, both in Guangxi, in warm southern China. The Longchuandong teeth are between about 104,500 and 42,600 years old. The Chuanshandong teeth are at least 100,800 years old.",
-    "Teeth alone cannot always tell who a person was. DNA, the instruction molecule in cells, usually breaks down in warm caves. So the team used paleoproteomics — reading ancient proteins, the tiny working molecules of the body, that survive inside hard tooth enamel. Even a few changed letters in a protein can act like a family signature.",
-    "The Longchuandong teeth carried the Denisovan signature, matching Denisovans from Siberia, Harbin, Penghu and Bianfu Cave. This is the first proof Denisovans reached the warm, green south — not only cold mountains and plateaus.",
-    "The Chuanshandong teeth told a stranger story. Their proteins held a very old variant shared with Homo antecessor and great apes, and another variant known from East Asian Homo erectus of about 400,000 years ago. They lacked the Denisovan signature. The scientists carefully call this person an unresolved archaic Homo — a human relative whose exact branch on the family tree is not yet known.",
-    "So, around 100,000 years ago, southern China may have held at least two different human kinds at the same broad time: Denisovans, and another old lineage we still cannot name.",
-    "The benefit",
-    "The benefit is a truer picture of ourselves. Human history was not one straight road. It was a branching river, with many kinds of humans living, meeting and disappearing. Warm southern lands, rich in plants and animals, were home to more of them than we thought.",
-    "It also shows a new tool works. When DNA is gone, proteins in teeth can still speak, opening caves and warm places that were silent before.",
-    "NOT benefit — the honest limits",
-    "Now the honest part. Four teeth are very little. Only three gave protein data, and only about 15 percent of each protein was recovered. The family tree built from so few signs is preliminary — an early result, not a final answer.",
-    "The dates are wide ranges, not exact years. The Chuanshandong person is not a proven new species. Scientists need more fossils, and ancient DNA if it survives, before they can name this lineage or say how it was related to us.",
-    "What we can do concretely",
-    "When you hear a simple story about human origins, ask one kind question: what is the evidence, and how much of it is there? Real science grows by adding small, checked pieces — sometimes one tooth at a time.",
-    "One small action: today, look at your own teeth in a mirror and remember they are the hardest, longest-lasting part of you. One sleep question: who walked the warm green places before us, and what did their mornings look like?"
-   ],
-   "note": "Angi — even a single tooth can remember a whole people; nothing truly loved by time is ever fully lost.",
-   "minutes": 3,
-   "terms": [
-    [
-     "hominin",
-     "a member of the human family tree, living or extinct."
-    ],
-    [
-     "Denisovans",
-     "an extinct kind of human, first identified from a Siberian cave."
-    ],
-    [
-     "paleoproteomics",
-     "reading ancient proteins from fossils to learn who they belonged to."
-    ],
-    [
-     "protein",
-     "a tiny working molecule that builds and runs the body."
-    ],
-    [
-     "enamel",
-     "the hard outer layer of a tooth."
-    ],
-    [
-     "archaic",
-     "very old; here, an early kind of human."
-    ],
-    [
-     "lineage",
-     "a family line through time."
-    ],
-    [
-     "preliminary",
-     "early and not yet final."
-    ]
-   ]
-  },
-  {
-   "id": "medical-the-guards-who-travel-from-gut-to-lung",
-   "category": "Medical",
-   "title": "The Guards Who Travel From Gut to Lung",
-   "subtitle": "New research · Cellular & Molecular Immunology, 21 Dec 2026",
-   "summary": "When allergic asthma calls, guard cells trained in the colon travel to the lung — and the gut feels their absence. Education, not medical advice.",
-   "body": [
-    "What is going on",
-    "The lungs and the gut seem far apart. One breathes air. One digests food. But both are lined with a soft, wet skin called mucosa, and both meet the outside world every day. This study shows their guards can travel between them.",
-    "The guards are IgA plasma cells. A plasma cell is an immune cell that makes antibodies, small proteins that tag germs for removal. IgA is the antibody type that guards wet surfaces like the gut and airways. Many IgA plasma cells are trained in the colon, the large intestine, where they learn to watch gut bacteria.",
-    "Researchers studied people with type 2 asthma — asthma driven by allergic inflammation, the immune system's over-reaction to harmless things like pollen or dust — and allergic mice. They found more IgA plasma cells travelling in the blood. In the mice, they could track the cells: allergic airway inflammation called colonic IgA plasma cells out of the colon and into the lung.",
-    "In the lung, the arriving cells helped. They calmed neutrophilic inflammation, a harsh kind of airway swelling driven by neutrophils, fast-acting immune cells. But the colon paid a price. With fewer guards at home, it watched its bacteria less well, including a group called Enterobacteriaceae, and became more open to gut inflammation.",
-    "Signal molecules, including IL-5, CCL20 and MMP-10, helped direct the journey. The team calls this a mucosal immune trade-off: protection gained in the lung, protection lost in the gut.",
-    "The benefit",
-    "The benefit is understanding. Asthma may not be only a lung disease, and gut trouble beside asthma may not be a coincidence. The two organs share one guard system.",
-    "One day, doctors might guide these travelling cells, or protect the gut while calming the lung. That is a research road, not a treatment today.",
-    "NOT benefit — the honest limits",
-    "Now the honest part. The travelling itself was proven mainly in mice. In people, the study saw more IgA plasma cells in the blood, which fits the story but does not film the journey. Mouse bodies are not human bodies.",
-    "This does not mean asthma medicine harms the gut, and it does not give a new treatment. Nobody should change inhalers or medicines because of this study. Education is not medical advice.",
-    "What we can do concretely",
-    "Three daily-life uses: one, if breathing trouble and gut trouble come together often, tell the doctor about both, not only one. Two, keep taking prescribed asthma medicine as directed; calm airways protect the whole body. Three, note what triggers wheezing — dust, smoke, cold air — and share the list at check-ups.",
-    "Warning signs needing a doctor soon: wheezing that does not ease with a rescue inhaler, lips turning blue, hard breathing at rest, coughing blood, or repeated gut pain with fever or blood in stool.",
-    "One small action: today, breathe slowly through your nose for one minute and notice how calm the air feels. One sleep question: which quiet guards in my body travelled today to keep me safe?"
-   ],
-   "note": "Angi — the body is one house; when one room calls for help, another room quietly sends its guards.",
-   "minutes": 3,
-   "terms": [
-    [
-     "mucosa",
-     "the soft, wet lining inside the gut and airways."
-    ],
-    [
-     "IgA",
-     "an antibody type that guards wet body surfaces."
-    ],
-    [
-     "plasma cell",
-     "an immune cell that makes antibodies."
-    ],
-    [
-     "antibody",
-     "a small protein that tags germs for removal."
-    ],
-    [
-     "colon",
-     "the large intestine, the last part of the gut."
-    ],
-    [
-     "inflammation",
-     "swelling and heat when the immune system reacts."
-    ],
-    [
-     "neutrophil",
-     "a fast-acting immune cell."
-    ],
-    [
-     "trade-off",
-     "gaining one thing while losing another."
-    ]
-   ]
-  }
- ]
+  "date": "2026-12-30",
+  "label": "Latest daily reading edition · 30 Dec 2026",
+  "items": [
+    {
+      "id": "science-four-teeth-two-lost-peoples",
+      "category": "Science",
+      "title": "Four Teeth, Two Lost Peoples",
+      "subtitle": "New research · Nature, 25 Nov 2026",
+      "summary": "In warm caves in southern China, four ancient teeth say Denisovans lived there — beside another human kind we still cannot name.",
+      "body": [
+        "What is going on",
+        "Long ago, we were not alone. Other kinds of humans walked the Earth beside our ancestors. Two famous ones are the Neanderthals, who lived in cold Europe and west Asia, and the Denisovans, a mysterious group first found from a finger bone in a Siberian cave. A hominin is any member of the human family tree, living or extinct.",
+        "Now four small teeth have changed the map. In 2021, scientists found two teeth in Chuanshandong cave and two in Longchuandong cave, both in Guangxi, in warm southern China. The Longchuandong teeth are between about 104,500 and 42,600 years old. The Chuanshandong teeth are at least 100,800 years old.",
+        "Teeth alone cannot always tell who a person was. DNA, the instruction molecule in cells, usually breaks down in warm caves. So the team used paleoproteomics — reading ancient proteins, the tiny working molecules of the body, that survive inside hard tooth enamel. Even a few changed letters in a protein can act like a family signature.",
+        "The Longchuandong teeth carried the Denisovan signature, matching Denisovans from Siberia, Harbin, Penghu and Bianfu Cave. This is the first proof Denisovans reached the warm, green south — not only cold mountains and plateaus.",
+        "The Chuanshandong teeth told a stranger story. Their proteins held a very old variant shared with Homo antecessor and great apes, and another variant known from East Asian Homo erectus of about 400,000 years ago. They lacked the Denisovan signature. The scientists carefully call this person an unresolved archaic Homo — a human relative whose exact branch on the family tree is not yet known.",
+        "So, around 100,000 years ago, southern China may have held at least two different human kinds at the same broad time: Denisovans, and another old lineage we still cannot name.",
+        "The benefit",
+        "The benefit is a truer picture of ourselves. Human history was not one straight road. It was a branching river, with many kinds of humans living, meeting and disappearing. Warm southern lands, rich in plants and animals, were home to more of them than we thought.",
+        "It also shows a new tool works. When DNA is gone, proteins in teeth can still speak, opening caves and warm places that were silent before.",
+        "NOT benefit — the honest limits",
+        "Now the honest part. Four teeth are very little. Only three gave protein data, and only about 15 percent of each protein was recovered. The family tree built from so few signs is preliminary — an early result, not a final answer.",
+        "The dates are wide ranges, not exact years. The Chuanshandong person is not a proven new species. Scientists need more fossils, and ancient DNA if it survives, before they can name this lineage or say how it was related to us.",
+        "What we can do concretely",
+        "When you hear a simple story about human origins, ask one kind question: what is the evidence, and how much of it is there? Real science grows by adding small, checked pieces — sometimes one tooth at a time.",
+        "One small action: today, look at your own teeth in a mirror and remember they are the hardest, longest-lasting part of you. One sleep question: who walked the warm green places before us, and what did their mornings look like?"
+      ],
+      "note": "Angi — even a single tooth can remember a whole people; nothing truly loved by time is ever fully lost.",
+      "minutes": 3,
+      "terms": [
+        [
+          "hominin",
+          "a member of the human family tree, living or extinct."
+        ],
+        [
+          "Denisovans",
+          "an extinct kind of human, first identified from a Siberian cave."
+        ],
+        [
+          "paleoproteomics",
+          "reading ancient proteins from fossils to learn who they belonged to."
+        ],
+        [
+          "protein",
+          "a tiny working molecule that builds and runs the body."
+        ],
+        [
+          "enamel",
+          "the hard outer layer of a tooth."
+        ],
+        [
+          "archaic",
+          "very old; here, an early kind of human."
+        ],
+        [
+          "lineage",
+          "a family line through time."
+        ],
+        [
+          "preliminary",
+          "early and not yet final."
+        ]
+      ],
+      "voice": "/assets/audio/2026-12-30-science-voice.mp3",
+      "debate": "/assets/audio/2026-12-30-science-debate.mp3",
+      "debateLines": [
+        [
+          "Angie",
+          "Ha! Zain, four teeth? Four tiny teeth changed the human story? Did the teeth talk, or did you dream this after tea?"
+        ],
+        [
+          "Zain",
+          "Ha ha, they almost talked, Angie. Long ago, we were not alone. Other kinds of humans walked beside our ancestors. Neanderthals — wait, let me say it simply: Neanderthals were an extinct kind of human in cold Europe and west Asia. And Denisovans — Denisovans were another extinct kind, first found from a finger bone in a Siberian cave."
+        ],
+        [
+          "Angie",
+          "Zain, where is the proof? Teeth are teeth. My teeth say I like sweets, nothing more, ha!"
+        ],
+        [
+          "Zain",
+          "Exactly the right question, Angie. In 2021, scientists found two teeth in Chuanshandong cave and two in Longchuandong cave, both in Guangxi, in warm southern China. The Longchuandong teeth are about 104,500 to 42,600 years old. The Chuanshandong teeth are at least 100,800 years old."
+        ],
+        [
+          "Angie",
+          "Old teeth, warm cave. And DNA? DNA is the instruction book inside cells, yes? I remember, professor."
+        ],
+        [
+          "Zain",
+          "You always remember, clever Angie. But DNA breaks down in warm caves. So they used paleoproteomics. Wait — hard word. Paleoproteomics simply means reading ancient proteins from fossils. A protein is a tiny working molecule that builds and runs the body. Proteins survive inside enamel — enamel is the hard outer layer of a tooth."
+        ],
+        [
+          "Angie",
+          "So the tooth keeps a family signature, like a name written inside?"
+        ],
+        [
+          "Zain",
+          "Yes! Even a few changed letters in a protein can act like a family signature. The Longchuandong teeth carried the Denisovan signature, matching Denisovans from Siberia, Harbin, Penghu and Bianfu Cave. So Denisovans reached the warm, green south — not only cold mountains."
+        ],
+        [
+          "Angie",
+          "Okay, that is beautiful. But the other cave, Zain? You promised two lost peoples, not one."
+        ],
+        [
+          "Zain",
+          "Ha, I keep my promises. The Chuanshandong teeth had a very old variant — variant simply means a changed version — shared with Homo antecessor and great apes, and another known from East Asian Homo erectus of about 400,000 years ago. They lacked the Denisovan signature. Scientists call this person an unresolved archaic Homo. Archaic means very old, an early kind of human. Unresolved means we cannot name the branch yet."
+        ],
+        [
+          "Angie",
+          "So around 100,000 years ago, southern China may have held two different human kinds at the same broad time. A hominin is any member of the human family tree, yes?"
+        ],
+        [
+          "Zain",
+          "Yes, Angie. The benefit is a truer picture: human history was not one straight road, it was a branching river. And the new tool works — when DNA is gone, proteins in teeth can still speak."
+        ],
+        [
+          "Angie",
+          "Now my serious face, Zain. Four teeth is almost nothing. Is this proof, or a pretty story?"
+        ],
+        [
+          "Zain",
+          "Honest answer: it is early. Only three teeth gave protein data, and only about 15 percent of each protein was recovered. The family tree is preliminary — preliminary means early and not yet final. The dates are wide ranges. The Chuanshandong person is not a proven new species. A lineage is a family line through time, and we cannot name this lineage yet."
+        ],
+        [
+          "Angie",
+          "Good. Honest Zain is my favourite Zain. So what can we do, concretely, today?"
+        ],
+        [
+          "Zain",
+          "When you hear a simple story about human origins, ask one kind question: what is the evidence, and how much of it is there? And look at your own teeth in a mirror — they are the hardest, longest-lasting part of you."
+        ],
+        [
+          "Angie",
+          "Small teeth, big memory. Like us, ha? Words in simple meaning, together now. Hominin: a member of the human family tree. Denisovans: an extinct kind of human. Paleoproteomics: reading ancient proteins from fossils."
+        ],
+        [
+          "Zain",
+          "Protein: a tiny working molecule of the body. Enamel: the hard outer layer of a tooth. Archaic: very old, an early kind of human. Lineage: a family line through time. Preliminary: early and not yet final."
+        ],
+        [
+          "Angie",
+          "See, Zain, I was listening. Even the teeth listened."
+        ]
+      ],
+      "visual": "/assets/visual/2026-12-30-science.html"
+    },
+    {
+      "id": "medical-the-guards-who-travel-from-gut-to-lung",
+      "category": "Medical",
+      "title": "The Guards Who Travel From Gut to Lung",
+      "subtitle": "New research · Cellular & Molecular Immunology, 21 Dec 2026",
+      "summary": "When allergic asthma calls, guard cells trained in the colon travel to the lung — and the gut feels their absence. Education, not medical advice.",
+      "body": [
+        "What is going on",
+        "The lungs and the gut seem far apart. One breathes air. One digests food. But both are lined with a soft, wet skin called mucosa, and both meet the outside world every day. This study shows their guards can travel between them.",
+        "The guards are IgA plasma cells. A plasma cell is an immune cell that makes antibodies, small proteins that tag germs for removal. IgA is the antibody type that guards wet surfaces like the gut and airways. Many IgA plasma cells are trained in the colon, the large intestine, where they learn to watch gut bacteria.",
+        "Researchers studied people with type 2 asthma — asthma driven by allergic inflammation, the immune system's over-reaction to harmless things like pollen or dust — and allergic mice. They found more IgA plasma cells travelling in the blood. In the mice, they could track the cells: allergic airway inflammation called colonic IgA plasma cells out of the colon and into the lung.",
+        "In the lung, the arriving cells helped. They calmed neutrophilic inflammation, a harsh kind of airway swelling driven by neutrophils, fast-acting immune cells. But the colon paid a price. With fewer guards at home, it watched its bacteria less well, including a group called Enterobacteriaceae, and became more open to gut inflammation.",
+        "Signal molecules, including IL-5, CCL20 and MMP-10, helped direct the journey. The team calls this a mucosal immune trade-off: protection gained in the lung, protection lost in the gut.",
+        "The benefit",
+        "The benefit is understanding. Asthma may not be only a lung disease, and gut trouble beside asthma may not be a coincidence. The two organs share one guard system.",
+        "One day, doctors might guide these travelling cells, or protect the gut while calming the lung. That is a research road, not a treatment today.",
+        "NOT benefit — the honest limits",
+        "Now the honest part. The travelling itself was proven mainly in mice. In people, the study saw more IgA plasma cells in the blood, which fits the story but does not film the journey. Mouse bodies are not human bodies.",
+        "This does not mean asthma medicine harms the gut, and it does not give a new treatment. Nobody should change inhalers or medicines because of this study. Education is not medical advice.",
+        "What we can do concretely",
+        "Three daily-life uses: one, if breathing trouble and gut trouble come together often, tell the doctor about both, not only one. Two, keep taking prescribed asthma medicine as directed; calm airways protect the whole body. Three, note what triggers wheezing — dust, smoke, cold air — and share the list at check-ups.",
+        "Warning signs needing a doctor soon: wheezing that does not ease with a rescue inhaler, lips turning blue, hard breathing at rest, coughing blood, or repeated gut pain with fever or blood in stool.",
+        "One small action: today, breathe slowly through your nose for one minute and notice how calm the air feels. One sleep question: which quiet guards in my body travelled today to keep me safe?"
+      ],
+      "note": "Angi — the body is one house; when one room calls for help, another room quietly sends its guards.",
+      "minutes": 3,
+      "terms": [
+        [
+          "mucosa",
+          "the soft, wet lining inside the gut and airways."
+        ],
+        [
+          "IgA",
+          "an antibody type that guards wet body surfaces."
+        ],
+        [
+          "plasma cell",
+          "an immune cell that makes antibodies."
+        ],
+        [
+          "antibody",
+          "a small protein that tags germs for removal."
+        ],
+        [
+          "colon",
+          "the large intestine, the last part of the gut."
+        ],
+        [
+          "inflammation",
+          "swelling and heat when the immune system reacts."
+        ],
+        [
+          "neutrophil",
+          "a fast-acting immune cell."
+        ],
+        [
+          "trade-off",
+          "gaining one thing while losing another."
+        ]
+      ],
+      "voice": "/assets/audio/2026-12-30-medical-voice.mp3",
+      "debate": "/assets/audio/2026-12-30-medical-debate.mp3",
+      "debateLines": [
+        [
+          "Angie",
+          "Ha! Zain, guards travelling from the gut to the lung? Did my body build a bus route while I was sleeping?"
+        ],
+        [
+          "Zain",
+          "Ha ha, almost, Angie. The lungs breathe air. The gut digests food. But both are lined with mucosa — wait, simple meaning first: mucosa is the soft, wet lining inside the gut and airways. Both meet the outside world every day, so both need guards."
+        ],
+        [
+          "Angie",
+          "And the guards are...? Say it slowly, professor, no letter confetti."
+        ],
+        [
+          "Zain",
+          "Fair, my clever friend. The guards are IgA plasma cells. A plasma cell is an immune cell that makes antibodies. An antibody is a small protein that tags germs for removal. IgA is the antibody type that guards wet surfaces like the gut and airways."
+        ],
+        [
+          "Angie",
+          "Where are these guards trained, Zain?"
+        ],
+        [
+          "Zain",
+          "Many are trained in the colon — the colon is the large intestine, the last part of the gut — where they learn to watch gut bacteria. Bacteria are tiny living things, some helpful, some harmful."
+        ],
+        [
+          "Angie",
+          "Okay. So why would colon guards go to the lung? Holiday, ha?"
+        ],
+        [
+          "Zain",
+          "Ha, no holiday. Researchers studied people with type 2 asthma — asthma driven by allergic inflammation. Inflammation is swelling and heat when the immune system reacts, here over-reacting to harmless things like pollen or dust. They also studied allergic mice. In people, more IgA plasma cells were travelling in the blood. In mice, they could track the cells: allergic airway inflammation called colonic IgA plasma cells out of the colon and into the lung."
+        ],
+        [
+          "Angie",
+          "Zain, where is the proof they helped? Guards arriving does not mean guards working."
+        ],
+        [
+          "Zain",
+          "Exactly, Angie. In the lung, the arriving cells helped. They calmed neutrophilic inflammation — a harsh airway swelling driven by neutrophils. A neutrophil is a fast-acting immune cell. But the colon paid a price: with fewer guards at home, it watched its bacteria less well, including a group called Enterobacteriaceae, and became more open to gut inflammation."
+        ],
+        [
+          "Angie",
+          "So the lung gains, the gut loses. That word, Zain?"
+        ],
+        [
+          "Zain",
+          "Trade-off. A trade-off is gaining one thing while losing another. Signal molecules, including IL-5, CCL20 and MMP-10, helped direct the journey. The team calls it a mucosal immune trade-off: protection gained in the lung, protection lost in the gut."
+        ],
+        [
+          "Angie",
+          "Beautiful, but benefit, Zain? Or only a nice story?"
+        ],
+        [
+          "Zain",
+          "The benefit is understanding. Asthma may not be only a lung disease, and gut trouble beside asthma may not be a coincidence. One day doctors might guide these cells, or protect the gut while calming the lung. But that is a research road, not a treatment today."
+        ],
+        [
+          "Angie",
+          "Now my serious face. Does this prove it in people, yes or no?"
+        ],
+        [
+          "Zain",
+          "No, and I will not lie to you. The travelling was proven mainly in mice. In people, more cells in the blood fits the story but does not film the journey. This does not mean asthma medicine harms the gut. Nobody should change inhalers because of this study. Education is not medical advice."
+        ],
+        [
+          "Angie",
+          "Good. So what can we do, concretely, today?"
+        ],
+        [
+          "Zain",
+          "If breathing trouble and gut trouble come together often, tell the doctor about both. Keep taking prescribed asthma medicine as directed. Note triggers like dust, smoke, cold air. And warning signs — wheezing that does not ease with a rescue inhaler, lips turning blue, hard breathing at rest, coughing blood — need a doctor soon."
+        ],
+        [
+          "Angie",
+          "One house, many rooms, guards running between them. Words in simple meaning, together now. Mucosa: the soft, wet lining of gut and airways. IgA: an antibody type guarding wet surfaces. Plasma cell: an immune cell that makes antibodies."
+        ],
+        [
+          "Zain",
+          "Antibody: a small protein that tags germs for removal. Colon: the large intestine. Inflammation: swelling and heat when the immune system reacts. Neutrophil: a fast-acting immune cell. Trade-off: gaining one thing while losing another."
+        ],
+        [
+          "Angie",
+          "See, Zain, I listened. Now breathe slowly with me, ha?"
+        ]
+      ],
+      "visual": "/assets/visual/2026-12-30-medical.html"
+    }
+  ]
 }
