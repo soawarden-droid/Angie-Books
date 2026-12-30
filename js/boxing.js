@@ -98,6 +98,16 @@ const BOX_STEPDRAG={
  lead:{label:'⬅ Lead side',first:'Lead foot steps first',follow:'Rear foot follows — feet never come together',why:'Circle away from the power hand, stay at an angle.'},
  rear:{label:'➡ Rear side',first:'Rear foot steps first',follow:'Lead foot follows — feet never cross',why:'Small step, same stance width when you land.'}};
 function boxStepDrag(dir){return BOX_STEPDRAG[dir]||BOX_STEPDRAG.forward;}
+// Cross chain: power travels floor -> foot -> hip -> shoulder -> fist,
+// then home to chin (v195, Lesson 4).
+const BOX_CROSS=[
+ {id:'foot',label:'🦶 Rear foot',cue:'Push from the ball, heel turns outward — like squashing a bug. Foot turns, never jumps.'},
+ {id:'hip',label:'🌀 Hip',cue:'Rear knee and hip turn with the foot toward the target. Power is born here.'},
+ {id:'shoulder',label:'💪 Shoulder',cue:'Shoulders follow the hip; rear shoulder rises to cover your chin.'},
+ {id:'fist',label:'🥊 Fist',cue:'Straight from the cheek, fist turns palm-down, first two knuckles, elbow not locked.'},
+ {id:'home',label:'🏠 Home',cue:'Snap back on the same line, hip and heel return, guard restored. Half the punch.'}];
+function boxCrossStep(i){const n=BOX_CROSS.length;
+ return BOX_CROSS[((i%n)+n)%n];}
 function boxWeekCount(log,now){ // sessions done in current Sun-start week
  const d=new Date(now||Date.now());const start=new Date(d);
  start.setDate(d.getDate()-d.getDay());start.setHours(0,0,0,0);
@@ -109,7 +119,7 @@ function boxWeekCount(log,now){ // sessions done in current Sun-start week
 let boxData=null,boxTab='today',boxCoaches=null,boxQuery='';
 let boxTimer=boxTimerInit(180,60,3),boxTimerInt=null;
 let boxPunchType='cross',boxAnim=null,boxFoot='stepdrag',boxFootSpeed=1;
-let boxStepDir='forward';
+let boxStepDir='forward';let boxCrossI=0;
 let boxGame={cue:'jab',score:0,streak:0,best:0,lastMs:null,shownAt:0,playing:false};
 
 function boxLog(){try{return boxLogParse(localStorage.getItem('zain-boxing-log-v1'));}
@@ -292,6 +302,14 @@ function boxHtmlModels(){
   +'<br><b>2.</b> '+esc(boxStepDrag(boxStepDir).follow)
   +'<br><span class="knowlic">'+esc(boxStepDrag(boxStepDir).why)+'</span></div>'
   +'<p class="knowlic">Tap a direction, say it out loud, then do it slow on a floor line. Hands home, chin down.</p></article>'
+  +'<h2 class="knowh">⛓️ Cross chain trainer — Lesson 4</h2>'
+  +'<article class="knowcard"><p><b>Power is a chain:</b> foot → hip → shoulder → fist → home. The fist arrives last. Tap each link in order and say it out loud.</p>'
+  +'<div class="knowbtns">'+BOX_CROSS.map((s,i)=>
+    '<button class="knowbtn'+(i===boxCrossI?' main':'')+'" onclick="boxSetCross('+i+')">'
+    +s.label+'</button>').join('')+'</div>'
+  +'<div class="boxout"><b>'+(boxCrossI+1)+' / '+BOX_CROSS.length+' · '
+  +esc(boxCrossStep(boxCrossI).label)+'</b><br>'+esc(boxCrossStep(boxCrossI).cue)+'</div>'
+  +'<p class="knowlic">Then do it slow in the mirror: heel out, hip turns, hand straight, home to chin. Lead hand glued the whole time.</p></article>'
   +'<h2 class="knowh">🛡 Defense game</h2>'
   +'<article class="knowcard"><div id="boxGameCue" class="boxcue">'
   +(boxGame.playing?esc(BOX_DEFENSE[boxGame.cue].cue):'Tap Start — defend the punch!')+'</div>'
@@ -307,6 +325,7 @@ function boxHtmlModels(){
 function boxSetPunch(k){boxPunchType=k;renderBoxing();}
 function boxSetFoot(k){boxFoot=k;renderBoxing();}
 function boxSetStep(k){boxStepDir=k;renderBoxing();}
+function boxSetCross(i){boxCrossI=i;renderBoxing();}
 function boxPunchPaint(){
  const out=$('boxPunchOut');if(!out)return;
  const speed=parseFloat(($('boxSpeed')||{}).value||BOX_PUNCHES[boxPunchType].speed);
@@ -501,4 +520,4 @@ if(typeof module!=='undefined'&&module.exports){
   boxTimerInit,boxTimerTick,boxFmt,BOX_DEFENSE,boxDefenseScore,
   boxFootwork,boxLogEmpty,boxLogParse,boxWeekCount,
   boxLessonsSorted,boxLatestLesson,boxTonightLesson,boxLessonForDate,
-  BOX_STEPDRAG,boxStepDrag};}
+  BOX_STEPDRAG,boxStepDrag,BOX_CROSS,boxCrossStep};}

@@ -1,518 +1,546 @@
 {
-  "books": [
-    {
-      "by": "A. J. Liebling (1956)",
-      "title": "The Sweet Science",
-      "url": "https://openlibrary.org/search?q=The+Sweet+Science+Liebling",
-      "why": "The best boxing writing ever — 1940s–50s ringside essays, Louis, Marciano, Robinson alive on the page."
-    },
-    {
-      "by": "Joyce Carol Oates (1987)",
-      "title": "On Boxing",
-      "url": "https://openlibrary.org/search?q=On+Boxing+Joyce+Carol+Oates",
-      "why": "Why we watch: the philosophy and danger of the ring, in beautiful essays."
-    },
-    {
-      "by": "George Kimball (2008)",
-      "title": "Four Kings",
-      "url": "https://openlibrary.org/search?q=Four+Kings+George+Kimball",
-      "why": "Leonard, Hagler, Hearns, Durán — the last great era, fight by fight."
-    },
-    {
-      "by": "Norman Mailer (1975)",
-      "title": "The Fight",
-      "url": "https://openlibrary.org/search?q=The+Fight+Norman+Mailer",
-      "why": "Ali vs Foreman in Zaire, written like a novel. Rope-a-dope from inside."
-    },
-    {
-      "by": "David Remnick (1998)",
-      "title": "King of the World",
-      "url": "https://openlibrary.org/search?q=King+of+the+World+Remnick",
-      "why": "Young Ali and the 1960s — how a champion becomes a symbol."
-    },
-    {
-      "by": "Geoffrey C. Ward (2004)",
-      "title": "Unforgivable Blackness",
-      "url": "https://openlibrary.org/search?q=Unforgivable+Blackness+Ward",
-      "why": "Jack Johnson's rise and fall — boxing and America, honestly told."
-    },
-    {
-      "by": "Jack Dempsey (1950)",
-      "title": "Championship Fighting",
-      "url": "https://openlibrary.org/search?q=Championship+Fighting+Dempsey",
-      "why": "Dempsey's own punching manual: falling step, body weight into the fist. Read with a coach's eye."
-    },
-    {
-      "by": "Kaspar Boddy (2008)",
-      "title": "Boxing: A Cultural History",
-      "url": "https://openlibrary.org/search?q=Boxing+A+Cultural+History+Boddy",
-      "why": "The whole story — bare knuckles to television, art, race and money."
-    },
-    {
-      "by": "Boxing Science (Danny Wilson)",
-      "title": "Train Like a Champion",
-      "url": "https://boxingscience.co.uk/about/",
-      "why": "Evidence-based strength and conditioning for boxers — the modern engine room."
-    }
+ "books": [
+  {
+   "by": "A. J. Liebling (1956)",
+   "title": "The Sweet Science",
+   "url": "https://openlibrary.org/search?q=The+Sweet+Science+Liebling",
+   "why": "The best boxing writing ever — 1940s–50s ringside essays, Louis, Marciano, Robinson alive on the page."
+  },
+  {
+   "by": "Joyce Carol Oates (1987)",
+   "title": "On Boxing",
+   "url": "https://openlibrary.org/search?q=On+Boxing+Joyce+Carol+Oates",
+   "why": "Why we watch: the philosophy and danger of the ring, in beautiful essays."
+  },
+  {
+   "by": "George Kimball (2008)",
+   "title": "Four Kings",
+   "url": "https://openlibrary.org/search?q=Four+Kings+George+Kimball",
+   "why": "Leonard, Hagler, Hearns, Durán — the last great era, fight by fight."
+  },
+  {
+   "by": "Norman Mailer (1975)",
+   "title": "The Fight",
+   "url": "https://openlibrary.org/search?q=The+Fight+Norman+Mailer",
+   "why": "Ali vs Foreman in Zaire, written like a novel. Rope-a-dope from inside."
+  },
+  {
+   "by": "David Remnick (1998)",
+   "title": "King of the World",
+   "url": "https://openlibrary.org/search?q=King+of+the+World+Remnick",
+   "why": "Young Ali and the 1960s — how a champion becomes a symbol."
+  },
+  {
+   "by": "Geoffrey C. Ward (2004)",
+   "title": "Unforgivable Blackness",
+   "url": "https://openlibrary.org/search?q=Unforgivable+Blackness+Ward",
+   "why": "Jack Johnson's rise and fall — boxing and America, honestly told."
+  },
+  {
+   "by": "Jack Dempsey (1950)",
+   "title": "Championship Fighting",
+   "url": "https://openlibrary.org/search?q=Championship+Fighting+Dempsey",
+   "why": "Dempsey's own punching manual: falling step, body weight into the fist. Read with a coach's eye."
+  },
+  {
+   "by": "Kaspar Boddy (2008)",
+   "title": "Boxing: A Cultural History",
+   "url": "https://openlibrary.org/search?q=Boxing+A+Cultural+History+Boddy",
+   "why": "The whole story — bare knuckles to television, art, race and money."
+  },
+  {
+   "by": "Boxing Science (Danny Wilson)",
+   "title": "Train Like a Champion",
+   "url": "https://boxingscience.co.uk/about/",
+   "why": "Evidence-based strength and conditioning for boxers — the modern engine room."
+  }
+ ],
+ "champions": [
+  {
+   "copy": "Left hook to the body after the jab. Feet set before every power punch.",
+   "name": "Naoya Inoue 🇯🇵",
+   "secret": "Perfect balance, body punching, and counters thrown with full hip turn. Power at 53–55 kg that heavyweights respect. Undisputed at bantamweight and super-bantamweight, 33–0 with 27 KOs (checked 2026-12-27).",
+   "tag": "Your weight · the Monster"
+  },
+  {
+   "copy": "Pivot after the cross. Never stand in front after punching.",
+   "name": "Vasiliy Lomachenko 🇺🇦",
+   "secret": "Soviet pendulum footwork, pivots to blind-side angles, punches from where opponents cannot see. Two Olympic golds.",
+   "tag": "Angles · the Matrix"
+  },
+  {
+   "copy": "Jab, pull back one inch, right hand counter. Defense is a weapon.",
+   "name": "Floyd Mayweather 🇺🇸",
+   "secret": "Shoulder roll, pull counter, distance measured in centimetres. Hit and do not be hit, for 21 years.",
+   "tag": "Defense · 50–0"
+  },
+  {
+   "copy": "Light feet between punches. Jab while moving, not only standing.",
+   "name": "Muhammad Ali 🇺🇸",
+   "secret": "Heavyweight dancing on toes, jab like a piston, courage outside the ring equal to inside.",
+   "tag": "Feet & jab · the Greatest"
+  },
+  {
+   "copy": "Slip outside the jab, hook to body, hook to head — one motion.",
+   "name": "Mike Tyson 🇺🇸",
+   "secret": "Cus D'Amato system: high guard, constant head movement, slips into hooks and uppercuts. Youngest heavyweight champion at 20.",
+   "tag": "Peek-a-boo power"
+  },
+  {
+   "copy": "Feint, step, three punches, angle out. The engine wins late rounds.",
+   "name": "Oleksandr Usyk 🇺🇦",
+   "secret": "Southpaw volume, feints, footwork that never stops, undisputed at cruiserweight and heavyweight.",
+   "tag": "Engine & angles"
+  },
+  {
+   "copy": "In-out bounce, straight left, pivot away before the answer comes.",
+   "name": "Manny Pacquiao 🇵🇭",
+   "secret": "World titles in eight divisions, starting near Zain's weight. Speed, angles, endless combinations.",
+   "tag": "Storm from flyweight up"
+  },
+  {
+   "copy": "Wait, make him miss by one inch, punish. Patience is power.",
+   "name": "Guillermo Rigondeaux 🇨🇺",
+   "secret": "Two Olympic golds, counterpunching so precise opponents stop throwing. The quiet master near bantamweight.",
+   "tag": "Cuban school defense"
+  }
+ ],
+ "coaches": [
+  {
+   "channelId": "UCT_8YwHmACxpUootXe7yKjA",
+   "field": "Olympic bronze · fundamentals",
+   "id": "tony",
+   "name": "Tony Jeffries",
+   "url": "https://www.youtube.com/@tony_jeffries",
+   "why": "2008 Olympic medallist teaching stance, punches and defense in simple, joyful steps."
+  },
+  {
+   "channelId": "UC4PwJo76WpTOk-3N8dazt1A",
+   "field": "Technique · footwork",
+   "id": "precision",
+   "name": "Precision Striking",
+   "url": "https://www.youtube.com/@PrecisionStriking",
+   "why": "Jason Van Veldhuysen, 20 years coaching: one skill per video, footwork and clean fundamentals."
+  },
+  {
+   "channelId": "UClKgO_YP3pcIVeav2g_k6hw",
+   "field": "Beginner friendly · drills",
+   "id": "fighttips",
+   "name": "fightTIPS",
+   "url": "https://www.youtube.com/@fighttips",
+   "why": "Shane Fazen's beginner-friendly tutorials and fighter workouts, clear and kind."
+  },
+  {
+   "channelId": "UCOkISdoa50NuCsMYwy4uW9g",
+   "field": "Strength & conditioning",
+   "id": "science",
+   "name": "Boxing Science",
+   "url": "https://www.youtube.com/@BoxingScience",
+   "why": "Danny Wilson's evidence-based S&C: get stronger, faster, and last the rounds."
+  },
+  {
+   "channelId": "UCH740I8Nz-Y1OmPFJgC-dXQ",
+   "field": "Old-school craft",
+   "id": "fran",
+   "name": "Fran Sands",
+   "url": "https://www.youtube.com/@FranSands",
+   "why": "MyBoxingCoach: classic technique, ring craft and the thinking side of boxing."
+  },
+  {
+   "channelId": "UCrYqUsxL8UbAbk6wP-9_tig",
+   "field": "Strategy · breakdowns",
+   "id": "expert",
+   "name": "Expert Boxing",
+   "url": "https://www.youtube.com/@expertboxing",
+   "why": "Johnny Nguyen on strategy, timing and why techniques work in real fights."
+  },
+  {
+   "channelId": "UCfOamDxdVYntCBFE0jyI2DA",
+   "field": "Drills · mindset",
+   "id": "anthony",
+   "name": "Coach Anthony",
+   "url": "https://www.youtube.com/@CoachAnthonyBoxing",
+   "why": "Practical drills and the mental side: how to win when it matters."
+  },
+  {
+   "channelId": "UCR8J1nVvTbjqDaJ3wK0UU-A",
+   "field": "Barry Robinson system",
+   "id": "sweet",
+   "name": "Sweet Science Boxing",
+   "url": "https://www.youtube.com/@SweetScienceBoxing",
+   "why": "Barry Robinson's movement system — the footwork behind champions."
+  },
+  {
+   "channelId": "UC0fO5nom2mxbZ_7hjChKm4Q",
+   "field": "Fight breakdowns",
+   "id": "mma",
+   "name": "Modern Martial Artist",
+   "url": "https://www.youtube.com/@modernmartialartist",
+   "why": "Beautiful breakdowns of great fighters' systems — study Inoue, Lomachenko, Mayweather here."
+  }
+ ],
+ "history": [
+  {
+   "text": "Boxing (pygmachia) enters the Olympic Games — leather hand straps, no rounds, no weight classes.",
+   "title": "Ancient Olympics",
+   "year": "688 BC"
+  },
+  {
+   "text": "Jack Broughton writes the first English rules after a fighter dies: no hitting a downed man.",
+   "title": "Broughton's rules",
+   "year": "1743"
+  },
+  {
+   "text": "Gloves, 3-minute rounds, 1-minute rest, 10-count. Modern boxing begins.",
+   "title": "Queensberry rules",
+   "year": "1867"
+  },
+  {
+   "text": "Speed and footwork defeat bare-knuckle power — the gloved era's first lesson.",
+   "title": "Corbett beats Sullivan",
+   "year": "1892"
+  },
+  {
+   "text": "First Black heavyweight champion, in Sydney. Boxing becomes world history, not only sport.",
+   "title": "Jack Johnson",
+   "year": "1908"
+  },
+  {
+   "text": "Jack Dempsey draws million-dollar gates; radio carries fights to whole nations.",
+   "title": "Dempsey & radio",
+   "year": "1920s"
+  },
+  {
+   "text": "Almost 12 years champion, 25 defences — still the heavyweight record.",
+   "title": "Joe Louis reign",
+   "year": "1937–49"
+  },
+  {
+   "text": "Cassius Clay beats Sonny Liston and becomes Muhammad Ali: feet, jab, courage, poetry.",
+   "title": "Ali arrives",
+   "year": "1964"
+  },
+  {
+   "text": "Fight of the Century, Rumble in the Jungle, Thrilla in Manila — the golden heavyweight triangle.",
+   "title": "Ali · Frazier · Foreman",
+   "year": "1971–75"
+  },
+  {
+   "text": "Leonard, Hagler, Hearns, Durán fight each other in the last great era of free-TV title fights.",
+   "title": "The Four Kings",
+   "year": "1980s"
+  },
+  {
+   "text": "Youngest heavyweight champion ever. Cus D'Amato's peek-a-boo: head movement into power.",
+   "title": "Tyson, age 20",
+   "year": "1986"
+  },
+  {
+   "text": "Defense vs storm, the richest fight in history. Mayweather finishes 50–0 in 2017.",
+   "title": "Mayweather–Pacquiao",
+   "year": "2015"
+  },
+  {
+   "text": "Naoya Inoue unifies all bantamweight belts (2022), then all super-bantamweight belts (2023) — Zain's weight neighbourhood.",
+   "title": "Inoue undisputed twice",
+   "year": "2022–23"
+  },
+  {
+   "text": "Oleksandr Usyk beats Tyson Fury: first four-belt undisputed heavyweight champion.",
+   "title": "Usyk undisputed",
+   "year": "2024"
+  }
+ ],
+ "profile": {
+  "bmi": 19.1,
+  "classNote": "At 54 kg Zain stands right at the bantamweight door: pro bantamweight limit 53.5 kg (118 lb), super-bantamweight 55.3 kg (122 lb), super-flyweight 52.2 kg (115 lb). No cutting advice — coach and doctor decide any class, later, when there is a real bout.",
+  "classSource": "WBC divisions list + Britannica, checked 2026-12-27",
+  "days": [
+   "Sunday",
+   "Tuesday",
+   "Thursday"
   ],
-  "champions": [
-    {
-      "copy": "Left hook to the body after the jab. Feet set before every power punch.",
-      "name": "Naoya Inoue 🇯🇵",
-      "secret": "Perfect balance, body punching, and counters thrown with full hip turn. Power at 53–55 kg that heavyweights respect. Undisputed at bantamweight and super-bantamweight, 33–0 with 27 KOs (checked 2026-12-27).",
-      "tag": "Your weight · the Monster"
-    },
-    {
-      "copy": "Pivot after the cross. Never stand in front after punching.",
-      "name": "Vasiliy Lomachenko 🇺🇦",
-      "secret": "Soviet pendulum footwork, pivots to blind-side angles, punches from where opponents cannot see. Two Olympic golds.",
-      "tag": "Angles · the Matrix"
-    },
-    {
-      "copy": "Jab, pull back one inch, right hand counter. Defense is a weapon.",
-      "name": "Floyd Mayweather 🇺🇸",
-      "secret": "Shoulder roll, pull counter, distance measured in centimetres. Hit and do not be hit, for 21 years.",
-      "tag": "Defense · 50–0"
-    },
-    {
-      "copy": "Light feet between punches. Jab while moving, not only standing.",
-      "name": "Muhammad Ali 🇺🇸",
-      "secret": "Heavyweight dancing on toes, jab like a piston, courage outside the ring equal to inside.",
-      "tag": "Feet & jab · the Greatest"
-    },
-    {
-      "copy": "Slip outside the jab, hook to body, hook to head — one motion.",
-      "name": "Mike Tyson 🇺🇸",
-      "secret": "Cus D'Amato system: high guard, constant head movement, slips into hooks and uppercuts. Youngest heavyweight champion at 20.",
-      "tag": "Peek-a-boo power"
-    },
-    {
-      "copy": "Feint, step, three punches, angle out. The engine wins late rounds.",
-      "name": "Oleksandr Usyk 🇺🇦",
-      "secret": "Southpaw volume, feints, footwork that never stops, undisputed at cruiserweight and heavyweight.",
-      "tag": "Engine & angles"
-    },
-    {
-      "copy": "In-out bounce, straight left, pivot away before the answer comes.",
-      "name": "Manny Pacquiao 🇵🇭",
-      "secret": "World titles in eight divisions, starting near Zain's weight. Speed, angles, endless combinations.",
-      "tag": "Storm from flyweight up"
-    },
-    {
-      "copy": "Wait, make him miss by one inch, punish. Patience is power.",
-      "name": "Guillermo Rigondeaux 🇨🇺",
-      "secret": "Two Olympic golds, counterpunching so precise opponents stop throwing. The quiet master near bantamweight.",
-      "tag": "Cuban school defense"
-    }
-  ],
-  "coaches": [
-    {
-      "channelId": "UCT_8YwHmACxpUootXe7yKjA",
-      "field": "Olympic bronze · fundamentals",
-      "id": "tony",
-      "name": "Tony Jeffries",
-      "url": "https://www.youtube.com/@tony_jeffries",
-      "why": "2008 Olympic medallist teaching stance, punches and defense in simple, joyful steps."
-    },
-    {
-      "channelId": "UC4PwJo76WpTOk-3N8dazt1A",
-      "field": "Technique · footwork",
-      "id": "precision",
-      "name": "Precision Striking",
-      "url": "https://www.youtube.com/@PrecisionStriking",
-      "why": "Jason Van Veldhuysen, 20 years coaching: one skill per video, footwork and clean fundamentals."
-    },
-    {
-      "channelId": "UClKgO_YP3pcIVeav2g_k6hw",
-      "field": "Beginner friendly · drills",
-      "id": "fighttips",
-      "name": "fightTIPS",
-      "url": "https://www.youtube.com/@fighttips",
-      "why": "Shane Fazen's beginner-friendly tutorials and fighter workouts, clear and kind."
-    },
-    {
-      "channelId": "UCOkISdoa50NuCsMYwy4uW9g",
-      "field": "Strength & conditioning",
-      "id": "science",
-      "name": "Boxing Science",
-      "url": "https://www.youtube.com/@BoxingScience",
-      "why": "Danny Wilson's evidence-based S&C: get stronger, faster, and last the rounds."
-    },
-    {
-      "channelId": "UCH740I8Nz-Y1OmPFJgC-dXQ",
-      "field": "Old-school craft",
-      "id": "fran",
-      "name": "Fran Sands",
-      "url": "https://www.youtube.com/@FranSands",
-      "why": "MyBoxingCoach: classic technique, ring craft and the thinking side of boxing."
-    },
-    {
-      "channelId": "UCrYqUsxL8UbAbk6wP-9_tig",
-      "field": "Strategy · breakdowns",
-      "id": "expert",
-      "name": "Expert Boxing",
-      "url": "https://www.youtube.com/@expertboxing",
-      "why": "Johnny Nguyen on strategy, timing and why techniques work in real fights."
-    },
-    {
-      "channelId": "UCfOamDxdVYntCBFE0jyI2DA",
-      "field": "Drills · mindset",
-      "id": "anthony",
-      "name": "Coach Anthony",
-      "url": "https://www.youtube.com/@CoachAnthonyBoxing",
-      "why": "Practical drills and the mental side: how to win when it matters."
-    },
-    {
-      "channelId": "UCR8J1nVvTbjqDaJ3wK0UU-A",
-      "field": "Barry Robinson system",
-      "id": "sweet",
-      "name": "Sweet Science Boxing",
-      "url": "https://www.youtube.com/@SweetScienceBoxing",
-      "why": "Barry Robinson's movement system — the footwork behind champions."
-    },
-    {
-      "channelId": "UC0fO5nom2mxbZ_7hjChKm4Q",
-      "field": "Fight breakdowns",
-      "id": "mma",
-      "name": "Modern Martial Artist",
-      "url": "https://www.youtube.com/@modernmartialartist",
-      "why": "Beautiful breakdowns of great fighters' systems — study Inoue, Lomachenko, Mayweather here."
-    }
-  ],
-  "history": [
-    {
-      "text": "Boxing (pygmachia) enters the Olympic Games — leather hand straps, no rounds, no weight classes.",
-      "title": "Ancient Olympics",
-      "year": "688 BC"
-    },
-    {
-      "text": "Jack Broughton writes the first English rules after a fighter dies: no hitting a downed man.",
-      "title": "Broughton's rules",
-      "year": "1743"
-    },
-    {
-      "text": "Gloves, 3-minute rounds, 1-minute rest, 10-count. Modern boxing begins.",
-      "title": "Queensberry rules",
-      "year": "1867"
-    },
-    {
-      "text": "Speed and footwork defeat bare-knuckle power — the gloved era's first lesson.",
-      "title": "Corbett beats Sullivan",
-      "year": "1892"
-    },
-    {
-      "text": "First Black heavyweight champion, in Sydney. Boxing becomes world history, not only sport.",
-      "title": "Jack Johnson",
-      "year": "1908"
-    },
-    {
-      "text": "Jack Dempsey draws million-dollar gates; radio carries fights to whole nations.",
-      "title": "Dempsey & radio",
-      "year": "1920s"
-    },
-    {
-      "text": "Almost 12 years champion, 25 defences — still the heavyweight record.",
-      "title": "Joe Louis reign",
-      "year": "1937–49"
-    },
-    {
-      "text": "Cassius Clay beats Sonny Liston and becomes Muhammad Ali: feet, jab, courage, poetry.",
-      "title": "Ali arrives",
-      "year": "1964"
-    },
-    {
-      "text": "Fight of the Century, Rumble in the Jungle, Thrilla in Manila — the golden heavyweight triangle.",
-      "title": "Ali · Frazier · Foreman",
-      "year": "1971–75"
-    },
-    {
-      "text": "Leonard, Hagler, Hearns, Durán fight each other in the last great era of free-TV title fights.",
-      "title": "The Four Kings",
-      "year": "1980s"
-    },
-    {
-      "text": "Youngest heavyweight champion ever. Cus D'Amato's peek-a-boo: head movement into power.",
-      "title": "Tyson, age 20",
-      "year": "1986"
-    },
-    {
-      "text": "Defense vs storm, the richest fight in history. Mayweather finishes 50–0 in 2017.",
-      "title": "Mayweather–Pacquiao",
-      "year": "2015"
-    },
-    {
-      "text": "Naoya Inoue unifies all bantamweight belts (2022), then all super-bantamweight belts (2023) — Zain's weight neighbourhood.",
-      "title": "Inoue undisputed twice",
-      "year": "2022–23"
-    },
-    {
-      "text": "Oleksandr Usyk beats Tyson Fury: first four-belt undisputed heavyweight champion.",
-      "title": "Usyk undisputed",
-      "year": "2024"
-    }
-  ],
-  "profile": {
-    "bmi": 19.1,
-    "classNote": "At 54 kg Zain stands right at the bantamweight door: pro bantamweight limit 53.5 kg (118 lb), super-bantamweight 55.3 kg (122 lb), super-flyweight 52.2 kg (115 lb). No cutting advice — coach and doctor decide any class, later, when there is a real bout.",
-    "classSource": "WBC divisions list + Britannica, checked 2026-12-27",
-    "days": [
-      "Sunday",
-      "Tuesday",
-      "Thursday"
+  "heightM": 1.68,
+  "name": "Zain",
+  "weightKg": 54
+ },
+ "researched": "2026-12-28",
+ "safety": [
+  "Coach supervision always — YouTube is homework, not the coach.",
+  "Medical check before any sparring. Mouthguard, hand wraps, headgear for sparring.",
+  "No hard sparring early. Light, technical, stop means stop.",
+  "Dizziness, headache, blurred vision or nausea after head contact: stop, tell coach, get checked. No training through it.",
+  "Sleep and food are training. No extreme weight cutting, ever.",
+  "Pain that changes how you move is a signal, not weakness. Rest and ask."
+ ],
+ "sessions": {
+  "0": {
+   "coach": "Beginner rounds 2 min; pro rounds are 3 min. Earn the third minute with clean shape.",
+   "day": "Sunday",
+   "focus": "Clean shape before speed. Jab, step, balance.",
+   "plan": [
+    [
+     "Warm-up",
+     "8 min rope or easy jog + joint circles + shadow without power"
     ],
-    "heightM": 1.68,
-    "name": "Zain",
-    "weightKg": 54
+    [
+     "Shadow rounds",
+     "3 × 2 min: stance, jab, step-drag in/out, hands return home"
+    ],
+    [
+     "Bag / pads",
+     "4 × 2 min: jab–cross, then jab to body–jab to head. Coach watches shape"
+    ],
+    [
+     "Footwork ladder",
+     "10 min: step-drag, pivot after the cross, L-step out"
+    ],
+    [
+     "Conditioning",
+     "3 rounds: 30 s fast feet, 30 s squats, 30 s plank"
+    ],
+    [
+     "Cooldown",
+     "Stretch calves/hips/shoulders, breathe slow, note one thing learned"
+    ]
+   ],
+   "title": "Technique & Footwork"
   },
-  "researched": "2026-12-28",
-  "safety": [
-    "Coach supervision always — YouTube is homework, not the coach.",
-    "Medical check before any sparring. Mouthguard, hand wraps, headgear for sparring.",
-    "No hard sparring early. Light, technical, stop means stop.",
-    "Dizziness, headache, blurred vision or nausea after head contact: stop, tell coach, get checked. No training through it.",
-    "Sleep and food are training. No extreme weight cutting, ever.",
-    "Pain that changes how you move is a signal, not weakness. Rest and ask."
-  ],
-  "sessions": {
-    "0": {
-      "coach": "Beginner rounds 2 min; pro rounds are 3 min. Earn the third minute with clean shape.",
-      "day": "Sunday",
-      "focus": "Clean shape before speed. Jab, step, balance.",
-      "plan": [
-        [
-          "Warm-up",
-          "8 min rope or easy jog + joint circles + shadow without power"
-        ],
-        [
-          "Shadow rounds",
-          "3 × 2 min: stance, jab, step-drag in/out, hands return home"
-        ],
-        [
-          "Bag / pads",
-          "4 × 2 min: jab–cross, then jab to body–jab to head. Coach watches shape"
-        ],
-        [
-          "Footwork ladder",
-          "10 min: step-drag, pivot after the cross, L-step out"
-        ],
-        [
-          "Conditioning",
-          "3 rounds: 30 s fast feet, 30 s squats, 30 s plank"
-        ],
-        [
-          "Cooldown",
-          "Stretch calves/hips/shoulders, breathe slow, note one thing learned"
-        ]
-      ],
-      "title": "Technique & Footwork"
-    },
-    "2": {
-      "coach": "Power comes from the floor. If shape breaks, power work stops.",
-      "day": "Tuesday",
-      "focus": "The kinetic chain: feet → hips → shoulder → fist.",
-      "plan": [
-        [
-          "Warm-up",
-          "8 min rope intervals easy/hard + band pull-aparts"
-        ],
-        [
-          "Shadow rounds",
-          "3 × 2 min: turn the hip into every cross and hook"
-        ],
-        [
-          "Bag / pads",
-          "5 × 2 min power combinations, full rest, quality over tired volume"
-        ],
-        [
-          "Footwork ladder",
-          "8 min pendulum bounce (Soviet style), light on the balls of the feet"
-        ],
-        [
-          "Conditioning",
-          "Intervals: 6 × 30 s hard / 60 s easy (rope, bike or run)"
-        ],
-        [
-          "Cooldown",
-          "Neck gentle isometrics, stretch, protein + water, sleep early"
-        ]
-      ],
-      "title": "Power & Engine"
-    },
-    "4": {
-      "coach": "Defense first is how long careers are built — Mayweather, Rigondeaux, Inoue all defend before they destroy.",
-      "day": "Thursday",
-      "focus": "Hit and do not be hit. The day before Friday — finish the week smart.",
-      "plan": [
-        [
-          "Warm-up",
-          "8 min rope + head-movement shadow (slip, roll, pull)"
-        ],
-        [
-          "Shadow rounds",
-          "3 × 2 min: every punch returns with a defense after it"
-        ],
-        [
-          "Bag / pads",
-          "4 × 2 min: coach feeds jab/hook — slip, roll, counter"
-        ],
-        [
-          "Footwork ladder",
-          "10 min: pivot out after counters, never straight back to the ropes"
-        ],
-        [
-          "Conditioning",
-          "3 × 1 min defense game below + core circuit"
-        ],
-        [
-          "Cooldown",
-          "Stretch, log the week, plan Sunday's one goal"
-        ]
-      ],
-      "title": "Defense & Ring Craft"
-    },
-    "rest": {
-      "coach": "Rest is not missing training. Rest is where training becomes strength.",
-      "focus": "Champions are built between sessions too.",
-      "plan": [
-        [
-          "Sleep",
-          "8+ hours is a training session"
-        ],
-        [
-          "Study",
-          "One coach video + one champion round, watch feet first"
-        ],
-        [
-          "Move easy",
-          "Walk, mobility, shadow slow and beautiful"
-        ],
-        [
-          "Eat",
-          "Regular meals, protein each meal, water through the day"
-        ]
-      ],
-      "title": "Recovery & Study"
-    }
+  "2": {
+   "coach": "Power comes from the floor. If shape breaks, power work stops.",
+   "day": "Tuesday",
+   "focus": "The kinetic chain: feet → hips → shoulder → fist.",
+   "plan": [
+    [
+     "Warm-up",
+     "8 min rope intervals easy/hard + band pull-aparts"
+    ],
+    [
+     "Shadow rounds",
+     "3 × 2 min: turn the hip into every cross and hook"
+    ],
+    [
+     "Bag / pads",
+     "5 × 2 min power combinations, full rest, quality over tired volume"
+    ],
+    [
+     "Footwork ladder",
+     "8 min pendulum bounce (Soviet style), light on the balls of the feet"
+    ],
+    [
+     "Conditioning",
+     "Intervals: 6 × 30 s hard / 60 s easy (rope, bike or run)"
+    ],
+    [
+     "Cooldown",
+     "Neck gentle isometrics, stretch, protein + water, sleep early"
+    ]
+   ],
+   "title": "Power & Engine"
   },
-  "sources": [
-    {
-      "name": "WBC weight divisions",
-      "note": "bantamweight 53.525 kg, super-flyweight 52.163 kg, checked 2026-12-27",
-      "url": "https://wbcboxing.com/en/the-challenge-of-the-scale-how-professional-boxing-divisions-are-structured/"
-    },
-    {
-      "name": "Britannica — boxing weight divisions & history",
-      "note": "checked 2026-12-27",
-      "url": "https://www.britannica.com/sports/boxing/Weight-divisions"
-    },
-    {
-      "name": "Inoue record cross-check",
-      "note": "33–0, 27 KOs, undisputed bantamweight 2022 + super-bantamweight 2023, checked 2026-12-27",
-      "url": "https://www.maxboxing.com/fighters/naoya-inoue-record-fights-and-profile"
-    },
-    {
-      "name": "Boxing history timeline",
-      "note": "688 BC, Broughton 1743, Queensberry 1867, Johnson 1908, checked 2026-12-27",
-      "url": "https://historian.info/articles/the-history-of-boxing"
-    },
-    {
-      "name": "Tony Jeffries — Your Perfect Boxing Stance",
-      "note": "video title/author verified via YouTube oEmbed 2026-12-28; stance checkpoints cross-checked Precision Striking basic stance",
-      "url": "https://www.youtube.com/watch?v=PLU3-tlD3y4"
-    },
-    {
-      "name": "Boxing footwork basics — step-drag & pivot",
-      "note": "closest-foot-first rule, never cross, line drill; cross-checked 3 coaching guides 2026-12-28",
-      "url": "https://www.boxerguy.com/blog/boxing-footwork-basics/"
-    },
-    {
-      "name": "Corbett vs Sullivan 1892 — Britannica / encyclopedia.com",
-      "note": "7 Sep 1892, 21 rounds, New Orleans, scientific boxing; checked 2026-12-28",
-      "url": "https://www.Encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/corbett-james-john"
-    }
-  ],
-  "version": 1,
-  "lessons": [
-    {
-      "n": 3,
-      "date": "2026-12-29",
-      "forDay": "Sunday 2027-01-03 · Technique & Footwork",
-      "focus": "First straight punch: the jab goes out and comes home",
-      "title": "Lesson 3 — The Jab: Out Straight, Home to Your Chin",
-      "simple": "Sunday is technique day, and the jab is the first punch you own. It is your lead hand going straight out and straight home — no wind-up, no dropping. The jab measures distance, stops him walking in, and opens the door for everything else. Half the punch is the return: home to your chin, fast, on the same line.",
-      "steps": [
-        "Start in your Lesson 1 stance, guard home, chin down. Lead hand is the front hand.",
-        "Push a little from the ball of your rear foot. For a stepping jab, your lead foot slides a small step forward as the fist goes — foot and fist land together (your Lesson 2 step-drag).",
-        "Send the lead hand straight from your cheek. No pulling back first, no dropping it — a straight line out.",
-        "Turn the fist over near the end: palm finishes facing the floor, first two knuckles land, wrist straight. Do not lock the elbow hard.",
-        "Lead shoulder rises a little to cover your chin. Rear hand stays glued to your rear cheek the whole time.",
-        "Snap it home on the same line, as fast as it went out, back to your guard. Rear foot slides up the same small distance — stance shape restored."
-      ],
-      "drill": "Mirror drill, 3 × 2 minutes, jab only: round 1 slow, checking fist turn, shoulder up, rear hand home; round 2 stepping jab forward and back; round 3 freeze 2 seconds at full extension every 5th jab and check chin behind shoulder. Rest 1 minute between rounds. Slow and clean first — speed comes from clean.",
-      "check": "Coach check Sunday: ask your coach to watch only two things — does my hand drop before it goes, and does it come home to my chin?",
-      "rotate": {
-        "kind": "book",
-        "title": "Championship Fighting — Jack Dempsey (1950)",
-        "why": "A champion's own punching manual: body weight into the fist, starting from the floor — the same push your jab begins with. Title and link only; read it with a coach's eye, and let your coach overrule any old-school detail.",
-        "url": "https://openlibrary.org/search?q=Championship+Fighting+Dempsey",
-        "verified": "Already in Zain Boxing books list, checked 2026-12-27; jab mechanics cross-checked in 3 coaching guides 2026-12-29"
-      },
-      "safety": "Coach supervision always. Medical check before any sparring. No weight-cutting, ever — sleep and food are training.",
-      "next": "Next lesson: the cross — the rear straight, hip turns, hand home to chin."
-    },
-    {
-      "n": 2,
-      "date": "2026-12-28",
-      "forDay": "Thursday 2026-12-31 · Defense & Ring Craft",
-      "focus": "Footwork is the first defense: move, do not be there",
-      "title": "Lesson 2 — Step-Drag: Move Without Losing Your Stance",
-      "simple": "Thursday is defense day, and the best defense is not being where the punch lands. You do not walk like normal. You step-drag: the foot closest to where you go moves first, the other foot follows the same small distance. Your stance stays the same shape, so you can punch or defend at every moment.",
-      "steps": [
-        "Golden rule: closest foot first. Forward — lead foot steps, rear foot follows. Back — rear foot steps, lead foot follows.",
-        "Sideways: toward your lead side, lead foot first; toward your rear side, rear foot first. Same small distance each time.",
-        "Small steps, about half a foot. Feet stay close to the floor, on the balls of the feet, knees soft.",
-        "Never cross your feet and never bring them together. Crossed feet = no balance = easy to fall.",
-        "Hands stay home and chin stays down while you move. Moving is not a rest for your guard.",
-        "Finish every step back in your Lesson 1 stance: same width, same shape, ready."
-      ],
-      "drill": "Line drill, 3 × 2 minutes: put a line on the floor (tape or tile edge) between your feet. Step-drag forward 4, back 4, lead side 4, rear side 4 — slow, checking your stance never changes. Rest 1 minute between rounds. Slow and clean beats fast and crossed.",
-      "check": "Coach check Thursday: ask your coach to call directions — forward, back, left, right — while you step-drag and keep your guard home.",
-      "rotate": {
-        "kind": "history",
-        "title": "1892 — Gentleman Jim Corbett beats John L. Sullivan",
-        "why": "Corbett, a bank clerk, knocked out the great Sullivan in 21 rounds in New Orleans on 7 September 1892 — the first heavyweight title fight with gloves under Queensberry rules. Britannica says he led the move to scientific boxing: quick feet and timing beat brute strength. Your footwork lesson is 134 years old.",
-        "url": "https://www.Encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/corbett-james-john",
-        "verified": "Britannica Corbett entry + encyclopedia.com checked 2026-12-28"
-      },
-      "safety": "Coach supervision always. Medical check before any sparring. No weight-cutting, ever — sleep and food are training.",
-      "next": "Next lesson: straight punches — the jab goes out and comes home to your chin."
-    },
-    {
-      "n": 1,
-      "date": "2026-12-28",
-      "forDay": "Tuesday 2026-12-29 · Power & Engine",
-      "focus": "Foundation first: stance & guard before power",
-      "title": "Lesson 1 — Stand Like a Boxer: Stance & Guard",
-      "simple": "Power starts from the floor. Before Tuesday power, your feet and hands must live in the right home. A good stance is balance. A good guard is a locked door for your chin.",
-      "steps": [
-        "Feet: one foot forward, one foot back, about shoulder width apart. Two tracks, never one tightrope line.",
-        "Knees soft and bent a little, like standing on a surfboard. Weight even on both feet, back heel light.",
-        "Body turned a little sideways, not square. Lead shoulder points at your opponent.",
-        "Hands home: lead hand in front of your face, rear hand by your cheek. Elbows tucked to your ribs.",
-        "Chin down behind your lead shoulder. Eyes up, looking at your opponent, breathing slow."
-      ],
-      "drill": "Mirror drill, 3 × 2 minutes: set your stance, freeze 10 seconds, check feet–knees–hands–chin, relax, repeat. Then small bounce in stance for 30 seconds without your hands falling. No punches tonight — home first.",
-      "check": "Coach check Tuesday: ask your coach, “Is my stance right?” His eyes beat any video.",
-      "rotate": {
-        "kind": "coach video",
-        "title": "Your Perfect Boxing Stance (Not what you think) — Tony Jeffries",
-        "why": "Olympic medallist shows the stance checkpoints in simple words. Watch before Tuesday, copy slowly in a mirror.",
-        "videoId": "PLU3-tlD3y4",
-        "url": "https://www.youtube.com/watch?v=PLU3-tlD3y4",
-        "verified": "YouTube oEmbed title + author Tony Jeffries checked 2026-12-28"
-      },
-      "safety": "Coach supervision always. Medical check before any sparring. No weight-cutting, ever — sleep and food are training.",
-      "next": "Next lesson: footwork — step-drag without crossing your feet."
-    }
-  ]
+  "4": {
+   "coach": "Defense first is how long careers are built — Mayweather, Rigondeaux, Inoue all defend before they destroy.",
+   "day": "Thursday",
+   "focus": "Hit and do not be hit. The day before Friday — finish the week smart.",
+   "plan": [
+    [
+     "Warm-up",
+     "8 min rope + head-movement shadow (slip, roll, pull)"
+    ],
+    [
+     "Shadow rounds",
+     "3 × 2 min: every punch returns with a defense after it"
+    ],
+    [
+     "Bag / pads",
+     "4 × 2 min: coach feeds jab/hook — slip, roll, counter"
+    ],
+    [
+     "Footwork ladder",
+     "10 min: pivot out after counters, never straight back to the ropes"
+    ],
+    [
+     "Conditioning",
+     "3 × 1 min defense game below + core circuit"
+    ],
+    [
+     "Cooldown",
+     "Stretch, log the week, plan Sunday's one goal"
+    ]
+   ],
+   "title": "Defense & Ring Craft"
+  },
+  "rest": {
+   "coach": "Rest is not missing training. Rest is where training becomes strength.",
+   "focus": "Champions are built between sessions too.",
+   "plan": [
+    [
+     "Sleep",
+     "8+ hours is a training session"
+    ],
+    [
+     "Study",
+     "One coach video + one champion round, watch feet first"
+    ],
+    [
+     "Move easy",
+     "Walk, mobility, shadow slow and beautiful"
+    ],
+    [
+     "Eat",
+     "Regular meals, protein each meal, water through the day"
+    ]
+   ],
+   "title": "Recovery & Study"
+  }
+ },
+ "sources": [
+  {
+   "name": "WBC weight divisions",
+   "note": "bantamweight 53.525 kg, super-flyweight 52.163 kg, checked 2026-12-27",
+   "url": "https://wbcboxing.com/en/the-challenge-of-the-scale-how-professional-boxing-divisions-are-structured/"
+  },
+  {
+   "name": "Britannica — boxing weight divisions & history",
+   "note": "checked 2026-12-27",
+   "url": "https://www.britannica.com/sports/boxing/Weight-divisions"
+  },
+  {
+   "name": "Inoue record cross-check",
+   "note": "33–0, 27 KOs, undisputed bantamweight 2022 + super-bantamweight 2023, checked 2026-12-27",
+   "url": "https://www.maxboxing.com/fighters/naoya-inoue-record-fights-and-profile"
+  },
+  {
+   "name": "Boxing history timeline",
+   "note": "688 BC, Broughton 1743, Queensberry 1867, Johnson 1908, checked 2026-12-27",
+   "url": "https://historian.info/articles/the-history-of-boxing"
+  },
+  {
+   "name": "Tony Jeffries — Your Perfect Boxing Stance",
+   "note": "video title/author verified via YouTube oEmbed 2026-12-28; stance checkpoints cross-checked Precision Striking basic stance",
+   "url": "https://www.youtube.com/watch?v=PLU3-tlD3y4"
+  },
+  {
+   "name": "Boxing footwork basics — step-drag & pivot",
+   "note": "closest-foot-first rule, never cross, line drill; cross-checked 3 coaching guides 2026-12-28",
+   "url": "https://www.boxerguy.com/blog/boxing-footwork-basics/"
+  },
+  {
+   "name": "Corbett vs Sullivan 1892 — Britannica / encyclopedia.com",
+   "note": "7 Sep 1892, 21 rounds, New Orleans, scientific boxing; checked 2026-12-28",
+   "url": "https://www.Encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/corbett-james-john"
+  }
+ ],
+ "version": 1,
+ "lessons": [
+  {
+   "n": 4,
+   "date": "2026-12-30",
+   "forDay": "Tuesday 2027-01-05 · Power & Engine",
+   "focus": "Second straight punch: the cross — power from the floor, home to chin",
+   "title": "Lesson 4 — The Cross: Power From the Floor",
+   "simple": "Tuesday is power day, and the cross is your power straight: the rear hand, punch number 2. Its power does not come from your arm. It comes from the floor — rear foot turns, hip turns, shoulder follows, fist arrives last. Think of a chain: foot, hip, shoulder, fist. And like the jab, half the punch is the return: home to your chin, fast, on the same line.",
+   "steps": [
+    "Start in your Lesson 1 stance, guard home, chin down. Rear hand is the back hand, glued to your rear cheek.",
+    "Push from the ball of your rear foot and let the rear heel turn outward, like squashing a small bug under your toes. The foot turns — it never jumps or crosses.",
+    "Your rear knee and hip turn with the foot toward the target. This turn is where the power is born.",
+    "Shoulders follow the hip. Send the rear hand straight from your cheek — no pulling back first, no dropping, a straight line out.",
+    "Turn the fist over near the end: palm finishes facing the floor, first two knuckles land, wrist straight, elbow not locked hard.",
+    "Rear shoulder rises to cover your chin. Lead hand stays glued to your lead cheek. Head stays over your hips — never past your lead knee.",
+    "Snap it home on the same line, hip and heel turn back, guard restored. Out and back is one movement."
+   ],
+   "drill": "Mirror drill, 3 × 2 minutes: round 1 slow pivot only — heel turns out, hip turns, hands stay home, freeze and check; round 2 slow cross, freeze 2 seconds at full extension every 5th punch (chin behind shoulder? lead hand home? head not past lead knee?); round 3 jab-cross (1-2) relaxed, full return to guard between each pair. Rest 1 minute between rounds. Slow and clean first — power comes from the turn, not from trying hard.",
+   "check": "Coach check Tuesday: ask your coach to watch only two things — does my rear heel turn out on every cross, and does my hand come home to my chin?",
+   "rotate": {
+    "kind": "coach",
+    "title": "Tony Jeffries — Olympic bronze, fundamentals",
+    "why": "An Olympic medallist teaching stance, punches and defense in simple, joyful steps — watch how his rear heel turns before the hand moves. Channel link only; your own coach overrules any video.",
+    "url": "https://www.youtube.com/@tony_jeffries",
+    "verified": "Already in Zain Boxing coaches list, checked 2026-12-27; cross mechanics cross-checked in 3 coaching guides 2026-12-30"
+   },
+   "safety": "Coach supervision always. Medical check before any sparring. No weight-cutting, ever — sleep and food are training.",
+   "next": "Next lesson: defense after the return — slip and parry, only once both straights come home to your chin."
+  },
+  {
+   "n": 3,
+   "date": "2026-12-29",
+   "forDay": "Sunday 2027-01-03 · Technique & Footwork",
+   "focus": "First straight punch: the jab goes out and comes home",
+   "title": "Lesson 3 — The Jab: Out Straight, Home to Your Chin",
+   "simple": "Sunday is technique day, and the jab is the first punch you own. It is your lead hand going straight out and straight home — no wind-up, no dropping. The jab measures distance, stops him walking in, and opens the door for everything else. Half the punch is the return: home to your chin, fast, on the same line.",
+   "steps": [
+    "Start in your Lesson 1 stance, guard home, chin down. Lead hand is the front hand.",
+    "Push a little from the ball of your rear foot. For a stepping jab, your lead foot slides a small step forward as the fist goes — foot and fist land together (your Lesson 2 step-drag).",
+    "Send the lead hand straight from your cheek. No pulling back first, no dropping it — a straight line out.",
+    "Turn the fist over near the end: palm finishes facing the floor, first two knuckles land, wrist straight. Do not lock the elbow hard.",
+    "Lead shoulder rises a little to cover your chin. Rear hand stays glued to your rear cheek the whole time.",
+    "Snap it home on the same line, as fast as it went out, back to your guard. Rear foot slides up the same small distance — stance shape restored."
+   ],
+   "drill": "Mirror drill, 3 × 2 minutes, jab only: round 1 slow, checking fist turn, shoulder up, rear hand home; round 2 stepping jab forward and back; round 3 freeze 2 seconds at full extension every 5th jab and check chin behind shoulder. Rest 1 minute between rounds. Slow and clean first — speed comes from clean.",
+   "check": "Coach check Sunday: ask your coach to watch only two things — does my hand drop before it goes, and does it come home to my chin?",
+   "rotate": {
+    "kind": "book",
+    "title": "Championship Fighting — Jack Dempsey (1950)",
+    "why": "A champion's own punching manual: body weight into the fist, starting from the floor — the same push your jab begins with. Title and link only; read it with a coach's eye, and let your coach overrule any old-school detail.",
+    "url": "https://openlibrary.org/search?q=Championship+Fighting+Dempsey",
+    "verified": "Already in Zain Boxing books list, checked 2026-12-27; jab mechanics cross-checked in 3 coaching guides 2026-12-29"
+   },
+   "safety": "Coach supervision always. Medical check before any sparring. No weight-cutting, ever — sleep and food are training.",
+   "next": "Next lesson: the cross — the rear straight, hip turns, hand home to chin."
+  },
+  {
+   "n": 2,
+   "date": "2026-12-28",
+   "forDay": "Thursday 2026-12-31 · Defense & Ring Craft",
+   "focus": "Footwork is the first defense: move, do not be there",
+   "title": "Lesson 2 — Step-Drag: Move Without Losing Your Stance",
+   "simple": "Thursday is defense day, and the best defense is not being where the punch lands. You do not walk like normal. You step-drag: the foot closest to where you go moves first, the other foot follows the same small distance. Your stance stays the same shape, so you can punch or defend at every moment.",
+   "steps": [
+    "Golden rule: closest foot first. Forward — lead foot steps, rear foot follows. Back — rear foot steps, lead foot follows.",
+    "Sideways: toward your lead side, lead foot first; toward your rear side, rear foot first. Same small distance each time.",
+    "Small steps, about half a foot. Feet stay close to the floor, on the balls of the feet, knees soft.",
+    "Never cross your feet and never bring them together. Crossed feet = no balance = easy to fall.",
+    "Hands stay home and chin stays down while you move. Moving is not a rest for your guard.",
+    "Finish every step back in your Lesson 1 stance: same width, same shape, ready."
+   ],
+   "drill": "Line drill, 3 × 2 minutes: put a line on the floor (tape or tile edge) between your feet. Step-drag forward 4, back 4, lead side 4, rear side 4 — slow, checking your stance never changes. Rest 1 minute between rounds. Slow and clean beats fast and crossed.",
+   "check": "Coach check Thursday: ask your coach to call directions — forward, back, left, right — while you step-drag and keep your guard home.",
+   "rotate": {
+    "kind": "history",
+    "title": "1892 — Gentleman Jim Corbett beats John L. Sullivan",
+    "why": "Corbett, a bank clerk, knocked out the great Sullivan in 21 rounds in New Orleans on 7 September 1892 — the first heavyweight title fight with gloves under Queensberry rules. Britannica says he led the move to scientific boxing: quick feet and timing beat brute strength. Your footwork lesson is 134 years old.",
+    "url": "https://www.Encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/corbett-james-john",
+    "verified": "Britannica Corbett entry + encyclopedia.com checked 2026-12-28"
+   },
+   "safety": "Coach supervision always. Medical check before any sparring. No weight-cutting, ever — sleep and food are training.",
+   "next": "Next lesson: straight punches — the jab goes out and comes home to your chin."
+  },
+  {
+   "n": 1,
+   "date": "2026-12-28",
+   "forDay": "Tuesday 2026-12-29 · Power & Engine",
+   "focus": "Foundation first: stance & guard before power",
+   "title": "Lesson 1 — Stand Like a Boxer: Stance & Guard",
+   "simple": "Power starts from the floor. Before Tuesday power, your feet and hands must live in the right home. A good stance is balance. A good guard is a locked door for your chin.",
+   "steps": [
+    "Feet: one foot forward, one foot back, about shoulder width apart. Two tracks, never one tightrope line.",
+    "Knees soft and bent a little, like standing on a surfboard. Weight even on both feet, back heel light.",
+    "Body turned a little sideways, not square. Lead shoulder points at your opponent.",
+    "Hands home: lead hand in front of your face, rear hand by your cheek. Elbows tucked to your ribs.",
+    "Chin down behind your lead shoulder. Eyes up, looking at your opponent, breathing slow."
+   ],
+   "drill": "Mirror drill, 3 × 2 minutes: set your stance, freeze 10 seconds, check feet–knees–hands–chin, relax, repeat. Then small bounce in stance for 30 seconds without your hands falling. No punches tonight — home first.",
+   "check": "Coach check Tuesday: ask your coach, “Is my stance right?” His eyes beat any video.",
+   "rotate": {
+    "kind": "coach video",
+    "title": "Your Perfect Boxing Stance (Not what you think) — Tony Jeffries",
+    "why": "Olympic medallist shows the stance checkpoints in simple words. Watch before Tuesday, copy slowly in a mirror.",
+    "videoId": "PLU3-tlD3y4",
+    "url": "https://www.youtube.com/watch?v=PLU3-tlD3y4",
+    "verified": "YouTube oEmbed title + author Tony Jeffries checked 2026-12-28"
+   },
+   "safety": "Coach supervision always. Medical check before any sparring. No weight-cutting, ever — sleep and food are training.",
+   "next": "Next lesson: footwork — step-drag without crossing your feet."
+  }
+ ]
 }
