@@ -1893,161 +1893,150 @@ body.dark #rtBar button{background:#2b1d28}
 @media (prefers-reduced-motion:reduce){#chatMsgs .msg.jumpflash{animation:none;outline:3px solid rgba(255,205,90,.95);outline-offset:3px}}
 
 
-/* v192 Angi Gifts — stunning glow: layered light, glass, particles, rarity aura */
-#giftBtn{filter:drop-shadow(0 0 7px rgba(255,190,80,.9)) drop-shadow(0 0 16px rgba(255,95,150,.55));animation:giftbtnpulse 2.6s ease-in-out infinite}
-@keyframes giftbtnpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14) rotate(-4deg)}}
+/* v194 Angi Gifts — light glow: gradients + static shadow only.
+   No filters, blur, blend or mask. Animation is
+   transform+opacity only, paused unless .gift-live (on screen, tab visible). */
+#giftBtn{box-shadow:0 0 0 1px rgba(255,190,80,.65),0 2px 10px rgba(255,150,60,.45)}
 .msg.giftmsg{background:transparent!important;box-shadow:none!important;padding:2px}
 
-/* aura variables: gift colours by default, rarity overrides colour + intensity */
-.giftcard,.giftpick,.giftshelfitem,.giftcelecard,.giftpreview,.giftdetail{--aura:var(--giftc1,#fbbf24);--aura2:var(--giftc2,#f59e0b);--glow:26px}
-.rar-common{--aura:#dbe7f5;--aura2:#7dd3fc;--glow:15px}
-.rar-rare{--aura:#22d3ee;--aura2:#2563eb;--glow:27px}
-.rar-epic{--aura:#c084fc;--aura2:#7c3aed;--glow:40px}
-.rar-legendary{--aura:#fde047;--aura2:#f97316;--glow:56px}
-.rar-one-of-two{--aura:#f9a8d4;--aura2:#facc15;--glow:72px}
-.rar-mystery{--aura:#fbbf24;--aura2:#ec4899;--glow:46px}
+/* aura variables: gift colours by default, rarity overrides colour + glow size */
+.giftcard,.giftpick,.giftshelfitem,.giftcelecard,.giftpreview,.giftdetail{--aura:var(--giftc1,#fbbf24);--aura2:var(--giftc2,#f59e0b);--glow:22px}
+.rar-common{--aura:#dbe7f5;--aura2:#7dd3fc;--glow:13px}
+.rar-rare{--aura:#22d3ee;--aura2:#2563eb;--glow:23px}
+.rar-epic{--aura:#c084fc;--aura2:#7c3aed;--glow:32px}
+.rar-legendary{--aura:#fde047;--aura2:#f97316;--glow:42px}
+.rar-one-of-two{--aura:#f9a8d4;--aura2:#facc15;--glow:52px}
+.rar-mystery{--aura:#fbbf24;--aura2:#ec4899;--glow:36px}
 
-/* shared layered-light surface */
+/* shared layered-light surface: 3 static gradients carry the glow */
 .giftcard,.giftpick,.giftshelfitem,.giftcelecard,.giftpreview,.giftdetail{
  background:
-  radial-gradient(circle at 50% 27%,rgba(255,255,255,.6),transparent 33%),
-  radial-gradient(circle at 50% 33%,color-mix(in srgb,var(--aura) 58%,transparent),transparent 63%),
-  radial-gradient(circle at 88% -4%,color-mix(in srgb,var(--aura2) 48%,transparent),transparent 56%),
-  radial-gradient(circle at 4% 104%,color-mix(in srgb,var(--giftc2,#7c3aed) 55%,transparent),transparent 58%),
-  radial-gradient(circle at 50% 118%,color-mix(in srgb,var(--aura) 34%,transparent),transparent 62%),
-  linear-gradient(165deg,color-mix(in srgb,var(--giftbg,#241126) 74%,#ffffff 7%),#0c0513 84%)}
+  radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--aura) 52%,transparent),transparent 62%),
+  radial-gradient(circle at 88% -4%,color-mix(in srgb,var(--aura2) 42%,transparent),transparent 56%),
+  linear-gradient(165deg,color-mix(in srgb,var(--giftbg,#241126) 78%,#ffffff 6%),#0c0513 86%)}
+.rar-one-of-two.giftcard,.rar-one-of-two.giftcelecard{
+ background:
+  radial-gradient(circle at 50% 30%,rgba(249,168,212,.5),transparent 62%),
+  radial-gradient(circle at 88% -4%,rgba(250,204,21,.42),transparent 56%),
+  radial-gradient(circle at 6% 104%,rgba(103,232,249,.34),transparent 58%),
+  linear-gradient(165deg,#2b1030,#0c0513 86%)}
 .giftcard::before,.giftpick::before,.giftshelfitem::before,.giftcelecard::before{
- content:"";position:absolute;inset:0;pointer-events:none;opacity:.17;
- background-image:radial-gradient(rgba(255,255,255,.85) 1px,transparent 1.7px),radial-gradient(color-mix(in srgb,var(--aura) 90%,#fff) 1.1px,transparent 1.9px);
- background-size:22px 22px,35px 35px;background-position:0 0,11px 17px;
- -webkit-mask-image:radial-gradient(circle at 50% 34%,#000 22%,transparent 80%);mask-image:radial-gradient(circle at 50% 34%,#000 22%,transparent 80%)}
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
+ background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1.7px);
+ background-size:24px 24px}
 .giftcard::after,.giftpick::after,.giftshelfitem::after,.giftcelecard::after{
  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
- background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.05) 34%,transparent 52%);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -30px 46px rgba(0,0,0,.48)}
-.giftpattern{position:absolute;inset:-14px;z-index:0;font-size:30px;line-height:1.55;letter-spacing:15px;opacity:.15;transform:rotate(-12deg);pointer-events:none;word-break:break-all;text-align:left;
- filter:drop-shadow(0 0 7px color-mix(in srgb,var(--aura) 85%,transparent)) drop-shadow(0 0 18px color-mix(in srgb,var(--aura2) 60%,transparent));
- -webkit-mask-image:radial-gradient(circle at 50% 38%,#000 30%,transparent 86%);mask-image:radial-gradient(circle at 50% 38%,#000 30%,transparent 86%)}
-.giftshine{position:absolute;top:-45%;bottom:-45%;left:-55%;width:36%;z-index:4;pointer-events:none;transform:rotate(17deg);
- background:linear-gradient(100deg,transparent,rgba(255,255,255,.16) 32%,rgba(255,255,255,.5) 50%,rgba(255,255,255,.16) 68%,transparent);
- animation:giftshine 4.8s ease-in-out infinite}
-@keyframes giftshine{0%,52%{left:-55%}86%,100%{left:128%}}
+ background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.04) 34%,transparent 52%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -26px 40px rgba(0,0,0,.44)}
+.giftpattern{position:absolute;inset:-14px;z-index:0;font-size:30px;line-height:1.55;letter-spacing:15px;opacity:.14;transform:rotate(-12deg);pointer-events:none;word-break:break-all;text-align:left}
+.giftshine{position:absolute;top:-45%;bottom:-45%;left:0;width:36%;z-index:4;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.42) 50%,transparent);
+ transform:translateX(-170%) rotate(17deg)}
+.giftbig.gift-live .giftshine{animation:giftshine 5.2s ease-in-out infinite}
+@keyframes giftshine{0%,55%{transform:translateX(-170%) rotate(17deg)}88%,100%{transform:translateX(360%) rotate(17deg)}}
 
-/* the gift object: bulb core, halo, rim, glass, particles */
-.giftart{position:relative;z-index:2;width:138px;height:138px;
- filter:drop-shadow(0 15px 16px rgba(0,0,0,.52)) drop-shadow(0 0 13px color-mix(in srgb,var(--aura) 72%,transparent)) drop-shadow(0 0 36px color-mix(in srgb,var(--aura2) 48%,transparent));
- animation:giftbob 4.4s ease-in-out infinite}
+/* the gift object: halo gradient + ring + glass, all static except gated motion */
+.giftart{position:relative;z-index:2;width:138px;height:138px}
 .giftart.big{width:222px;height:222px}
-@keyframes giftbob{0%,100%{transform:translateY(2px) rotate(-1.3deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
-.giftfloat{animation:giftfloat 3.4s ease-in-out infinite;transform-origin:60px 60px}
-@keyframes giftfloat{0%,100%{transform:translateY(1.5px) rotate(-.8deg)}50%{transform:translateY(-4px) rotate(1.1deg)}}
-.gifthalo{transform-box:fill-box;transform-origin:center;animation:gifthalopulse 3.8s ease-in-out infinite}
-.giftcore{transform-box:fill-box;transform-origin:center;animation:gifthalopulse 2.7s ease-in-out infinite reverse}
-@keyframes gifthalopulse{0%,100%{opacity:.72;transform:scale(.95)}50%{opacity:1;transform:scale(1.06)}}
-.giftring{opacity:.55;filter:drop-shadow(0 0 5px rgba(255,255,255,.85)) drop-shadow(0 0 12px color-mix(in srgb,var(--aura) 80%,transparent))}
-.giftrim{opacity:.9;filter:drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 14px color-mix(in srgb,var(--aura) 85%,transparent))}
-.giftshadow{opacity:.55}
-.giftglass{opacity:.36;mix-blend-mode:screen}
-.giftglass2{opacity:.68;mix-blend-mode:screen}
-.giftparticle{transform-box:fill-box;transform-origin:center;animation:giftparticle 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4px #fff3b0) drop-shadow(0 0 9px color-mix(in srgb,var(--aura) 80%,transparent))}
-@keyframes giftparticle{0%,100%{opacity:.12;transform:scale(.5) rotate(0deg)}50%{opacity:1;transform:scale(1.3) rotate(38deg)}}
-.giftdot{animation:giftdot 2.9s ease-in-out infinite;filter:drop-shadow(0 0 3px #ffffff)}
-@keyframes giftdot{0%,100%{opacity:.2}50%{opacity:.95}}
-.giftspark{animation:giftspark 1.8s ease-in-out infinite}
-@keyframes giftspark{0%,100%{opacity:.25}50%{opacity:1}}
+.giftbig.gift-live .giftfloat{animation:giftbob 4.6s ease-in-out infinite}
+.giftfloat{transform-origin:60px 60px}
+@keyframes giftbob{0%,100%{transform:translateY(2px) rotate(-1.2deg)}50%{transform:translateY(-6px) rotate(1.4deg)}}
+.gifthalo{transform-box:fill-box;transform-origin:center;opacity:.9}
+.giftcard.gift-live .gifthalo,.giftbig.gift-live .gifthalo{animation:gifthalopulse 4.6s ease-in-out infinite}
+@keyframes gifthalopulse{0%,100%{opacity:.74;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
+.giftring{opacity:.55}.giftrim{opacity:.9}.giftshadow{opacity:.34}
+.giftglass{opacity:.2}.giftglass2{opacity:.55}
+.giftparticle{transform-box:fill-box;transform-origin:center;opacity:.85}
+.giftbig.gift-live .giftparticle{animation:giftparticle 2.8s ease-in-out infinite}
+@keyframes giftparticle{0%,100%{opacity:.25;transform:scale(.6) rotate(0deg)}50%{opacity:1;transform:scale(1.25) rotate(36deg)}}
+body.gift-hidden .giftshine,body.gift-hidden .giftfloat,body.gift-hidden .gifthalo,body.gift-hidden .giftparticle{animation-play-state:paused!important}
 
-/* chat card */
+/* chat card: static glow shadow, one gated halo pulse */
 .giftcard{position:relative;display:block;width:222px;max-width:68vw;overflow:hidden;text-align:center;color:#fff;border-radius:26px;padding:18px 14px 15px;cursor:pointer;
  border:1px solid color-mix(in srgb,var(--aura) 68%,#ffffff 14%);
- box-shadow:0 18px 44px rgba(0,0,0,.52),0 0 var(--glow) color-mix(in srgb,var(--aura) 52%,transparent),0 0 calc(var(--glow)*1.9) color-mix(in srgb,var(--aura2) 27%,transparent),inset 0 0 34px color-mix(in srgb,var(--aura) 16%,transparent);
- animation:giftaurapulse 3.9s ease-in-out infinite}
-@keyframes giftaurapulse{0%,100%{box-shadow:0 18px 44px rgba(0,0,0,.52),0 0 var(--glow) color-mix(in srgb,var(--aura) 42%,transparent),0 0 calc(var(--glow)*1.7) color-mix(in srgb,var(--aura2) 20%,transparent),inset 0 0 30px color-mix(in srgb,var(--aura) 12%,transparent)}
- 50%{box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 calc(var(--glow)*1.35) color-mix(in srgb,var(--aura) 66%,transparent),0 0 calc(var(--glow)*2.4) color-mix(in srgb,var(--aura2) 36%,transparent),inset 0 0 42px color-mix(in srgb,var(--aura) 22%,transparent)}}
-.rar-one-of-two.giftcard,.rar-one-of-two.giftcelecard{animation:giftaurapulse 2.6s ease-in-out infinite,giftprism 7s linear infinite}
-@keyframes giftprism{0%{--aura:#f9a8d4;--aura2:#facc15}33%{--aura:#67e8f9;--aura2:#a78bfa}66%{--aura:#fde047;--aura2:#fb7185}100%{--aura:#f9a8d4;--aura2:#facc15}}
-.giftcard b{position:relative;z-index:2;display:block;font-size:17px;margin-top:2px;text-shadow:0 2px 12px rgba(0,0,0,.6),0 0 16px color-mix(in srgb,var(--aura) 65%,transparent)}
+ box-shadow:0 16px 38px rgba(0,0,0,.5),0 0 var(--glow) color-mix(in srgb,var(--aura) 46%,transparent),inset 0 0 30px color-mix(in srgb,var(--aura) 14%,transparent)}
+.giftcard b{position:relative;z-index:2;display:block;font-size:17px;margin-top:2px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .giftcard small{position:relative;z-index:2;display:block;opacity:.92;margin-top:5px;font-weight:600}
-.giftrarity{display:inline-block;padding:2px 9px;margin-right:4px;border-radius:99px;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#fff;
+.giftrarity{display:inline-block;padding:2px 9px;margin-right:4px;border-radius:99px;font-size:11.5px;font-weight:800;color:#fff;
  background:linear-gradient(120deg,color-mix(in srgb,var(--aura) 62%,transparent),color-mix(in srgb,var(--aura2) 62%,transparent));
- border:1px solid color-mix(in srgb,var(--aura) 75%,#ffffff 20%);
- box-shadow:0 0 13px color-mix(in srgb,var(--aura) 62%,transparent),inset 0 1px 0 rgba(255,255,255,.6);text-shadow:0 1px 5px rgba(0,0,0,.55)}
+ border:1px solid color-mix(in srgb,var(--aura) 75%,#ffffff 20%);text-shadow:0 1px 5px rgba(0,0,0,.55)}
 .giftnote{position:relative;z-index:2;display:block;margin-top:8px;font-style:italic;opacity:.95;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 
-/* sheets */
+/* sheets: dark gradient veil instead of backdrop blur */
 #giftLayer{position:fixed;inset:0;z-index:2400}
 #giftLayer[hidden],#giftCelebrate[hidden]{display:none}
-.giftback{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(88,28,135,.4),rgba(5,2,8,.78) 70%);backdrop-filter:blur(9px) saturate(1.25);-webkit-backdrop-filter:blur(9px) saturate(1.25)}
+.giftback{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(88,28,135,.5),rgba(5,2,8,.86) 72%)}
 .giftsheet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:92dvh;overflow-y:auto;overflow-x:hidden;color:#fff;border-radius:28px 28px 0 0;padding:14px 18px calc(22px + env(safe-area-inset-bottom));
- background:radial-gradient(circle at 82% -6%,rgba(236,72,153,.34),transparent 52%),radial-gradient(circle at 8% 4%,rgba(124,58,237,.4),transparent 55%),radial-gradient(circle at 50% 108%,rgba(245,158,11,.26),transparent 60%),linear-gradient(180deg,#26122e,#0e0616);
- box-shadow:0 -18px 64px rgba(0,0,0,.6),0 -2px 34px rgba(236,72,153,.24),inset 0 1px 0 rgba(255,255,255,.28);
+ background:radial-gradient(circle at 82% -6%,rgba(236,72,153,.3),transparent 52%),radial-gradient(circle at 8% 4%,rgba(124,58,237,.36),transparent 55%),linear-gradient(180deg,#26122e,#0e0616);
+ box-shadow:0 -18px 56px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.28);
  animation:giftup .34s cubic-bezier(.22,1.2,.36,1)}
 @keyframes giftup{from{transform:translate(-50%,45px);opacity:0}}
-.giftgrab{position:relative;z-index:2;width:42px;height:5px;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,.75),rgba(255,255,255,.25));box-shadow:0 0 10px rgba(255,255,255,.45);margin:0 auto 14px}
-.gifthead{display:flex;align-items:center;justify-content:space-between}.gifthead b{font-size:22px;text-shadow:0 0 18px rgba(255,190,100,.65)}.gifthead small{display:block;opacity:.78;margin-top:3px}
-.gifthead button,.giftclose{position:relative;z-index:5;width:40px;height:40px;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(255,255,255,.13);color:#fff;font-size:18px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 18px rgba(0,0,0,.35)}
-.giftsheet h3{margin:22px 2px 10px;font-size:16px;text-shadow:0 0 14px rgba(255,214,150,.5)}
+.giftgrab{position:relative;z-index:2;width:42px;height:5px;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,.75),rgba(255,255,255,.25));margin:0 auto 14px}
+.gifthead{display:flex;align-items:center;justify-content:space-between}.gifthead b{font-size:22px}.gifthead small{display:block;opacity:.78;margin-top:3px}
+.gifthead button,.giftclose{position:relative;z-index:5;width:40px;height:40px;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(255,255,255,.13);color:#fff;font-size:18px;cursor:pointer}
+.giftsheet h3{margin:22px 2px 10px;font-size:16px}
+.giftcol{content-visibility:auto;contain-intrinsic-size:auto 360px}
 .giftgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
 .giftpick{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--aura) 55%,#ffffff 12%);border-radius:23px;padding:15px 8px 13px;color:#fff;cursor:pointer;
- box-shadow:0 13px 30px rgba(0,0,0,.46),0 0 21px color-mix(in srgb,var(--aura) 38%,transparent),inset 0 0 26px color-mix(in srgb,var(--aura) 13%,transparent);
- transition:transform .18s ease,box-shadow .18s ease}
+ content-visibility:auto;contain-intrinsic-size:auto 196px;
+ box-shadow:0 12px 26px rgba(0,0,0,.44),0 0 18px color-mix(in srgb,var(--aura) 34%,transparent),inset 0 0 24px color-mix(in srgb,var(--aura) 12%,transparent);
+ transition:transform .18s ease}
 .giftpick:active{transform:scale(.96)}
-@media(hover:hover){.giftpick:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 19px 38px rgba(0,0,0,.5),0 0 36px color-mix(in srgb,var(--aura) 58%,transparent),0 0 70px color-mix(in srgb,var(--aura2) 30%,transparent),inset 0 0 32px color-mix(in srgb,var(--aura) 20%,transparent)}}
+@media(hover:hover){.giftpick:hover{transform:translateY(-3px) scale(1.015)}}
 .giftpick .giftpattern{font-size:24px;letter-spacing:11px}
 .giftpick .giftart{width:108px;height:108px}
-.giftpick b{position:relative;z-index:2;display:block;text-shadow:0 2px 10px rgba(0,0,0,.6),0 0 13px color-mix(in srgb,var(--aura) 60%,transparent)}
+.giftpick b{position:relative;z-index:2;display:block;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .giftpick small{position:relative;z-index:2;opacity:.82}
 
 /* preview + detail */
 .giftpreview,.giftdetail{text-align:center;border-top:1px solid color-mix(in srgb,var(--aura) 65%,#ffffff 15%);
- box-shadow:0 -18px 64px rgba(0,0,0,.6),0 -4px 46px color-mix(in srgb,var(--aura) 42%,transparent),inset 0 0 60px color-mix(in srgb,var(--aura) 14%,transparent)}
+ box-shadow:0 -18px 56px rgba(0,0,0,.6),0 -4px 40px color-mix(in srgb,var(--aura) 38%,transparent),inset 0 0 52px color-mix(in srgb,var(--aura) 13%,transparent)}
 .giftpreview .giftpattern,.giftdetail .giftpattern{font-size:38px;letter-spacing:19px}
 .giftpreview .giftclose,.giftdetail .giftclose{position:absolute;top:14px;left:14px;z-index:6}
-.giftpreview h2,.giftdetail h2{position:relative;z-index:2;margin:4px 0;font-size:28px;color:#fff;
- text-shadow:0 2px 14px rgba(0,0,0,.6),0 0 22px color-mix(in srgb,var(--aura) 78%,transparent),0 0 48px color-mix(in srgb,var(--aura2) 48%,transparent)}
+.giftpreview h2,.giftdetail h2{position:relative;z-index:2;margin:4px 0;font-size:28px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .giftpreview p,.giftdetail p{position:relative;z-index:2;opacity:.88}
 .giftchance{font-size:13px}.giftdnote{font-style:italic;font-size:17px}
-#giftNote{position:relative;z-index:2;width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.32);color:#fff;border-radius:16px;padding:14px;font-size:16px;margin:12px 0;box-shadow:inset 0 2px 10px rgba(0,0,0,.45);outline:none;transition:border-color .18s,box-shadow .18s}
-#giftNote:focus{border-color:color-mix(in srgb,var(--aura) 80%,#ffffff 15%);box-shadow:inset 0 2px 10px rgba(0,0,0,.45),0 0 0 3px color-mix(in srgb,var(--aura) 30%,transparent),0 0 24px color-mix(in srgb,var(--aura) 42%,transparent)}
+#giftNote{position:relative;z-index:2;width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.32);color:#fff;border-radius:16px;padding:14px;font-size:16px;margin:12px 0;outline:none}
+#giftNote:focus{border-color:color-mix(in srgb,var(--aura) 80%,#ffffff 15%)}
 .giftsend{position:relative;z-index:2;overflow:hidden;width:100%;border:1px solid rgba(255,255,255,.42);border-radius:17px;padding:15px;color:#fff;font-size:17px;font-weight:800;cursor:pointer;
  background:linear-gradient(120deg,var(--aura2,#f59e0b),var(--aura,#ec4899) 55%,var(--aura2,#f59e0b));
- box-shadow:0 12px 32px color-mix(in srgb,var(--aura) 46%,transparent),0 0 30px color-mix(in srgb,var(--aura2) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.65);
+ box-shadow:0 10px 26px color-mix(in srgb,var(--aura) 42%,transparent),inset 0 1px 0 rgba(255,255,255,.65);
  text-shadow:0 1px 7px rgba(0,0,0,.45);transition:transform .15s ease}
 .giftsend:active{transform:scale(.98)}
-.giftsend::after{content:"";position:absolute;top:-50%;bottom:-50%;left:-55%;width:34%;transform:rotate(17deg);background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:giftshine 3.6s ease-in-out infinite}
-.giftrows{position:relative;z-index:2;margin:16px 0;text-align:left;background:rgba(5,2,10,.42);border:1px solid color-mix(in srgb,var(--aura) 38%,rgba(255,255,255,.16));border-radius:18px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 26px color-mix(in srgb,var(--aura) 17%,transparent)}
+.giftrows{position:relative;z-index:2;margin:16px 0;text-align:left;background:rgba(5,2,10,.42);border:1px solid color-mix(in srgb,var(--aura) 38%,rgba(255,255,255,.16));border-radius:18px;overflow:hidden}
 .giftrow{display:flex;justify-content:space-between;gap:14px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.09)}
 .giftrow:last-child{border-bottom:0}.giftrow span{opacity:.72}
-.giftrow em{font-style:normal;color:#bae6fd;background:rgba(56,189,248,.17);border:1px solid rgba(125,211,252,.4);border-radius:99px;padding:2px 7px;font-size:12px;box-shadow:0 0 11px rgba(56,189,248,.4)}
+.giftrow em{font-style:normal;color:#bae6fd;background:rgba(56,189,248,.17);border:1px solid rgba(125,211,252,.4);border-radius:99px;padding:2px 7px;font-size:12px}
 
-/* shelf */
-.giftshelf{margin:12px 0;text-align:left}.giftshelf>b{display:block;margin-bottom:8px;color:#ffd7e8;text-shadow:0 0 13px rgba(255,120,180,.5)}
+/* shelf: fully static */
+.giftshelf{margin:12px 0;text-align:left}.giftshelf>b{display:block;margin-bottom:8px;color:#ffd7e8}
 .giftshelfrow{display:flex;gap:10px}
 .giftshelfitem{position:relative;flex:1;overflow:hidden;border:1px solid color-mix(in srgb,var(--aura) 58%,#ffffff 12%);border-radius:19px;color:#fff;padding:9px 4px 8px;cursor:pointer;
- box-shadow:0 11px 26px rgba(0,0,0,.46),0 0 var(--glow) color-mix(in srgb,var(--aura) 42%,transparent),inset 0 0 22px color-mix(in srgb,var(--aura) 14%,transparent);transition:transform .16s ease}
+ content-visibility:auto;contain-intrinsic-size:auto 128px;
+ box-shadow:0 10px 22px rgba(0,0,0,.44),0 0 var(--glow) color-mix(in srgb,var(--aura) 38%,transparent),inset 0 0 20px color-mix(in srgb,var(--aura) 13%,transparent);transition:transform .16s ease}
 .giftshelfitem:active{transform:scale(.96)}
 .giftshelfitem .giftpattern{font-size:18px;letter-spacing:8px}
 .giftshelfitem .giftart{width:76px;height:76px}
-.giftshelfitem small{position:relative;z-index:2;display:block;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.65),0 0 11px color-mix(in srgb,var(--aura) 60%,transparent)}
+.giftshelfitem small{position:relative;z-index:2;display:block;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.65)}
 
-/* celebration */
+/* celebration: one-shot burst, transform+opacity */
 #giftCelebrate{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;overflow:hidden;
- background:radial-gradient(circle at 50% 42%,rgba(124,58,237,.42),rgba(5,2,8,.76) 72%);backdrop-filter:blur(8px) saturate(1.3);-webkit-backdrop-filter:blur(8px) saturate(1.3)}
+ background:radial-gradient(circle at 50% 42%,rgba(124,58,237,.46),rgba(5,2,8,.86) 74%)}
 .giftcelecard{position:relative;overflow:hidden;text-align:center;color:#fff;width:min(364px,88vw);border-radius:31px;padding:25px 18px;
  border:1px solid color-mix(in srgb,var(--aura) 72%,#ffffff 16%);
- box-shadow:0 26px 74px rgba(0,0,0,.62),0 0 calc(var(--glow)*1.25) color-mix(in srgb,var(--aura) 60%,transparent),0 0 calc(var(--glow)*2.6) color-mix(in srgb,var(--aura2) 34%,transparent),inset 0 0 46px color-mix(in srgb,var(--aura) 18%,transparent);
- animation:giftpop .55s cubic-bezier(.22,1.45,.36,1),giftaurapulse 3.4s ease-in-out .55s infinite}
+ box-shadow:0 24px 64px rgba(0,0,0,.6),0 0 calc(var(--glow)*1.2) color-mix(in srgb,var(--aura) 54%,transparent),inset 0 0 40px color-mix(in srgb,var(--aura) 16%,transparent);
+ animation:giftpop .55s cubic-bezier(.22,1.45,.36,1)}
 @keyframes giftpop{from{transform:scale(.62) translateY(54px);opacity:0}}
 .giftcelecard .giftpattern{font-size:34px;letter-spacing:16px}
 .giftcelecard small{position:relative;z-index:2;opacity:.9;font-weight:700;letter-spacing:.03em}
-.giftcelecard h2{position:relative;z-index:2;margin:2px 0;text-shadow:0 2px 14px rgba(0,0,0,.6),0 0 24px color-mix(in srgb,var(--aura) 80%,transparent)}
+.giftcelecard h2{position:relative;z-index:2;margin:2px 0;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .giftcelecard p{position:relative;z-index:2;opacity:.9}
-.giftcelecard button{position:relative;z-index:2;border:1px solid rgba(255,255,255,.7);border-radius:99px;padding:12px 26px;background:linear-gradient(180deg,#ffffff,#ffe4f1);color:#831843;font-weight:800;cursor:pointer;box-shadow:0 9px 26px rgba(255,95,150,.42),0 0 24px color-mix(in srgb,var(--aura) 55%,transparent),inset 0 1px 0 #fff}
+.giftcelecard button{position:relative;z-index:2;border:1px solid rgba(255,255,255,.7);border-radius:99px;padding:12px 26px;background:linear-gradient(180deg,#ffffff,#ffe4f1);color:#831843;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(255,95,150,.4),inset 0 1px 0 #fff}
 .giftburst i{position:absolute;left:50%;top:50%;width:8px;height:15px;border-radius:4px;background:linear-gradient(#fff7cc,#f59e0b,#ff5f96);
- box-shadow:0 0 12px rgba(255,200,90,.9),0 0 26px rgba(255,95,150,.55);
- animation:giftburst 1.6s ease-out forwards;transform:rotate(calc(var(--i)*13deg)) translateY(-42vh)}
-.giftburst i:nth-child(odd){background:linear-gradient(#ecfeff,#67e8f9,#a855f7);box-shadow:0 0 12px rgba(103,232,249,.9),0 0 26px rgba(168,85,247,.55)}
+ animation:giftburst 1.6s ease-out forwards;transform:rotate(calc(var(--i)*26deg)) translateY(-42vh)}
+.giftburst i:nth-child(odd){background:linear-gradient(#ecfeff,#67e8f9,#a855f7)}
 .giftburst i:nth-child(3n){width:6px;height:6px;border-radius:50%}
-.giftburst i:nth-child(4n){height:20px}
-@keyframes giftburst{from{transform:rotate(0) translateY(0);opacity:1}to{opacity:0}}
+@keyframes giftburst{from{transform:rotate(0) translateY(0);opacity:1}to{transform:rotate(calc(var(--i)*26deg)) translateY(-42vh);opacity:0}}
 @media(prefers-reduced-motion:reduce){
- #giftBtn,.giftcard,.giftart,.giftfloat,.gifthalo,.giftcore,.giftparticle,.giftdot,.giftspark,.giftshine,.giftsend::after,.giftsheet,.giftcelecard,.giftburst i{animation:none}}
+ .giftcard .gifthalo,.giftbig .giftshine,.giftbig .giftfloat,.giftbig .gifthalo,.giftbig .giftparticle,.giftsheet,.giftcelecard,.giftburst i{animation:none!important}
+ .giftpick,.giftshelfitem,.giftsend{transition:none}}
