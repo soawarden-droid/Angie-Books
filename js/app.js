@@ -4,7 +4,7 @@ let today=[],library=[],filter='today',currentId=null,fs=18.5;
 const $=id=>document.getElementById(id);window.$=$;
 // v164 audit: new panels (Knowledge/Physics/Boxing/Noor/TRX/BH/Quadrantids)
 // join the phone-back stack + covered-chat + GPS-pill rules like older pages.
-const ANGI_VERSION=206;
+const ANGI_VERSION=207;
 const ANGI_PANELS=['feedPage','trxPage','noorPage','boxPage','labPage','knowPage','bhScene','quadScene'];
 function angiPanelOpen(id){try{if(!(history.state&&history.state.panel===id))history.pushState({panel:id},'','#'+id);}catch(e){}angiPanelsChanged();}
 function angiPanelClose(id,hide){if(history.state&&history.state.panel===id){window.__angiPanelHide=hide;history.back();}else{hide();angiPanelsChanged();}}
@@ -251,7 +251,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v206';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v207';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -284,7 +284,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v206</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v207</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -1161,19 +1161,23 @@ function renderJarPhotoPreview(){const box=$('jarPhotoPreview'),btn=$('jarPhotoB
  if(!jarPhoto){box.hidden=true;box.innerHTML='';if(btn)btn.textContent='📷 Hide a picture in this pocket';return;}
  box.hidden=false;
  box.innerHTML='<figure class="jarpolaroid"><img src="'+esc(jarPhoto)+'" alt="Picture ready to hide in the pocket"><figcaption>ready to fold away ✿</figcaption></figure>'
-  +'<div class="jarphotoacts"><button type="button" onclick="document.getElementById(\'jarPhotoInput\').click()">Change picture</button>'
+  +'<div class="jarphotoacts"><button type="button" onclick="editJarPhoto()">✏️ Edit picture</button><button type="button" onclick="document.getElementById(\'jarPhotoInput\').click()">Change picture</button>'
   +'<button type="button" onclick="clearJarPhoto()">Remove</button></div>';
  if(btn)btn.textContent='📷 Picture chosen — hidden until opened';}
 function clearJarPhoto(){jarPhoto='';renderJarPhotoPreview();}
+function editJarPhoto(){if(jarPhoto)openPhotoEditor(jarPhoto,'Use picture 🫙',jarPhotoFromCanvas);}
 async function pickJarPhoto(input){const f=input.files&&input.files[0];input.value='';if(!f||jarPhotoBusy)return;
  if(!/^image\//.test(f.type||'')){toast('Choose a picture for this pocket 📷');return;}
+ openPhotoEditor(f,'Use picture 🫙',jarPhotoFromCanvas);}
+async function jarPhotoFromCanvas(srcC){
+ if(jarPhotoBusy)return;
  jarPhotoBusy=true;const btn=$('jarPhotoBtn');if(btn){btn.disabled=true;btn.textContent='✨ Making the picture small…';}
- try{const bmp=await loadBitmap(f);
+ try{
   const maxDim=(typeof lowData!=='undefined'&&lowData)?900:1280;
   const maxChars=(typeof lowData!=='undefined'&&lowData)?240000:450000;
-  const sc=Math.min(1,maxDim/Math.max(bmp.width,bmp.height));
-  let c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*sc));c.height=Math.max(1,Math.round(bmp.height*sc));
-  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);if(bmp.close)bmp.close();
+  const sc=Math.min(1,maxDim/Math.max(srcC.width,srcC.height));
+  let c=document.createElement('canvas');c.width=Math.max(1,Math.round(srcC.width*sc));c.height=Math.max(1,Math.round(srcC.height*sc));
+  c.getContext('2d').drawImage(srcC,0,0,c.width,c.height);
   let d=shrinkDataUrl(c,maxChars);
   while(d.length>maxChars&&c.width>320&&c.height>320){const c2=document.createElement('canvas');
    c2.width=Math.max(1,Math.round(c.width*.72));c2.height=Math.max(1,Math.round(c.height*.72));
@@ -4492,10 +4496,104 @@ function shrinkDataUrl(canvas,maxChars){let q=0.82,d=canvas.toDataURL('image/jpe
 function loadImgEl(f){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(f);img.onload=()=>res(img);img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('photo format not supported on this phone'));};img.src=url;});}
 function loadBitmap(f){if(!window.createImageBitmap)return loadImgEl(f);
  return createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(f)).catch(()=>loadImgEl(f));}
-async function sendPhotoFile(f){
- try{const bmp=await loadBitmap(f);const sc=Math.min(1,photoMaxDim()/Math.max(bmp.width,bmp.height));
- let c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*sc));c.height=Math.max(1,Math.round(bmp.height*sc));
- c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);if(bmp.close)bmp.close();
+// --- v207 photo editor: preview + crop/resize/rotate, draw, write —
+// before sending in main chat AND before folding into a Magic Jar pocket.
+// Confirm (Done/Send) hands an edited canvas to the existing send paths,
+// which keep their weak-internet compression. Cancel sends nothing.
+const PE_COLORS=['#ffffff','#fde047','#f472b6','#fb7185','#a78bfa','#38bdf8','#4ade80','#111111'];
+let pe=null;
+function peBuildColors(){document.querySelectorAll('[data-pecolors]').forEach(box=>{
+ if(box.dataset.done)return;box.dataset.done='1';
+ box.innerHTML=PE_COLORS.map(c=>'<button type="button" aria-label="Colour '+c+'" style="background:'+c+'" data-pecolor="'+c+'" onclick="peColor(\''+c+'\')"></button>').join('');});}
+function peColor(c){if(!pe)return;pe.color=c;if(pe.mode==='text')pe.text.color=c;peSyncColors();peRender();}
+function peSyncColors(){const cur=pe?(pe.mode==='text'?pe.text.color:pe.color):'#ffffff';
+ document.querySelectorAll('[data-pecolor]').forEach(b=>b.classList.toggle('on',b.dataset.pecolor===cur));}
+async function openPhotoEditor(src,doneLabel,cb){
+ try{let bmp;
+  if(typeof src==='string'){const r=await fetch(src);bmp=await loadBitmap(await r.blob());}
+  else bmp=await loadBitmap(src);
+  const sc=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*sc));c.height=Math.max(1,Math.round(bmp.height*sc));
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);if(bmp.close)bmp.close();
+  pe={src:c,rotC:c,rot:0,aspect:0,zoom:1,cx:.5,cy:.5,strokes:[],mode:'crop',color:'#f472b6',
+      text:{s:'',color:'#ffffff',size:7,x:.5,y:.88},cb};
+  peBuildColors();
+  $('peDoneBtn').textContent=doneLabel||'Send ➤';
+  $('peTextInput').value='';$('peZoom').value=100;$('peTextSize').value=7;
+  document.querySelectorAll('#pePanelCrop .pe-chips button').forEach((b,i)=>b.classList.toggle('on',i===0));
+  $('photoEditor').hidden=false;peMode('crop');peRender();
+ }catch(e){toast('That picture could not open on this phone. Try another.');}}
+function peClose(){$('photoEditor').hidden=true;pe=null;}
+function peCancel(){peClose();}
+function peMode(m){if(!pe)return;pe.mode=m;
+ ['Crop','Draw','Text'].forEach(k=>{$('peTab'+k).classList.toggle('on',k.toLowerCase()===m);
+  $('pePanel'+k).hidden=k.toLowerCase()!==m;});
+ $('peHint').textContent=m==='crop'?'Drag picture to move · slider zooms':m==='draw'?'Draw on the picture ✏️':'Drag the words to move them';
+ $('peCanvas').style.cursor=m==='draw'?'crosshair':'grab';peSyncColors();peRender();}
+function peAspect(btn,a){if(!pe)return;pe.aspect=a;pe.cx=.5;pe.cy=.5;
+ btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===btn));peRender();}
+function peZoomSet(v){if(!pe)return;pe.zoom=Math.max(1,v/100);peRender();}
+function peRotate(){if(!pe)return;pe.rot=(pe.rot+1)%4;const s=pe.src,swap=pe.rot%2===1;
+ const c=document.createElement('canvas');c.width=swap?s.height:s.width;c.height=swap?s.width:s.height;
+ const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(pe.rot*Math.PI/2);x.drawImage(s,-s.width/2,-s.height/2);
+ pe.rotC=c;pe.cx=.5;pe.cy=.5;peRender();}
+function peRect(){const W=pe.rotC.width,H=pe.rotC.height;let w=W,h=H;
+ if(pe.aspect){if(W/H>pe.aspect){h=H;w=H*pe.aspect;}else{w=W;h=W/pe.aspect;}}
+ w/=pe.zoom;h/=pe.zoom;
+ const cx=Math.min(Math.max(pe.cx*W,w/2),W-w/2),cy=Math.min(Math.max(pe.cy*H,h/2),H-h/2);
+ return{x:cx-w/2,y:cy-h/2,w,h};}
+function pePaint(cv,maxDim){const r=peRect();const sc=Math.min(1,maxDim/Math.max(r.w,r.h));
+ cv.width=Math.max(1,Math.round(r.w*sc));cv.height=Math.max(1,Math.round(r.h*sc));
+ const x=cv.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,cv.width,cv.height);
+ x.drawImage(pe.rotC,r.x,r.y,r.w,r.h,0,0,cv.width,cv.height);
+ x.lineCap='round';x.lineJoin='round';
+ pe.strokes.forEach(st=>{if(st.pts.length<2)return;x.strokeStyle=st.color;
+  x.lineWidth=Math.max(2,cv.width*.008);x.beginPath();
+  st.pts.forEach((p,i)=>i?x.lineTo(p[0]*cv.width,p[1]*cv.height):x.moveTo(p[0]*cv.width,p[1]*cv.height));x.stroke();});
+ const t=pe.text;
+ if(t.s.trim()){let fs=cv.width*t.size/100;x.textAlign='center';x.textBaseline='middle';
+  const setF=()=>x.font='800 '+fs+'px system-ui,sans-serif';setF();
+  while(x.measureText(t.s).width>cv.width*.92&&fs>10){fs*=.92;setF();}
+  const tx=t.x*cv.width,ty=t.y*cv.height;
+  x.shadowColor='rgba(0,0,0,.75)';x.shadowBlur=fs*.22;x.lineWidth=Math.max(2,fs*.14);
+  x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(t.s,tx,ty);
+  x.fillStyle=t.color;x.fillText(t.s,tx,ty);x.shadowBlur=0;}
+ return cv;}
+function peRender(){if(!pe)return;const stage=$('peStage'),cv=$('peCanvas');if(!stage||!cv)return;
+ const r=peRect(),asp=r.w/r.h,sw=stage.clientWidth-8,sh=stage.clientHeight-8;
+ let w=sw,h=w/asp;if(h>sh){h=sh;w=h*asp;}
+ cv.style.width=Math.max(60,w)+'px';cv.style.height=Math.max(60,h)+'px';
+ pePaint(cv,Math.min(1200,Math.max(320,Math.round(w*2))));}
+function peTextSet(v){if(!pe)return;pe.text.s=v;peRender();}
+function peTextSizeSet(v){if(!pe)return;pe.text.size=+v;peRender();}
+function peUndo(){if(!pe)return;pe.strokes.pop();peRender();}
+function peClearDraw(){if(!pe)return;pe.strokes=[];peRender();}
+function peDone(){if(!pe)return;const cb=pe.cb;
+ const out=pePaint(document.createElement('canvas'),1600);peClose();if(cb)cb(out);}
+(function(){let drag=null;
+ function pos(e){const r=$('peCanvas').getBoundingClientRect();
+  return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};}
+ document.addEventListener('pointerdown',e=>{if(!pe||e.target.id!=='peCanvas')return;
+  e.preventDefault();const p=pos(e);drag={p,cx:pe.cx,cy:pe.cy,tx:pe.text.x,ty:pe.text.y};
+  if(pe.mode==='draw'){pe.strokes.push({color:pe.color,pts:[[p.x,p.y]]});peRender();}
+  try{e.target.setPointerCapture(e.pointerId);}catch(_){}});
+ document.addEventListener('pointermove',e=>{if(!pe||!drag||e.target.id!=='peCanvas')return;
+  const p=pos(e);
+  if(pe.mode==='draw'){const st=pe.strokes[pe.strokes.length-1];
+   if(st){st.pts.push([Math.min(1,Math.max(0,p.x)),Math.min(1,Math.max(0,p.y))]);peRender();}}
+  else if(pe.mode==='text'){pe.text.x=Math.min(.95,Math.max(.05,drag.tx+(p.x-drag.p.x)));
+   pe.text.y=Math.min(.97,Math.max(.03,drag.ty+(p.y-drag.p.y)));peRender();}
+  else{const r=peRect();pe.cx=drag.cx-(p.x-drag.p.x)*r.w/pe.rotC.width;
+   pe.cy=drag.cy-(p.y-drag.p.y)*r.h/pe.rotC.height;peRender();}});
+ const end=()=>{drag=null;};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+ window.addEventListener('resize',()=>{if(pe)peRender();});})();
+
+function sendPhotoFile(f){openPhotoEditor(f,'Send ➤',sendPhotoCanvas);}
+async function sendPhotoCanvas(srcC){
+ try{const sc=Math.min(1,photoMaxDim()/Math.max(srcC.width,srcC.height));
+ let c=document.createElement('canvas');c.width=Math.max(1,Math.round(srcC.width*sc));c.height=Math.max(1,Math.round(srcC.height*sc));
+ c.getContext('2d').drawImage(srcC,0,0,c.width,c.height);
  let d=shrinkDataUrl(c,photoMaxChars());
  if(d.length>photoMaxChars()){const c2=document.createElement('canvas');c2.width=Math.max(1,Math.round(c.width*0.7));c2.height=Math.max(1,Math.round(c.height*0.7));c2.getContext('2d').drawImage(c,0,0,c2.width,c2.height);c=c2;d=shrinkDataUrl(c,photoMaxChars());}
  // thumbnail travels in list placeholder: bubble always shows the picture,
@@ -4506,7 +4604,7 @@ async function sendPhotoFile(f){
  const th=tc.toDataURL('image/jpeg',0.62);
  const payload={cid:AngiCore.newCid(),t:'photo',d,th,w:c.width,h:c.height};
  makeTmpBubble(payload);queueSend(payload);}
- catch(e){toast('Photo did not send ('+e.message+').','Retry',()=>sendPhotoFile(f));}}
+ catch(e){toast('Photo did not send ('+e.message+').');}}
 function sendPhoto(input){const f=input.files[0];input.value='';if(f)sendPhotoFile(f);}
 let recorder=null,chunks=[];
 async function toggleVoice(){const btn=$('voiceBtn');

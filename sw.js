@@ -1,11 +1,11 @@
-const C='angi-v206';
+const C='angi-v207';
 const TILEC='angi-tiles-v1'; // v148: map tiles cached on phone — repeat zoom paints instantly
 // v164 audit: precache the whole app shell + panel scripts/data so a
 // first offline open after an update never has dead chips/panels.
-const PRECACHE=['/','/index.html','/manifest.webmanifest','/css/angi.css?v=206',
- '/js/boot.js?v=206','/js/chat-core.js?v=206','/js/app.js?v=206','/js/call.js?v=206',
- '/js/movie.js?v=206','/js/yalda.js?v=206','/js/knowledge.js?v=206','/js/physics-lab.js?v=206',
- '/js/boxing.js?v=206','/js/noor.js?v=206','/js/trx.js?v=206','/js/feed.js?v=206','/js/milestones.js?v=206',
+const PRECACHE=['/','/index.html','/manifest.webmanifest','/css/angi.css?v=207',
+ '/js/boot.js?v=207','/js/chat-core.js?v=207','/js/app.js?v=207','/js/call.js?v=207',
+ '/js/movie.js?v=207','/js/yalda.js?v=207','/js/knowledge.js?v=207','/js/physics-lab.js?v=207',
+ '/js/boxing.js?v=207','/js/noor.js?v=207','/js/trx.js?v=207','/js/feed.js?v=207','/js/milestones.js?v=207',
  '/data/daily.json','/data/archive.json','/data/verses.json','/data/movies.json',
  '/data/milestones.json','/data/boxing.json','/data/noor-surahs.json','/data/trx.json','/data/real-stars.json','/data/molecules.json',
  '/assets/icon-192.png','/assets/icon-512.png'];
