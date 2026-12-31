@@ -1,124 +1,302 @@
 {
-  "date": "2026-12-31",
-  "label": "Latest daily reading edition · 31 Dec 2026",
-  "items": [
-    {
-      "id": "science-the-robot-that-changes-its-own-body",
-      "category": "Science",
-      "title": "The Robot That Changes Its Own Body",
-      "subtitle": "New research · Nature Communications, 23 Dec 2026",
-      "summary": "One machine, nine body shapes, half a second to change — AI chooses the form that fits the place.",
-      "body": [
-        "What is going on",
-        "Most robots have one fixed body. A robot built tall cannot become flat. A robot built wide cannot pass a narrow door. In a broken building, that fixed body can stop the robot at the first pile of stone.",
-        "Now scientists built one robot that can change its own body shape. They call the idea metamorphous adaptability — like a caterpillar changing form, but for a machine. The work was published in Nature Communications on 23 December 2026, by Qi Chen, Jinghui He, Jian S. Dai and colleagues.",
-        "The secret is a folding frame called meta-Sarrus. A linkage is a set of connected bars that move together. This frame can fold and open in different ways, so the same robot can take nine different body shapes, called topologies — the ways its parts are connected and arranged. Its fastest change took only 0.543 seconds, about half a second.",
-        "Artificial intelligence, or AI, helps choose the shape. The robot sees the place with cameras and depth sensors — tools that measure how far things are. A large AI model reads the task in words, like cross this or pass through that gap. Another AI part suggests body shapes that can really work. Then the system picks a shape that uses less energy.",
-        "In tests indoors and outdoors, the robot raised its body to cross an obstacle, made itself narrow to pass a gap, and changed its length and width while moving on grass and in cluttered places.",
-        "The benefit",
-        "One robot could do work that today needs many robots. In search and rescue after an earthquake, it could go flat under fallen concrete, then stand taller to look over rubble. Around pipes and machines, it could narrow itself to inspect a place a person cannot reach. It could carry a sensor or small supplies into a hard place.",
-        "The deeper benefit is a new idea: a machine does not need one body for life. It can choose the body that fits the moment.",
-        "NOT the benefit — honest limits",
-        "This is not a rescue robot ready for real disasters. It was tested in controlled indoor and outdoor trials, not in a collapsed building. We do not yet know if its locks stay strong after thousands of shape changes, how much weight it can carry, or how dust, water and hard hits affect it.",
-        "The AI also needs care. If its sensors see wrong, it may choose a wrong shape. A safe robot needs a fallback — a safe plan when seeing fails. That part still needs strong testing. And a changing body is more complex, so it can break in more ways than a simple robot.",
-        "What we can do concretely",
-        "When you see a robot or a tool, ask: is its shape fixed, or can it change for the task?",
-        "Think of one place near you where a narrow-then-tall robot could help — a pipe, a roof, a tight storeroom.",
-        "Remember the half-second number, but also ask the honest question: can it do this safely, many times, with weight?",
-        "One small action: today, change one small thing in your day to fit the moment better — the place, the order, or the tool — instead of forcing the old shape. One sleep question: if you could change one shape in your life for one day, what would you become?"
-      ],
-      "note": "Angi — some living things survive not by being strongest, but by changing shape at the right moment — and still staying themselves.",
-      "minutes": 3,
-      "terms": [
-        [
-          "metamorphous",
-          "able to change form."
-        ],
-        [
-          "topology",
-          "the way parts are connected and arranged."
-        ],
-        [
-          "linkage",
-          "connected bars that move together."
-        ],
-        [
-          "depth sensor",
-          "a tool that measures how far things are."
-        ],
-        [
-          "fallback",
-          "a safe backup plan."
-        ],
-        [
-          "obstacle",
-          "something in the way."
-        ]
-      ]
-    },
-    {
-      "id": "medical-the-hidden-switch-that-opens-the-airway",
-      "category": "Medical",
-      "title": "The Hidden Switch That Opens the Airway",
-      "subtitle": "New research · Nature Structural & Molecular Biology, Dec 2026",
-      "summary": "Scientists mapped, part by part, the tiny switch inhalers use to relax the airway. Education, not medical advice.",
-      "body": [
-        "What is going on",
-        "Your airways are the tubes that carry air into your lungs. Around them is soft muscle. When that muscle tightens, breathing becomes hard. This happens in asthma — a long-term condition where airways become narrow and sensitive — and in COPD, a lung disease that makes breathing harder over time.",
-        "Many inhalers work by relaxing that muscle. Salbutamol and salmeterol are two such medicines. They act on a tiny switch on the cell surface called the beta-2 adrenergic receptor. A receptor is a protein that receives a signal from outside the cell and passes the message inside. When this switch is turned on, airway muscle relaxes and air moves more easily.",
-        "For years, scientists knew the shape of this switch, but not what every part of it does. Shape alone cannot tell what a medicine will do after it touches the switch.",
-        "Now Taylor Mighell, Ben Lehner and colleagues at the Center for Genomic Regulation made a functional map — a map of what each part does, not only where it sits. The study was published in Nature Structural & Molecular Biology in December 2026. They made 7,500 changed versions of the receptor, put each into human cells, tested different medicine doses, and collected more than 150,000 measurements for this one receptor.",
-        "The map showed hidden places where a future medicine might act. Some places can fine-tune the switch — turn its answer a little stronger or a little weaker, instead of only on or off. The team also tested the method on a second receptor, one that helps control water in the kidneys, and it worked there too.",
-        "The benefit",
-        "Today, designing a medicine for one receptor is partly luck, because many receptors look alike. A medicine meant for the airway switch may also touch other switches and cause side effects — unwanted effects in other parts of the body.",
-        "A true function map could help scientists design cleaner medicines: strong on the airway switch, quiet elsewhere. That could one day mean inhalers that open airways with fewer unwanted effects, like shaking hands or a fast heartbeat.",
-        "The benefit is bigger than asthma. About one in three approved medicines in the world acts on this receptor family, called GPCRs. If maps like this can be made for many of them, medicine design becomes less guesswork and more understanding.",
-        "NOT the benefit — honest limits",
-        "This is not a new inhaler. No patient was treated in this study. The work was done with changed receptors in human cells in a laboratory. A hidden place on a map is a clue, not a medicine.",
-        "Any new drug must still be made, tested for safety, tested in people, and approved. That takes years, and many clues fail along the way. This map also does not change how anyone should use their inhaler today.",
-        "This edition is education, not medical advice. Breathing problems need a doctor, especially if they are new, worse, or frightening.",
-        "What we can do concretely",
-        "Understand the simple idea: an inhaler relaxes airway muscle by turning on a tiny switch.",
-        "If someone in the family uses an inhaler, the kind help is practical: keep it reachable, check the expiry date together, and know the doctor's plan for a bad day.",
-        "Warning signs that need a doctor soon: breathlessness that is new or getting worse, wheezing that does not ease, lips looking blue, chest pain, or needing a rescue inhaler much more often than usual.",
-        "One small action: today, take three slow breaths by an open window and simply notice the air coming in and going out. One sleep question: what is one quiet gift your body gives you every minute that you almost never thank?"
-      ],
-      "note": "Angi — breath is so quiet we forget it — until one tight moment teaches us that air itself is a gift.",
-      "minutes": 3,
-      "terms": [
-        [
-          "airway",
-          "a tube that carries air into the lungs."
-        ],
-        [
-          "asthma",
-          "a condition where airways narrow and breathing gets hard."
-        ],
-        [
-          "COPD",
-          "a lung disease that makes breathing harder over time."
-        ],
-        [
-          "receptor",
-          "a tiny switch on a cell that receives a signal."
-        ],
-        [
-          "GPCR",
-          "a large family of cell switches that many medicines act on."
-        ],
-        [
-          "functional map",
-          "a map showing what each part does."
-        ],
-        [
-          "side effect",
-          "an unwanted effect of a medicine."
-        ],
-        [
-          "fine-tune",
-          "adjust a little, not only on or off."
-        ]
-      ]
-    }
-  ]
+ "date": "2026-12-31",
+ "label": "Latest daily reading edition · 31 Dec 2026",
+ "items": [
+  {
+   "id": "science-the-robot-that-changes-its-own-body",
+   "category": "Science",
+   "title": "The Robot That Changes Its Own Body",
+   "subtitle": "New research · Nature Communications, 23 Dec 2026",
+   "summary": "One machine, nine body shapes, half a second to change — AI chooses the form that fits the place.",
+   "body": [
+    "What is going on",
+    "Most robots have one fixed body. A robot built tall cannot become flat. A robot built wide cannot pass a narrow door. In a broken building, that fixed body can stop the robot at the first pile of stone.",
+    "Now scientists built one robot that can change its own body shape. They call the idea metamorphous adaptability — like a caterpillar changing form, but for a machine. The work was published in Nature Communications on 23 December 2026, by Qi Chen, Jinghui He, Jian S. Dai and colleagues.",
+    "The secret is a folding frame called meta-Sarrus. A linkage is a set of connected bars that move together. This frame can fold and open in different ways, so the same robot can take nine different body shapes, called topologies — the ways its parts are connected and arranged. Its fastest change took only 0.543 seconds, about half a second.",
+    "Artificial intelligence, or AI, helps choose the shape. The robot sees the place with cameras and depth sensors — tools that measure how far things are. A large AI model reads the task in words, like cross this or pass through that gap. Another AI part suggests body shapes that can really work. Then the system picks a shape that uses less energy.",
+    "In tests indoors and outdoors, the robot raised its body to cross an obstacle, made itself narrow to pass a gap, and changed its length and width while moving on grass and in cluttered places.",
+    "The benefit",
+    "One robot could do work that today needs many robots. In search and rescue after an earthquake, it could go flat under fallen concrete, then stand taller to look over rubble. Around pipes and machines, it could narrow itself to inspect a place a person cannot reach. It could carry a sensor or small supplies into a hard place.",
+    "The deeper benefit is a new idea: a machine does not need one body for life. It can choose the body that fits the moment.",
+    "NOT the benefit — honest limits",
+    "This is not a rescue robot ready for real disasters. It was tested in controlled indoor and outdoor trials, not in a collapsed building. We do not yet know if its locks stay strong after thousands of shape changes, how much weight it can carry, or how dust, water and hard hits affect it.",
+    "The AI also needs care. If its sensors see wrong, it may choose a wrong shape. A safe robot needs a fallback — a safe plan when seeing fails. That part still needs strong testing. And a changing body is more complex, so it can break in more ways than a simple robot.",
+    "What we can do concretely",
+    "When you see a robot or a tool, ask: is its shape fixed, or can it change for the task?",
+    "Think of one place near you where a narrow-then-tall robot could help — a pipe, a roof, a tight storeroom.",
+    "Remember the half-second number, but also ask the honest question: can it do this safely, many times, with weight?",
+    "One small action: today, change one small thing in your day to fit the moment better — the place, the order, or the tool — instead of forcing the old shape. One sleep question: if you could change one shape in your life for one day, what would you become?"
+   ],
+   "note": "Angi — some living things survive not by being strongest, but by changing shape at the right moment — and still staying themselves.",
+   "minutes": 3,
+   "terms": [
+    [
+     "metamorphous",
+     "able to change form."
+    ],
+    [
+     "topology",
+     "the way parts are connected and arranged."
+    ],
+    [
+     "linkage",
+     "connected bars that move together."
+    ],
+    [
+     "depth sensor",
+     "a tool that measures how far things are."
+    ],
+    [
+     "fallback",
+     "a safe backup plan."
+    ],
+    [
+     "obstacle",
+     "something in the way."
+    ]
+   ],
+   "voice": "/assets/audio/2026-12-31-science-voice.mp3",
+   "debate": "/assets/audio/2026-12-31-science-debate.mp3",
+   "debateLines": [
+    [
+     "Angie",
+     "Ha! Zain, a robot that changes its own body? Did it also change its mind about helping us, or is it still polite?"
+    ],
+    [
+     "Zain",
+     "Ha ha, still polite, Angie. Most robots have one fixed body. Tall stays tall, wide stays wide. But this new robot can fold and open its frame, so it can become tall, narrow, flat, or long — nine body shapes in one machine."
+    ],
+    [
+     "Angie",
+     "Wait, Zain, what is a frame here? Like a picture frame? Because I cannot imagine a picture walking through a broken building, ha!"
+    ],
+    [
+     "Zain",
+     "Good question. The frame is called meta-Sarrus. Simply, it is a folding skeleton made of a linkage. A linkage means connected bars that move together, like folding scissors. When the bars fold one way, the body is narrow. When they open another way, the body stands tall."
+    ],
+    [
+     "Angie",
+     "And scientists call the shapes topologies, yes? Hard word, professor. Say it simply before my brain runs away."
+    ],
+    [
+     "Zain",
+     "Topology simply means the way the parts are connected and arranged. Same parts, different arrangement, different body. And metamorphous — another hard word — simply means able to change form, like a caterpillar changing, but for a machine."
+    ],
+    [
+     "Angie",
+     "How fast, Zain? Slow like a sleepy turtle, or fast like you when tea is ready?"
+    ],
+    [
+     "Zain",
+     "Ha! Faster than me. Its fastest change took 0.543 seconds — about half a second. The work came out in Nature Communications on 23 December 2026, from Qi Chen, Jinghui He, Jian S. Dai and colleagues."
+    ],
+    [
+     "Angie",
+     "Okay, but who chooses the shape? The robot itself? Please tell me it does not choose by luck, like throwing dice."
+    ],
+    [
+     "Zain",
+     "No dice, Angie. Artificial intelligence helps — AI simply means computer programs that can read a task and make smart choices. Cameras and depth sensors look at the place. A depth sensor simply measures how far things are. One AI part reads words like \"pass through that gap.\" Another suggests shapes that can really work. Then the system picks a shape that uses less energy."
+    ],
+    [
+     "Angie",
+     "So it sees a narrow gap, becomes narrow. It sees an obstacle — wait, obstacle simply means something in the way, yes? I am learning, Zain."
+    ],
+    [
+     "Zain",
+     "Exactly, clever Angie. In tests indoors and outdoors, it raised its body to cross an obstacle, made itself narrow to pass a gap, and changed its length and width on grass and in cluttered places."
+    ],
+    [
+     "Angie",
+     "The benefit sounds big. One robot doing the work of many. After an earthquake, flat under fallen concrete, then tall to look over rubble — rubble simply means broken stone and building pieces. Beautiful. But now my serious face, Zain. Where is the proof it works in a real disaster?"
+    ],
+    [
+     "Zain",
+     "Honest answer: there is no such proof yet. It was tested in controlled trials, not in a collapsed building. We do not know if its locks stay strong after thousands of changes, how much weight it can carry, or what dust, water and hard hits do to it."
+    ],
+    [
+     "Angie",
+     "And if the sensors see wrong? Then the smart robot chooses a silly shape and gets stuck, ha, like us in a small door with big bags."
+    ],
+    [
+     "Zain",
+     "Ha, exactly. That is why it needs a fallback. Fallback simply means a safe backup plan when seeing fails. That part still needs strong testing. A changing body is also more complex — more parts that can break than a simple robot."
+    ],
+    [
+     "Angie",
+     "Good. Honest Zain, my favourite. So the real gift today is the idea: a machine does not need one body for life. It can choose the body that fits the moment."
+    ],
+    [
+     "Zain",
+     "Yes, Angie. And concretely, today: when you see a tool, ask — is its shape fixed, or can it change for the task? And change one small thing in your day to fit the moment better, instead of forcing the old shape."
+    ],
+    [
+     "Angie",
+     "Words in simple meaning, together now. Metamorphous: able to change form. Topology: the way parts are connected and arranged. Linkage: connected bars that move together."
+    ],
+    [
+     "Zain",
+     "Depth sensor: a tool that measures how far things are. Fallback: a safe backup plan. Obstacle: something in the way."
+    ],
+    [
+     "Angie",
+     "See, Zain, I changed my shape too — from skeptic to believer. Well, half believer. Half a second, ha!"
+    ]
+   ],
+   "visual": "/assets/visual/2026-12-31-science.html"
+  },
+  {
+   "id": "medical-the-hidden-switch-that-opens-the-airway",
+   "category": "Medical",
+   "title": "The Hidden Switch That Opens the Airway",
+   "subtitle": "New research · Nature Structural & Molecular Biology, Dec 2026",
+   "summary": "Scientists mapped, part by part, the tiny switch inhalers use to relax the airway. Education, not medical advice.",
+   "body": [
+    "What is going on",
+    "Your airways are the tubes that carry air into your lungs. Around them is soft muscle. When that muscle tightens, breathing becomes hard. This happens in asthma — a long-term condition where airways become narrow and sensitive — and in COPD, a lung disease that makes breathing harder over time.",
+    "Many inhalers work by relaxing that muscle. Salbutamol and salmeterol are two such medicines. They act on a tiny switch on the cell surface called the beta-2 adrenergic receptor. A receptor is a protein that receives a signal from outside the cell and passes the message inside. When this switch is turned on, airway muscle relaxes and air moves more easily.",
+    "For years, scientists knew the shape of this switch, but not what every part of it does. Shape alone cannot tell what a medicine will do after it touches the switch.",
+    "Now Taylor Mighell, Ben Lehner and colleagues at the Center for Genomic Regulation made a functional map — a map of what each part does, not only where it sits. The study was published in Nature Structural & Molecular Biology in December 2026. They made 7,500 changed versions of the receptor, put each into human cells, tested different medicine doses, and collected more than 150,000 measurements for this one receptor.",
+    "The map showed hidden places where a future medicine might act. Some places can fine-tune the switch — turn its answer a little stronger or a little weaker, instead of only on or off. The team also tested the method on a second receptor, one that helps control water in the kidneys, and it worked there too.",
+    "The benefit",
+    "Today, designing a medicine for one receptor is partly luck, because many receptors look alike. A medicine meant for the airway switch may also touch other switches and cause side effects — unwanted effects in other parts of the body.",
+    "A true function map could help scientists design cleaner medicines: strong on the airway switch, quiet elsewhere. That could one day mean inhalers that open airways with fewer unwanted effects, like shaking hands or a fast heartbeat.",
+    "The benefit is bigger than asthma. About one in three approved medicines in the world acts on this receptor family, called GPCRs. If maps like this can be made for many of them, medicine design becomes less guesswork and more understanding.",
+    "NOT the benefit — honest limits",
+    "This is not a new inhaler. No patient was treated in this study. The work was done with changed receptors in human cells in a laboratory. A hidden place on a map is a clue, not a medicine.",
+    "Any new drug must still be made, tested for safety, tested in people, and approved. That takes years, and many clues fail along the way. This map also does not change how anyone should use their inhaler today.",
+    "This edition is education, not medical advice. Breathing problems need a doctor, especially if they are new, worse, or frightening.",
+    "What we can do concretely",
+    "Understand the simple idea: an inhaler relaxes airway muscle by turning on a tiny switch.",
+    "If someone in the family uses an inhaler, the kind help is practical: keep it reachable, check the expiry date together, and know the doctor's plan for a bad day.",
+    "Warning signs that need a doctor soon: breathlessness that is new or getting worse, wheezing that does not ease, lips looking blue, chest pain, or needing a rescue inhaler much more often than usual.",
+    "One small action: today, take three slow breaths by an open window and simply notice the air coming in and going out. One sleep question: what is one quiet gift your body gives you every minute that you almost never thank?"
+   ],
+   "note": "Angi — breath is so quiet we forget it — until one tight moment teaches us that air itself is a gift.",
+   "minutes": 3,
+   "terms": [
+    [
+     "airway",
+     "a tube that carries air into the lungs."
+    ],
+    [
+     "asthma",
+     "a condition where airways narrow and breathing gets hard."
+    ],
+    [
+     "COPD",
+     "a lung disease that makes breathing harder over time."
+    ],
+    [
+     "receptor",
+     "a tiny switch on a cell that receives a signal."
+    ],
+    [
+     "GPCR",
+     "a large family of cell switches that many medicines act on."
+    ],
+    [
+     "functional map",
+     "a map showing what each part does."
+    ],
+    [
+     "side effect",
+     "an unwanted effect of a medicine."
+    ],
+    [
+     "fine-tune",
+     "adjust a little, not only on or off."
+    ]
+   ],
+   "voice": "/assets/audio/2026-12-31-medical-voice.mp3",
+   "debate": "/assets/audio/2026-12-31-medical-debate.mp3",
+   "debateLines": [
+    [
+     "Angie",
+     "Ha! Zain, a hidden switch that opens the airway? Is there a tiny light switch inside my chest? Should I press it when I run up the stairs?"
+    ],
+    [
+     "Zain",
+     "Ha ha, please do not press anything inside your chest, Angie. But the picture is close. Your airways — airway simply means a tube that carries air into your lungs — have soft muscle around them. When that muscle tightens, breathing becomes hard."
+    ],
+    [
+     "Angie",
+     "That is asthma, yes? Asthma simply means a condition where airways narrow and breathing gets hard. And COPD — hard letters, Zain, say it simply."
+    ],
+    [
+     "Zain",
+     "COPD is a lung disease that makes breathing harder over time. Many inhalers help by relaxing that muscle. An inhaler simply means a small device that sends medicine into the lungs as you breathe in. Salbutamol and salmeterol are two such medicines."
+    ],
+    [
+     "Angie",
+     "And they touch the hidden switch. What is the switch really, professor? No big words without simple words, that is our rule."
+    ],
+    [
+     "Zain",
+     "Our rule, always. The switch is called the beta-2 adrenergic receptor. Receptor simply means a tiny switch on a cell that receives a signal from outside and passes the message inside. When this switch turns on, airway muscle relaxes and air moves more easily."
+    ],
+    [
+     "Angie",
+     "So scientists knew the switch existed. Then what is new, Zain? Where is the proof this is not just a pretty picture?"
+    ],
+    [
+     "Zain",
+     "Exactly the right question, Angie. They knew its shape, but not what every part does. So Taylor Mighell, Ben Lehner and colleagues made a functional map. Functional map simply means a map showing what each part does, not only where it sits. The study came out in Nature Structural and Molecular Biology in December 2026."
+    ],
+    [
+     "Angie",
+     "A map of a tiny switch. How did they draw it, Zain? With a very small pencil, ha?"
+    ],
+    [
+     "Zain",
+     "Ha, with 7,500 changed versions of the receptor, put into human cells, tested with different medicine doses — dose simply means how much medicine is given. More than 150,000 measurements for this one switch. It also worked on a kidney water-control receptor."
+    ],
+    [
+     "Angie",
+     "And the map showed hidden places. Places where a future medicine might fine-tune the switch. Fine-tune simply means adjust a little, not only on or off — like a volume knob, yes?"
+    ],
+    [
+     "Zain",
+     "Yes, Angie, like a volume knob. The benefit: today, designing a medicine for one receptor is partly luck, because many receptors look alike. A medicine for the airway switch may touch other switches and cause side effects. Side effect simply means an unwanted effect, like shaking hands or a fast heartbeat."
+    ],
+    [
+     "Angie",
+     "So a true map could help make cleaner medicines. Strong on the airway, quiet elsewhere. And this family is big — GPCR, hard letters again, Zain."
+    ],
+    [
+     "Zain",
+     "GPCR simply means a large family of cell switches that many medicines act on. About one in three approved medicines acts on this family. So maps like this could make medicine design less guesswork, more understanding."
+    ],
+    [
+     "Angie",
+     "Now my serious face. Is this a new inhaler, Zain? Can people buy it tomorrow? Tell the honest truth, no pretty story."
+    ],
+    [
+     "Zain",
+     "Honest truth: no. No patient was treated. This was changed receptors in human cells in a laboratory. A hidden place on a map is a clue, not a medicine. Any new drug must be made, tested for safety, tested in people, and approved. That takes years, and many clues fail."
+    ],
+    [
+     "Angie",
+     "And nobody should change how they use their inhaler because of our talk today. This is education, not medical advice. Breathing problems need a doctor."
+    ],
+    [
+     "Zain",
+     "Exactly, Angie. Concretely: keep a family inhaler reachable, check its expiry date, know the doctor's bad-day plan. New or worse breathlessness, wheezing that does not ease, blue lips, or chest pain — doctor soon, no waiting."
+    ],
+    [
+     "Angie",
+     "Words in simple meaning, together now. Airway: a tube that carries air into the lungs. Asthma: airways narrow, breathing gets hard. COPD: a lung disease that makes breathing harder over time. Receptor: a tiny switch on a cell that receives a signal."
+    ],
+    [
+     "Zain",
+     "GPCR: a large family of cell switches many medicines act on. Functional map: a map showing what each part does. Side effect: an unwanted effect of a medicine. Fine-tune: adjust a little, not only on or off."
+    ],
+    [
+     "Angie",
+     "See, Zain, I listened, and I breathed easy the whole time. Three slow breaths by the window tonight, ha?"
+    ]
+   ],
+   "visual": "/assets/visual/2026-12-31-medical.html"
+  }
+ ]
 }

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Robot That Changes Its Own Body — see how it works</title>
+<style>
+:root{--bg:#fff;--ink:#161616;--muted:#6b6b6b;--line:#e4e4e4;--accent:#0e7c86;--soft:#f5f5f3}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--ink:#f2f2f2;--muted:#a8a8a8;--line:#2e2e2e;--accent:#4fd1d9;--soft:#1e1e1e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:14px}
+h1{font-size:16px;margin:0 0 2px}.sub{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+canvas{width:100%;height:270px;display:block;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.controls{display:flex;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}
+#stepText{font-size:15.5px;line-height:1.65;margin:0 0 12px;min-height:50px}#stepText b{color:var(--accent)}
+.labels{display:grid;gap:6px;font-size:13.5px;line-height:1.55;color:var(--muted)}.labels b{color:var(--ink)}
+</style></head><body>
+<h1>The Robot That Changes Its Own Body</h1>
+<p class="sub">See how it works — one folding frame becomes tall, narrow, or flat, so the same robot fits the place.</p>
+<canvas id="c" aria-label="Animation: a folding-frame robot raises its body to cross an obstacle, narrows to pass a gap, then flattens, with its connected bars folding and opening."></canvas>
+<div class="controls"><button id="play" class="on">⏸ Pause</button>
+<button data-step="1">1 · See the place</button><button data-step="2">2 · Fold the frame</button><button data-step="3">3 · Fit and go</button></div>
+<p id="stepText"></p>
+<div class="labels">
+<div><b>metamorphous</b> = able to change form, like a caterpillar, but for a machine</div>
+<div><b>linkage</b> = connected bars that move together, like folding scissors</div>
+<div><b>topology</b> = the way the parts are connected and arranged (nine shapes)</div>
+<div><b>depth sensor</b> = a tool that measures how far things are</div>
+<div><b>obstacle</b> = something in the way · <b>fallback</b> = a safe backup plan</div>
+</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const steps={1:"<b>1 · See the place.</b> Cameras and depth sensors measure the gap and the obstacle, and AI reads the task in words.",
+2:"<b>2 · Fold the frame.</b> The meta-Sarrus linkage folds and opens — same bars, new arrangement, in about half a second.",
+3:"<b>3 · Fit and go.</b> Tall to cross, narrow for the gap, flat under fallen concrete — one robot, nine body shapes."};
+let playing=true,step=1,t=0,last=performance.now();
+const txt=document.getElementById('stepText');
+function setStep(s){step=s;txt.innerHTML=steps[s];
+ document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('on',+b.dataset.step===s));}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{setStep(+b.dataset.step);t=(step-1)*3;});
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?"⏸ Pause":"▶ Play";playBtn.classList.toggle('on',playing);};
+setStep(1);
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function lerp(a,b,k){return a+(b-a)*k;}
+function smooth(k){return k*k*(3-2*k);}
+function draw(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(playing){t+=dt;if(t>=9)t=0;const s=Math.floor(t/3)+1;if(s!==step)setStep(s);}
+ const W=cv.clientWidth,H=cv.clientHeight,dpr=window.devicePixelRatio||1;
+ if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const ink=css('--ink'),mut=css('--muted'),acc=css('--accent'),line=css('--line');
+ const ground=H-46;
+ // shapes cycle: tall -> narrow -> flat, morphing inside each 3s step
+ const shapes=[{w:86,h:118,label:'TALL — cross the obstacle'},{w:40,h:96,label:'NARROW — pass the gap'},{w:150,h:34,label:'FLAT — under concrete'}];
+ const seg=Math.floor(t/3)%3,k=smooth(Math.min(1,Math.max(0,(t%3-1.6)/1.2)));
+ const cur=shapes[seg],nxt=shapes[(seg+1)%3];
+ const bw=lerp(cur.w,nxt.w,k),bh=lerp(cur.h,nxt.h,k);
+ const cx=W/2,top=ground-bh;
+ // obstacle + gap walls
+ ctx.fillStyle=mut;ctx.globalAlpha=.55;
+ ctx.fillRect(cx-118,ground-34,44,34);                 // obstacle block (left)
+ ctx.fillRect(cx+92,ground-150,16,150);                // wall with gap (right)
+ ctx.fillRect(cx+92,ground-58,16,58);
+ ctx.globalAlpha=1;
+ ctx.strokeStyle=line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(10,ground);ctx.lineTo(W-10,ground);ctx.stroke();
+ // sensor rays in step 1
+ if(step===1){ctx.strokeStyle=acc;ctx.globalAlpha=.5;ctx.setLineDash([4,5]);
+  [[cx-118,ground-34],[cx+92,ground-104],[cx+92,ground-58]].forEach(p=>{
+   ctx.beginPath();ctx.moveTo(cx,top+8);ctx.lineTo(p[0],p[1]);ctx.stroke();});
+  ctx.setLineDash([]);ctx.globalAlpha=1;}
+ // folding frame: X-linkage bars between corners
+ const x0=cx-bw/2,x1=cx+bw/2,y0=top,y1=ground-14;
+ ctx.strokeStyle=ink;ctx.lineWidth=5;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(x0,y1);ctx.lineTo(x1,y0);ctx.moveTo(x1,y1);ctx.lineTo(x0,y0);
+ ctx.moveTo(x0,y1);ctx.lineTo(x1,y1);ctx.moveTo(x0,y0);ctx.lineTo(x1,y0);ctx.stroke();
+ ctx.strokeStyle=acc;ctx.lineWidth=3;
+ ctx.beginPath();ctx.moveTo(cx,y1);ctx.lineTo(cx,y0);ctx.stroke();
+ // joints + wheels + eye
+ ctx.fillStyle=acc;
+ [[x0,y0],[x1,y0],[x0,y1],[x1,y1],[cx,(y0+y1)/2]].forEach(p=>{ctx.beginPath();ctx.arc(p[0],p[1],5,0,7);ctx.fill();});
+ ctx.fillStyle=ink;
+ [x0+8,x1-8].forEach(x=>{ctx.beginPath();ctx.arc(x,ground-7,7,0,7);ctx.fill();});
+ ctx.fillStyle=acc;ctx.beginPath();ctx.arc(cx,top-10,7,0,7);ctx.fill();
+ ctx.fillStyle=css('--bg');ctx.beginPath();ctx.arc(cx,top-10,3,0,7);ctx.fill();
+ // label
+ ctx.fillStyle=ink;ctx.font='600 13px -apple-system,sans-serif';ctx.textAlign='center';
+ ctx.fillText(k>.5?nxt.label:cur.label,cx,26);
+ ctx.fillStyle=mut;ctx.font='12px -apple-system,sans-serif';
+ ctx.fillText('fastest change: 0.543 s · nine shapes · one frame',cx,H-14);
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script></body></html>

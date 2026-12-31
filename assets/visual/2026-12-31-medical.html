@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hidden Switch That Opens the Airway — see how it works</title>
+<style>
+:root{--bg:#fff;--ink:#161616;--muted:#6b6b6b;--line:#e4e4e4;--accent:#0e7c86;--soft:#f5f5f3}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--ink:#f2f2f2;--muted:#a8a8a8;--line:#2e2e2e;--accent:#4fd1d9;--soft:#1e1e1e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:14px}
+h1{font-size:16px;margin:0 0 2px}.sub{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+canvas{width:100%;height:270px;display:block;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.controls{display:flex;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}
+#stepText{font-size:15.5px;line-height:1.65;margin:0 0 12px;min-height:50px}#stepText b{color:var(--accent)}
+.labels{display:grid;gap:6px;font-size:13.5px;line-height:1.55;color:var(--muted)}.labels b{color:var(--ink)}
+</style></head><body>
+<h1>The Hidden Switch That Opens the Airway</h1>
+<p class="sub">See how it works — inhaler medicine turns on a tiny switch, the muscle ring relaxes, and air moves. Education, not medical advice.</p>
+<canvas id="c" aria-label="Animation: an airway tube with a muscle ring tightens, medicine dots bind to receptor switches on the cell surface, a signal relaxes the ring, and air flows freely."></canvas>
+<div class="controls"><button id="play" class="on">⏸ Pause</button>
+<button data-step="1">1 · Muscle tightens</button><button data-step="2">2 · Switch turns on</button><button data-step="3">3 · Airway opens</button></div>
+<p id="stepText"></p>
+<div class="labels">
+<div><b>airway</b> = a tube that carries air into the lungs</div>
+<div><b>receptor</b> = a tiny switch on a cell that receives a signal</div>
+<div><b>functional map</b> = a map showing what each part does (7,500 versions tested)</div>
+<div><b>fine-tune</b> = adjust a little, like a volume knob, not only on or off</div>
+<div><b>side effect</b> = an unwanted effect · <b>GPCR</b> = a large family of cell switches</div>
+</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const steps={1:"<b>1 · Muscle tightens.</b> Soft muscle around the airway squeezes the tube narrow, so breathing becomes hard.",
+2:"<b>2 · Switch turns on.</b> Inhaler medicine touches the beta-2 receptor — the tiny switch — and the message passes inside the cell.",
+3:"<b>3 · Airway opens.</b> The muscle ring relaxes, the tube widens, and air moves easily again."};
+let playing=true,step=1,t=0,last=performance.now();
+const txt=document.getElementById('stepText');
+function setStep(s){step=s;txt.innerHTML=steps[s];
+ document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('on',+b.dataset.step===s));}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{setStep(+b.dataset.step);t=(step-1)*3;});
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?"⏸ Pause":"▶ Play";playBtn.classList.toggle('on',playing);};
+setStep(1);
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function lerp(a,b,k){return a+(b-a)*k;}
+function smooth(k){return k*k*(3-2*k);}
+function draw(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(playing){t+=dt;if(t>=9)t=0;const s=Math.floor(t/3)+1;if(s!==step)setStep(s);}
+ const W=cv.clientWidth,H=cv.clientHeight,dpr=window.devicePixelRatio||1;
+ if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const ink=css('--ink'),mut=css('--muted'),acc=css('--accent'),line=css('--line');
+ const cx=W*0.42,cy=H/2+6;
+ // openness: tight in step1, opening through step2-3
+ let open;
+ if(t<3)open=lerp(.55,.28,smooth(t/3));
+ else if(t<6)open=lerp(.28,.62,smooth((t-3)/3));
+ else open=lerp(.62,1,smooth(Math.min(1,(t-6)/2)));
+ const R=lerp(34,74,open);            // airway radius
+ const ring=lerp(30,16,open);         // muscle ring thickness
+ // muscle ring (segments)
+ for(let i=0;i<14;i++){
+  const a=i/14*Math.PI*2+now/9000;
+  ctx.fillStyle=i%2?mut:ink;ctx.globalAlpha=.75;
+  ctx.beginPath();
+  ctx.ellipse(cx+Math.cos(a)*(R+ring/2),cy+Math.sin(a)*(R+ring/2),ring*.62,ring*.42,a,0,7);
+  ctx.fill();
+ }
+ ctx.globalAlpha=1;
+ // airway opening
+ ctx.fillStyle=css('--bg');ctx.strokeStyle=line;ctx.lineWidth=2;
+ ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();ctx.stroke();
+ // air flow dots inside, speed follows openness
+ ctx.fillStyle=acc;
+ for(let i=0;i<10;i++){
+  const ph=((now/(900-open*550))+i/10)%1;
+  const x=cx-R+ph*2*R, y=cy+Math.sin(i*2.4)*R*.55;
+  ctx.globalAlpha=.25+open*.75;
+  ctx.beginPath();ctx.arc(x,y,3.2,0,7);ctx.fill();
+ }
+ ctx.globalAlpha=1;
+ // receptor switch detail, right side: cell surface + switch + medicine
+ const sx=W-64,sy=cy-58;
+ ctx.strokeStyle=mut;ctx.lineWidth=3;
+ ctx.beginPath();ctx.moveTo(sx-40,sy+52);ctx.quadraticCurveTo(sx,sy+40,sx+40,sy+52);ctx.stroke();
+ ctx.fillStyle=mut;ctx.font='11px -apple-system,sans-serif';ctx.textAlign='center';
+ ctx.fillText('cell surface',sx,sy+72);
+ // switch body
+ const on=t>=3;
+ ctx.strokeStyle=on?acc:ink;ctx.lineWidth=5;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(sx-9,sy+48);ctx.lineTo(sx-9,sy+6);ctx.moveTo(sx+9,sy+48);ctx.lineTo(sx+9,sy+6);ctx.stroke();
+ ctx.beginPath();ctx.arc(sx,sy+2,10,Math.PI,0);ctx.stroke();
+ // medicine dot arriving in step 2
+ const mp=t<3?0:Math.min(1,(t-3)/1.4);
+ const mx=lerp(sx+44,sx,smooth(mp)),my=lerp(sy-42,sy-12,smooth(mp));
+ if(t>=3||t<.2){ctx.fillStyle=acc;ctx.beginPath();ctx.arc(mx,my,7,0,7);ctx.fill();
+  ctx.fillStyle=css('--bg');ctx.font='700 9px -apple-system,sans-serif';ctx.fillText('Rx',mx,my+3);}
+ // signal pulse inside cell when on
+ if(on){const pr=((now/700)%1)*26;ctx.strokeStyle=acc;ctx.globalAlpha=1-pr/26;
+  ctx.lineWidth=2;ctx.beginPath();ctx.arc(sx,sy+52,6+pr,0,Math.PI);ctx.stroke();ctx.globalAlpha=1;}
+ ctx.fillStyle=ink;ctx.font='600 12px -apple-system,sans-serif';
+ ctx.fillText('receptor = tiny switch',sx,sy-56);
+ ctx.fillStyle=on?acc:mut;ctx.font='700 12px -apple-system,sans-serif';
+ ctx.fillText(on?'SWITCH ON':'switch off',sx,sy+92);
+ // main label
+ ctx.fillStyle=ink;ctx.font='600 13px -apple-system,sans-serif';ctx.textAlign='center';
+ ctx.fillText(open<.4?'airway narrow — breathing hard':open<.85?'muscle relaxing…':'airway open — air moves easily',cx,24);
+ ctx.fillStyle=mut;ctx.font='12px -apple-system,sans-serif';
+ ctx.fillText('a clue from a map, not a new inhaler yet',cx,H-12);
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script></body></html>
