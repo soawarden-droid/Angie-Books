@@ -2,7 +2,7 @@
 <title>Angi — A Book Every Day</title><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#fff7f9">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Angi"><link rel="apple-touch-icon" href="/assets/icon-512.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/angi.css?v=203"></head><body>
+<link rel="stylesheet" href="/css/angi.css?v=204"></head><body>
 
 <div id="yalda" role="dialog" aria-label="Happy Yalda, Angi">
 <div class="ybg"></div><div class="yveil"></div><canvas id="yaldaStars"></canvas><div class="yglow"></div><div class="yglow yglow2"></div><div class="yvig"></div>
@@ -72,7 +72,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div id="chatOpenCard" hidden><div class="opencard"><div class="openspin" id="openSpin">✿</div><b id="openTitle">Opening Our chat…</b><p id="openMsg">One moment ✿</p><div id="openBtns" hidden><button class="feel" onclick="chatOpenRetry()">↻ Tap to retry</button> <button class="feel" onclick="chatOpenUseCode()">Secret code</button> <button class="feel" onclick="hideOpenCard()">Close</button></div><small id="openCode"></small></div></div>
 <div id="pinPad" hidden><div style="font-size:40px">✿</div><b id="pinTitle">Enter PIN</b><div class="dots" id="pinDots"><i></i><i></i><i></i><i></i></div><div id="pinMsg" aria-live="polite"></div>
 <div class="keys" id="pinKeys"></div><button class="feel" id="pinAlt" hidden onclick="pinAltTap()"></button><button class="feel" onclick="pinCancel()">Cancel</button></div>
-<div id="chatMain" hidden><div id="wallLayer"></div><div id="auraLayer"><div id="auraStars"></div><div class="auraGlow" id="auraHer"></div><div class="auraGlow" id="auraMe"></div></div><div id="heartRain" hidden></div><div id="hugCard" hidden></div>
+<div id="chatMain" hidden><div id="wallLayer"></div><div id="auraLayer"><div id="auraStars"></div><div class="auraGlow" id="auraHer"></div><div class="auraGlow" id="auraMe"></div></div><canvas id="chatSnow" aria-hidden="true"></canvas><div id="heartRain" hidden></div><div id="hugCard" hidden></div>
 <div class="chathead"><button class="chatback" onclick="chatBack()" aria-label="Back">←</button><img id="chatAvatar" src="/assets/icon-192.png" alt="Angi" onclick="openProfile()" title="Profile"><div class="who" onclick="openProfile()"><b id="chatName">Our chat ✿</b><small><span id="presenceLine">only two people ✿</span></small><small id="bioLine"></small></div><button class="chatback" id="callBtn" onclick="startVoiceCall()" aria-label="Voice call" title="Voice call">📞</button><button class="chatback" id="aiBtn" onclick="openAI()" aria-label="Angi AI" title="Angi AI">✨</button><button class="chatback" id="lockBtn" onclick="instantLock()" aria-label="Lock">🔒</button><button class="chatback" onclick="toggleChatMenu()" aria-label="Menu">⋯</button></div>
 <div class="selectbar" id="selectBar" hidden><span id="selCount" style="flex:1">0 selected</span><button onclick="selectAllMine()">All mine</button><button class="danger" onclick="deleteSelected()">🗑 Delete</button><button onclick="clearMine()">Clear all mine</button><button onclick="toggleSelect()">✕</button></div><div class="replybar" id="pinnedBar" hidden>📌 <span id="pinnedText" style="flex:1"></span></div><div class="wallpanel" id="chatMenu" hidden><div style="display:flex;gap:6px;flex-wrap:wrap"><div style="width:100%;font-size:13px;color:#e5b9cb;padding:2px 4px 2px">You: <span id="myStatusLine"></span></div>
 <div style="width:100%;font-size:13px;color:#e5b9cb;padding:0 4px 2px">🌈 Aura — You: <span id="myMoodLine">none</span> · <span id="herMoodName">Angi</span>: <span id="herMoodLine">none</span></div>
@@ -93,7 +93,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <button class="feel" onclick="toggleSummary()">✨ Today summary</button>
 <button class="feel" onclick="toggleFont()">Aa Font</button>
 <button class="feel" onclick="toggleLowData()">📉 Low data: <span id="lowDataLabel">off</span></button>
-<button class="feel" onclick="toggleWallPanel()">🖼 Wallpaper</button>
+<button class="feel" onclick="toggleWallPanel()">🖼 Wallpaper</button><button class="feel" onclick="toggleChatSnow()">❄️ Snow: <span class="snowLabel">on</span></button>
 <button class="feel" onclick="toggleSelect()">Select messages</button>
 <button class="feel" onclick="document.getElementById('avatarPick').click()">📷 My profile picture</button>
 <button class="feel" onclick="openGallery()">🖼 Shared gallery</button>
@@ -125,6 +125,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <label>☀️ Brightness <input type="range" id="wallBright" min="40" max="140" value="100" oninput="wallAdjust()"></label>
 <label>🌫️ Blur <input type="range" id="wallBlur" min="0" max="18" value="0" oninput="wallAdjust()"></label>
 <label>🌙 Darkness <input type="range" id="wallDark" min="0" max="85" value="20" oninput="wallAdjust()"></label>
+<div style="display:flex;align-items:center;gap:8px;padding:2px 0 8px"><span style="flex:1;font-size:14px">❄️ Glowing snow</span><button class="feel" onclick="toggleChatSnow()"><span class="snowLabel">on</span></button></div>
 <div style="display:flex;gap:6px"><button class="feel" onclick="document.getElementById('wallPick').click()">🖼 Change picture</button><button class="feel" onclick="resetWall()">Reset</button><button class="feel" onclick="$('wallPanel').hidden=true">Done</button></div></div>
 <div class="wallpanel" id="galleryPanel" hidden><div id="galleryGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"></div><button class="feel" onclick="$('galleryPanel').hidden=true">Close gallery</button></div>
 
@@ -148,7 +149,7 @@ If a book touches you, share it with someone you love. Good words travel far. �
 <div class="replybar" id="replyBar" hidden><span id="replyText" style="flex:1"></span><button onclick="cancelReply()">✕</button></div><div class="composerrow"><button class="iconbtn" id="emojiBtn" onclick="toggleEmoji()" aria-label="Emoji">😊</button><button class="iconbtn" id="giftBtn" onclick="openGiftCatalog()" title="Send a gift" aria-label="Send a gift">🎁</button><button class="iconbtn" id="hugBtn" onclick="sendHug()" title="Send hug" aria-label="Send hug">🤗</button><button class="iconbtn" onclick="document.getElementById('chatPhoto').click()" title="Photo" aria-label="Photo">📷</button><button class="iconbtn" id="attachBtn" onclick="document.getElementById('chatAttach').click()" title="Music, video or file" aria-label="Attach music video or file">📎</button><button class="iconbtn" id="voiceBtn" onclick="toggleVoice()" title="Voice" aria-label="Voice">🎤</button><input type="file" id="wallPick" accept="image/*" hidden onchange="setWallpaper(this)"><input type="file" id="avatarPick" accept="image/*" hidden onchange="setAvatar(this)"><input type="file" id="chatPhoto" accept="image/*" hidden onchange="sendPhoto(this)"><input type="file" id="chatAttach" accept="audio/*,video/*,.pdf,.zip,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.mp3,.m4a,.aac,.ogg,.wav,.mp4,.mov,.webm" hidden onchange="sendAttachment(this)"><textarea id="chatInput" placeholder="Message…" maxlength="2000" rows="1" dir="auto" autocomplete="off" enterkeyhint="send" onfocus="closeEmoji()" onclick="closeEmoji()" onpointerdown="closeEmoji()"></textarea><button id="sendBtn" onclick="sendChat()" aria-label="Send" disabled>➤</button></div></div>
 </div></div>
 </section>
-<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v203</small></footer>
+<footer>On iPhone: Safari → Share → <b>Add to Home Screen</b>.<br>Then Angi lives on your phone like an app, and a new book arrives every day.<br>✿<br><button class="feel" id="footInstall" onclick="footInstallTap()">📲 Install Angi on this phone</button><br><small style="opacity:.55">Angi v204</small></footer>
 </main>
 <nav id="bottomNav">
 <button data-f="today" class="on">Today</button><button data-f="all">Library</button>
@@ -377,17 +378,17 @@ If a book touches you, share it with someone you love. Good words travel far. �
 </article>
 
 <div id="msPanel" hidden role="dialog" aria-label="Milestones"><div class="ms-top"><b>Milestones ✿</b><button onclick="closeMilestones()" aria-label="Close">✕</button></div><div id="msBody"></div></div>
-<script src="/js/milestones.js?v=203"></script>
-<script src="/js/boot.js?v=203"></script>
-<script src="/js/chat-core.js?v=203"></script>
-<script src="/js/app.js?v=203"></script>
-<script src="/js/call.js?v=203"></script>
-<script src="/js/movie.js?v=203"></script>
-<script src="/js/yalda.js?v=203"></script>
-<script src="/js/knowledge.js?v=203"></script>
-<script src="/js/physics-lab.js?v=203"></script>
-<script src="/js/boxing.js?v=203"></script>
-<script src="/js/noor.js?v=203"></script>
-<script src="/js/trx.js?v=203"></script>
-<script src="/js/feed.js?v=203"></script>
+<script src="/js/milestones.js?v=204"></script>
+<script src="/js/boot.js?v=204"></script>
+<script src="/js/chat-core.js?v=204"></script>
+<script src="/js/app.js?v=204"></script>
+<script src="/js/call.js?v=204"></script>
+<script src="/js/movie.js?v=204"></script>
+<script src="/js/yalda.js?v=204"></script>
+<script src="/js/knowledge.js?v=204"></script>
+<script src="/js/physics-lab.js?v=204"></script>
+<script src="/js/boxing.js?v=204"></script>
+<script src="/js/noor.js?v=204"></script>
+<script src="/js/trx.js?v=204"></script>
+<script src="/js/feed.js?v=204"></script>
 </body></html>

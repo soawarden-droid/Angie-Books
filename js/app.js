@@ -4,7 +4,7 @@ let today=[],library=[],filter='today',currentId=null,fs=18.5;
 const $=id=>document.getElementById(id);window.$=$;
 // v164 audit: new panels (Knowledge/Physics/Boxing/Noor/TRX/BH/Quadrantids)
 // join the phone-back stack + covered-chat + GPS-pill rules like older pages.
-const ANGI_VERSION=203;
+const ANGI_VERSION=204;
 const ANGI_PANELS=['feedPage','trxPage','noorPage','boxPage','labPage','knowPage','bhScene','quadScene'];
 function angiPanelOpen(id){try{if(!(history.state&&history.state.panel===id))history.pushState({panel:id},'','#'+id);}catch(e){}angiPanelsChanged();}
 function angiPanelClose(id,hide){if(history.state&&history.state.panel===id){window.__angiPanelHide=hide;history.back();}else{hide();angiPanelsChanged();}}
@@ -225,7 +225,7 @@ function setWho(w){const lock=localStorage.getItem('angi-chat-who');if(lock&&w&&
 function savedWho(){const w=localStorage.getItem('angi-chat-who');return (w==='Zain'||w==='Angi')?w:'';}
 function savedCode(){return (localStorage.getItem('angi-chat-code')||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();}
 function restoreIdentity(){if(!chatWho){const w=savedWho();if(w)chatWho=w;}return chatWho;}
-function changeWho(){if(typeof resetDrawState==='function')resetDrawState();document.body.classList.remove('chat-open');document.body.style.overflow='';clearTimeout(chatTimer);emojiOpen=false;$('emojiBar').hidden=true;$('emojiBar').classList.remove('open');$('chatMain').hidden=true;$('chatBox').hidden=false;$('chatSetup').hidden=false;localStorage.removeItem('angi-chat-who');setWho('');}
+function changeWho(){stopChatSnow();if(typeof resetDrawState==='function')resetDrawState();document.body.classList.remove('chat-open');document.body.style.overflow='';clearTimeout(chatTimer);emojiOpen=false;$('emojiBar').hidden=true;$('emojiBar').classList.remove('open');$('chatMain').hidden=true;$('chatBox').hidden=false;$('chatSetup').hidden=false;localStorage.removeItem('angi-chat-who');setWho('');}
 
 // v65: every open/close starts clean — no panel, menu or overlay from before may show
 function resetChatUI(){
@@ -251,7 +251,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v203';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v204';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -284,7 +284,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v203</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v204</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -299,7 +299,7 @@ catch(e1){if(e1&&e1.status===401)throw e1;d=await chatFetch('GET',null,'after=0&
  chatStateSig='';chatDeletedCount=-1;bulkLoading=true;(d.messages||[]).slice().sort((a,b)=>(Date.parse(a.created_at)||0)-(Date.parse(b.created_at)||0)||parseInt(a.id)-parseInt(b.id)).forEach(m=>angiSafe(()=>addMsg(m)));bulkLoading=false;
  chatDegraded=!!d.degraded;
  if(!$('chatMsgs').querySelector('.msg')){if(d.degraded)showChatLoading(d.diag);else showChatFirstWord();}
- [()=>handleState(d.state),()=>applyReads(d.reads),()=>applyAvatars(d.state),()=>applyMoods(d.moods),()=>applyPresence(d.state),()=>applyPinned(d.pinned),showMyStatus,heartbeat,applyFont,applyLowDataUI,applyWallpaper,loadMyMood,()=>applyMoods(d.moods),applyAura,()=>applyCounts(d.counts),()=>applyHugs(d.hugs),()=>applyBios(d.bios),()=>applyGiftPins(d.giftPins),()=>applyCapsules(d.capsules),updateSky,()=>applyDeleted(d.deleted)].forEach(f=>angiSafe(f));angiSafe(renderQueued);angiSafe(restoreDraft);scrollChatBottom();updateTicks(otherSeenUpTo);setTimeout(scheduleMarkSeen,450);restartPoll();startMetaSync();angiSafe(flushOutbox);hideOpenCard();}catch(e){const code=e&&e.status?('E'+e.status+(e.stage||'')):(/slow/.test(e&&e.message||'')?'E-TIMEOUT':'E-NET');showOpenFail(code,e&&e.status===401?'The saved secret code was not accepted. Tap Secret code and type it once more.':'Check internet, then tap retry. Your messages are safe.');}}
+ [()=>handleState(d.state),()=>applyReads(d.reads),()=>applyAvatars(d.state),()=>applyMoods(d.moods),()=>applyPresence(d.state),()=>applyPinned(d.pinned),showMyStatus,heartbeat,applyFont,applyLowDataUI,applyWallpaper,applyChatSnow,loadMyMood,()=>applyMoods(d.moods),applyAura,()=>applyCounts(d.counts),()=>applyHugs(d.hugs),()=>applyBios(d.bios),()=>applyGiftPins(d.giftPins),()=>applyCapsules(d.capsules),updateSky,()=>applyDeleted(d.deleted)].forEach(f=>angiSafe(f));angiSafe(renderQueued);angiSafe(restoreDraft);scrollChatBottom();updateTicks(otherSeenUpTo);setTimeout(scheduleMarkSeen,450);restartPoll();startMetaSync();angiSafe(flushOutbox);hideOpenCard();}catch(e){const code=e&&e.status?('E'+e.status+(e.stage||'')):(/slow/.test(e&&e.message||'')?'E-TIMEOUT':'E-NET');showOpenFail(code,e&&e.status===401?'The saved secret code was not accepted. Tap Secret code and type it once more.':'Check internet, then tap retry. Your messages are safe.');}}
 // v126 realtime: long-poll delta loop. Server holds ?wait=1 up to 18s
 // and answers the moment a message/seen/typing lands; client reconnects
 // in ~120ms. A slow request can no longer silently block delivery for
@@ -614,7 +614,7 @@ function closeEmoji(){const b=$('emojiBar');if(!b||!emojiOpen)return;emojiOpen=f
 function toggleEmoji(){if(emojiOpen){closeEmoji();$('chatInput').focus();}else openEmoji();}
 // tapping the message form always closes the emoji panel (Telegram behaviour)
 ['pointerdown','focus','click'].forEach(ev=>{const inp=$('chatInput');if(inp)inp.addEventListener(ev,()=>closeEmoji());});
-function closeChatPage(){angiSafe(()=>markSeen(false));chatSession++;clearTimeout(_seenTimer);clearTimeout(_seenDeb);clearTimeout(outboxTimer);resetChatUI();document.body.classList.remove('chat-open');$('chatMain').hidden=true;const b=$('chatBox');b.hidden=true;$('chatArrow').textContent='›';clearTimeout(chatTimer);chatTimer=null;clearInterval(metaTimer);metaTimer=null;document.body.style.overflow='';if(window.__angiUpdatePending&&angiReloadAllowed()){window.__angiUpdatePending=false;location.reload();}}
+function closeChatPage(){stopChatSnow();angiSafe(()=>markSeen(false));chatSession++;clearTimeout(_seenTimer);clearTimeout(_seenDeb);clearTimeout(outboxTimer);resetChatUI();document.body.classList.remove('chat-open');$('chatMain').hidden=true;const b=$('chatBox');b.hidden=true;$('chatArrow').textContent='›';clearTimeout(chatTimer);chatTimer=null;clearInterval(metaTimer);metaTimer=null;document.body.style.overflow='';if(window.__angiUpdatePending&&angiReloadAllowed()){window.__angiUpdatePending=false;location.reload();}}
 async function unsend(id,el){if(!(await askBox('Unsend this message? It will disappear for both.')))return;try{await chatFetch('POST',{sender:chatWho,action:'delete',id});delete msgStore[id];el.remove();}catch(e){toast('Could not unsend.');}}
 function applyDeleted(ids){if(!ids)return;ids.forEach(id=>{delete msgStore[id];const el=msgEls[id];if(el){el.remove();delete msgEls[id];}});}
 
@@ -818,6 +818,43 @@ function applyWallpaper(){const w=localStorage.getItem('angi-wall-'+chatWho);con
  layer.style.backgroundImage='linear-gradient(180deg,rgba(20,10,16,'+(d/100)+'),rgba(20,10,16,'+Math.min(1,(d+12)/100)+')),url("'+img+'")';
  layer.style.backgroundSize='cover';layer.style.backgroundPosition='center';
  layer.style.filter=(b===100&&bl===0)?'none':'brightness('+(b/100)+') blur('+bl+'px)';}
+// v204: tiny glowing snow over the chat wallpaper, under every bubble.
+// One small canvas, pre-drawn sprites, ~30fps, paused when covered/hidden.
+// Toggle is per phone identity and respects Low data + reduced motion.
+let chatSnowRaf=0,chatSnowLast=0,chatSnowFlakes=[],chatSnowSprites=null,chatSnowW=0,chatSnowH=0;
+function chatSnowOn(){try{return localStorage.getItem('angi-snow-'+(chatWho||'phone'))!=='0';}catch(e){return true;}}
+function chatSnowReduced(){try{return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}}
+function chatSnowSprite(crystal){const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.translate(24,24);
+ const g=x.createRadialGradient(0,0,0,0,0,22);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.28,'rgba(225,244,255,.62)');g.addColorStop(.62,'rgba(178,220,255,.18)');g.addColorStop(1,'rgba(178,220,255,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,22,0,7);x.fill();
+ if(crystal){x.strokeStyle='rgba(255,255,255,.96)';x.lineWidth=1.7;x.lineCap='round';x.shadowColor='rgba(190,230,255,.95)';x.shadowBlur=5;
+  for(let i=0;i<6;i++){x.save();x.rotate(i*Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-13);x.moveTo(0,-8);x.lineTo(-4,-12);x.moveTo(0,-8);x.lineTo(4,-12);x.stroke();x.restore();}}
+ else{x.fillStyle='#fff';x.shadowColor='rgba(205,238,255,1)';x.shadowBlur=7;x.beginPath();x.arc(0,0,3.2,0,7);x.fill();}
+ return c;}
+function chatSnowMake(w,h){const target=(typeof lowData!=='undefined'&&lowData)?18:Math.max(34,Math.min(58,Math.round(w*h/15000)));
+ chatSnowFlakes=Array.from({length:target},()=>{const z=.32+Math.random()*.68;return{x:Math.random()*w,y:Math.random()*h,z,r:(.75+z*1.55),v:12+z*27,sway:5+z*13,phase:Math.random()*7,spin:(Math.random()-.5)*.55,rot:Math.random()*7,crystal:Math.random()<.2,a:.34+z*.58};});}
+function chatSnowSize(){const cv=$('chatSnow'),main=$('chatMain');if(!cv||!main)return false;const r=main.getBoundingClientRect();const w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));const dpr=Math.min(1.5,window.devicePixelRatio||1);
+ if(w!==chatSnowW||h!==chatSnowH){chatSnowW=w;chatSnowH=h;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.width=w+'px';cv.style.height=h+'px';chatSnowMake(w,h);}
+ const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return ctx;}
+function chatSnowDraw(now,still){const ctx=chatSnowSize();if(!ctx)return;if(!chatSnowSprites)chatSnowSprites=[chatSnowSprite(false),chatSnowSprite(true)];
+ const dt=still?0:Math.min(.05,Math.max(0,(now-chatSnowLast)/1000||0));chatSnowLast=now;ctx.clearRect(0,0,chatSnowW,chatSnowH);
+ for(const f of chatSnowFlakes){if(dt){f.y+=f.v*dt;f.x+=Math.sin(now/1500+f.phase)*f.sway*dt;f.rot+=f.spin*dt;
+   if(f.y>chatSnowH+18){f.y=-18;f.x=Math.random()*chatSnowW;}if(f.x<-20)f.x=chatSnowW+20;if(f.x>chatSnowW+20)f.x=-20;}
+  const size=f.crystal?f.r*8.5:f.r*7;ctx.save();ctx.globalAlpha=f.a;ctx.translate(f.x,f.y);if(f.crystal)ctx.rotate(f.rot);
+  ctx.drawImage(chatSnowSprites[f.crystal?1:0],-size/2,-size/2,size,size);ctx.restore();}}
+function chatSnowLoop(now){chatSnowRaf=0;const main=$('chatMain');
+ if(!chatSnowOn()||!main||main.hidden||document.hidden)return;
+ if(!chatCovered()&&now-chatSnowLast>=32)chatSnowDraw(now,false);chatSnowRaf=requestAnimationFrame(chatSnowLoop);}
+function stopChatSnow(){if(chatSnowRaf)cancelAnimationFrame(chatSnowRaf);chatSnowRaf=0;const cv=$('chatSnow');if(cv){const x=cv.getContext('2d');if(x)x.clearRect(0,0,cv.width,cv.height);}}
+function applyChatSnow(){const on=chatSnowOn();document.querySelectorAll('.snowLabel').forEach(el=>el.textContent=on?'on':'off');
+ const cv=$('chatSnow');if(cv)cv.hidden=!on;stopChatSnow();if(!on)return;
+ const main=$('chatMain');if(!main||main.hidden||document.hidden)return;
+ if(chatSnowReduced()){chatSnowDraw(performance.now(),true);return;}
+ chatSnowLast=performance.now();chatSnowDraw(chatSnowLast,false);chatSnowRaf=requestAnimationFrame(chatSnowLoop);}
+function toggleChatSnow(){const next=!chatSnowOn();try{localStorage.setItem('angi-snow-'+(chatWho||'phone'),next?'1':'0');}catch(e){}
+ applyChatSnow();toast(next?'❄️ Snow on':'❄️ Snow off');}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopChatSnow();else angiSafe(applyChatSnow);});
+window.addEventListener('resize',()=>{if(!$('chatMain').hidden)angiSafe(applyChatSnow);});
+
 function setWallpaper(input){const f=input.files[0];if(!f)return;shrink(f,1200,.78,d=>{try{localStorage.setItem('angi-wall-'+chatWho,d);}catch(e){toast('Picture too big for this phone.');return;}applyWallpaper();});input.value='';}
 function setAvatar(input){const f=input.files[0];if(!f)return;if(!chatWho){toast('Open Our chat first, then choose your picture.');input.value='';return;}shrink(f,256,.8,async d=>{try{localStorage.setItem('angi-avatar-'+chatWho,d);}catch(e){toast('Picture too big for this phone.');return;}$('chatAvatar').src=d;const _ta=$('topAvatar');if(_ta)_ta.src=d;try{await chatFetch('POST',{sender:chatWho,action:'avatar',avatar:d});}catch(e){toast('Picture saved here — '+otherWho()+' will see it when internet is back.','Retry',()=>chatFetch('POST',{sender:chatWho,action:'avatar',avatar:localStorage.getItem('angi-avatar-'+chatWho)}));}});input.value='';}
 function applyAvatars(state){const other=chatWho==='Zain'?'Angi':'Zain';const o=(state||[]).find(x=>x.sender===other);const mine=localStorage.getItem('angi-avatar-'+chatWho);
@@ -836,7 +873,7 @@ function buildFeaturesDrawer(){const m=$('chatMenu');if(!m||m.dataset.drawer)ret
  const search=document.createElement('input');search.id='featSearch';search.placeholder='Search features…';search.autocomplete='off';search.oninput=()=>filterFeatures(search.value);
  m.insertBefore(head,old);m.insertBefore(search,old);
  const info=[...old.querySelectorAll(':scope > div')];const infoBox=document.createElement('div');infoBox.className='featInfo';info.forEach(x=>{x.removeAttribute('style');infoBox.appendChild(x)});old.insertBefore(infoBox,old.firstChild);
- const groups=[['Together',['Draw','Handwriting','Time capsule','Dream','Gratitude','Together sky','Shared gallery']],['Explore',['Sirin','Boxing','Noor','TRX','Feed','Human','summary']],['You & mood',['Status','Mood','Profile','profile picture']],['Chat & phone',['notifications','Wallpaper','Font','Low data','Select','lock PIN','Disappearing']]];
+ const groups=[['Together',['Draw','Handwriting','Time capsule','Dream','Gratitude','Together sky','Shared gallery']],['Explore',['Sirin','Boxing','Noor','TRX','Feed','Human','summary']],['You & mood',['Status','Mood','Profile','profile picture']],['Chat & phone',['notifications','Wallpaper','Snow','Font','Low data','Select','lock PIN','Disappearing']]];
  const btns=[...old.querySelectorAll(':scope > button')];const used=new Set();
  groups.forEach(([name,keys])=>{const sec=document.createElement('section');sec.className='featGroup';sec.innerHTML='<h3>'+name+'</h3><div class="featGrid"></div>';const grid=sec.querySelector('.featGrid');
   btns.forEach(b=>{if(!used.has(b)&&keys.some(k=>b.textContent.toLowerCase().includes(k.toLowerCase()))){used.add(b);b.classList.add('featCard');grid.appendChild(b)}});
@@ -4032,7 +4069,7 @@ function photoMaxChars(){return lowData?250000:700000;}
 function applyLowDataUI(){const m=$('chatMain');if(m)m.classList.toggle('lowdata',lowData);
  const l=$('lowDataLabel');if(l)l.textContent=lowData?'on':'off';}
 function toggleLowData(){lowData=!lowData;localStorage.setItem('angi-lowdata',lowData?'1':'0');
- applyLowDataUI();applyWallpaper();applyAura();
+ applyLowDataUI();applyWallpaper();applyChatSnow();applyAura();
  if(!$('chatMain').hidden)restartPoll();
  toast(lowData?'📉 Low data on — slower sync, photos load when tapped.':'📉 Low data off — full Angi.');}
 // tap-to-load media (low-data lite payloads have no data until tapped)
