@@ -4,7 +4,7 @@ let today=[],library=[],filter='today',currentId=null,fs=18.5;
 const $=id=>document.getElementById(id);window.$=$;
 // v164 audit: new panels (Knowledge/Physics/Boxing/Noor/TRX/BH/Quadrantids)
 // join the phone-back stack + covered-chat + GPS-pill rules like older pages.
-const ANGI_VERSION=208;
+const ANGI_VERSION=209;
 const ANGI_PANELS=['feedPage','trxPage','noorPage','boxPage','labPage','knowPage','bhScene','quadScene'];
 function angiPanelOpen(id){try{if(!(history.state&&history.state.panel===id))history.pushState({panel:id},'','#'+id);}catch(e){}angiPanelsChanged();}
 function angiPanelClose(id,hide){if(history.state&&history.state.panel===id){window.__angiPanelHide=hide;history.back();}else{hide();angiPanelsChanged();}}
@@ -251,7 +251,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v208';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v209';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -284,7 +284,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v208</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v209</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -1165,10 +1165,10 @@ function renderJarPhotoPreview(){const box=$('jarPhotoPreview'),btn=$('jarPhotoB
   +'<button type="button" onclick="clearJarPhoto()">Remove</button></div>';
  if(btn)btn.textContent='📷 Picture chosen — hidden until opened';}
 function clearJarPhoto(){jarPhoto='';renderJarPhotoPreview();}
-function editJarPhoto(){if(jarPhoto)openPhotoEditor(jarPhoto,'Use picture 🫙',jarPhotoFromCanvas);}
+function editJarPhoto(){if(jarPhoto)openPhotoEditor(jarPhoto,'Use picture',jarPhotoFromCanvas);}
 async function pickJarPhoto(input){const f=input.files&&input.files[0];input.value='';if(!f||jarPhotoBusy)return;
  if(!/^image\//.test(f.type||'')){toast('Choose a picture for this pocket 📷');return;}
- openPhotoEditor(f,'Use picture 🫙',jarPhotoFromCanvas);}
+ openPhotoEditor(f,'Use picture',jarPhotoFromCanvas);}
 async function jarPhotoFromCanvas(srcC){
  if(jarPhotoBusy)return;
  jarPhotoBusy=true;const btn=$('jarPhotoBtn');if(btn){btn.disabled=true;btn.textContent='✨ Making the picture small…';}
@@ -4497,7 +4497,8 @@ function shrinkDataUrl(canvas,maxChars){let q=0.82,d=canvas.toDataURL('image/jpe
 function loadImgEl(f){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(f);img.onload=()=>res(img);img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('photo format not supported on this phone'));};img.src=url;});}
 function loadBitmap(f){if(!window.createImageBitmap)return loadImgEl(f);
  return createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(f)).catch(()=>loadImgEl(f));}
-// --- v208 photo editor: preview + crop/resize/rotate, draw, write —
+// --- v209 photo editor: manual crop frame (drag corners/edges, Telegram-like),
+// draw, write — small professional menu, preview before send —
 // before sending in main chat AND before folding into a Magic Jar pocket.
 // Confirm (Done/Send) hands an edited canvas to the existing send paths,
 // which keep their weak-internet compression. Cancel sends nothing.
@@ -4516,11 +4517,11 @@ async function openPhotoEditor(src,doneLabel,cb){
   const sc=Math.min(1,1600/Math.max(bmp.width,bmp.height));
   const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*sc));c.height=Math.max(1,Math.round(bmp.height*sc));
   c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);if(bmp.close)bmp.close();
-  pe={src:c,rotC:c,rot:0,aspect:0,zoom:1,cx:.5,cy:.5,strokes:[],mode:'crop',color:'#f472b6',
+  pe={src:c,rotC:c,rot:0,aspect:0,crop:{x:0,y:0,w:1,h:1},strokes:[],mode:'crop',color:'#ffffff',
       text:{s:'',color:'#ffffff',size:7,x:.5,y:.88},cb};
   peBuildColors();
-  $('peDoneBtn').textContent=doneLabel||'Send ➤';
-  $('peTextInput').value='';$('peZoom').value=100;$('peTextSize').value=7;
+  $('peDoneBtn').textContent=doneLabel||'Send';
+  $('peTextInput').value='';$('peTextSize').value=7;
   document.querySelectorAll('#pePanelCrop .pe-chips button').forEach((b,i)=>b.classList.toggle('on',i===0));
   $('photoEditor').hidden=false;peMode('crop');peRender();
  }catch(e){toast('That picture could not open on this phone. Try another.');}}
@@ -4529,20 +4530,27 @@ function peCancel(){peClose();}
 function peMode(m){if(!pe)return;pe.mode=m;
  ['Crop','Draw','Text'].forEach(k=>{$('peTab'+k).classList.toggle('on',k.toLowerCase()===m);
   $('pePanel'+k).hidden=k.toLowerCase()!==m;});
- $('peHint').textContent=m==='crop'?'Drag picture to move · slider zooms':m==='draw'?'Draw on the picture ✏️':'Drag the words to move them';
- $('peCanvas').style.cursor=m==='draw'?'crosshair':'grab';peSyncColors();peRender();}
-function peAspect(btn,a){if(!pe)return;pe.aspect=a;pe.cx=.5;pe.cy=.5;
- btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===btn));peRender();}
-function peZoomSet(v){if(!pe)return;pe.zoom=Math.max(1,v/100);peRender();}
+ const hint=$('peHint');hint.textContent=m==='crop'?'Drag the corners':m==='draw'?'Draw on the picture':'Drag the words';hint.style.opacity=1;
+ clearTimeout(pe._hintT);pe._hintT=setTimeout(()=>{hint.style.opacity=0;},2600);
+ $('peCanvas').style.cursor=m==='draw'?'crosshair':'default';peSyncColors();peRender();}
+function peNormRatio(){return pe.aspect?pe.aspect*pe.rotC.height/pe.rotC.width:0;} // crop w/h in normalized coords
+function peFitAspect(){const r=peNormRatio();if(!r){pe.crop={x:0,y:0,w:1,h:1};return;}
+ let w=1,h=w/r;if(h>1){h=1;w=h*r;}
+ const cx=pe.crop.x+pe.crop.w/2,cy=pe.crop.y+pe.crop.h/2;
+ pe.crop={x:Math.min(Math.max(cx-w/2,0),1-w),y:Math.min(Math.max(cy-h/2,0),1-h),w,h};}
+function peAspect(btn,a){if(!pe)return;pe.aspect=a;
+ btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===btn));
+ if(a)peFitAspect();peRender();}
+function peResetCrop(){if(!pe)return;if(pe.aspect)peFitAspect();else pe.crop={x:0,y:0,w:1,h:1};peRender();}
 function peRotate(){if(!pe)return;pe.rot=(pe.rot+1)%4;const s=pe.src,swap=pe.rot%2===1;
  const c=document.createElement('canvas');c.width=swap?s.height:s.width;c.height=swap?s.width:s.height;
  const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(pe.rot*Math.PI/2);x.drawImage(s,-s.width/2,-s.height/2);
- pe.rotC=c;pe.cx=.5;pe.cy=.5;peRender();}
-function peRect(){const W=pe.rotC.width,H=pe.rotC.height;let w=W,h=H;
- if(pe.aspect){if(W/H>pe.aspect){h=H;w=H*pe.aspect;}else{w=W;h=W/pe.aspect;}}
- w/=pe.zoom;h/=pe.zoom;
- const cx=Math.min(Math.max(pe.cx*W,w/2),W-w/2),cy=Math.min(Math.max(pe.cy*H,h/2),H-h/2);
- return{x:cx-w/2,y:cy-h/2,w,h};}
+ pe.rotC=c;pe.crop={x:0,y:0,w:1,h:1};if(pe.aspect)peFitAspect();peRender();}
+function peRect(){const W=pe.rotC.width,H=pe.rotC.height,c=pe.crop;
+ return{x:c.x*W,y:c.y*H,w:Math.max(8,c.w*W),h:Math.max(8,c.h*H)};}
+function peClampCrop(){const c=pe.crop,MIN=.07;
+ c.w=Math.min(1,Math.max(MIN,c.w));c.h=Math.min(1,Math.max(MIN,c.h));
+ c.x=Math.min(Math.max(c.x,0),1-c.w);c.y=Math.min(Math.max(c.y,0),1-c.h);}
 function pePaint(cv,maxDim){const r=peRect();const sc=Math.min(1,maxDim/Math.max(r.w,r.h));
  cv.width=Math.max(1,Math.round(r.w*sc));cv.height=Math.max(1,Math.round(r.h*sc));
  const x=cv.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,cv.width,cv.height);
@@ -4560,11 +4568,39 @@ function pePaint(cv,maxDim){const r=peRect();const sc=Math.min(1,maxDim/Math.max
   x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(t.s,tx,ty);
   x.fillStyle=t.color;x.fillText(t.s,tx,ty);x.shadowBlur=0;}
  return cv;}
+function pePaintFull(cv,maxDim){const W=pe.rotC.width,H=pe.rotC.height;
+ const sc=Math.min(1,maxDim/Math.max(W,H));
+ cv.width=Math.max(1,Math.round(W*sc));cv.height=Math.max(1,Math.round(H*sc));
+ const x=cv.getContext('2d');x.drawImage(pe.rotC,0,0,cv.width,cv.height);
+ const c=pe.crop,ox=c.x*cv.width,oy=c.y*cv.height,ow=c.w*cv.width,oh=c.h*cv.height;
+ x.lineCap='round';x.lineJoin='round';
+ pe.strokes.forEach(st=>{if(st.pts.length<2)return;x.strokeStyle=st.color;
+  x.lineWidth=Math.max(2,ow*.008);x.beginPath();
+  st.pts.forEach((p,i)=>i?x.lineTo(ox+p[0]*ow,oy+p[1]*oh):x.moveTo(ox+p[0]*ow,oy+p[1]*oh));x.stroke();});
+ const t=pe.text;
+ if(t.s.trim()){let fs=ow*t.size/100;x.textAlign='center';x.textBaseline='middle';
+  const setF=()=>x.font='800 '+fs+'px system-ui,sans-serif';setF();
+  while(x.measureText(t.s).width>ow*.92&&fs>10){fs*=.92;setF();}
+  x.shadowColor='rgba(0,0,0,.75)';x.shadowBlur=fs*.22;x.lineWidth=Math.max(2,fs*.14);
+  x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(t.s,ox+t.x*ow,oy+t.y*oh);
+  x.fillStyle=t.color;x.fillText(t.s,ox+t.x*ow,oy+t.y*oh);x.shadowBlur=0;}
+ return cv;}
+function pePlaceFrame(){const stage=$('peStage'),cv=$('peCanvas'),fr=$('peFrame');if(!stage||!cv||!fr)return;
+ if(!pe||pe.mode!=='crop'){fr.hidden=true;return;}
+ const sr=stage.getBoundingClientRect(),cr=cv.getBoundingClientRect(),c=pe.crop;
+ fr.hidden=false;
+ fr.style.left=(cr.left-sr.left+c.x*cr.width)+'px';
+ fr.style.top=(cr.top-sr.top+c.y*cr.height)+'px';
+ fr.style.width=(c.w*cr.width)+'px';fr.style.height=(c.h*cr.height)+'px';}
 function peRender(){if(!pe)return;const stage=$('peStage'),cv=$('peCanvas');if(!stage||!cv)return;
- const r=peRect(),asp=r.w/r.h,sw=stage.clientWidth-8,sh=stage.clientHeight-8;
+ const full=pe.mode==='crop';
+ const asp=full?pe.rotC.width/pe.rotC.height:(()=>{const r=peRect();return r.w/r.h;})();
+ const sw=stage.clientWidth-28,sh=stage.clientHeight-28; // inset: crop handles never clipped at screen edge
  let w=sw,h=w/asp;if(h>sh){h=sh;w=h*asp;}
  cv.style.width=Math.max(60,w)+'px';cv.style.height=Math.max(60,h)+'px';
- pePaint(cv,Math.min(1200,Math.max(320,Math.round(w*2))));}
+ const dim=Math.min(1400,Math.max(320,Math.round(w*2)));
+ if(full)pePaintFull(cv,dim);else pePaint(cv,dim);
+ pePlaceFrame();}
 function peTextSet(v){if(!pe)return;pe.text.s=v;peRender();}
 function peTextSizeSet(v){if(!pe)return;pe.text.size=+v;peRender();}
 function peUndo(){if(!pe)return;pe.strokes.pop();peRender();}
@@ -4572,25 +4608,50 @@ function peClearDraw(){if(!pe)return;pe.strokes=[];peRender();}
 function peDone(){if(!pe)return;const cb=pe.cb;
  const out=pePaint(document.createElement('canvas'),1600);peClose();if(cb)cb(out);}
 (function(){let drag=null;
- function pos(e){const r=$('peCanvas').getBoundingClientRect();
+ function canvasPos(e){const r=$('peCanvas').getBoundingClientRect();
   return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};}
- document.addEventListener('pointerdown',e=>{if(!pe||e.target.id!=='peCanvas')return;
-  e.preventDefault();const p=pos(e);drag={p,cx:pe.cx,cy:pe.cy,tx:pe.text.x,ty:pe.text.y};
+ document.addEventListener('pointerdown',e=>{
+  if(!pe||$('photoEditor').hidden)return;
+  const hEl=e.target.closest?e.target.closest('.pe-h'):null;
+  const fr=e.target.closest?e.target.closest('#peFrame'):null;
+  if(pe.mode==='crop'&&(hEl||fr)){e.preventDefault();
+   drag={kind:'crop',h:hEl?hEl.dataset.h:'move',p:canvasPos(e),c0:{...pe.crop}};
+   try{(hEl||fr).setPointerCapture(e.pointerId);}catch(_){}
+   return;}
+  if(e.target.id!=='peCanvas'||pe.mode==='crop')return;
+  e.preventDefault();const p=canvasPos(e);
+  drag={kind:pe.mode,p,tx:pe.text.x,ty:pe.text.y};
   if(pe.mode==='draw'){pe.strokes.push({color:pe.color,pts:[[p.x,p.y]]});peRender();}
   try{e.target.setPointerCapture(e.pointerId);}catch(_){}});
- document.addEventListener('pointermove',e=>{if(!pe||!drag||e.target.id!=='peCanvas')return;
-  const p=pos(e);
-  if(pe.mode==='draw'){const st=pe.strokes[pe.strokes.length-1];
+ document.addEventListener('pointermove',e=>{if(!pe||!drag)return;
+  const p=canvasPos(e);
+  if(drag.kind==='crop'){const c0=drag.c0,dx=p.x-drag.p.x,dy=p.y-drag.p.y,MIN=.07;
+   let{x,y,w,h}=c0;const right=c0.x+c0.w,bottom=c0.y+c0.h;
+   if(drag.h==='move'){x=c0.x+dx;y=c0.y+dy;}
+   else{
+    if(drag.h.includes('w')){x=Math.min(c0.x+dx,right-MIN);w=right-x;}
+    if(drag.h.includes('e')){w=Math.max(MIN,c0.w+dx);}
+    if(drag.h.includes('n')){y=Math.min(c0.y+dy,bottom-MIN);h=bottom-y;}
+    if(drag.h.includes('s')){h=Math.max(MIN,c0.h+dy);}
+    const ratio=peNormRatio();
+    if(ratio){ // keep chosen shape while dragging
+     if(drag.h==='e'||drag.h==='w'){h=w/ratio;y=c0.y+c0.h/2-h/2;}
+     else if(drag.h==='n'||drag.h==='s'){w=h*ratio;x=c0.x+c0.w/2-w/2;}
+     else{h=w/ratio;if(drag.h.includes('n'))y=bottom-h;}
+     if(w>1){w=1;h=w/ratio;if(drag.h.includes('w'))x=right-w;if(drag.h.includes('n'))y=bottom-h;}
+     if(h>1){h=1;w=h*ratio;if(drag.h.includes('w'))x=right-w;if(drag.h.includes('n'))y=bottom-h;}
+    }
+   }
+   pe.crop={x,y,w,h};peClampCrop();peRender();return;}
+  if(drag.kind==='draw'){const st=pe.strokes[pe.strokes.length-1];
    if(st){st.pts.push([Math.min(1,Math.max(0,p.x)),Math.min(1,Math.max(0,p.y))]);peRender();}}
-  else if(pe.mode==='text'){pe.text.x=Math.min(.95,Math.max(.05,drag.tx+(p.x-drag.p.x)));
-   pe.text.y=Math.min(.97,Math.max(.03,drag.ty+(p.y-drag.p.y)));peRender();}
-  else{const r=peRect();pe.cx=drag.cx-(p.x-drag.p.x)*r.w/pe.rotC.width;
-   pe.cy=drag.cy-(p.y-drag.p.y)*r.h/pe.rotC.height;peRender();}});
+  else if(drag.kind==='text'){pe.text.x=Math.min(.95,Math.max(.05,drag.tx+(p.x-drag.p.x)));
+   pe.text.y=Math.min(.97,Math.max(.03,drag.ty+(p.y-drag.p.y)));peRender();}});
  const end=()=>{drag=null;};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
  window.addEventListener('resize',()=>{if(pe)peRender();});})();
 
-function sendPhotoFile(f){openPhotoEditor(f,'Send ➤',sendPhotoCanvas);}
+function sendPhotoFile(f){openPhotoEditor(f,'Send',sendPhotoCanvas);}
 async function sendPhotoCanvas(srcC){
  try{const sc=Math.min(1,photoMaxDim()/Math.max(srcC.width,srcC.height));
  let c=document.createElement('canvas');c.width=Math.max(1,Math.round(srcC.width*sc));c.height=Math.max(1,Math.round(srcC.height*sc));
