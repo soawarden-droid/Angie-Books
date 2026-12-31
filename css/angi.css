@@ -2093,3 +2093,34 @@ body.gift-hidden .giftshine,body.gift-hidden .giftfloat,body.gift-hidden .giftha
 #chatMain>#chatSnow[hidden]{display:none!important}
 #chatMain.lowdata>#chatSnow{opacity:.72}
 @media(prefers-reduced-motion:reduce){#chatMain>#chatSnow{opacity:.8}}
+
+/* v205 Magic Jar: messages hidden in folded pockets, small flower/emoji labels */
+.jarlabelq{font-size:12.5px;font-weight:700;color:#e5b9cb;margin:0 0 7px;letter-spacing:.02em}
+.jarlabels{margin-bottom:10px}
+.jarlabels button{display:inline-flex;align-items:center;gap:5px;padding:7px 11px}
+.jarlabels button span{font-size:12px;opacity:.92}
+.jarnote .jarnotelabel{position:relative;z-index:1;font-size:14px;line-height:1;filter:drop-shadow(0 1px 2px rgba(90,40,60,.35))}
+.jarpocketshead{font-size:14px;font-weight:800;margin:2px 2px 9px}
+.jarpocketshead small{color:#e5b9cb;font-weight:600;font-size:12px}
+.jarpockets{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px;margin:0 0 10px}
+.jarpocket{position:relative;border:1px solid rgba(255,190,215,.35);background:linear-gradient(160deg,var(--pc,#ffd7e8),#fff8ee 130%);border-radius:14px 16px 15px 17px;min-height:78px;padding:14px 6px 9px;cursor:pointer;font-family:inherit;color:#6b3a55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 8px 18px rgba(0,0,0,.30),inset 0 0 0 1px rgba(255,255,255,.35);transition:transform .18s ease,box-shadow .18s ease;-webkit-tap-highlight-color:transparent}
+.jarpocket::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 46%,rgba(120,70,90,.16) 50%,transparent 54%),linear-gradient(0deg,transparent 62%,rgba(120,70,90,.13) 66%,transparent 70%);pointer-events:none}
+.jarpocketfold{position:absolute;top:0;right:0;width:22px;height:22px;background:linear-gradient(225deg,rgba(255,255,255,.85) 0 48%,rgba(120,70,90,.22) 52%,transparent 58%);border-radius:0 14px 0 10px;pointer-events:none}
+.jarpocketlabel{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.82);border:1px solid rgba(160,90,120,.28);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 10px rgba(90,40,60,.20)}
+.jarpocket small{font-size:11px;font-weight:700;letter-spacing:.03em;color:#8a5570}
+.jarpocket:active{transform:scale(.95)}
+.jarpocket.open{outline:2px solid rgba(255,215,150,.9);outline-offset:2px;box-shadow:0 10px 24px rgba(0,0,0,.36),0 0 18px rgba(255,205,120,.35)}
+.jpick{position:relative}
+.jpickclose{position:absolute;top:10px;right:10px;border:0;width:30px;height:30px;border-radius:50%;background:rgba(120,70,90,.14);color:#7a4662;cursor:pointer;font-size:13px}
+.jpicklabel{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#a06a85;text-transform:capitalize}
+.jpicklabel span{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;box-shadow:inset 0 0 0 1px rgba(120,70,90,.18)}
+.jpick>small{display:block;margin-top:9px}
+.jpickdel{margin-top:11px;border:0;background:rgba(190,60,90,.12);color:#a83a5c;border-radius:999px;padding:8px 13px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.jarpocket{transition:none}}
+.jarlabels{display:block}
+.jarlabelgroup{margin:0 0 7px}
+.jarlabelgroup>small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#c99bb2;margin:0 0 4px}
+.jarlabelrow{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 4px;scrollbar-width:none}
+.jarlabelrow::-webkit-scrollbar{display:none}
+.jarlabelrow button{flex:0 0 auto;width:40px;height:40px;border-radius:50%;padding:0;font-size:19px;display:flex;align-items:center;justify-content:center}
+.jarlabelq b{color:#ffe3ef}

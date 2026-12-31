@@ -4,7 +4,7 @@ let today=[],library=[],filter='today',currentId=null,fs=18.5;
 const $=id=>document.getElementById(id);window.$=$;
 // v164 audit: new panels (Knowledge/Physics/Boxing/Noor/TRX/BH/Quadrantids)
 // join the phone-back stack + covered-chat + GPS-pill rules like older pages.
-const ANGI_VERSION=204;
+const ANGI_VERSION=205;
 const ANGI_PANELS=['feedPage','trxPage','noorPage','boxPage','labPage','knowPage','bhScene','quadScene'];
 function angiPanelOpen(id){try{if(!(history.state&&history.state.panel===id))history.pushState({panel:id},'','#'+id);}catch(e){}angiPanelsChanged();}
 function angiPanelClose(id,hide){if(history.state&&history.state.panel===id){window.__angiPanelHide=hide;history.back();}else{hide();angiPanelsChanged();}}
@@ -251,7 +251,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v204';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v205';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -284,7 +284,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v204</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v205</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -873,7 +873,7 @@ function buildFeaturesDrawer(){const m=$('chatMenu');if(!m||m.dataset.drawer)ret
  const search=document.createElement('input');search.id='featSearch';search.placeholder='Search features…';search.autocomplete='off';search.oninput=()=>filterFeatures(search.value);
  m.insertBefore(head,old);m.insertBefore(search,old);
  const info=[...old.querySelectorAll(':scope > div')];const infoBox=document.createElement('div');infoBox.className='featInfo';info.forEach(x=>{x.removeAttribute('style');infoBox.appendChild(x)});old.insertBefore(infoBox,old.firstChild);
- const groups=[['Together',['Draw','Handwriting','Time capsule','Dream','Gratitude','Together sky','Shared gallery']],['Explore',['Sirin','Boxing','Noor','TRX','Feed','Human','summary']],['You & mood',['Status','Mood','Profile','profile picture']],['Chat & phone',['notifications','Wallpaper','Snow','Font','Low data','Select','lock PIN','Disappearing']]];
+ const groups=[['Together',['Draw','Handwriting','Time capsule','Dream','Magic jar','Together sky','Shared gallery']],['Explore',['Sirin','Boxing','Noor','TRX','Feed','Human','summary']],['You & mood',['Status','Mood','Profile','profile picture']],['Chat & phone',['notifications','Wallpaper','Snow','Font','Low data','Select','lock PIN','Disappearing']]];
  const btns=[...old.querySelectorAll(':scope > button')];const used=new Set();
  groups.forEach(([name,keys])=>{const sec=document.createElement('section');sec.className='featGroup';sec.innerHTML='<h3>'+name+'</h3><div class="featGrid"></div>';const grid=sec.querySelector('.featGrid');
   btns.forEach(b=>{if(!used.has(b)&&keys.some(k=>b.textContent.toLowerCase().includes(k.toLowerCase()))){used.add(b);b.classList.add('featCard');grid.appendChild(b)}});
@@ -1057,8 +1057,14 @@ function updateCapsuleCountdowns(){let due=false;
 setInterval(()=>angiSafe(updateCapsuleCountdowns),30000);
 
 // --- v82: Dream Journal + Gratitude Jar (shared, both can add) ---
-let journalData={dream:[],grat:[]},journalTabName='dream',journalTimer=null,journalBusy=false,dreamMood='',jarLastAdded=null;
+let journalData={dream:[],grat:[]},journalTabName='dream',journalTimer=null,journalBusy=false,dreamMood='',jarLastAdded=null,jarLabel='🌻',jarOpenId=null;
 const DREAM_MOODS=[['','✿ just a dream'],['☀️','☀️ happy'],['💗','💗 love'],['🌧️','🌧️ sad'],['😱','😱 scary'],['🌀','🌀 strange']];
+const JAR_LABEL_GROUPS=[['Flowers',[['🌻','sunflower'],['🌹','rose'],['🌸','flower'],['🌷','tulip'],['🌼','daisy'],['🪷','lotus']]],
+['Animals',[['🦋','butterfly'],['🐱','cat'],['🐶','dog'],['🦊','fox'],['🐰','rabbit'],['🕊️','dove']]],
+['Stars & sky',[['✨','magic'],['⭐','star'],['🌙','hidden'],['☀️','sun'],['🌈','rainbow'],['☁️','cloud']]],
+['Instruments',[['🎻','violin'],['🎸','guitar'],['🎹','piano'],['🪕','banjo'],['🥁','drum'],['🎺','trumpet']]],
+['Feelings',[['💔','painful'],['💌','letter'],['❤️','love'],['🫧','bubble'],['🍀','luck'],['🔥','fire']]]];
+const JAR_LABELS=JAR_LABEL_GROUPS.flatMap(g=>g[1]);
 const NOTE_COLORS=['#ffd7e8','#fff3c9','#d9f2e2','#d7e9ff','#e9dcff','#ffe3d3','#ffd9d9','#e2f5f0'];
 function noteColor(id){return NOTE_COLORS[Math.abs(parseInt(id)||0)%NOTE_COLORS.length];}
 function jDate(ts){const d=new Date(ts);return msgDayLabel(ts)+' · '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
@@ -1069,8 +1075,8 @@ function closeJournal(){$('dreamPage').hidden=true;clearInterval(journalTimer);j
 function journalTab(tab){journalTabName=tab;
  $('jtabDream').classList.toggle('on',tab==='dream');$('jtabJar').classList.toggle('on',tab==='jar');
  $('dreamPane').hidden=tab!=='dream';$('jarPane').hidden=tab!=='jar';
- $('dreamTitle').firstChild.textContent=tab==='dream'?'Dream journal 🌙':'Thankful jar 🫙';
- $('dreamSub').textContent=tab==='dream'?'your dreams, kept together ✿':'small thankful notes, one real jar ✿';
+ $('dreamTitle').firstChild.textContent=tab==='dream'?'Dream journal 🌙':'Magic jar ✨';
+ $('dreamSub').textContent=tab==='dream'?'your dreams, kept together ✿':'hidden notes, folded pockets ✿';
  const sc=$('dreamScroll');if(sc)sc.scrollTop=0;renderJournal();}
 async function loadJournal(quiet){if(journalBusy)return;journalBusy=true;
  try{const d=await chatFetch('GET',null,'journal=1',15000);
@@ -1106,41 +1112,61 @@ function jarNoteStyle(e,i,total){
  const left=8+col*62+(seed*14-7),bottom=8+layer*21+(seed*6);
  const rot=Math.round(seed*36-18);
  return 'left:'+left+'px;bottom:'+Math.min(bottom,196)+'px;transform:rotate('+rot+'deg);--jr:'+rot+'deg;background:linear-gradient(160deg,'+noteColor(e.id)+',#fff8ee);z-index:'+(i+1);}
+function jarLabelOf(e){const hit=JAR_LABELS.find(l=>l[0]===e.mood);if(hit)return hit;
+ const flowers=JAR_LABELS.slice(0,4);return flowers[Math.abs(parseInt(e.id)||0)%flowers.length];}
+function renderJarLabels(){const box=$('jarLabels');if(!box||box.children.length)return;
+ box.innerHTML=JAR_LABEL_GROUPS.map(g=>'<div class="jarlabelgroup"><small>'+g[0]+'</small><div class="jarlabelrow">'
+  +g[1].map(l=>'<button type="button" data-label="'+l[0]+'" data-name="'+l[1]+'" class="'+(l[0]===jarLabel?'on':'')+'" onclick="pickJarLabel(this)" aria-label="'+l[1]+' label" title="'+l[1]+'">'+l[0]+'</button>').join('')
+  +'</div></div>').join('');}
+function pickJarLabel(btn){jarLabel=btn.dataset.label||'🌻';
+ document.querySelectorAll('#jarLabels button').forEach(b=>b.classList.toggle('on',b===btn));
+ const nm=$('jarLabelName');if(nm)nm.textContent=jarLabel+' '+(btn.dataset.name||'');}
+function renderJarPick(){const box=$('jarPick');if(!box)return;
+ const e=(journalData.grat||[]).find(x=>String(x.id)===String(jarOpenId));
+ if(!e){jarOpenId=null;box.innerHTML='';return;}
+ const lab=jarLabelOf(e);
+ box.innerHTML='<div class="jpick"><button class="jpickclose" aria-label="Fold it back" onclick="closeJarNote()">✕</button>'
+  +'<div class="jpicklabel"><span style="background:'+noteColor(e.id)+'">'+lab[0]+'</span>'+lab[1]+' pocket</div>'
+  +'<p dir="auto">'+esc(e.text)+'</p>'
+  +'<small>'+esc(e.sender)+' · '+jDate(e.created_at)+'</small>'
+  +(e.sender===chatWho?'<button class="jpickdel" onclick="deleteJournal('+e.id+')">🗑 Take this pocket out</button>':'')
+  +'</div>';}
+function openJarNote(id){jarOpenId=id;renderJarPick();
+ const box=$('jarPick');if(box)box.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function closeJarNote(){jarOpenId=null;renderJarPick();}
 function renderJar(){const list=journalData.grat||[];const n=list.length;
- const notes=$('jarNotes'),count=$('jarCount'),sub=$('jarSub'),box=$('jarList');
+ renderJarLabels();
+ const notes=$('jarNotes'),count=$('jarCount'),sub=$('jarSub'),box=$('jarList'),head=$('jarPocketsHead');
  if(notes){const shown=list.slice(-42);
-  notes.innerHTML=shown.map((e,i)=>'<div class="jarnote'+(String(e.id)===String(jarLastAdded)?' drop':'')+'" style="'+jarNoteStyle(e,i,shown.length)+'">'+(i%5===4?'✿':'')+'</div>').join('');}
- if(count)count.textContent=n===0?'Your thankful jar ✿':n+(n===1?' thankful note ✿':' thankful notes ✿');
- if(sub)sub.textContent=n===0?'The jar is waiting for the first thankful note.':
-  n<6?'The jar is beginning to fill. Tap it to take one note out.':
-  n<18?'Look — your jar is filling with good days. Tap it ✿':
-  'So full of thankful days. Tap the jar to take one note out ✿';
- if(box){if(!n){box.innerHTML='<div class="jempty"><div class="big">🫙</div>No notes yet.<br>One small thankful thing is enough ✿</div>';}
-  else box.innerHTML=[...list].reverse().map(e=>'<div class="jnote-row"><span class="dot" style="background:'+noteColor(e.id)+'">✿</span><p dir="auto">'+esc(e.text)+'<small>'+esc(e.sender)+' · '+jDate(e.created_at)+'</small></p>'
-   +(e.sender===chatWho?'<button class="jdel" aria-label="Delete note" onclick="deleteJournal('+e.id+')">🗑</button>':'')+'</div>').join('');}}
+  notes.innerHTML=shown.map((e,i)=>'<div class="jarnote'+(String(e.id)===String(jarLastAdded)?' drop':'')+'" style="'+jarNoteStyle(e,i,shown.length)+'"><span class="jarnotelabel">'+jarLabelOf(e)[0]+'</span></div>').join('');}
+ if(count)count.textContent=n===0?'Your magic jar ✨':n+(n===1?' hidden note ✨':' hidden notes ✨');
+ if(sub)sub.textContent=n===0?'The jar is waiting for the first folded note.':
+  'Every message stays hidden. Tap a pocket below to open it ✿';
+ if(head)head.hidden=!n;
+ if(box){if(!n){box.innerHTML='<div class="jempty"><div class="big">✨</div>No pockets yet.<br>Thankful, painful, or hidden — any note can live here ✿</div>';}
+  else box.innerHTML='<div class="jarpockets">'+[...list].reverse().map(e=>{const lab=jarLabelOf(e);
+   return '<button type="button" class="jarpocket'+(String(e.id)===String(jarOpenId)?' open':'')+'" style="--pc:'+noteColor(e.id)+'" onclick="openJarNote('+e.id+')" aria-label="Open '+lab[1]+' pocket"><span class="jarpocketfold"></span><span class="jarpocketlabel">'+lab[0]+'</span><small>'+lab[1]+'</small></button>';}).join('')+'</div>';}
+ renderJarPick();}
 async function saveJarNote(){const ta=$('jarText');const text=(ta?ta.value:'').trim();
- if(!text){toast('Write one thankful thing first 🫙');return;}
+ if(!text){toast('Write a note first ✨');return;}
  const btn=$('jarSave');btn.disabled=true;
- try{const d=await chatFetch('POST',{sender:chatWho,action:'journalAdd',kind:'grat',text:text.slice(0,280)});
+ try{const d=await chatFetch('POST',{sender:chatWho,action:'journalAdd',kind:'grat',text:text.slice(0,280),mood:jarLabel});
   if(ta)ta.value='';
   if(d.entry){if(!journalData.grat.some(e=>String(e.id)===String(d.entry.id)))journalData.grat.push(d.entry);jarLastAdded=d.entry.id;}
-  renderJar();toast('🫙 In the jar it goes ✿');
+  renderJar();toast('✨ Folded into the magic jar');
   setTimeout(()=>{jarLastAdded=null;},1200);}
  catch(e){toast('Note did not save. Check internet.','Retry',saveJarNote);}
  finally{btn.disabled=false;}}
 function pickJarNote(){const list=journalData.grat||[];const wrap=$('jarWrap');
  if(wrap){wrap.classList.remove('shake');void wrap.offsetWidth;wrap.classList.add('shake');}
- const box=$('jarPick');if(!box)return;
- if(!list.length){box.innerHTML='';toast('The jar is empty — put the first note in 🫙');return;}
- const e=list[Math.floor(Math.random()*list.length)];
- box.innerHTML='<div class="jpick"><small>✿ a note from the jar · '+esc(e.sender)+' · '+jDate(e.created_at)+'</small><p dir="auto">'+esc(e.text)+'</p></div>';
- box.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ if(!list.length){toast('The jar is empty — fold the first note in ✨');return;}
+ const e=list[Math.floor(Math.random()*list.length)];openJarNote(e.id);}
 async function deleteJournal(id){const isDream=journalData.dream.some(e=>String(e.id)===String(id));
- if(!(await askBox(isDream?'Delete this dream for both of you?':'Take this note out of the jar for both of you?')))return;
+ if(!(await askBox(isDream?'Delete this dream for both of you?':'Take this pocket out of the magic jar for both of you?')))return;
  try{await chatFetch('POST',{sender:chatWho,action:'journalDelete',id});
   journalData.dream=journalData.dream.filter(e=>String(e.id)!==String(id));
   journalData.grat=journalData.grat.filter(e=>String(e.id)!==String(id));
-  const pk=$('jarPick');if(pk)pk.innerHTML='';renderJournal();toast('Removed ✿');}
+  if(String(jarOpenId)===String(id))jarOpenId=null;renderJournal();toast('Removed ✿');}
  catch(e){toast('Did not delete. Check internet.');}}
 
 
