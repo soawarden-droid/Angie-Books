@@ -4,7 +4,7 @@ let today=[],library=[],filter='today',currentId=null,fs=18.5;
 const $=id=>document.getElementById(id);window.$=$;
 // v164 audit: new panels (Knowledge/Physics/Boxing/Noor/TRX/BH/Quadrantids)
 // join the phone-back stack + covered-chat + GPS-pill rules like older pages.
-const ANGI_VERSION=207;
+const ANGI_VERSION=208;
 const ANGI_PANELS=['feedPage','trxPage','noorPage','boxPage','labPage','knowPage','bhScene','quadScene'];
 function angiPanelOpen(id){try{if(!(history.state&&history.state.panel===id))history.pushState({panel:id},'','#'+id);}catch(e){}angiPanelsChanged();}
 function angiPanelClose(id,hide){if(history.state&&history.state.panel===id){window.__angiPanelHide=hide;history.back();}else{hide();angiPanelsChanged();}}
@@ -251,7 +251,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v207';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v208';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -284,7 +284,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v207</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v208</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -1161,7 +1161,7 @@ function renderJarPhotoPreview(){const box=$('jarPhotoPreview'),btn=$('jarPhotoB
  if(!jarPhoto){box.hidden=true;box.innerHTML='';if(btn)btn.textContent='📷 Hide a picture in this pocket';return;}
  box.hidden=false;
  box.innerHTML='<figure class="jarpolaroid"><img src="'+esc(jarPhoto)+'" alt="Picture ready to hide in the pocket"><figcaption>ready to fold away ✿</figcaption></figure>'
-  +'<div class="jarphotoacts"><button type="button" onclick="editJarPhoto()">✏️ Edit picture</button><button type="button" onclick="document.getElementById(\'jarPhotoInput\').click()">Change picture</button>'
+  +'<div class="jarphotoacts"><button type="button" onclick="editJarPhoto()">✏️ Edit picture</button><label class="jarphotochange" for="jarPhotoInput">Change picture</label>'
   +'<button type="button" onclick="clearJarPhoto()">Remove</button></div>';
  if(btn)btn.textContent='📷 Picture chosen — hidden until opened';}
 function clearJarPhoto(){jarPhoto='';renderJarPhotoPreview();}
@@ -1183,13 +1183,14 @@ async function jarPhotoFromCanvas(srcC){
    c2.width=Math.max(1,Math.round(c.width*.72));c2.height=Math.max(1,Math.round(c.height*.72));
    c2.getContext('2d').drawImage(c,0,0,c2.width,c2.height);c=c2;d=shrinkDataUrl(c,maxChars);}
   if(d.length>maxChars)throw new Error('picture still too big');
-  jarPhoto=d;renderJarPhotoPreview();toast('📷 Picture ready — only its label will show');}
+  jarPhoto=d;renderJarPhotoPreview();toast('📷 Picture ready — tap Fold it into the jar ✨');
+  const pv=$('jarPhotoPreview');if(pv)pv.scrollIntoView({behavior:'smooth',block:'center'});}
  catch(e){toast('That picture could not be folded in. Try another.');}
  finally{jarPhotoBusy=false;if(btn)btn.disabled=false;renderJarPhotoPreview();}}
 async function saveJarNote(){const ta=$('jarText');const text=(ta?ta.value:'').trim();
  if(jarPhotoBusy){toast('Wait a moment — picture is getting small ✨');return;}
  if(!text&&!jarPhoto){toast('Write a note or hide a picture first ✨');return;}
- const btn=$('jarSave'),photo=jarPhoto;btn.disabled=true;
+ const btn=$('jarSave'),photo=jarPhoto;btn.disabled=true;btn.textContent='✨ Folding into the jar…';
  try{const d=await chatFetch('POST',{sender:chatWho,action:'journalAdd',kind:'grat',text:text.slice(0,280),mood:jarLabel,media:photo||''},null,photo?60000:25000);
   if(ta)ta.value='';clearJarPhoto();
   if(d.entry){d.entry.has_media=!!photo;if(photo)jarMediaCache[d.entry.id]=photo;
@@ -1197,7 +1198,7 @@ async function saveJarNote(){const ta=$('jarText');const text=(ta?ta.value:'').t
   renderJar();toast(photo?'✨ Picture folded into the magic jar':'✨ Folded into the magic jar');
   setTimeout(()=>{jarLastAdded=null;},1200);}
  catch(e){toast('Pocket did not save. Check internet.','Retry',saveJarNote);}
- finally{btn.disabled=false;}}
+ finally{btn.disabled=false;btn.textContent='✨ Fold it into the jar';}}
 function pickJarNote(){const list=journalData.grat||[];const wrap=$('jarWrap');
  if(wrap){wrap.classList.remove('shake');void wrap.offsetWidth;wrap.classList.add('shake');}
  if(!list.length){toast('The jar is empty — fold the first note in ✨');return;}
@@ -4496,7 +4497,7 @@ function shrinkDataUrl(canvas,maxChars){let q=0.82,d=canvas.toDataURL('image/jpe
 function loadImgEl(f){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(f);img.onload=()=>res(img);img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('photo format not supported on this phone'));};img.src=url;});}
 function loadBitmap(f){if(!window.createImageBitmap)return loadImgEl(f);
  return createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(f)).catch(()=>loadImgEl(f));}
-// --- v207 photo editor: preview + crop/resize/rotate, draw, write —
+// --- v208 photo editor: preview + crop/resize/rotate, draw, write —
 // before sending in main chat AND before folding into a Magic Jar pocket.
 // Confirm (Done/Send) hands an edited canvas to the existing send paths,
 // which keep their weak-internet compression. Cancel sends nothing.
