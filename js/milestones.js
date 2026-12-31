@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function done(id){try{return JSON.parse(localStorage.getItem('angi-ms-'+id)||'[]')}catch(e){return[]}}
 function mark(id,day){const d=done(id);if(!d.includes(day)){d.push(day);localStorage.setItem('angi-ms-'+id,JSON.stringify(d))}}
-async function load(){if(MS)return MS;const r=await fetch('/data/milestones.json?v=200',{cache:'no-store'});MS=await r.json();return MS}
+async function load(){if(MS)return MS;const r=await fetch('/data/milestones.json?v=201',{cache:'no-store'});MS=await r.json();return MS}
 window.openMilestones=async function(){const p=$('msPanel');p.hidden=false;document.body.style.overflow='hidden';history.pushState({ms:1},'');renderHome(await load())};
 window.closeMilestones=function(){ $('msPanel').hidden=true;document.body.style.overflow='';cur=null;lesson=null};
 window.addEventListener('popstate',()=>{if(!$('msPanel').hidden)closeMilestones()});
