@@ -2040,3 +2040,5 @@ body.gift-hidden .giftshine,body.gift-hidden .giftfloat,body.gift-hidden .giftha
 @media(prefers-reduced-motion:reduce){
  .giftcard .gifthalo,.giftbig .giftshine,.giftbig .giftfloat,.giftbig .gifthalo,.giftbig .giftparticle,.giftsheet,.giftcelecard,.giftburst i{animation:none!important}
  .giftpick,.giftshelfitem,.giftsend{transition:none}}
+
+.romanfuel{margin:10px 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px}.romanfuelrow{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px}.romanfuelrow span{width:52px;color:#c9bce6}.romanfuelrow b{white-space:nowrap;color:#ffd76a}.romanbar{flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}.romanbar i{display:block;height:100%;border-radius:999px;background:#7dd3fc}.romanbar.gold i{background:linear-gradient(90deg,#f59e0b,#ffd76a)}

@@ -477,3 +477,14 @@ Dropped after checking (never faked):
   no signup. No newer free legal road found. Truth kept: no free
   Dec-2026 street photos; clouds minutes/~1 km, Sentinel days/10 m,
   streets sharpest/oldest.
+
+- **v198 Roman Telescope (2026-12-31)** — Zain: add Roman to Sirin.
+  New 🔭 Roman Telescope · Jan 1 chip in Sirin opens a simple-words panel:
+  arrived L2 8 Dec 2026 (6-second burn, <1 kg fuel), full science by
+  1 Jan 2027 with live countdown, fuel at least 22 years vs 10 planned
+  (fuel bar; honest note fuel ≠ guaranteed mission), why (precise launch,
+  18 kg vs 200 kg first correction, 8,056 vs 9,800 kg), 2.4 m mirror,
+  300 MP Wide Field, ≥100× Hubble view, billion galaxies, microlensing
+  ~2,500 planets expected, coronagraph, dark energy, refuelling door but
+  no L2 servicing yet. Sources linked in panel: NASA Roman blog
+  2026-09-14 + 2026-12-11, NASA About Roman / Roman and Webb.

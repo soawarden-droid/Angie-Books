@@ -4,7 +4,7 @@ let today=[],library=[],filter='today',currentId=null,fs=18.5;
 const $=id=>document.getElementById(id);window.$=$;
 // v164 audit: new panels (Knowledge/Physics/Boxing/Noor/TRX/BH/Quadrantids)
 // join the phone-back stack + covered-chat + GPS-pill rules like older pages.
-const ANGI_VERSION=197;
+const ANGI_VERSION=198;
 const ANGI_PANELS=['feedPage','trxPage','noorPage','boxPage','labPage','knowPage','bhScene','quadScene'];
 function angiPanelOpen(id){try{if(!(history.state&&history.state.panel===id))history.pushState({panel:id},'','#'+id);}catch(e){}angiPanelsChanged();}
 function angiPanelClose(id,hide){if(history.state&&history.state.panel===id){window.__angiPanelHide=hide;history.back();}else{hide();angiPanelsChanged();}}
@@ -250,7 +250,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v197';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v198';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -283,7 +283,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v197</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v198</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -5292,6 +5292,19 @@ document.addEventListener('click',e=>{if(!rtOn)return;const el=e.target.closest&
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&rtOn)rtSend(true);});
 
 // Quadrantid peak scene (inside Sirin, whole-screen sky, tap to reveal)
+
+function romanStatusText(){const start=Date.UTC(2027,0,1),now=Date.now();
+ if(now>=start)return '✨ Full science operations: begun by 1 January 2027 (NASA)';
+ const ms=start-now,d=Math.floor(ms/86400000),hh=Math.floor(ms%86400000/3600000);
+ return '⏳ Full science begins by 1 January 2027 — about '+(d>0?d+' day'+(d===1?'':'s')+' ':'')+hh+' hours from now';}
+function openRoman(){uniInfo('<h3>🔭 Nancy Grace Roman Space Telescope</h3>'
+ +'<p><b>'+romanStatusText()+'.</b> Roman is already at <b>L2</b>, about <b>1.5 million km from Earth</b> opposite the Sun — the same quiet neighbourhood as Webb. It arrived on <b>8 December 2026</b> after a final burn of only <b>6 seconds</b>, using less than <b>1 kg of fuel</b>.</p>'
+ +'<p><b>Fuel for at least 22 years.</b> Roman was planned with fuel for 10 years (5-year main mission + 5 more). A very precise launch, a first course correction on 31 August that used about <b>18 kg instead of the 200 kg budgeted</b> (more than 99% accurate), and a lighter spacecraft than planned (8,056 kg vs 9,800 kg budget) let NASA fill the tanks — more than double the planned life, if the telescope stays healthy and NASA extends the mission. Fuel alone does not promise 22 years.</p>'
+ +'<div class="romanfuel" aria-label="Fuel: planned 10 years, now at least 22 years"><div class="romanfuelrow"><span>Planned</span><div class="romanbar"><i style="width:45%"></i></div><b>10 years</b></div><div class="romanfuelrow"><span>Now</span><div class="romanbar gold"><i style="width:100%"></i></div><b>≥22 years</b></div></div>'
+ +'<p><b>Hubble’s wide-eyed cousin.</b> Roman’s mirror is 2.4 m — Hubble’s size — but its 300-megapixel Wide Field camera sees a sky area <b>at least 100 times larger</b> than Hubble’s, surveying up to 1,000 times faster. It will measure light from <b>a billion galaxies</b>, hunt exoplanets by microlensing (watching 100 million stars; about 2,500 planets expected), and test a coronagraph that blocks a star’s light to photograph faint planets directly.</p>'
+ +'<p><b>Why:</b> to learn what dark energy is — the unexplained pressure making the universe expand faster — and how planets, stars and galaxies grow. Roman was built with a refuelling door for a future robot, but NASA cannot service telescopes at L2 yet.</p>'
+ +'<div class="facts"><span>📍 L2 · ~1.5M km</span><span>⛽ ≥22 years fuel</span><span>🪞 2.4 m mirror</span><span>📷 300 megapixels</span><span>🌌 100× Hubble view</span></div>'
+ +'<p class="quadsrc">Sources: NASA Roman blog, 14 Sep 2026 (fuel ≥22 years) and 11 Dec 2026 (arrived L2, science by 1 Jan 2027); NASA About Roman / Roman and Webb (mirror, camera, surveys). <a href="https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/" target="_blank" rel="noopener">NASA: Roman arrives at L2</a> · <a href="https://science.nasa.gov/blogs/roman/2026/09/14/fuel-savings-double-potential-lifetime-for-nasas-roman-mission" target="_blank" rel="noopener">NASA: 22 years of fuel</a></p>',true);}
 let quadRAF=null,quadTimer=null,quadMeteors=[],quadStars=null;
 function quadCountdownText(){const peak=Date.UTC(2027,0,4,3,30,0),now=Date.now(),end=Date.UTC(2027,0,12,23,59,0);
  if(now>end)return 'This shower has passed. The next Quadrantids come next January.';
