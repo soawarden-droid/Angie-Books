@@ -1208,7 +1208,7 @@ async function deleteJournal(id){const isDream=journalData.dream.some(e=>String(
   journalData.dream=journalData.dream.filter(e=>String(e.id)!==String(id));
   journalData.grat=journalData.grat.filter(e=>String(e.id)!==String(id));
   delete jarMediaCache[id];if(String(jarOpenId)===String(id))jarOpenId=null;renderJournal();toast('Removed ✿');}
- catch(e){toast('Did not delete. Check internet.');}}
+ catch(e){toast(e&&e.status===403?'Only the person who put this pocket can take it out 🫙':'Did not delete. Check internet.');}}
 
 
 // --- v83: Together Sky — same seeded stars on both phones; tap = shine
