@@ -1,0 +1,230 @@
+{
+ "started": "2026-12-31",
+ "journeys": [
+  {
+   "id": "brain",
+   "icon": "🧠",
+   "title": "Brain Milestone",
+   "sub": "From a two-year-old question to deep neuroscience",
+   "color": "#7c5cff",
+   "roadmap": [
+    "What is a brain?",
+    "You are not your brain alone",
+    "The skull: a living helmet",
+    "Three big parts",
+    "The wrinkled blanket: cortex",
+    "The little brain: cerebellum",
+    "The stem that keeps you alive",
+    "Left and right halves",
+    "Four lobes, four countries",
+    "A neuron: one tiny messenger",
+    "Dendrites: listening branches",
+    "Axon: the long road",
+    "Myelin: speed clothing",
+    "Synapse: the tiny gap",
+    "Electricity inside a cell",
+    "Ions: charged atoms",
+    "Action potential: the spark travels",
+    "Chemical messengers",
+    "Glutamate and GABA: go and stop",
+    "Dopamine: wanting and learning",
+    "Serotonin: mood and sleep",
+    "Acetylcholine: attention",
+    "Glia: the helpers",
+    "Blood for the brain",
+    "The blood-brain barrier",
+    "Seeing begins",
+    "Hearing begins",
+    "Touch and pain",
+    "Smell and taste",
+    "Movement: command to muscle",
+    "Balance and body map",
+    "Attention: one spotlight",
+    "Working memory: holding now",
+    "Long-term memory",
+    "Hippocampus: memory maker",
+    "Forgetting is useful",
+    "Sleep cleans and teaches",
+    "Dreams",
+    "Emotion: amygdala",
+    "Fear and safety",
+    "Love and bonding",
+    "Language areas",
+    "Reading a word",
+    "Numbers in the brain",
+    "Decisions and free will",
+    "Habits",
+    "Learning changes wiring",
+    "Plasticity: brain rewires",
+    "Child brain grows",
+    "Teen brain",
+    "Aging brain",
+    "Stroke",
+    "Epilepsy",
+    "Alzheimer disease",
+    "Parkinson disease",
+    "Depression and anxiety, honestly",
+    "Brain imaging: MRI",
+    "EEG: listening to waves",
+    "Brain-computer interfaces",
+    "Artificial neurons vs real",
+    "Consciousness: the hard question",
+    "What we still do not know"
+   ],
+   "lessons": [
+    {
+     "day": 1,
+     "title": "What is a brain?",
+     "minutes": 8,
+     "body": [
+      "Imagine you are two years old. You do not know the word brain. You only know: I see Mama. I hear a sound. I want milk. I cry. I sleep. Something inside your head is doing all of this, quietly, every second.",
+      "That something is the brain. It is a soft organ inside your skull. Organ means one part of the body with a job, like the heart or the eye. The brain's job is the biggest job: it receives messages, it decides, it remembers, it feels, and it sends commands to the whole body.",
+      "An adult brain weighs about 1.3 to 1.4 kilograms. That is only about 2 percent of the body. But it uses about 20 percent of the body's energy at rest. Small organ, hungry organ. It runs on about 20 watts, like a dim light bulb. A phone is clever, but your brain does far more with far less power.",
+      "Now the deep surprise. Inside this soft organ are about 86 billion neurons. A neuron is a brain cell that sends signals. 86 billion is not a number a kid can feel, so feel it like this: if you counted one neuron every second, day and night, you would need about 2,700 years. And that is only counting. The real magic is not the number. It is the connections.",
+      "Each neuron connects to thousands of others. Together they make a network bigger than any city, any internet, any galaxy map. When you read this sentence, light hits your eyes, signals run to the back of your head, patterns become letters, letters become words, words become meaning, and a feeling rises. All of that is neurons talking.",
+      "But the brain is not a king sitting alone. It is a team. The eyes, ears, skin, stomach, heart and lungs all send news. The brain listens, guesses, and answers. Even your heartbeat and breathing are watched by old, deep parts of the brain that never sleep fully.",
+      "Here is the first honest limit: the brain is not a computer. A computer stores files. The brain rebuilds memories each time, like telling a story again. A computer is exact. The brain is alive, warm, changing, and sometimes wrong. That is why learning feels hard, and also why you can grow.",
+      "So Day 1 is one sentence to keep: you are not looking at the world directly; your brain is building your world from signals. Tomorrow we ask a stranger question: if the brain builds the world, who is the 'you' inside it?",
+      "Try it now: close your eyes for ten seconds. The pictures stop, but thoughts continue. That continuing inner movie is your brain still working. Open your eyes. The world returns. It was being built for you the whole time."
+     ],
+     "terms": [
+      [
+       "neuron",
+       "a brain cell that sends signals."
+      ],
+      [
+       "organ",
+       "a body part with a job."
+      ],
+      [
+       "signal",
+       "a message that travels."
+      ],
+      [
+       "network",
+       "many connected things talking together."
+      ]
+     ],
+     "note": "Angi — the same brain that reads these words is the miracle the words are about.",
+     "visual": "86 billion neurons · 2% of body · 20% of energy",
+     "sources": [
+      "NIH NINDS Brain Basics",
+      "Azevedo et al. 2009, Journal of Comparative Neurology",
+      "OpenStax Anatomy & Physiology"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "universe",
+   "icon": "🔭",
+   "title": "Universe Milestone",
+   "sub": "From night lights to black holes and the beginning",
+   "color": "#2f7bff",
+   "roadmap": [
+    "What is the universe?",
+    "How big is everything?",
+    "Light is a time machine",
+    "The night sky map",
+    "Earth: our small home",
+    "Moon and tides",
+    "Sun: a star",
+    "Solar system tour",
+    "Gravity: falling around",
+    "Orbits",
+    "Atoms from stars",
+    "Elements and the periodic table",
+    "Molecules in space",
+    "Nebula: star nursery",
+    "A star is born",
+    "Main sequence life",
+    "Red giant",
+    "White dwarf",
+    "Supernova",
+    "Neutron star",
+    "Black hole basics",
+    "Event horizon",
+    "Milky Way galaxy",
+    "Galaxies beyond",
+    "Galaxy collisions",
+    "Dark matter",
+    "Dark energy",
+    "Expanding universe",
+    "Big Bang story",
+    "First seconds",
+    "Cosmic microwave background",
+    "Inflation",
+    "First atoms",
+    "First stars",
+    "Reionization",
+    "Exoplanets",
+    "Habitable zone",
+    "Water in space",
+    "Life chemistry",
+    "Telescopes: eyes",
+    "Hubble",
+    "James Webb",
+    "Roman telescope",
+    "Radio telescopes",
+    "Gravitational waves",
+    "Neutrinos",
+    "Cosmic rays",
+    "Relativity: time bends",
+    "Speed of light limit",
+    "Spacetime",
+    "Wormholes, honestly",
+    "Multiverse, honestly",
+    "Heat death",
+    "Big freeze or rip",
+    "Qur'an beside the sky",
+    "Astronomers who changed us",
+    "How to read a sky photo",
+    "Your place in it",
+    "Frontier questions",
+    "What we still do not know"
+   ],
+   "lessons": [
+    {
+     "day": 1,
+     "title": "What is the universe?",
+     "minutes": 8,
+     "body": [
+      "Imagine you are two years old, lying on your back at night. You see small lights. You do not know the word universe. You only wonder: what are those?",
+      "The universe is everything: Earth, Sun, Moon, stars, galaxies, space itself, and time itself. Not a box with things inside. Space is part of it. When scientists say the universe expands, they mean space itself stretches, carrying galaxies apart.",
+      "How old is it? About 13.8 billion years. A billion is a thousand million. If the whole history of the universe were one year, Earth would appear in September, dinosaurs would rule in late December, and all human history would be the last seconds of December 31. We are very new, and very small. And yet we can ask the question. That is the wonder.",
+      "How big is the part we can see? The observable universe is about 93 billion light-years across. A light-year is not time; it is distance: how far light travels in one year, about 9.46 trillion kilometres. You may ask: if the universe is 13.8 billion years old, how can we see 93 billion light-years across? Because while light travelled to us, space expanded. The places that sent the oldest light are now much farther away.",
+      "Here is the kid picture: ants on a stretching rubber sheet. A light signal walks from one ant to another, but the sheet stretches under its feet, so the journey becomes longer than the first distance. Space does something like that, on the largest scale.",
+      "And the whole universe, beyond what we can see? Nobody knows its full size. It may be far larger. It may be infinite, without end. Honest science says: we do not know yet. That sentence is not weakness. It is the door of science.",
+      "Day 1 sentence to keep: we live inside a 13.8-billion-year-old expanding universe, and the part we can see is about 93 billion light-years wide. Tomorrow we ask: how big is everything, step by step, from your room to the edge of seeing?",
+      "Try it tonight: look at one star. Its light left years ago, maybe before you were born. You are not seeing it now. You are seeing its past. The sky is a time machine, and tomorrow we learn to ride it."
+     ],
+     "terms": [
+      [
+       "universe",
+       "everything: space, time, matter and energy."
+      ],
+      [
+       "light-year",
+       "distance light travels in one year."
+      ],
+      [
+       "observable universe",
+       "the part we can in principle see."
+      ],
+      [
+       "expand",
+       "to stretch and become larger."
+      ]
+     ],
+     "note": "Angi — we are small under this sky, but the question in us is as wide as the sky.",
+     "visual": "13.8 billion years old · 93 billion light-years we can see",
+     "sources": [
+      "NASA Universe overview",
+      "ESA Planck mission",
+      "Encyclopaedia Britannica, Observable universe"
+     ]
+    }
+   ]
+  }
+ ]
+}
