@@ -114,6 +114,13 @@ async function ensureCore(url){
  return coreEnsureP[_h];
 }
 async function ensureCoreInner(url,_h){
+ // v203 fast path: tables already exist in production. One probe query
+ // instead of ~12 DDL round-trips on every cold serverless instance,
+ // which made sends slow and burned DB compute. DDL below still repairs
+ // a fresh/missing schema.
+ try{const probe=await sql(url,"SELECT (SELECT COUNT(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='angi_chat' AND column_name IN ('client_id','rev'))::int AS cols,to_regclass('public.angi_chat_state') IS NOT NULL AS state,to_regclass('public.angi_chat_deleted') IS NOT NULL AS deleted,to_regclass('public.angi_chat_reads') IS NOT NULL AS reads",[],{attempts:1,timeoutMs:6000});
+  const r=(probe.rows&&probe.rows[0])||{};
+  if(r.cols>=2&&r.state&&r.deleted&&r.reads){coreReadyHosts.add(_h);return;}}catch(e){if(dbCategory(e)==='quota'||dbCategory(e)==='auth')throw e;}
  // v111 self-repair: a missing table/column in an extra must never 500 login.
  await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,body TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);
  await sql(url,'CREATE TABLE IF NOT EXISTS angi_chat_state(sender TEXT PRIMARY KEY,last_seen BIGINT DEFAULT 0,seen_at TIMESTAMPTZ,typing_until TIMESTAMPTZ,avatar TEXT,status TEXT,last_active TIMESTAMPTZ)',[]);
@@ -597,10 +604,18 @@ module.exports=async(req,res)=>{
   // v118 public diag: booleans/categories ONLY — no host/user/pass/messages.
   if(req.method==='GET'&&req.query&&req.query.diag){
    const _dc0=String(req.headers['x-angi-code']||'').trim().toLowerCase();
-   if(crypto.createHash('sha256').update(_dc0).digest('hex')!==CODE_HASH)
-    return res.json({version:'v138'}); // unauth diag = free DB burn + shape leak; version only
+   if(crypto.createHash('sha256').update(_dc0).digest('hex')!==CODE_HASH){
+    // v203 safe health: DB2 SELECT 1 only, category/status, cached 60s.
+    // No host/shape/messages/code. Lets us tell DB-down from phone-down.
+    const now=Date.now();
+    if(global.__angiDiagCache&&now-global.__angiDiagCache.at<60000)return res.json(global.__angiDiagCache.out);
+    let db2Probe={ok:false,category:'no-db2',dbStatus:0};
+    const rawD=process.env.ANGI_DB2_URL||'';
+    if(rawD){try{await sql(cleanDbUrl(rawD),'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});db2Probe={ok:true,category:'ok',dbStatus:200};}catch(e){db2Probe={ok:false,...dbDiag(e)};}}
+    const out={version:'v203',db2Probe};
+    global.__angiDiagCache={at:now,out};return res.json(out);}
    const raw2=process.env.ANGI_DB2_URL||'';
-   const out={version:'v138',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
+   const out={version:'v203',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
    if(raw2){const u2=cleanDbUrl(raw2);
     try{await sql(u2,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
      out.db2Probe={ok:true,category:'ok',dbStatus:200};

@@ -4,7 +4,7 @@ let today=[],library=[],filter='today',currentId=null,fs=18.5;
 const $=id=>document.getElementById(id);window.$=$;
 // v164 audit: new panels (Knowledge/Physics/Boxing/Noor/TRX/BH/Quadrantids)
 // join the phone-back stack + covered-chat + GPS-pill rules like older pages.
-const ANGI_VERSION=202;
+const ANGI_VERSION=203;
 const ANGI_PANELS=['feedPage','trxPage','noorPage','boxPage','labPage','knowPage','bhScene','quadScene'];
 function angiPanelOpen(id){try{if(!(history.state&&history.state.panel===id))history.pushState({panel:id},'','#'+id);}catch(e){}angiPanelsChanged();}
 function angiPanelClose(id,hide){if(history.state&&history.state.panel===id){window.__angiPanelHide=hide;history.back();}else{hide();angiPanelsChanged();}}
@@ -251,7 +251,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||15000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v202';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v203';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -284,7 +284,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v202</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v203</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -513,7 +513,7 @@ function outboxGet(){if(outboxMem)return outboxMem;
  outboxMem=AngiCore.dedupeQueue((outboxMem||[]).map(it=>{
   if(!it||!it.payload)return null;
   const cid=it.cid||it.payload.cid||AngiCore.newCid();
-  return{cid,payload:Object.assign({cid},it.payload),ts:it.ts||Date.now(),attempts:it.attempts||0,nextAt:0};
+  return{cid,payload:Object.assign({cid},it.payload),ts:it.ts||Date.now(),attempts:it.attempts||0,nextAt:it.dead?Number.MAX_SAFE_INTEGER:0,dead:!!it.dead};
  }).filter(Boolean));
  return outboxMem;}
 function outboxSave(){const q=outboxGet().slice(-50);try{localStorage.setItem('angi-outbox',JSON.stringify(q));}catch(e){try{localStorage.setItem('angi-outbox',JSON.stringify(q.filter(it=>it.payload&&it.payload.t==='text')));}catch(_){}/* big voice/photo: stays in memory queue, text still saved */}}
@@ -567,6 +567,7 @@ async function flushOutbox(){
   while(true){
    const q=outboxGet();if(!q.length)break;
    const nx=AngiCore.nextItem(q,Date.now());
+   if(!nx)break;
    if(nx.wait>0){scheduleOutbox(nx.wait);break;}
    const item=nx.item;setBubbleState(item.cid,'sending');
    try{
@@ -4385,7 +4386,7 @@ function addEmoji(e){emojiTouchRecent(e);
  inp.value=inp.value.slice(0,st)+e+inp.value.slice(en);
  const pos=st+e.length;try{inp.setSelectionRange(pos,pos);}catch(_){}
  inp.dispatchEvent(new Event('input',{bubbles:true}));growComposer();}
-async function postChatOnce(payload){const big=['photo','voice','audio','video','file'].includes(payload.t);const d=await chatFetch('POST',{sender:chatWho,body:JSON.stringify(payload)},null,big?60000:14000);return d.message;}
+async function postChatOnce(payload){const big=['photo','voice','audio','video','file'].includes(payload.t);try{const d=await chatFetch('POST',{sender:chatWho,body:JSON.stringify(payload)},null,big?60000:14000);return d.message;}catch(e){if(e&&(e.status===400||e.status===401))throw e;await new Promise(r=>setTimeout(r,1200));const d=await chatFetch('POST',{sender:chatWho,body:JSON.stringify(payload)},null,big?60000:14000);return d.message;}} // v203 same cid retry: server dedupes, no double
 async function postChat(payload){payload.cid=payload.cid||AngiCore.newCid();makeTmpBubble(payload);return queueSend(payload);}
 function shrinkDataUrl(canvas,maxChars){let q=0.82,d=canvas.toDataURL('image/jpeg',q);while(d.length>maxChars&&q>0.45){q-=0.12;d=canvas.toDataURL('image/jpeg',q);}return d;}
 function loadImgEl(f){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(f);img.onload=()=>res(img);img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('photo format not supported on this phone'));};img.src=url;});}
