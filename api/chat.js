@@ -148,7 +148,7 @@ async function ensureDraw(url){const _h=_hostOf(url);if(_readyHosts.draw.has(_h)
  try{await sql(url,'ALTER TABLE angi_draw ADD COLUMN IF NOT EXISTS stroke_cid TEXT',[]);
   await sql(url,'CREATE UNIQUE INDEX IF NOT EXISTS angi_draw_cid_uniq ON angi_draw(sender,stroke_cid) WHERE stroke_cid IS NOT NULL',[]);}catch(e){console.error('angi draw cid ensure',e&&e.message);}
  _readyHosts.draw.add(_h);}
-async function ensureJournal(url){const _h=_hostOf(url);if(_readyHosts.journal.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_journal(id BIGSERIAL PRIMARY KEY,kind TEXT NOT NULL,sender TEXT NOT NULL,title TEXT DEFAULT \'\',text TEXT NOT NULL,mood TEXT DEFAULT \'\',created_at TIMESTAMPTZ DEFAULT now())',[]);_readyHosts.journal.add(_h);}
+async function ensureJournal(url){const _h=_hostOf(url);if(_readyHosts.journal.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_journal(id BIGSERIAL PRIMARY KEY,kind TEXT NOT NULL,sender TEXT NOT NULL,title TEXT DEFAULT \'\',text TEXT NOT NULL,mood TEXT DEFAULT \'\',media TEXT DEFAULT \'\',created_at TIMESTAMPTZ DEFAULT now())',[]);await sql(url,"ALTER TABLE angi_journal ADD COLUMN IF NOT EXISTS media TEXT DEFAULT ''",[]);_readyHosts.journal.add(_h);}
 async function ensureSky(url){const _h=_hostOf(url);if(_readyHosts.sky.has(_h))return;await sql(url,'CREATE TABLE IF NOT EXISTS angi_sky(id BIGSERIAL PRIMARY KEY,sender TEXT NOT NULL,x REAL NOT NULL,y REAL NOT NULL,created_at TIMESTAMPTZ DEFAULT now())',[]);await sql(url,"ALTER TABLE angi_sky ADD COLUMN IF NOT EXISTS obj TEXT DEFAULT ''",[]);_readyHosts.sky.add(_h);}
 // v87 Sirin GPS: server stores ONLY locked text (AES-GCM ciphertext made on
 // the phone from the shared secret code). No readable coordinates ever reach
@@ -612,10 +612,10 @@ module.exports=async(req,res)=>{
     let db2Probe={ok:false,category:'no-db2',dbStatus:0};
     const rawD=process.env.ANGI_DB2_URL||'';
     if(rawD){try{await sql(cleanDbUrl(rawD),'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});db2Probe={ok:true,category:'ok',dbStatus:200};}catch(e){db2Probe={ok:false,...dbDiag(e)};}}
-    const out={version:'v205',db2Probe};
+    const out={version:'v206',db2Probe};
     global.__angiDiagCache={at:now,out};return res.json(out);}
    const raw2=process.env.ANGI_DB2_URL||'';
-   const out={version:'v205',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
+   const out={version:'v206',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
    if(raw2){const u2=cleanDbUrl(raw2);
     try{await sql(u2,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
      out.db2Probe={ok:true,category:'ok',dbStatus:200};
@@ -658,9 +658,15 @@ module.exports=async(req,res)=>{
     if(beforeId<=0)return res.json({messages:[],before:beforeId});
     const bd=await sql(url,listQuery('WHERE id<$1::bigint','id DESC',blim,0),[beforeId],{attempts:1,timeoutMs:6000});
     return res.json({messages:bd.rows||[],before:beforeId});}
+   if(req.query&&req.query.journalOne){await ensureJournal(url);
+    const jid=parseInt(req.query.journalOne,10)||0;
+    const jo=await sql(url,"SELECT id,kind,sender,title,text,mood,media,(media IS NOT NULL AND media<>'') AS has_media,created_at FROM angi_journal WHERE id=$1 AND kind='grat' LIMIT 1",[jid]);
+    if(!jo.rows.length)return res.status(404).json({error:'gone'});
+    return res.json({entry:jo.rows[0]});}
    if(req.query&&req.query.journal){await ensureJournal(url);
-    const jd=await sql(url,"SELECT id,kind,sender,title,text,mood,created_at FROM angi_journal WHERE kind='dream' ORDER BY id DESC LIMIT 200",[]);
-    const jg=await sql(url,"SELECT id,kind,sender,title,text,mood,created_at FROM angi_journal WHERE kind='grat' ORDER BY id ASC LIMIT 500",[]);
+    const jd=await sql(url,"SELECT id,kind,sender,title,text,mood,false AS has_media,created_at FROM angi_journal WHERE kind='dream' ORDER BY id DESC LIMIT 200",[]);
+    // v206: pocket list stays light + hidden — never ship image bytes in the list.
+    const jg=await sql(url,"SELECT id,kind,sender,title,text,mood,(media IS NOT NULL AND media<>'') AS has_media,created_at FROM angi_journal WHERE kind='grat' ORDER BY id ASC LIMIT 500",[]);
     return res.json({dreams:jd.rows,grat:jg.rows});}
    if(req.query&&req.query.sky){await ensureSky(url);
     const sa=parseInt(req.query.skyAfter||'0',10)||0;
@@ -908,9 +914,12 @@ module.exports=async(req,res)=>{
     const text=String(req.body.text||'').trim().slice(0,kind==='grat'?280:1000);
     const title=String(req.body.title||'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,80);
     const mood=['☀️','💗','🌧️','😱','🌀','🌻','🌹','🌸','🌷','🌼','🪷','🦋','🐱','🐶','🦊','🐰','🕊️','✨','⭐','🌙','🌈','☁️','🎻','🎸','🎹','🪕','🥁','🎺','💔','💌','❤️','🫧','🍀','🔥'].includes(req.body.mood)?req.body.mood:'';
-    if(!kind||!text)return res.status(400).json({error:'bad entry'});
+    const mediaRaw=kind==='grat'?String(req.body.media||''):'';
+    const media=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(mediaRaw)&&mediaRaw.length<=520000?mediaRaw:'';
+    if(mediaRaw&&!media)return res.status(400).json({error:'bad picture'});
+    if(!kind||(kind==='dream'?!text:(!text&&!media)))return res.status(400).json({error:'bad entry'});
     await ensureJournal(url);
-    const d=await sql(url,'INSERT INTO angi_journal(kind,sender,title,text,mood) VALUES($1,$2,$3,$4,$5) RETURNING id,kind,sender,title,text,mood,created_at',[kind,sender,kind==='dream'?title:'',text,mood]);
+    const d=await sql(url,'INSERT INTO angi_journal(kind,sender,title,text,mood,media) VALUES($1,$2,$3,$4,$5,$6) RETURNING id,kind,sender,title,text,mood,(media IS NOT NULL AND length(media)>0) AS has_media,created_at',[kind,sender,kind==='dream'?title:'',text,mood,media]);
     return res.json({ok:true,entry:d.rows[0]});
    }
    if(action==='journalDelete'){
