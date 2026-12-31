@@ -107,6 +107,37 @@ function physClockOrbit(altKm){
  const speedUs=-v*v/(2*PHYS_C*PHYS_C)*day;
  return{altKm:altKm,radiusKm:r/1000,speedKms:v/1000,
   gravityUsDay:gravityUs,speedUsDay:speedUs,netUsDay:gravityUs+speedUs};}
+
+// --- Squeeze: Schwarzschild radius r_s = 2GM/c^2 (v202) ---
+// Karl Schwarzschild, 1916. If a mass is squeezed inside r_s, not even
+// light can leave: it is a black hole, and r_s is the event-horizon
+// radius (non-spinning case). Double the mass, double the radius.
+const PHYS_G_SI=6.674e-11;
+const PHYS_SQUEEZE={
+ moon:{name:'Moon',emoji:'🌙',massKg:7.35e22,realRadiusKm:1737.4,color:'#e5e7eb',
+  note:'a grain of sand'},
+ earth:{name:'Earth',emoji:'🌍',massKg:5.97e24,realRadiusKm:6371,color:'#38bdf8',
+  note:'a marble'},
+ sun:{name:'Sun',emoji:'☀️',massKg:1.99e30,realRadiusKm:695700,color:'#ffd76a',
+  note:'a small city'},
+ sgra:{name:'Sagittarius A*',emoji:'🕳️',massKg:4.3e6*1.99e30,realRadiusKm:null,
+  color:'#f0abfc',note:'already a black hole — 4.3 million Suns'}};
+function physSchwarzschildM(massKg){
+ return 2*PHYS_G_SI*massKg/(PHYS_C*PHYS_C);}
+function physSqueeze(key){
+ const o=PHYS_SQUEEZE[key];if(!o)return null;
+ const rsM=physSchwarzschildM(o.massKg);
+ return{key:key,name:o.name,emoji:o.emoji,massKg:o.massKg,
+  realRadiusKm:o.realRadiusKm,color:o.color,note:o.note,
+  rsM:rsM,rsKm:rsM/1000,
+  shrink:o.realRadiusKm?(o.realRadiusKm*1000)/rsM:null};}
+function physFormatRadiusM(m){
+ if(m<0.01)return (m*1000).toFixed(2)+' mm';
+ if(m<1)return (m*100).toFixed(1)+' cm';
+ if(m<1000)return m.toFixed(1)+' m';
+ if(m<10000)return (m/1000).toFixed(2)+' km';
+ if(m<1e9)return (m/1000).toLocaleString('en-US',{maximumFractionDigits:1})+' km';
+ return (m/1e9).toFixed(1)+' million km';}
 /*PHYS-CORE-END*/
 
 // ---------- Lab UI ----------
@@ -134,7 +165,11 @@ const LAB_INFO={
  light:{title:'🌈 Hydrogen Light — one atom, exact colours',
   eq:'1/λ = R_H(1/n_f² − 1/n_i²)  ·  E_n = −13.598 eV / n²',
   body:'Hydrogen does not shine every colour. Its electron lives only on certain energy steps, and when it falls from one step to a lower one, the lost energy leaves as one photon of one exact colour. Fall 3→2: deep red H-alpha, 656 nm — the red glow of nebulae where stars are born. 4→2: blue-green. 5→2 and 6→2: violet. In 1885 a schoolteacher, Johann Balmer, found the pattern in four measured colours with no theory at all; in 1913 Bohr explained it with energy steps, and Schrödinger’s quantum mechanics kept the steps and replaced the orbits with the cloud you saw in the Hydrogen tab. Astronomers read these lines in starlight to learn what a star is made of — and when the whole pattern is shifted red, the star or galaxy is rushing away. Honest notes: wavelengths here are vacuum values from the Rydberg formula; in air H-alpha measures 656.3 nm. The level picture is true in energy, but the electron is a cloud, not a ball on a step.',
-  src:'Formula + levels: OpenStax/LibreTexts Bohr theory of hydrogen, checked 2026-12-27. Measured air lines 656.3 / 486.1 / 434.0 / 410.2 nm (Balmer series).'}};
+  src:'Formula + levels: OpenStax/LibreTexts Bohr theory of hydrogen, checked 2026-12-27. Measured air lines 656.3 / 486.1 / 434.0 / 410.2 nm (Balmer series).'},
+ squeeze:{title:'🕳️ Squeeze — how small makes a black hole?',
+  eq:'r_s = 2GM / c²  ·  Schwarzschild radius (1916)',
+  body:'Every mass has a secret size. Squeeze it smaller than that size and gravity wins completely: not even light can escape, and you have made a black hole. That size is the Schwarzschild radius, found by Karl Schwarzschild in 1916, while Einstein’s gravity was still new. The rule is simple and surprising: double the mass, double the radius — no squares, no cubes. So the Moon would need to shrink to about 0.11 mm, a grain of sand. Earth to about 8.9 mm — a marble. The Sun, with 333,000 Earths of mass, to about 3 km, a small city. And Sagittarius A*, the giant already sitting in the centre of our galaxy at 4.3 million Suns, has a horizon about 12.7 million km in radius — bigger than the Sun itself, yet still tiny beside the galaxy. Nobody is squeezing anything: this is the size gravity itself sets. Honest notes: r_s is a radius, not a diameter; this is the simple non-spinning case (a spinning black hole has a slightly different horizon); and the picture is not to scale — real and squeezed sizes are so far apart that only a log scale, where each step means ten times, can show them on one screen.',
+  src:'Schwarzschild radius, formula and examples (Earth ~9 mm, Sun ~3 km, Sgr A* 4.3M Suns), checked 2026-12-31: https://en.wikipedia.org/wiki/Schwarzschild_radius · G = 6.674×10⁻¹¹, c = 299,792,458 m/s, computed in code.'}};
 let labMode='gravity',labOpen=false,labPlaying=true,labSpeed=1,labRaf=0,labLast=0;
 let labPreset='sem',labBodies=[],labE0=0,labTrails={},labThrow=null,labScale=1;
 let fabMasses=[],fabBall=null,fabYaw=0.6,fabPitch=0.95,fabZoom=1;
@@ -142,6 +177,7 @@ let atomKey='1s',atomPts=[],atomYaw=0.4,atomPitch=0.35,atomZoom=1;
 let molData=null,molIdx=1,molYaw=0.5,molPitch=0.3,molZoom=1,molLoading=false;
 let lightNi=3,lightNf=2,lightPhase=0;
 let timeAlt=20200,timePhase=0;
+let squeezeKey='earth',squeezePhase=0;
 const labReduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
 function labEl(id){return document.getElementById(id);}
 function openPhysicsLab(){const p=labEl('labPage');if(!p)return;
@@ -166,6 +202,7 @@ function labReset(){if(labMode==='gravity')labResetGravity(labPreset);
  else if(labMode==='atom')labSetOrbital(atomKey);
  else if(labMode==='light'){lightNi=3;lightNf=2;labRenderControls();}
  else if(labMode==='time'){timeAlt=20200;labRenderControls();}
+ else if(labMode==='squeeze'){squeezeKey='earth';squeezePhase=0;labRenderControls();}
  else{molYaw=0.5;molPitch=0.3;molZoom=1;}
  labDraw(0);}
 function labToggleInfo(){const i=labEl('labInfo');const inf=LAB_INFO[labMode];
@@ -194,6 +231,9 @@ function labRenderControls(){
   h=[[400,'🛰️ Space Station 400 km'],[20200,'📍 GPS 20,200 km'],[35786,'🌐 GEO 35,786 km']]
    .map(p=>'<button class="'+(timeAlt===p[0]?'on':'')+'" onclick="labSetTime('+p[0]+')">'+p[1]+'</button>').join('');
   labEl('labHint').textContent='Tap a height — gravity and speed fight over the clock · tap model = story';
+ }else if(labMode==='squeeze'){
+  h=Object.keys(PHYS_SQUEEZE).map(k=>'<button class="'+(squeezeKey===k?'on':'')+'" onclick="labSetSqueeze(\''+k+'\')">'+PHYS_SQUEEZE[k].emoji+' '+PHYS_SQUEEZE[k].name+'</button>').join('');
+  labEl('labHint').textContent='Tap a world — watch it squeeze to its black-hole size · tap model = story';
  }else{
   h=molData?molData.molecules.map((m,i)=>'<button class="'+(molIdx===i?'on':'')+'" onclick="labSetMolecule('+i+')">'+m.name+'</button>').join('')
            :'<button>Loading molecules…</button>';
@@ -230,6 +270,7 @@ function labSetOrbital(k){atomKey=k;
 // --- hydrogen light state ---
 function labSetLine(ni,nf){lightNi=ni;lightNf=nf;labRenderControls();labDraw(0);}
 function labSetTime(alt){timeAlt=alt;labRenderControls();labDraw(0);}
+function labSetSqueeze(k){squeezeKey=k;squeezePhase=0;labRenderControls();labDraw(0);}
 // --- molecule state ---
 function labLoadMolecules(){if(molData||molLoading)return;molLoading=true;
  fetch('/data/molecules.json').then(r=>r.json()).then(d=>{molData=d;molLoading=false;
@@ -255,6 +296,7 @@ function labLoopStart(){if(labRaf)return;labLast=performance.now();
    else if(labMode==='molecule'&&!labReduced())molYaw+=dt*0.45*labSpeed;
    else if(labMode==='light')lightPhase+=dt*7*labSpeed;
    else if(labMode==='time')timePhase+=dt*0.5*labSpeed;
+   else if(labMode==='squeeze')squeezePhase+=dt*0.35*labSpeed;
    labDraw(dt);}
   labRaf=requestAnimationFrame(tick);};
  labRaf=requestAnimationFrame(tick);}
@@ -279,6 +321,7 @@ function labDraw(dt){const c=labEl('labCanvas');if(!c||!labOpen)return;
  else if(labMode==='atom')labDrawAtom(ctx,W,H);
  else if(labMode==='light')labDrawLight(ctx,W,H);
  else if(labMode==='time')labDrawTime(ctx,W,H);
+ else if(labMode==='squeeze')labDrawSqueeze(ctx,W,H);
  else labDrawMolecule(ctx,W,H);}
 function labReadout(t){const r=labEl('labReadout');if(r&&r.textContent!==t)r.textContent=t;}
 function labDrawGravity(ctx,W,H){
@@ -452,6 +495,58 @@ function labDrawTime(ctx,W,H){
   Math.abs(o.netUsDay).toFixed(1)+' µs/day vs Earth · gravity +'+
   o.gravityUsDay.toFixed(1)+' · speed '+o.speedUsDay.toFixed(1)+
   ' · round-Earth model, labelled');}
+
+function labDrawSqueeze(ctx,W,H){
+ const o=physSqueeze(squeezeKey);
+ const cx=W/2,cy=H*0.38,R=Math.min(W,H)*0.27;
+ // shrink cycle 0..1..0 (ease), object falls to a horizon dot
+ const cyc=(Math.sin(squeezePhase*Math.PI*2-Math.PI/2)+1)/2;
+ const shrinkF=Math.pow(1-cyc,2.2); // 1 = real size, 0 = squeezed
+ const rNow=Math.max(3,R*shrinkF);
+ // dashed real-size outline, always visible
+ ctx.strokeStyle='rgba(220,228,255,.55)';ctx.lineWidth=1.8;ctx.setLineDash([6,6]);
+ ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='rgba(255,255,255,.92)';ctx.font='800 14px system-ui';ctx.textAlign='center';
+ ctx.fillText(o.emoji+' '+o.name,cx,cy-R-26);
+ ctx.font='700 12px system-ui';ctx.fillStyle='rgba(220,228,255,.85)';
+ ctx.fillText(o.realRadiusKm?('real radius '+o.realRadiusKm.toLocaleString()+' km')
+   :'already a black hole — this is its horizon',cx,cy-R-8);
+ // the body, shrinking
+ const gr=ctx.createRadialGradient(cx-rNow*0.35,cy-rNow*0.35,1,cx,cy,Math.max(rNow,1));
+ gr.addColorStop(0,'#ffffff');gr.addColorStop(0.35,o.color);gr.addColorStop(1,'rgba(0,0,0,.65)');
+ ctx.fillStyle=gr;ctx.beginPath();ctx.arc(cx,cy,rNow,0,7);ctx.fill();
+ // horizon ring + label when squeezed small
+ if(rNow<R*0.35){
+  ctx.strokeStyle='#fbbf24';ctx.lineWidth=2.6;
+  ctx.beginPath();ctx.arc(cx,cy,Math.max(9,rNow+7),0,7);ctx.stroke();
+  ctx.fillStyle='#fbbf24';ctx.font='900 13px system-ui';
+  ctx.fillText('🕳️ horizon r_s = '+physFormatRadiusM(o.rsM),cx,cy+R+26);
+ }else{
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='700 12px system-ui';
+  ctx.fillText('squeezing… gravity is winning',cx,cy+R+26);}
+ // log-scale strip: squeeze radii of all four, each step = x10
+ const sx0=W*0.09,sx1=W*0.91,sy=H*0.80;
+ const lo=-4,hi=8; // log10 metres: 0.1mm .. 100M km
+ const xOf=m=>sx0+(Math.log10(m)-lo)/(hi-lo)*(sx1-sx0);
+ ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(sx0,sy);ctx.lineTo(sx1,sy);ctx.stroke();
+ ctx.font='700 10px system-ui';ctx.fillStyle='rgba(220,228,255,.7)';
+ for(let e=lo;e<=hi;e++){const x=xOf(Math.pow(10,e));
+  ctx.beginPath();ctx.moveTo(x,sy-5);ctx.lineTo(x,sy+5);ctx.stroke();}
+ ctx.fillText('0.1 mm',sx0+14,sy+22);ctx.fillText('1 m',xOf(1),sy+22);
+ ctx.fillText('1 km',xOf(1000),sy+22);ctx.fillText('1M km',xOf(1e9),sy+22);
+ Object.keys(PHYS_SQUEEZE).forEach(k=>{const q=physSqueeze(k),x=xOf(q.rsM);
+  const on=k===squeezeKey;
+  ctx.fillStyle=on?'#fbbf24':q.color;
+  ctx.beginPath();ctx.arc(x,sy,on?7:5,0,7);ctx.fill();
+  ctx.font=(on?'900 ':'700 ')+'11px system-ui';
+  ctx.fillText(q.emoji+' '+physFormatRadiusM(q.rsM),x,sy-14);});
+ ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='700 11px system-ui';
+ ctx.fillText('log scale — each big step is 10× · picture not to scale',cx,sy+42);
+ labReadout(o.name+' squeezed to r_s = '+physFormatRadiusM(o.rsM)+
+  ' ('+o.note+') · r_s = 2GM/c² · double mass = double radius'+
+  (o.shrink?' · about '+Math.round(o.shrink).toLocaleString()+'× smaller than real':'')+
+  ' · non-spinning, radius not diameter');}
 
 // --- pointer: drag / pinch / tap per model ---
 (function(){const c=document.getElementById('labCanvas');if(!c)return;
