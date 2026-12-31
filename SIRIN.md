@@ -448,3 +448,32 @@ Dropped after checking (never faked):
   dedupe link+title. Search, 🔄, 🔖 save + read marks local, ✨Explain
   simple sources ON, 🌸Gentle keyword filter default OFF, offline saved
   copy with honest time. Back/GPS/seen audit rules, SW precache.
+
+- **v197 source-hunt repair (2026-12-31)** — Daily hunt health check
+  ~03:00Z: GOES-East picture 02:20Z, GOES-West 02:00Z, Himawari IR
+  02:30Z (all 200, CORS *, real pixels inside their disks), VIIRS
+  NOAA-20 yesterday 2026-12-30 real, Black Marble NOAA-21 actual
+  2026-12-29, Planetary Computer Sentinel-2 register + Kabul tiles
+  z10/12/14 200 (newest Kabul scene 2026-12-28 06:02Z, clearest
+  2026-12-23, 10 m), Esri World Imagery Kabul z14/z18 real,
+  OpenFreeMap liberty + planet build 2026-12-27, Kabul z14 vector
+  200. Esri Wayback newest release still 2026-12-17 (Nearmap 20 cm /
+  Airbus 30 cm already flowing into current World Imagery).
+  Two faults found and repaired: (1) EUMETView WMS **without TIME
+  does not serve the newest picture** — proof at night: MTG
+  true-colour Berlin returned a daylight picture while explicit
+  TIME=2026-12-31T02:40Z was correctly transparent, and IODC
+  natural Kabul was transparent while explicit 02:30Z showed dawn.
+  MTG/IODC tiles now pin TIME explicitly (newest complete slot,
+  ~35 min behind now; MTG 10-min, IODC 15-min cadence, verified
+  200/CORS */real pixels). (2) IODC natural colour is transparent
+  at night, so Kabul/Tehran clouds were blank before sunrise;
+  `msg_iodc:rgb_eview` (same satellite, HRV day + blue IR night,
+  verified full coverage Kabul/Tehran night and day) now sits
+  under natural colour — day keeps natural colours, night shows
+  real clouds. Hunt: satellitedata.net (Sentinel/Landsat/Sentinel-1,
+  Dec 2026) needs a free API key for tiles and is the same 10 m
+  Sentinel already served keyless by Planetary Computer — no gain,
+  no signup. No newer free legal road found. Truth kept: no free
+  Dec-2026 street photos; clouds minutes/~1 km, Sentinel days/10 m,
+  streets sharpest/oldest.
