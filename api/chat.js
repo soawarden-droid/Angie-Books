@@ -1,4 +1,4 @@
-// Angi v185 chat garbage-render fix
+// Angi v210 weak-network rescue (was v185) chat garbage-render fix
 // Angi v180
 const crypto=require('crypto');
 const BLOB="/pQf3Q1x/z/FCzwPYsv5S5C34vR3DsBsNyZAZE0DxnA2COv3InwasI0w4GkdpqXuJNvtMqqzmUZ4f1LDvMgjuuO86LIAS0Xn5lzDH4KYaojBDHoian0INi78yhNcI+usWDSh00vUeufEpJnC/iR08UQfZOYvHva9XybbtJy6hGOj5e+HgybQRNWlNIApU2WMb8/0b6glhUs0W64FUzkM+ZdC2VX81SgmS0oPbfaOPkxfJ9qBhYeiNCAWecRxOV3qF+c5Kz1uLLeytWml";
@@ -612,10 +612,10 @@ module.exports=async(req,res)=>{
     let db2Probe={ok:false,category:'no-db2',dbStatus:0};
     const rawD=process.env.ANGI_DB2_URL||'';
     if(rawD){try{await sql(cleanDbUrl(rawD),'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});db2Probe={ok:true,category:'ok',dbStatus:200};}catch(e){db2Probe={ok:false,...dbDiag(e)};}}
-    const out={version:'v209',db2Probe};
+    const out={version:'v210',db2Probe};
     global.__angiDiagCache={at:now,out};return res.json(out);}
    const raw2=process.env.ANGI_DB2_URL||'';
-   const out={version:'v209',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
+   const out={version:'v210',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
    if(raw2){const u2=cleanDbUrl(raw2);
     try{await sql(u2,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
      out.db2Probe={ok:true,category:'ok',dbStatus:200};

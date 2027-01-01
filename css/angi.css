@@ -2199,3 +2199,8 @@ body.gift-hidden .giftshine,body.gift-hidden .giftfloat,body.gift-hidden .giftha
 .pe-tabs button{border:0;background:none;color:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 8px;font:inherit}
 .pe-tabs button small{font-size:10px;font-weight:600;letter-spacing:.03em}
 .pe-tabs button.on{color:#fff}
+
+/* v210 failed/sending text bubble state + retry (weak-network honesty) */
+#chatMsgs .msg .qstate{display:block;margin-top:5px;font-size:12px;font-weight:700;opacity:.92}
+#chatMsgs .msg .qstate[hidden]{display:none}
+#chatMsgs .msg .qretry,#chatMsgs .msg .qdel{border:0;border-radius:999px;padding:4px 10px;margin-left:5px;font:inherit;font-size:12px;font-weight:700;background:rgba(255,255,255,.9);color:#8a2f5b;cursor:pointer}
