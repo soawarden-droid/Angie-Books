@@ -612,10 +612,10 @@ module.exports=async(req,res)=>{
     let db2Probe={ok:false,category:'no-db2',dbStatus:0};
     const rawD=process.env.ANGI_DB2_URL||'';
     if(rawD){try{await sql(cleanDbUrl(rawD),'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});db2Probe={ok:true,category:'ok',dbStatus:200};}catch(e){db2Probe={ok:false,...dbDiag(e)};}}
-    const out={version:'v211',db2Probe};
+    const out={version:'v212',db2Probe};
     global.__angiDiagCache={at:now,out};return res.json(out);}
    const raw2=process.env.ANGI_DB2_URL||'';
-   const out={version:'v211',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
+   const out={version:'v212',db2:dbUrlShape(raw2),db2Probe:null,db2Tables:null,db1:'needs-code'};
    if(raw2){const u2=cleanDbUrl(raw2);
     try{await sql(u2,'SELECT 1 AS ok',[],{attempts:1,timeoutMs:5000});
      out.db2Probe={ok:true,category:'ok',dbStatus:200};

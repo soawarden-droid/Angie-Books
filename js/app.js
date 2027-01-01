@@ -4,7 +4,7 @@ let today=[],library=[],filter='today',currentId=null,fs=18.5;
 const $=id=>document.getElementById(id);window.$=$;
 // v164 audit: new panels (Knowledge/Physics/Boxing/Noor/TRX/BH/Quadrantids)
 // join the phone-back stack + covered-chat + GPS-pill rules like older pages.
-const ANGI_VERSION=211;
+const ANGI_VERSION=212;
 const ANGI_PANELS=['feedPage','trxPage','noorPage','boxPage','labPage','knowPage','bhScene','quadScene'];
 function angiPanelOpen(id){try{if(!(history.state&&history.state.panel===id))history.pushState({panel:id},'','#'+id);}catch(e){}angiPanelsChanged();}
 function angiPanelClose(id,hide){if(history.state&&history.state.panel===id){window.__angiPanelHide=hide;history.back();}else{hide();angiPanelsChanged();}}
@@ -269,7 +269,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||20000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v211';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v212';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -303,7 +303,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v211</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v212</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -713,12 +713,21 @@ function refreshMsg(m){m=normalizeMsg(m);const _old=msgStore[m.id];msgStore[m.id
 // auto-update: new version takes over, but NEVER reload-loop and never yank
 // the page mid-chat (v68 crash report). One guarded reload per minute max,
 // and only when chat/draw/hand are closed; otherwise reload on chat close.
-function angiReloadAllowed(manual){try{const last=parseInt(sessionStorage.getItem('angi-update-reload')||'0');if(!manual&&Date.now()-last<60000)return false;sessionStorage.setItem('angi-update-reload',String(Date.now()));return true;}catch(e){return true;}}
-function angiUpdateReload(manual){if(angiReloadAllowed(manual)){try{sessionStorage.setItem('angi-updated-to',String(window.__angiServerVersion||ANGI_VERSION));}catch(e){}location.reload();}}
+function angiReloadAllowed(manual){try{const target=parseInt(window.__angiServerVersion||ANGI_VERSION);
+ // v212 rescue: auto-reload AT MOST ONCE per target version, remembered in
+ // localStorage. sessionStorage reset on every installed-app open, so a
+ // stale shell + hanging navigate became an endless white-screen loop.
+ if(!manual&&parseInt(localStorage.getItem('angi-auto-reloaded-to')||'0')>=target)return false;
+ const last=parseInt(localStorage.getItem('angi-update-reload-at')||'0');
+ if(!manual&&Date.now()-last<60000)return false;
+ localStorage.setItem('angi-update-reload-at',String(Date.now()));
+ if(!manual)localStorage.setItem('angi-auto-reloaded-to',String(target));
+ return true;}catch(e){return !!manual;}}
+function angiUpdateReload(manual){if(angiReloadAllowed(manual)){try{localStorage.setItem('angi-updated-to',String(window.__angiServerVersion||ANGI_VERSION));}catch(e){}location.reload();}}
 function angiHideUpdateBar(){const bar=$('angiUpdateBar');if(bar)bar.hidden=true;}
-function angiDismissUpdate(v){try{sessionStorage.setItem('angi-update-later',String(v));}catch(e){}window.__angiUpdatePending=false;angiHideUpdateBar();}
+function angiDismissUpdate(v){try{localStorage.setItem('angi-update-later',String(v));}catch(e){}window.__angiUpdatePending=false;angiHideUpdateBar();}
 function angiShowUpdateBar(v){v=parseInt(v);if(!(v>ANGI_VERSION)){window.__angiUpdatePending=false;angiHideUpdateBar();return;}
- try{if(parseInt(sessionStorage.getItem('angi-update-later')||'0')===v)return;}catch(e){}
+ try{if(parseInt(localStorage.getItem('angi-update-later')||'0')===v)return;}catch(e){}
  let bar=$('angiUpdateBar');if(!bar){bar=document.createElement('div');bar.id='angiUpdateBar';document.body.appendChild(bar);}
  bar.innerHTML='<span>✿ Angi v'+v+' ready</span><button onclick="angiApplyUpdateNow()">Update</button><button class="ghost" onclick="angiDismissUpdate('+v+')">Later</button>';bar.hidden=false;}
 function angiApplyUpdateNow(){const inp=$('chatInput');const call=$('callScreen');
@@ -731,10 +740,11 @@ async function angiCheckUpdate(force){ // v187: internet on = check itself, upda
  _angiUpdCheckAt=Date.now();_angiUpdBusy=true;
  try{
   if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg)angiSafe(()=>reg.update());}
-  const r=await fetch('/sw.js?check='+Date.now(),{cache:'no-store'});
+  const _uc=('AbortController' in window)?new AbortController():null;const _ut2=_uc?setTimeout(()=>_uc.abort(),6000):null;
+  let r;try{r=await fetch('/sw.js?check='+Date.now(),{cache:'no-store',signal:_uc?_uc.signal:undefined});}finally{if(_ut2)clearTimeout(_ut2);}
   if(!r.ok)return;const txt=await r.text();const m=txt.match(/angi-v(\d+)/);
   const serverV=m?parseInt(m[1]):0;window.__angiServerVersion=serverV||ANGI_VERSION;
-  if(serverV>ANGI_VERSION){let later=0;try{later=parseInt(sessionStorage.getItem('angi-update-later')||'0');}catch(e){}
+  if(serverV>ANGI_VERSION){let later=0;try{later=parseInt(localStorage.getItem('angi-update-later')||'0');}catch(e){}
    if(later!==serverV){window.__angiUpdatePending=true;angiShowUpdateBar(serverV);
     setTimeout(()=>angiSafe(angiMaybeApplyUpdate),1200);}}
   else{window.__angiUpdatePending=false;angiHideUpdateBar();}
@@ -745,8 +755,8 @@ window.addEventListener('pageshow',()=>angiSafe(()=>angiCheckUpdate(false)));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)angiSafe(()=>angiCheckUpdate(false));});
 setInterval(()=>angiSafe(()=>angiCheckUpdate(false)),60000);
 setInterval(()=>angiSafe(angiMaybeApplyUpdate),10000);
-try{const _ut=parseInt(sessionStorage.getItem('angi-updated-to')||'0');
- if(_ut&&ANGI_VERSION>=_ut){sessionStorage.removeItem('angi-updated-to');
+try{const _ut=parseInt(localStorage.getItem('angi-updated-to')||'0');
+ if(_ut&&ANGI_VERSION>=_ut){localStorage.removeItem('angi-updated-to');
   setTimeout(()=>angiSafe(()=>toast('Angi updated to v'+ANGI_VERSION+' ✿')),900);}}catch(e){}
 if('serviceWorker' in navigator){const hadController=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;
  const sv=parseInt(window.__angiServerVersion||'0');if(!(sv>ANGI_VERSION)){angiSafe(()=>angiCheckUpdate(true));return;}
@@ -4731,7 +4741,8 @@ document.getElementById(id).innerHTML=`<div class="city">${name}</div><div class
 function loadWeather(){weatherOne('w-kabul','Kabul',34.53,69.17);weatherOne('w-tehran','Tehran',35.69,51.42);}
 angiSafe(loadWeather);angiSafe(()=>{const w=localStorage.getItem('angi-chat-who');const av=w&&localStorage.getItem('angi-avatar-'+w);if(av&&$('topAvatar'))$('topAvatar').src=av;});
 
-angiSafe(()=>load(false));if(window.__angiChatQueued){window.__angiChatQueued=false;setTimeout(()=>toggleChat(),60);}setTimeout(()=>angiSafe(renderContinue),800);setInterval(()=>angiSafe(()=>load(false)),15*60*1000);
+angiSafe(()=>load(false));window.__angiBooted=true;try{clearTimeout(window.__angiBootTimer);const _bf=$('angiBoot');if(_bf)_bf.remove();}catch(e){}
+if(window.__angiChatQueued){window.__angiChatQueued=false;setTimeout(()=>toggleChat(),60);}setTimeout(()=>angiSafe(renderContinue),800);setInterval(()=>angiSafe(()=>load(false)),15*60*1000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(r=>{angiSafe(()=>r.update());angiSafe(()=>angiCheckUpdate(true));}).catch(()=>{});else angiSafe(()=>angiCheckUpdate(true));
 function angiFileName(){const d=new Date(),z=n=>String(n).padStart(2,'0');return 'Angi-'+d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.jpg';}
 let pvData='',pvScale=1,pvX=0,pvY=0;
