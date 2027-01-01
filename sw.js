@@ -1,4 +1,4 @@
-const C='angi-v212';
+const C='angi-v213';
 const TILEC='angi-tiles-v1'; // v148: map tiles cached on phone — repeat zoom paints instantly
 // v212 RESCUE (white/blank screen on installed Android after v210/v211):
 // first paint must never wait on a hanging network, and an update must
@@ -10,14 +10,14 @@ const TILEC='angi-tiles-v1'; // v148: map tiles cached on phone — repeat zoom 
 //   deadline instead of resolving undefined (= dead script = blank).
 // - skipWaiting only after the CORE shell is truly cached; otherwise the
 //   old working SW keeps serving instead of a half-installed rescue.
-const PRECACHE=['/','/index.html','/manifest.webmanifest','/css/angi.css?v=212',
- '/js/boot.js?v=212','/js/chat-core.js?v=212','/js/app.js?v=212','/js/call.js?v=212',
- '/js/movie.js?v=212','/js/yalda.js?v=212','/js/knowledge.js?v=212','/js/physics-lab.js?v=212',
- '/js/boxing.js?v=212','/js/noor.js?v=212','/js/trx.js?v=212','/js/feed.js?v=212','/js/milestones.js?v=212',
+const PRECACHE=['/','/index.html','/manifest.webmanifest','/css/angi.css?v=213',
+ '/js/boot.js?v=213','/js/chat-core.js?v=213','/js/app.js?v=213','/js/call.js?v=213',
+ '/js/movie.js?v=213','/js/yalda.js?v=213','/js/knowledge.js?v=213','/js/physics-lab.js?v=213',
+ '/js/boxing.js?v=213','/js/noor.js?v=213','/js/trx.js?v=213','/js/feed.js?v=213','/js/milestones.js?v=213',
  '/data/daily.json','/data/archive.json','/data/verses.json','/data/movies.json',
  '/data/milestones.json','/data/boxing.json','/data/noor-surahs.json','/data/trx.json','/data/real-stars.json','/data/molecules.json',
  '/assets/icon-192.png','/assets/icon-512.png'];
-const CORE=['/','/css/angi.css?v=212','/js/boot.js?v=212','/js/app.js?v=212'];
+const CORE=['/','/css/angi.css?v=213','/js/boot.js?v=213','/js/app.js?v=213'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
  const c=await caches.open(C);
  await Promise.allSettled(PRECACHE.map(u=>c.add(u)));

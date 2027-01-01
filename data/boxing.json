@@ -264,7 +264,7 @@
   "name": "Zain",
   "weightKg": 54
  },
- "researched": "2026-12-28",
+ "researched": "2027-01-01",
  "safety": [
   "Coach supervision always — YouTube is homework, not the coach.",
   "Medical check before any sparring. Mouthguard, hand wraps, headgear for sparring.",
@@ -433,32 +433,58 @@
  ],
  "version": 1,
  "lessons": [
- {
-  "n": 5,
-  "date": "2026-12-31",
-  "forDay": "Thursday 2027-01-07 · Defense & Ring Craft",
-  "focus": "Defense after the return: slip and parry, small moves, hands home",
-  "title": "Lesson 5 — Slip & Parry: Small Moves, Hands Home",
-  "simple": "Thursday is defense day. Your jab and cross now go out and come home to your chin — so now the other man's punches must miss. Defense is not big movement. A slip moves your head a few centimetres off the line. A parry taps his jab a few centimetres aside. Small, calm, eyes open — and after every defense your hands are home and you are still in your stance, ready. Big swats and bending at the waist only open new doors for him.",
-  "steps": [
-   "Guard home first (Lesson 1 stance, chin down, eyes up). Defense starts from home and ends at home — if your hands are not home, fix that before anything.",
-   "Slip outside his jab: bend your knees a little and turn your lead shoulder toward him, so your head moves just outside his glove. Small move — his fist passes by your ear. Hands stay home, eyes stay on him.",
-   "Slip inside his cross: same small knee bend and shoulder turn the other way, head just inside his rear hand, lead shoulder covering your chin. Never bend from the waist — knees bend, back stays tall.",
-   "Parry his jab: your rear hand, close to your face, gives his glove a small tap sideways — like brushing a fly off your cheek. Then it returns straight to your cheek. The tap is centimetres, not a swat across your body.",
-   "Never reach out to catch punches, never swat wide, never close your eyes, never drop your hands to defend. Reaching and swatting move your guard away from your chin — that is what he wants.",
-   "Finish every defense back in your stance, hands home. Then step out with your Lesson 2 step-drag, or stay and answer — your coach decides which, later."
-  ],
-  "drill": "Mirror drill, 3 × 2 minutes, slow: round 1 slip outside, slip inside, alternating — check knees bend, waist stays tall, hands home; round 2 parry the imaginary jab with a small rear-hand tap, hand returns to cheek every time; round 3 mix all three slow, and after each defense step out once with step-drag. Rest 1 minute between rounds. Slow and small first — defense is calm, not fast.",
-  "check": "Coach check Thursday: ask your coach to throw slow jabs and crosses at you and watch only two things — are my moves small, and do my hands come home after every defense?",
-  "rotate": {
-   "kind": "history",
-   "title": "Floyd Mayweather — defense as a whole career (50–0)",
-   "why": "Already in your champions list: shoulder roll, pull counter, distance measured in centimetres — hit and do not be hit, for 21 years, finishing 50–0 in 2017 (your history shelf). He is proof of tonight's lesson: the best defense is small. Watch how little his head moves and how fast his hands are home again — copy the smallness, not the style; your coach builds your style.",
-   "verified": "Champions + history entries already in Zain Boxing data, checked 2026-12-27; no new record claimed"
+  {
+   "n": 6,
+   "date": "2027-01-01",
+   "forDay": "Sunday 2027-01-10 · Technique",
+   "focus": "The lead hook: the body turns, the arm is just the hook on the door",
+   "title": "Lesson 6 — The Lead Hook: Turn, Don't Swing",
+   "simple": "Sunday is technique day. Your jab and cross go straight. The hook is different: it comes around the side, with the arm bent like a hook. But listen — the arm does not swing the punch. Your lead foot pivots, your hip turns, your shoulder follows, and the bent arm is carried around like a hook fixed on a turning door. If you swing only the arm, it is slow, wide, and weak. Turn the body and the same arm becomes fast and heavy. And like every punch before it: it starts at your chin and it comes home to your chin.",
+   "steps": [
+    "Guard home first (Lesson 1 stance, chin down, eyes up). The hook starts from your guard — never pull the hand back or out to the side first. A wind-up tells him it is coming.",
+    "Pivot the lead foot: lift the lead heel a little and turn on the ball of the foot, heel out, knee turning in — like squashing a bug under your toes. This small turn is where the power is born.",
+    "Hip and shoulder turn together toward the target. Your lead shoulder rises a little and covers your chin as you turn. Head stays between your feet — turn, do not lean out over the lead foot.",
+    "The arm stays bent at about 90 degrees, elbow lifted level with your fist, forearm flat. The bend does not open and does not close — the turning body carries it around in a short, flat arc.",
+    "Land with the first two knuckles, wrist straight, fist tight only at the last moment. Stop the turn at the target — your fist never travels past your own nose. Rear hand stays glued to your cheek the whole time.",
+    "Home: turn back the way you came — hip, shoulder, foot — and the lead hand returns straight to your chin. You finish in your stance, balanced, ready to step out with your Lesson 2 step-drag."
+   ],
+   "drill": "Mirror drill, 3 × 2 minutes, slow: round 1 pivot only — hands home, heel out and back, feel the hip turn with no punch; round 2 freeze the arm bent at 90 degrees and let only the foot and hip move it around, elbow level with fist; round 3 full hook slow, and after every hook check three things — rear hand glued, fist stopped at the centre, hand home to chin. Rest 1 minute between rounds. Slow turn first — speed comes from the turn, never from swinging.",
+   "check": "Coach check Sunday: ask your coach to watch only two things — does my body turn the punch, or does my arm swing it? And is my rear hand still home when the hook lands?",
+   "rotate": {
+    "kind": "history",
+    "title": "Joe Frazier — the left hook that dropped Ali (8 March 1971)",
+    "why": "The Fight of the Century, Madison Square Garden: two unbeaten champions, Frazier 26–0 and Ali 31–0. Frazier bobbed and weaved inside all night and threw his left hook again and again; early in the 15th round one clean left hook put Ali on his back, and Frazier won by unanimous decision — Ali's first professional loss. Watch the shape, not the size: short arm, whole body turning, hook after hook from the same small turn. That is tonight's lesson at the highest level.",
+    "verified": "Checked 2027-01-01: BoxRec fight record (Frazier 26-0, Ali 31-0, 8 March 1971, UD 15, 15th-round knockdown) and search cross-check; no new record claimed"
+   },
+   "safety": "Coach supervision always. Medical check before any sparring. No weight-cutting, ever — sleep and food are training.",
+   "next": "Next lesson: the uppercut — only once the hook returns home every time. If hands wander, footwork exit comes first."
   },
-  "safety": "Coach supervision always. Medical check before any sparring. No weight-cutting, ever — sleep and food are training.",
-  "next": "Next lesson: hooks — but only once your defense returns home every time. If hands wander, footwork exit comes first."
- },
+  {
+   "n": 5,
+   "date": "2026-12-31",
+   "forDay": "Thursday 2027-01-07 · Defense & Ring Craft",
+   "focus": "Defense after the return: slip and parry, small moves, hands home",
+   "title": "Lesson 5 — Slip & Parry: Small Moves, Hands Home",
+   "simple": "Thursday is defense day. Your jab and cross now go out and come home to your chin — so now the other man's punches must miss. Defense is not big movement. A slip moves your head a few centimetres off the line. A parry taps his jab a few centimetres aside. Small, calm, eyes open — and after every defense your hands are home and you are still in your stance, ready. Big swats and bending at the waist only open new doors for him.",
+   "steps": [
+    "Guard home first (Lesson 1 stance, chin down, eyes up). Defense starts from home and ends at home — if your hands are not home, fix that before anything.",
+    "Slip outside his jab: bend your knees a little and turn your lead shoulder toward him, so your head moves just outside his glove. Small move — his fist passes by your ear. Hands stay home, eyes stay on him.",
+    "Slip inside his cross: same small knee bend and shoulder turn the other way, head just inside his rear hand, lead shoulder covering your chin. Never bend from the waist — knees bend, back stays tall.",
+    "Parry his jab: your rear hand, close to your face, gives his glove a small tap sideways — like brushing a fly off your cheek. Then it returns straight to your cheek. The tap is centimetres, not a swat across your body.",
+    "Never reach out to catch punches, never swat wide, never close your eyes, never drop your hands to defend. Reaching and swatting move your guard away from your chin — that is what he wants.",
+    "Finish every defense back in your stance, hands home. Then step out with your Lesson 2 step-drag, or stay and answer — your coach decides which, later."
+   ],
+   "drill": "Mirror drill, 3 × 2 minutes, slow: round 1 slip outside, slip inside, alternating — check knees bend, waist stays tall, hands home; round 2 parry the imaginary jab with a small rear-hand tap, hand returns to cheek every time; round 3 mix all three slow, and after each defense step out once with step-drag. Rest 1 minute between rounds. Slow and small first — defense is calm, not fast.",
+   "check": "Coach check Thursday: ask your coach to throw slow jabs and crosses at you and watch only two things — are my moves small, and do my hands come home after every defense?",
+   "rotate": {
+    "kind": "history",
+    "title": "Floyd Mayweather — defense as a whole career (50–0)",
+    "why": "Already in your champions list: shoulder roll, pull counter, distance measured in centimetres — hit and do not be hit, for 21 years, finishing 50–0 in 2017 (your history shelf). He is proof of tonight's lesson: the best defense is small. Watch how little his head moves and how fast his hands are home again — copy the smallness, not the style; your coach builds your style.",
+    "verified": "Champions + history entries already in Zain Boxing data, checked 2026-12-27; no new record claimed"
+   },
+   "safety": "Coach supervision always. Medical check before any sparring. No weight-cutting, ever — sleep and food are training.",
+   "next": "Next lesson: hooks — but only once your defense returns home every time. If hands wander, footwork exit comes first."
+  },
   {
    "n": 4,
    "date": "2026-12-30",

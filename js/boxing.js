@@ -108,6 +108,16 @@ const BOX_CROSS=[
  {id:'home',label:'🏠 Home',cue:'Snap back on the same line, hip and heel return, guard restored. Half the punch.'}];
 function boxCrossStep(i){const n=BOX_CROSS.length;
  return BOX_CROSS[((i%n)+n)%n];}
+// Lead hook turn: foot pivot -> hip -> shoulder -> bent arm -> home
+// (v213, Lesson 6). The body turns; the arm never swings alone.
+const BOX_HOOK=[
+ {id:'pivot',label:'🦶 Lead foot',cue:'Heel lifts a little, turn on the ball — heel out, knee in, like squashing a bug. Power is born here.'},
+ {id:'hip',label:'🌀 Hip',cue:'Lead hip turns toward the target with the foot. Head stays between your feet — turn, never lean.'},
+ {id:'shoulder',label:'💪 Shoulder',cue:'Shoulders follow the hip; lead shoulder rises and covers your chin as you turn.'},
+ {id:'arm',label:'🪝 Bent arm',cue:'Arm frozen bent at 90 degrees, elbow level with fist. The turning body carries it — first two knuckles, stop at the centre.'},
+ {id:'home',label:'🏠 Home',cue:'Turn back the way you came, hand straight to chin, stance restored. Rear hand was glued the whole time.'}];
+function boxHookStep(i){const n=BOX_HOOK.length;
+ return BOX_HOOK[((i%n)+n)%n];}
 function boxWeekCount(log,now){ // sessions done in current Sun-start week
  const d=new Date(now||Date.now());const start=new Date(d);
  start.setDate(d.getDate()-d.getDay());start.setHours(0,0,0,0);
@@ -119,7 +129,7 @@ function boxWeekCount(log,now){ // sessions done in current Sun-start week
 let boxData=null,boxTab='today',boxCoaches=null,boxQuery='';
 let boxTimer=boxTimerInit(180,60,3),boxTimerInt=null;
 let boxPunchType='cross',boxAnim=null,boxFoot='stepdrag',boxFootSpeed=1;
-let boxStepDir='forward';let boxCrossI=0;
+let boxStepDir='forward';let boxCrossI=0;let boxHookI=0;
 let boxGame={cue:'jab',score:0,streak:0,best:0,lastMs:null,shownAt:0,playing:false};
 
 function boxLog(){try{return boxLogParse(localStorage.getItem('zain-boxing-log-v1'));}
@@ -310,6 +320,14 @@ function boxHtmlModels(){
   +'<div class="boxout"><b>'+(boxCrossI+1)+' / '+BOX_CROSS.length+' · '
   +esc(boxCrossStep(boxCrossI).label)+'</b><br>'+esc(boxCrossStep(boxCrossI).cue)+'</div>'
   +'<p class="knowlic">Then do it slow in the mirror: heel out, hip turns, hand straight, home to chin. Lead hand glued the whole time.</p></article>'
+  +'<h2 class="knowh">🪝 Hook turn trainer — Lesson 6</h2>'
+  +'<article class="knowcard"><p><b>Turn, do not swing:</b> lead foot pivots → hip → shoulder → bent arm → home. The arm is a hook on a turning door. Tap each link in order and say it out loud.</p>'
+  +'<div class="knowbtns">'+BOX_HOOK.map((s,i)=>
+    '<button class="knowbtn'+(i===boxHookI?' main':'')+'" onclick="boxSetHook('+i+')">'
+    +s.label+'</button>').join('')+'</div>'
+  +'<div class="boxout"><b>'+(boxHookI+1)+' / '+BOX_HOOK.length+' · '
+  +esc(boxHookStep(boxHookI).label)+'</b><br>'+esc(boxHookStep(boxHookI).cue)+'</div>'
+  +'<p class="knowlic">Then do it slow in the mirror: pivot only first, then freeze the bent arm and let the body carry it. Rear hand glued, fist stops at the centre, home to chin.</p></article>'
   +'<h2 class="knowh">🛡 Defense game</h2>'
   +'<article class="knowcard"><div id="boxGameCue" class="boxcue">'
   +(boxGame.playing?esc(BOX_DEFENSE[boxGame.cue].cue):'Tap Start — defend the punch!')+'</div>'
@@ -326,6 +344,7 @@ function boxSetPunch(k){boxPunchType=k;renderBoxing();}
 function boxSetFoot(k){boxFoot=k;renderBoxing();}
 function boxSetStep(k){boxStepDir=k;renderBoxing();}
 function boxSetCross(i){boxCrossI=i;renderBoxing();}
+function boxSetHook(i){boxHookI=i;renderBoxing();}
 function boxPunchPaint(){
  const out=$('boxPunchOut');if(!out)return;
  const speed=parseFloat(($('boxSpeed')||{}).value||BOX_PUNCHES[boxPunchType].speed);
@@ -520,4 +539,4 @@ if(typeof module!=='undefined'&&module.exports){
   boxTimerInit,boxTimerTick,boxFmt,BOX_DEFENSE,boxDefenseScore,
   boxFootwork,boxLogEmpty,boxLogParse,boxWeekCount,
   boxLessonsSorted,boxLatestLesson,boxTonightLesson,boxLessonForDate,
-  BOX_STEPDRAG,boxStepDrag,BOX_CROSS,boxCrossStep};}
+  BOX_STEPDRAG,boxStepDrag,BOX_CROSS,boxCrossStep,BOX_HOOK,boxHookStep};}
