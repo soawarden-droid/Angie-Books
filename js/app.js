@@ -4,7 +4,7 @@ let today=[],library=[],filter='today',currentId=null,fs=18.5;
 const $=id=>document.getElementById(id);window.$=$;
 // v164 audit: new panels (Knowledge/Physics/Boxing/Noor/TRX/BH/Quadrantids)
 // join the phone-back stack + covered-chat + GPS-pill rules like older pages.
-const ANGI_VERSION=210;
+const ANGI_VERSION=211;
 const ANGI_PANELS=['feedPage','trxPage','noorPage','boxPage','labPage','knowPage','bhScene','quadScene'];
 function angiPanelOpen(id){try{if(!(history.state&&history.state.panel===id))history.pushState({panel:id},'','#'+id);}catch(e){}angiPanelsChanged();}
 function angiPanelClose(id,hide){if(history.state&&history.state.panel===id){window.__angiPanelHide=hide;history.back();}else{hide();angiPanelsChanged();}}
@@ -51,7 +51,7 @@ async function loadArchive(force){
  if(archiveLoading)return;
  if(!force&&library.length&&Date.now()-archiveLoadedAt<30*60*1000)return;
  archiveLoading=true;
- try{const a=await fetchJsonDeadline('/data/archive.json'+(force?'?t='+Date.now():''),15000);library=a.items||[];archiveLoadedAt=Date.now();}
+ try{const a=await fetchJsonDeadline('/data/archive.json'+(force?'?t='+Date.now():''),30000);library=a.items||[];archiveLoadedAt=Date.now();}
  catch(e){setTimeout(()=>angiSafe(()=>loadArchive(false)),20000);} // heal when net returns
  finally{archiveLoading=false;}
  $('stBooks').textContent=library.length;
@@ -63,7 +63,7 @@ async function load(force){
  // fresh copy replaces them. Weak/filtered net can no longer blank home.
  if(!today.length){try{const c=JSON.parse(localStorage.getItem('angi-daily-cache')||'null');
   if(c&&c.items&&c.items.length){today=c.items.map(it=>({...it,date:it.date||c.date}));$('todayLabel').textContent=c.label||c.date||'';angiSafe(render);}}catch(e){}}
- try{const d=await fetchJsonDeadline('/data/daily.json'+(force?'?t='+Date.now():''),8000);today=(d.items||[]).map(it=>({...it,date:it.date||d.date}));$('todayLabel').textContent=d.label||d.date||'';
+ try{const d=await fetchJsonDeadline('/data/daily.json'+(force?'?t='+Date.now():''),15000);today=(d.items||[]).map(it=>({...it,date:it.date||d.date}));$('todayLabel').textContent=d.label||d.date||'';
   try{localStorage.setItem('angi-daily-cache',JSON.stringify(d));}catch(e){}}
  catch(e){if(!today.length)setTimeout(()=>angiSafe(()=>load(false)),15000);}
  angiSafe(renderRoads);angiSafe(render);
@@ -169,7 +169,7 @@ window.addEventListener('popstate',()=>{
  const _pp2=$('pinPad');if(_pp2&&!_pp2.hidden){pinCancel();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}
  if(typeof aiIsOpen==='function'&&aiIsOpen()){closeAI();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('drawPage').hidden){closeDraw();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('earthPage').hidden){closeEarth();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('universePage').hidden){closeUniverse();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('skyPage').hidden){closeSky();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('dreamPage').hidden){closeJournal();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(!$('handPage').hidden){closeHand();if(document.body.classList.contains('chat-open'))history.pushState({chat:1},'','#chat');return;}if(document.body.classList.contains('chat-open'))closeChatPage();else if(!$('moviePage').hidden)hideMovie();else if($('reader').style.display==='block')hideReader();else closeDoors();});
 async function refreshAll(){const b=$('refreshBtn');if(b.disabled)return;b.disabled=true;b.textContent='↻ …';try{showVerse(true);loadWeather();await load(true);loadMovies(true);renderContinue();}finally{b.disabled=false;b.textContent='↻ Refresh';}}
-async function showVerse(force){const el=document.getElementById('dailyVerse');try{const d=await fetchJsonDeadline('data/verses.json'+(force?'?t='+Date.now():''),6000);const v=d.items[0];el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean"><b>Deep meaning, in simple words</b><br>${v.meaning}</div>`;renderVerses(d.items);}catch(_){}}
+async function showVerse(force){const el=document.getElementById('dailyVerse');try{const d=await fetchJsonDeadline('data/verses.json'+(force?'?t='+Date.now():''),12000);const v=d.items[0];el.innerHTML=`<div class="vk">✿ Verse of the day</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean"><b>Deep meaning, in simple words</b><br>${v.meaning}</div>`;renderVerses(d.items);}catch(_){}}
 function renderVerses(items){const box=document.getElementById('verseRows');if(!box)return;box.innerHTML=items.map(v=>`<div class="vrow"><div class="vdate">${v.date}</div><div class="va" dir="rtl" lang="ar">${v.arabic}</div><div class="vt">“${v.translation}”</div><div class="vs">${v.source}</div><div class="vmean">${v.meaning}</div></div>`).join('');}
 angiSafe(()=>showVerse());
 
@@ -269,7 +269,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||20000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v210';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v211';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -303,15 +303,15 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v210</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v211</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
-async function enterChatInner(){restoreIdentity();if(!chatWho){hideOpenCard();$('chatBox').hidden=false;$('chatSetup').hidden=false;$('chatErr').textContent='Tap Zain or Angi first.';return;}showOpening();try{let d;try{d=await chatFetch('GET',null,'after=0&limit=50'+(lowData?'&lite=1':'&mediaRecent=2'),9000);}
-catch(e1){if(e1&&e1.status===401)throw e1;d=await chatFetch('GET',null,'after=0&limit=20&lite=1',9000);}
+async function enterChatInner(){restoreIdentity();if(!chatWho){hideOpenCard();$('chatBox').hidden=false;$('chatSetup').hidden=false;$('chatErr').textContent='Tap Zain or Angi first.';return;}showOpening();try{let d;try{d=await chatFetch('GET',null,'after=0&limit=50'+(lowData?'&lite=1':'&mediaRecent=2'));}
+catch(e1){if(e1&&e1.status===401)throw e1;d=await chatFetch('GET',null,'after=0&limit=20&lite=1');}
  // v114: server degraded (tier fallback) — one quiet retry, then open anyway;
  // poll refills. Never an error card for a degraded-but-answered open.
- if(d&&d.degraded){try{await new Promise(x=>setTimeout(x,1500));const d2=await chatFetch('GET',null,'after=0&limit=50'+(lowData?'&lite=1':'&mediaRecent=2'),9000);if(d2&&!d2.degraded)d=d2;}catch(_){}}const _typed=($('chatCode').value||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();if(_typed)localStorage.setItem('angi-chat-code',_typed);localStorage.setItem('angi-chat-who',chatWho);
+ if(d&&d.degraded){try{await new Promise(x=>setTimeout(x,1500));const d2=await chatFetch('GET',null,'after=0&limit=50'+(lowData?'&lite=1':'&mediaRecent=2'));if(d2&&!d2.degraded)d=d2;}catch(_){}}const _typed=($('chatCode').value||'').replace(/[^a-zA-Z0-9-]/g,'').toLowerCase();if(_typed)localStorage.setItem('angi-chat-code',_typed);localStorage.setItem('angi-chat-who',chatWho);
  if(pendingPinReset){pendingPinReset=false;localStorage.removeItem('angi-pin-hash');toast('PIN lock removed. Set a new PIN in ⋯ menu if you want.');}
  $('chatSetup').hidden=true;$('chatBox').hidden=false;resetChatUI();angiFitViewport();$('chatMain').hidden=false;document.body.style.overflow='hidden';document.body.classList.add('chat-open');askNotify();unreadCount=0;const _b=$('chatBadge');if(_b)_b.hidden=true;if(!(history.state&&history.state.chat))history.pushState({chat:1},'','#chat');$('chatErr').textContent='';
  $('chatMsgs').innerHTML='';msgStore={};msgEls={};daySeps=new Set();chatLast=0;lastMyId=0;_seenSent=0;_seenAckAt=0;_seenFails=0;capsuleEls={};capsuleData={};pinnedFetchId=null;pollFails=0;chatSession++;loadSeenCache();loadReadTimes();
@@ -585,10 +585,14 @@ function queueSend(payload){
 function scheduleOutbox(ms){clearTimeout(outboxTimer);outboxTimer=setTimeout(()=>angiSafe(flushOutbox),Math.max(300,ms));}
 async function flushOutbox(){
  if(outboxBusy)return;
- if(!chatWho||!savedCode())return; // v210: also sends while chat page closed
+ if(!chatWho||!savedCode())return; // also sends while chat page closed
+ // v211: peek first — 30s interval/visibility flush must NEVER abort the
+ // long-poll when outbox empty/nothing due (v210 churned delivery on the
+ // working phone). Only a real due send yields the poll.
+ const _q0=outboxGet();if(!_q0.length)return;
+ const _nx0=AngiCore.nextItem(_q0,Date.now());if(!_nx0)return;
+ if(_nx0.wait>0){scheduleOutbox(_nx0.wait);return;}
  outboxBusy=true;
- // v210: sending is king. A hanging 18s long-poll on a weak/filtered
- // network must never starve the send POST behind it.
  if(pollBusy&&pollCtl){pollYielded=true;try{pollCtl.abort();}catch(e){}}
  try{
   while(true){
@@ -4520,7 +4524,7 @@ function addEmoji(e){emojiTouchRecent(e);
  inp.value=inp.value.slice(0,st)+e+inp.value.slice(en);
  const pos=st+e.length;try{inp.setSelectionRange(pos,pos);}catch(_){}
  inp.dispatchEvent(new Event('input',{bubbles:true}));growComposer();}
-async function postChatOnce(payload){const big=['photo','voice','audio','video','file'].includes(payload.t);const tmo=big?60000:10000;try{const d=await chatFetch('POST',{sender:chatWho,body:JSON.stringify(payload)},null,tmo);return d.message;}catch(e){if(e&&(e.status===400||e.status===401))throw e;await new Promise(r=>setTimeout(r,800));const d=await chatFetch('POST',{sender:chatWho,body:JSON.stringify(payload)},null,tmo);return d.message;}} // v210 text: 10s+retry same cid, honest failed state sooner // v203 same cid retry: server dedupes, no double
+async function postChatOnce(payload){const big=['photo','voice','audio','video','file'].includes(payload.t);const tmo=big?60000:14000;try{const d=await chatFetch('POST',{sender:chatWho,body:JSON.stringify(payload)},null,tmo);return d.message;}catch(e){if(e&&(e.status===400||e.status===401))throw e;await new Promise(r=>setTimeout(r,800));const d=await chatFetch('POST',{sender:chatWho,body:JSON.stringify(payload)},null,tmo);return d.message;}} // v210 text: 10s+retry same cid, honest failed state sooner // v203 same cid retry: server dedupes, no double
 async function postChat(payload){payload.cid=payload.cid||AngiCore.newCid();makeTmpBubble(payload);return queueSend(payload);}
 function shrinkDataUrl(canvas,maxChars){let q=0.82,d=canvas.toDataURL('image/jpeg',q);while(d.length>maxChars&&q>0.45){q-=0.12;d=canvas.toDataURL('image/jpeg',q);}return d;}
 function loadImgEl(f){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(f);img.onload=()=>res(img);img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('photo format not supported on this phone'));};img.src=url;});}
@@ -4718,7 +4722,7 @@ document.addEventListener('input',e=>{if(e.target.id==='chatInput'&&!typingBusy&
 
 const SYM={clearsky:['☀️','Sunny'],fair:['🌤️','Mostly sunny'],partlycloudy:['⛅','Partly cloudy'],cloudy:['☁️','Cloudy'],fog:['🌫️','Foggy'],lightrain:['🌦️','Light rain'],rain:['🌧️','Rainy'],heavyrain:['🌧️','Heavy rain'],lightsnow:['🌨️','Light snow'],snow:['❄️','Snowy'],heavysnow:['❄️','Heavy snow'],sleet:['🌨️','Sleet'],rainshowers:['🌦️','Rain showers'],snowshowers:['🌨️','Snow showers'],thunder:['⛈️','Thunderstorm']};
 function symInfo(code){const k=(code||'').replace(/_(day|night|polartwilight)$/,'');for(const key in SYM)if(k.includes(key))return SYM[key];return['🌤️','—'];}
-async function weatherOne(id,name,lat,lon){try{const _wc=('AbortController' in window)?new AbortController():null;const _wt=_wc?setTimeout(()=>_wc.abort(),6000):null;let d;try{d=await(await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat}&lon=${lon}`,{signal:_wc?_wc.signal:undefined})).json();}finally{if(_wt)clearTimeout(_wt);}const ts=d.properties.timeseries;const now=ts[0];const temp=Math.round(now.data.instant.details.air_temperature);const code=(now.data.next_1_hours||now.data.next_6_hours||{}).summary?.symbol_code;const[e,t]=symInfo(code);
+async function weatherOne(id,name,lat,lon){try{const _wc=('AbortController' in window)?new AbortController():null;const _wt=_wc?setTimeout(()=>_wc.abort(),12000):null;let d;try{d=await(await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat}&lon=${lon}`,{signal:_wc?_wc.signal:undefined})).json();}finally{if(_wt)clearTimeout(_wt);}const ts=d.properties.timeseries;const now=ts[0];const temp=Math.round(now.data.instant.details.air_temperature);const code=(now.data.next_1_hours||now.data.next_6_hours||{}).summary?.symbol_code;const[e,t]=symInfo(code);
 const byDay={};ts.forEach(x=>{const day=x.time.slice(0,10);(byDay[day]=byDay[day]||[]).push(x)});const days=Object.keys(byDay).sort();
 const mm=day=>{const a=byDay[day].map(x=>x.data.instant.details.air_temperature);return[Math.round(Math.min(...a)),Math.round(Math.max(...a))]};
 const[lo,hi]=mm(days[0]);
