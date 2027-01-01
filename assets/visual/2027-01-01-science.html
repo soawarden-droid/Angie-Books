@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How big is everything? — see how it works</title>
+<style>
+:root{--bg:#fff;--ink:#161616;--muted:#6b6b6b;--line:#e4e4e4;--accent:#0e7c86;--soft:#f5f5f3}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--ink:#f2f2f2;--muted:#a8a8a8;--line:#2e2e2e;--accent:#4fd1d9;--soft:#1e1e1e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:14px}
+h1{font-size:16px;margin:0 0 2px}.sub{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+canvas{width:100%;height:270px;display:block;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.controls{display:flex;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}
+#stepText{font-size:15.5px;line-height:1.65;margin:0 0 12px;min-height:50px}#stepText b{color:var(--accent)}
+.labels{display:grid;gap:6px;font-size:13.5px;line-height:1.55;color:var(--muted)}.labels b{color:var(--ink)}
+</style></head><body>
+<h1>How big is everything?</h1>
+<p class="sub">See how it works — climb the ladder of size, from your room to the part of the universe we can see.</p>
+<canvas id="c" aria-label="Animation: the ladder of size from a person and Earth, to Moon and Sun light times, to the Milky Way galaxy, to the cosmic web and observable universe."></canvas>
+<div class="controls"><button id="play" class="on">⏸ Pause</button>
+<button data-step="1">1 · You and Earth</button><button data-step="2">2 · Moon and Sun</button><button data-step="3">3 · Milky Way</button><button data-step="4">4 · Everything we see</button></div>
+<p id="stepText"></p>
+<div class="labels">
+<div><b>astronomical unit</b> = the Earth–Sun distance, used as a measuring stick</div>
+<div><b>light-year</b> = the distance light travels in one year (distance, not time)</div>
+<div><b>galaxy</b> = a huge family of stars, gas and dust held by gravity</div>
+<div><b>gravity</b> = the pull that masses have on each other</div>
+<div><b>supercluster</b> = a very large crowd of galaxy groups</div>
+<div><b>observable universe</b> = the part of the universe we can in principle see</div>
+</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const steps={1:"<b>1 · You and Earth.</b> A person under 2 metres, a room a few metres, then Earth: about 12,742 km across — a marble holding every ocean.",
+2:"<b>2 · Moon and Sun.</b> Moonlight needs just over 1 second to reach us. Sunlight needs about 8 minutes — sunshine is a message from the past.",
+3:"<b>3 · Milky Way.</b> Our galaxy is a turning star city about 100,000 light-years across. The nearest star, Proxima Centauri, is 4.24 light-years away.",
+4:"<b>4 · Everything we see.</b> Galaxies gather into groups, superclusters like Laniakea, and a cosmic web. The observable universe is about 93 billion light-years across."};
+let playing=true,step=1,t=0,last=performance.now();
+const txt=document.getElementById('stepText');
+function setStep(s){step=s;txt.innerHTML=steps[s];
+ document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('on',+b.dataset.step===s));}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{setStep(+b.dataset.step);t=(step-1)*3;});
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?"⏸ Pause":"▶ Play";playBtn.classList.toggle('on',playing);};
+setStep(1);
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function draw(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(playing){t+=dt;if(t>=12)t=0;const s=Math.floor(t/3)+1;if(s!==step)setStep(s);}
+ const W=cv.clientWidth,H=cv.clientHeight,dpr=window.devicePixelRatio||1;
+ if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const ink=css('--ink'),mut=css('--muted'),acc=css('--accent'),line=css('--line');
+ const cx=W/2,cy=H/2+6,k=(t%3)/3;
+ ctx.textAlign='center';
+ if(step===1){
+  // Earth marble growing, person dot beside it
+  const r=26+58*Math.min(1,k*1.4);
+  ctx.fillStyle=acc;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
+  ctx.fillStyle=css('--bg');ctx.globalAlpha=.75;
+  [[-0.35,-0.2,0.32],[0.3,0.25,0.26],[0.05,-0.45,0.2]].forEach(p=>{ctx.beginPath();ctx.arc(cx+p[0]*r,cy+p[1]*r,p[2]*r,0,7);ctx.fill();});
+  ctx.globalAlpha=1;ctx.fillStyle=ink;ctx.font='600 13px -apple-system,sans-serif';
+  ctx.fillText('EARTH · about 12,742 km across',cx,30);
+  ctx.fillStyle=mut;ctx.font='12px -apple-system,sans-serif';
+  ctx.fillText('you: under 2 m · room: a few metres · city: tens of km',cx,H-16);
+ } else if(step===2){
+  // Sun left, Earth right, Moon near Earth; light dot travels
+  const sx=54,ex=W-64;
+  ctx.fillStyle=acc;ctx.beginPath();ctx.arc(sx,cy,26,0,7);ctx.fill();
+  ctx.fillStyle=ink;ctx.font='600 12px -apple-system,sans-serif';ctx.fillText('SUN',sx,cy+44);
+  ctx.fillStyle=acc;ctx.beginPath();ctx.arc(ex,cy,13,0,7);ctx.fill();
+  ctx.fillStyle=ink;ctx.fillText('EARTH',ex,cy+34);
+  const ma=t*1.4,mx=ex+Math.cos(ma)*34,my=cy+Math.sin(ma)*34;
+  ctx.strokeStyle=line;ctx.beginPath();ctx.arc(ex,cy,34,0,7);ctx.stroke();
+  ctx.fillStyle=mut;ctx.beginPath();ctx.arc(mx,my,6,0,7);ctx.fill();
+  ctx.fillText('MOON · light: just over 1 second',ex-6,cy-52);
+  const lx=sx+30+(ex-16-(sx+30))*k;
+  ctx.strokeStyle=acc;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(sx+30,cy);ctx.lineTo(ex-16,cy);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=acc;ctx.beginPath();ctx.arc(lx,cy,5,0,7);ctx.fill();
+  ctx.fillStyle=ink;ctx.font='600 13px -apple-system,sans-serif';
+  ctx.fillText('1 astronomical unit · sunlight: about 8 minutes',cx,30);
+  ctx.fillStyle=mut;ctx.font='12px -apple-system,sans-serif';
+  ctx.fillText('nearest star after the Sun: 4.24 light-years',cx,H-16);
+ } else if(step===3){
+  // Spiral galaxy disc rotating slowly
+  ctx.save();ctx.translate(cx,cy);ctx.scale(1,0.42);ctx.rotate(t*0.12);
+  for(let arm=0;arm<2;arm++)for(let i=0;i<70;i++){
+   const a=arm*Math.PI+i*0.09,r=8+i*1.55;
+   ctx.fillStyle=i%5?mut:acc;ctx.globalAlpha=0.35+0.6*(1-i/80);
+   ctx.beginPath();ctx.arc(Math.cos(a)*r,Math.sin(a)*r,2.2,0,7);ctx.fill();}
+  ctx.globalAlpha=1;ctx.fillStyle=acc;ctx.beginPath();ctx.arc(0,0,10,0,7);ctx.fill();
+  ctx.restore();
+  ctx.fillStyle=ink;ctx.font='600 13px -apple-system,sans-serif';
+  ctx.fillText('MILKY WAY · about 100,000 light-years across',cx,30);
+  ctx.fillStyle=mut;ctx.font='12px -apple-system,sans-serif';
+  ctx.fillText('100–400 billion stars · our Sun circles it in ~230 million years',cx,H-16);
+ } else {
+  // Cosmic web: nodes + filaments inside observable circle
+  const R=Math.min(W,H)/2-34;
+  ctx.strokeStyle=acc;ctx.setLineDash([5,5]);ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();ctx.setLineDash([]);
+  const pts=[];let seed=7;
+  const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  for(let i=0;i<42;i++){const a=rnd()*6.283,r=Math.sqrt(rnd())*(R-8);pts.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);}
+  ctx.strokeStyle=line;ctx.lineWidth=1;
+  pts.forEach((p,i)=>{pts.forEach((q,j)=>{if(j>i&&Math.hypot(p[0]-q[0],p[1]-q[1])<64){ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();}});});
+  pts.forEach((p,i)=>{ctx.fillStyle=i%6?mut:acc;ctx.beginPath();ctx.arc(p[0],p[1],i%6?2.4:3.6,0,7);ctx.fill();});
+  const pulse=3+2*Math.sin(t*3);
+  ctx.fillStyle=acc;ctx.beginPath();ctx.arc(cx,cy,pulse,0,7);ctx.fill();
+  ctx.fillStyle=ink;ctx.font='600 13px -apple-system,sans-serif';
+  ctx.fillText('OBSERVABLE UNIVERSE · about 93 billion light-years',cx,26);
+  ctx.fillStyle=mut;ctx.font='12px -apple-system,sans-serif';
+  ctx.fillText('Local Group → Laniakea (immense heaven) → cosmic web · we are the centre dot',cx,H-14);
+ }
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script></body></html>

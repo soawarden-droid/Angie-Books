@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You are not your brain alone — see how it works</title>
+<style>
+:root{--bg:#fff;--ink:#161616;--muted:#6b6b6b;--line:#e4e4e4;--accent:#0e7c86;--soft:#f5f5f3}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--ink:#f2f2f2;--muted:#a8a8a8;--line:#2e2e2e;--accent:#4fd1d9;--soft:#1e1e1e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:14px}
+h1{font-size:16px;margin:0 0 2px}.sub{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+canvas{width:100%;height:270px;display:block;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.controls{display:flex;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}
+#stepText{font-size:15.5px;line-height:1.65;margin:0 0 12px;min-height:50px}#stepText b{color:var(--accent)}
+.labels{display:grid;gap:6px;font-size:13.5px;line-height:1.55;color:var(--muted)}.labels b{color:var(--ink)}
+</style></head><body>
+<h1>You are not your brain alone</h1>
+<p class="sub">See how it works — brain, heart, gut, lungs and skin speak to each other every second. You are the conversation.</p>
+<canvas id="c" aria-label="Animation: signals travel both ways between the brain and the heart, lungs, gut and skin, showing interoception and the gut-brain road."></canvas>
+<div class="controls"><button id="play" class="on">⏸ Pause</button>
+<button data-step="1">1 · Listen inside</button><button data-step="2">2 · Gut–brain road</button><button data-step="3">3 · One conversation</button></div>
+<p id="stepText"></p>
+<div class="labels">
+<div><b>interoception</b> = sensing the inside of your own body</div>
+<div><b>awareness</b> = noticing something clearly</div>
+<div><b>gut</b> = the stomach and intestines, where food is digested</div>
+<div><b>vagus nerve</b> = a long nerve carrying messages between brain and body</div>
+<div><b>hormone</b> = a chemical messenger carried in the blood</div>
+<div><b>immune system</b> = the body's guard system against germs</div>
+</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const steps={1:"<b>1 · Listen inside.</b> Interoception: the brain quietly listens — heart fast or slow, breath deep or shallow, stomach empty or full.",
+2:"<b>2 · Gut–brain road.</b> The vagus nerve and hormones carry messages both ways. Butterflies before speaking are this road at work.",
+3:"<b>3 · One conversation.</b> Heart, lungs, skin, muscles and immune guards all speak. Neither brain nor body is sole king — you rise from the talk."};
+let playing=true,step=1,t=0,last=performance.now();
+const txt=document.getElementById('stepText');
+function setStep(s){step=s;txt.innerHTML=steps[s];
+ document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('on',+b.dataset.step===s));}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{setStep(+b.dataset.step);t=(step-1)*3;});
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?"⏸ Pause":"▶ Play";playBtn.classList.toggle('on',playing);};
+setStep(1);
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function draw(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(playing){t+=dt;if(t>=9)t=0;const s=Math.floor(t/3)+1;if(s!==step)setStep(s);}
+ const W=cv.clientWidth,H=cv.clientHeight,dpr=window.devicePixelRatio||1;
+ if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const ink=css('--ink'),mut=css('--muted'),acc=css('--accent'),line=css('--line');
+ const cx=W/2;
+ const brain=[cx,52],heart=[cx-52,132],lungs=[cx+54,126],gut=[cx,196],skin=[cx-96,196],muscle=[cx+98,196];
+ const organs=[['HEART',heart],['LUNGS',lungs],['GUT',gut],['SKIN',skin],['MUSCLES',muscle]];
+ // body outline
+ ctx.strokeStyle=line;ctx.lineWidth=2;
+ ctx.beginPath();ctx.ellipse(cx,148,128,96,0,0,7);ctx.stroke();
+ // signal roads brain<->organs, highlighted per step
+ organs.forEach(([name,p],i)=>{
+  const hot=step===3||(step===2&&name==='GUT')||(step===1&&(name==='HEART'||name==='LUNGS'||name==='GUT'));
+  ctx.strokeStyle=hot?acc:line;ctx.lineWidth=hot?2.5:1.5;ctx.globalAlpha=hot?0.85:0.6;
+  ctx.beginPath();ctx.moveTo(brain[0],brain[1]+16);
+  ctx.quadraticCurveTo((brain[0]+p[0])/2,(brain[1]+p[1])/2-14,p[0],p[1]);ctx.stroke();
+  ctx.globalAlpha=1;
+  if(hot){ // two-way travelling dots
+   for(let d=0;d<2;d++){
+    const k=((t*0.45+i*0.17+d*0.5)%1),q=d?1-k:k;
+    const mx=(brain[0]+p[0])/2,my=(brain[1]+p[1])/2-14;
+    const x=(1-q)*(1-q)*brain[0]+2*(1-q)*q*mx+q*q*p[0];
+    const y=(1-q)*(1-q)*(brain[1]+16)+2*(1-q)*q*my+q*q*p[1];
+    ctx.fillStyle=acc;ctx.beginPath();ctx.arc(x,y,3.4,0,7);ctx.fill();
+   }
+  }
+ });
+ // brain
+ const bp=1+0.05*Math.sin(t*2.2);
+ ctx.fillStyle=acc;ctx.beginPath();ctx.ellipse(brain[0],brain[1],30*bp,20*bp,0,0,7);ctx.fill();
+ ctx.fillStyle=css('--bg');ctx.font='700 11px -apple-system,sans-serif';ctx.textAlign='center';
+ ctx.fillText('BRAIN',brain[0],brain[1]+4);
+ // organs; heart beats, lungs breathe, gut flutters in step 2
+ organs.forEach(([name,p])=>{
+  let r=17;
+  if(name==='HEART')r=17+3*Math.max(0,Math.sin(t*4.4));
+  if(name==='LUNGS')r=17+4*Math.sin(t*1.6);
+  if(name==='GUT'&&step===2)r=17+3*Math.sin(t*9);
+  ctx.fillStyle=css('--bg');ctx.strokeStyle=ink;ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle=ink;ctx.font='700 9.5px -apple-system,sans-serif';
+  ctx.fillText(name,p[0],p[1]+3.5);
+ });
+ ctx.fillStyle=ink;ctx.font='600 13px -apple-system,sans-serif';
+ ctx.fillText(step===1?'the brain listens inward, quietly':step===2?'messages both ways — butterflies!':'brain + body = one living conversation',cx,24);
+ ctx.fillStyle=mut;ctx.font='12px -apple-system,sans-serif';
+ ctx.fillText('try it: feel breath · pulse · where you touch the chair',cx,H-12);
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script></body></html>

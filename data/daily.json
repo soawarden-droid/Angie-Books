@@ -52,7 +52,92 @@
         "ESA Planck mission, universe age and size",
         "Tully et al. 2014, Nature — the Laniakea supercluster",
         "OpenStax Astronomy"
-      ]
+      ],
+      "voice": "/assets/audio/2027-01-01-science-voice.mp3",
+      "debate": "/assets/audio/2027-01-01-science-debate.mp3",
+      "debateLines": [
+        [
+          "Angie",
+          "Ha! Zain, yesterday the universe, today how big is everything? Shall I measure it with my kitchen ruler, or do I need a bigger spoon?"
+        ],
+        [
+          "Zain",
+          "Ha ha, bring the ruler, Angie, we start small. A person is under two metres tall, a room a few metres wide, a city tens of kilometres across. A kilometre simply means a thousand metres. Then Earth itself: about twelve thousand seven hundred forty-two kilometres from one side to the other."
+        ],
+        [
+          "Angie",
+          "Wait, if Earth is that big, why does my room feel like the whole world when I lose my keys?"
+        ],
+        [
+          "Zain",
+          "Because feelings are not rulers, my clever friend. Shrink Earth to a marble, and a person is smaller than dust on it. Yet that marble holds every ocean and every life we know. Next step: the Moon, about three hundred eighty-four thousand kilometres away. Light needs a little more than one second to cross that."
+        ],
+        [
+          "Angie",
+          "One second? Then moonlight is almost now. And sunlight? Please tell me the Sun is not showing off again."
+        ],
+        [
+          "Zain",
+          "The Sun is showing off, Angie. It is about one hundred fifty million kilometres away. Astronomers call that one astronomical unit — simply a measuring stick, the Earth to Sun distance. Sunlight needs about eight minutes to reach us, so sunshine on your face left the Sun eight minutes ago."
+        ],
+        [
+          "Angie",
+          "So even sunshine is old news. Zain, then a light-year — that is time, yes? One year of waiting?"
+        ],
+        [
+          "Zain",
+          "Ha, the trap everyone falls into. A light-year is distance, not time: how far light travels in one year, about nine point four six trillion kilometres. The nearest star after the Sun, Proxima Centauri, is about four point two four light-years away. Our fastest spacecraft would need tens of thousands of years to get there."
+        ],
+        [
+          "Angie",
+          "Tens of thousands of years? I get tired walking to the bakery. And our galaxy, the Milky Way — is it really a city?"
+        ],
+        [
+          "Zain",
+          "A turning city of stars, about one hundred thousand light-years across, with roughly one hundred to four hundred billion stars. A galaxy simply means a huge family of stars, gas, and dust held together by gravity, and gravity is the pull masses have on each other. Our Sun goes around it once in about two hundred thirty million years."
+        ],
+        [
+          "Angie",
+          "Dinosaurs lived and vanished inside one such year, yes? Zain, I feel very small, and also very late for everything."
+        ],
+        [
+          "Zain",
+          "Ha ha, small in size, not small in wonder. Galaxies also live in families. We belong to the Local Group, more than eighty known galaxies across about ten million light-years, with Andromeda, our large neighbour, about two point five million light-years away. Groups gather into superclusters — simply very large crowds of galaxy groups."
+        ],
+        [
+          "Angie",
+          "And Laniakea? That beautiful word. Say it slowly, professor, no letter confetti."
+        ],
+        [
+          "Zain",
+          "Laniakea, a Hawaiian word meaning immense heaven. Astronomers mapped it in twenty fourteen: about five hundred twenty million light-years across, around one hundred thousand galaxies, slowly flowing like rivers. Above that, galaxies string into filaments, long threads, around dark voids, like a cosmic web."
+        ],
+        [
+          "Angie",
+          "And the whole thing we can see? Give me the big number gently, Zain."
+        ],
+        [
+          "Zain",
+          "The observable universe — simply the part we can in principle see — is about ninety-three billion light-years across. Shrink the Milky Way to a dinner plate, and that visible universe becomes a sphere about two hundred forty kilometres across. A plate inside a world wider than a day's journey."
+        ],
+        [
+          "Angie",
+          "Honest question: is that measured, or are scientists guessing with confidence and nice telescopes?"
+        ],
+        [
+          "Zain",
+          "Measured, Angie, but the largest sizes carry uncertainty, so scientists honestly say about. Beyond what we can see, we cannot see at all; the whole universe may be far larger, perhaps endless. Tonight, hold your thumb to the sky. Behind that tiny thumbnail patch, deep telescope photos hold thousands of galaxies."
+        ],
+        [
+          "Angie",
+          "One thumbnail, thousands of star cities. Ha! Zain, my thumb is officially more crowded than my kitchen."
+        ],
+        [
+          "Zain",
+          "And your hand, your eye, and your question are all part of the same universe you measured. That is our address: small on the ladder, rich in wonder. Tomorrow, how light itself becomes a time machine."
+        ]
+      ],
+      "visual": "/assets/visual/2027-01-01-science.html"
     },
     {
       "id": "medical-you-are-not-your-brain-alone",
@@ -104,7 +189,92 @@
         "OpenStax Anatomy & Physiology, nervous system chapters",
         "Interoception and gut-brain communication, Current Biology (2024)",
         "NIH NIDDK Gut Feelings workshop summary (2024)"
-      ]
+      ],
+      "voice": "/assets/audio/2027-01-01-medical-voice.mp3",
+      "debate": "/assets/audio/2027-01-01-medical-debate.mp3",
+      "debateLines": [
+        [
+          "Angie",
+          "Ha! Zain, I am not my brain alone? Then who ate the last sweet yesterday? I need names, professor."
+        ],
+        [
+          "Zain",
+          "Ha ha, the whole conversation ate it, Angie. A brain kept alive in a warm jar would have no eyes, no ears, no skin, no stomach, no heartbeat. It would be like a captain without a ship, a sea, or a crew. The captain matters, but the journey is made together."
+        ],
+        [
+          "Angie",
+          "Okay, captain Zain. But thinking is in the brain, yes? My knees do not do mathematics."
+        ],
+        [
+          "Zain",
+          "True, your knees are innocent. But a two-year-old learns by crawling, falling, tasting, holding, and being held. Her body is her first school, sending news upward: the floor is hard, the cup is heavy, this face is kind. We never stop being bodies that learn."
+        ],
+        [
+          "Angie",
+          "And that hard word, interoception? Say it simply before I run away with my knees."
+        ],
+        [
+          "Zain",
+          "Interoception simply means sensing the inside of your own body. Is the heart fast or slow? Is the breath deep or shallow? Is the stomach empty, full, or uneasy? Most of this listening stays below awareness, and awareness simply means noticing something clearly. Hunger knocks, thirst calls, and then you notice."
+        ],
+        [
+          "Angie",
+          "Ah, so when I am hungry and the world looks dark, it is not the world changing its outfit?"
+        ],
+        [
+          "Zain",
+          "Exactly, my clever friend. Hunger can make patience thin. Rest and warmth can make the same world look softer. A fast heartbeat can be read as fear, or as excitement, depending on the place and story. A feeling is made between brain and body, like a song between a singer and an instrument."
+        ],
+        [
+          "Angie",
+          "And the gut? People call it a second brain. Does my stomach secretly write poems?"
+        ],
+        [
+          "Zain",
+          "Ha ha, no poems, Angie. The gut — simply the stomach and intestines, where food is digested — has its own large network of nerve cells, but it does not think thoughts like the head brain. The vagus nerve, a long wandering nerve, carries messages both ways, and hormones, chemical messengers in the blood, carry news too."
+        ],
+        [
+          "Angie",
+          "Butterflies before speaking! That is this road, yes? My belly answers before my mouth finds courage."
+        ],
+        [
+          "Zain",
+          "Yes. That two-way road is the gut-brain axis, and axis simply means a connecting line between two things. The thought begins in the head, the flutter answers in the belly, then the belly's news changes the thought again. The heart, lungs, skin, and muscles are all talking too."
+        ],
+        [
+          "Angie",
+          "Even when I am ill and sleepy and want nobody near me? Is that weakness, Zain? Be honest, gently."
+        ],
+        [
+          "Zain",
+          "Not weakness, Angie. The immune system — simply the body's guard system against germs — sends chemical news that can make you sleepy and quiet. Body and brain are agreeing: rest now, heal now. That is care, not failure."
+        ],
+        [
+          "Angie",
+          "So who is king, brain or body? Choose one, professor, the crown is waiting."
+        ],
+        [
+          "Zain",
+          "Neither one is sole king. Slow breathing from the brain can calm the body. Pain or hunger from the body can pull the brain toward fear. And scientists still do not fully know how all these signals become one feeling of being a self. That question stays open, and we walk toward it slowly."
+        ],
+        [
+          "Angie",
+          "Then try it with me now, Zain. No running, I promise. What do I feel first?"
+        ],
+        [
+          "Zain",
+          "Sit quietly. Feel your breath moving. Feel your heartbeat, or the pulse in your fingers. Feel where your body touches the chair or floor. You just listened to the conversation that is you. It was happening before you noticed, and it continues after you stop."
+        ],
+        [
+          "Angie",
+          "Ha, quiet, but busy inside. Like a house where everyone whispers and somehow I am the whole house."
+        ],
+        [
+          "Zain",
+          "Beautifully said, Angie. You are not one lonely thought; you are a whole living conversation. Tomorrow we look at the house of the brain itself: the skull, a living helmet that protects and grows."
+        ]
+      ],
+      "visual": "/assets/visual/2027-01-01-medical.html"
     }
   ]
 }
