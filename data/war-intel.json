@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T16:15:00Z",
+ "updatedAt": "2027-01-02T16:42:00Z",
  "title": "War Intelligence",
  "sections": {
   "arsenals": {
@@ -328,6 +328,16 @@
    ],
    "cards": [
     {
+     "tag": "HORMUZ CLAIM",
+     "title": "Eight ships claim — not checked yet",
+     "simple": "Iran's Guards CLAIM they hit eight ships near oil ports. Six were oil tankers. Two carried liquid gas. Reuters could not check it yet.",
+     "detail": "A tanker is a huge ship carrying oil. The Guards say five ships were in the Gulf. They say three ships were in the Sea of Oman. Saudi Arabia separately says Ras Tanura refinery was attacked. A refinery cleans oil into fuel. Saudi Arabia also says Tanajib gas plant was attacked. Damage is not known yet. If ships fear the sea door, oil prices can jump. That price jump is a prediction, not fact.",
+     "source": "IRGC via Reuters reporting; Saudi Defence Ministry",
+     "url": "https://www.telegraphindia.com/world/us-israel-launch-fresh-airstrikes-against-iran-on-january-2-2027-live-updates/cid/2197192",
+     "time": "2027-01-02 reported by 16:10 GMT",
+     "status": "claim, unverified"
+    },
+    {
      "tag": "HORMUZ",
      "title": "IRGC tanker ban from 17:00 Tehran",
      "simple": "Iran's foreign minister claims Hormuz is now closed — a claim, not proven. The US military suspended shipping protection, Qatar suspended loadings, and Oman told vessels to leave, reports say.",
@@ -428,10 +438,10 @@
      "tag": "LEADERS",
      "title": "Who is leading",
      "simple": "Supreme Leader Mojtaba Khamenei: fate still UNCONFIRMED. Iran's foreign minister says he was not killed but admits he has not spoken to him. Israel says too early to know.",
-     "detail": "IRGC chief Ahmad Vahidi spoke by phone on state TV, rejecting reports he was killed and vowing a firm response. A voice, not seen on camera. Times of Israel reported he also said Khamenei was alive. Iran state TV said former acting defence minister Majid Ebnelreza was killed with his wife. Jalili and Bagheri Kani deaths confirmed by Iran. Iranian media also said former science minister Kamran Daneshjoo was killed with his wife and child. Trump said 50-50, maybe 70-30, on Khamenei. No independent confirmation either way.",
+     "detail": "IRGC chief Ahmad Vahidi spoke by phone on state TV, rejecting reports he was killed and vowing a firm response. A voice, not seen on camera. Times of Israel reported he also said Khamenei was alive. Iran state TV said former acting defence minister Majid Ebnelreza was killed with his wife. Jalili and Bagheri Kani deaths confirmed by Iran. Iranian media also said former science minister Kamran Daneshjoo was killed with his wife and child. Trump said 50-50, maybe 70-30, on Khamenei. No independent confirmation either way. America's spy chief CLAIMS Iran allowed poison and germ weapons. Germ weapons use sickness to hurt people. Iran denied poison weapons earlier on Saturday. Public proof for the new claim is not shown here.",
      "source": "AFP / CNN via reports / Iran state TV",
      "url": "https://clashreport.com/world/articles/araghchi-tells-cnn-mojtaba-khamenei-survives-latest-u-s-israeli-strikes-eaqh1dz9az",
-     "time": "2027-01-02 ~13:28 GMT",
+     "time": "2027-01-02 afternoon GMT",
      "status": "reported / unconfirmed labelled"
     },
     {
@@ -493,10 +503,10 @@
     {
      "tag": "PREDICTION",
      "title": "Ceasefire road",
-     "simple": "Iran asked for an emergency UN Security Council meeting. America's president says he is not looking for talks now. Analysts call diplomacy chances very slim today.",
-     "detail": "Signs to watch: back-channel talks, strike tempo falling, Hormuz tanker ban lifted, internet returning in Iran.",
-     "source": "Al Jazeera analysts",
-     "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
+     "simple": "Iran asked for an emergency UN meeting. America's president says strikes continue until total victory. He says there is no deal now. A ceasefire looks very far today.",
+     "detail": "A ceasefire means both sides stop shooting by agreement. America says a second wave of strikes has started. Signs to watch: secret talks, slower strikes, tanker warning lifted, internet returning in Iran. This is a prediction, not fact.",
+     "source": "US officials via USA Today; Al Jazeera analysts",
+     "url": "https://www.usatoday.com/story/news/politics/2027/01/02/iran-war-strikes-us-trump/93453533007/",
      "time": "2027-01-02 afternoon GMT",
      "status": "prediction"
     },
@@ -943,6 +953,34 @@
    "risk": "High: old protest video spreads anger fast. The post gives no date, city or source.",
    "source": "The PressMark fact check",
    "url": "https://en.thepressmark.com/story/fact-check-viral-flag-burning-video-karachi-pakistan-muharram",
+   "kind": "local"
+  },
+  {
+   "who": "Akrotiri village residents, through Cyprus officials",
+   "where": "Akrotiri, Cyprus",
+   "lat": 34.62,
+   "lng": 32.98,
+   "time": "2027-01-02 afternoon Cyprus time",
+   "claim": "Explosions were heard near the British air base. People in the village were told to leave home. Evacuation means leaving home for safety. No injuries were reported.",
+   "verify": "corroborated",
+   "verifyLabel": "Matches other reports — Cyprus government, British Bases and Reuters say the same",
+   "risk": "Official voices, not direct resident interviews. Sounds do not prove who aimed where.",
+   "source": "Cyprus government via Reuters",
+   "url": "https://www.reuters.com/world/middle-east/cyprus-intercepts-aerial-threats-amid-iran-conflict-orders-evacuation-near-uk-2027-01-02/",
+   "kind": "local"
+  },
+  {
+   "who": "IRGC Navy Telegram channel",
+   "where": "Gulf and Sea of Oman",
+   "lat": 26.5,
+   "lng": 56.0,
+   "time": "2027-01-02 reported by 16:10 GMT",
+   "claim": "The Guards claim they hit eight ships near oil ports. Six were oil tankers. Two carried liquid gas. A tanker is a huge ship carrying oil.",
+   "verify": "single",
+   "verifyLabel": "Single-source unverified — Reuters could not check the claim yet",
+   "risk": "High propaganda risk. Propaganda means one-sided stories to make you fear. One side is claiming its own success.",
+   "source": "IRGC Telegram via AFP reporting",
+   "url": "https://www.ndtv.com/world-news/us-israel-iran-war-live-updates-trump-confirms-fresh-strikes-on-iran-explosions-reported-across-iran-mojtaba-khamenei-12540168",
    "kind": "local"
   }
  ],

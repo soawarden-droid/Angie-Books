@@ -638,33 +638,33 @@
   },
   {
    "country": "Cyprus",
-   "detail": "British defence officials said this, citing US officials via Bloomberg. A suspected Iranian ballistic missile was heading toward Cyprus. It was intercepted overnight. It may have aimed at a British base. That is UNCONFIRMED. Cyprus officials disagree. They saw three missiles in the general area. Two fell in the sea. One was intercepted. They said there is no proof Cyprus was the target. Alerts told Limassol residents to stay indoors, then all-clear.",
+   "detail": "In the morning, three missiles were seen near Cyprus. Two fell in the sea. One was stopped in the sky. In the afternoon, three more air threats came near Akrotiri. Officials say two were stopped. One fell in the sea. People in Akrotiri village were told to leave home. No injuries or damage were reported. British officials say a missile may have aimed at their base. That is UNCONFIRMED. Cyprus officials say there is no proof. They say there is no proof Cyprus was the target.",
    "id": "cyprus",
    "lat": 34.68,
    "lng": 33.04,
    "place": "Limassol area, Cyprus",
    "province": "",
-   "source": "British defence officials via Bloomberg / Cyprus officials via Clash Report",
+   "source": "Cyprus government and British Bases via Reuters",
    "status": "unconfirmed",
-   "time": "Sat 2 Jan, overnight; reported 12:45 GMT",
-   "title": "Suspected missile toward Cyprus intercepted — target unconfirmed",
+   "time": "Sat 2 Jan, morning and afternoon GMT",
+   "title": "Air threats near Cyprus, village emptied — target unconfirmed",
    "type": "interception",
-   "url": "https://clashreport.com/world/articles/suspected-iranian-missile-heading-toward-cyprus-is-intercepted-uk-says-cqzkypjouof"
+   "url": "https://www.reuters.com/world/middle-east/cyprus-intercepts-aerial-threats-amid-iran-conflict-orders-evacuation-near-uk-2027-01-02/"
   },
   {
    "country": "Saudi Arabia",
-   "detail": "Iran's Revolutionary Guards CLAIM they attacked petrochemical facilities in Jubail and the Ras Tanura refinery. No other source has checked the damage in this report. Treat as a claim, not proven fact.",
+   "detail": "Saudi Arabia's Defence Ministry says this. The Ras Tanura refinery was attacked from Iran. A refinery is a factory that cleans oil into fuel. The Tanajib gas plant was also attacked, Saudi Arabia says. Damage is not known yet. Iran's Guards also CLAIM they destroyed Jubail oil chemical plants. No other source has checked Jubail damage in this report. Treat Jubail as a claim, not proven fact.",
    "id": "jubail-ras-tanura-claim",
    "lat": 26.9,
    "lng": 49.9,
-   "place": "Jubail and Ras Tanura area",
+   "place": "Ras Tanura, Tanajib and Jubail area",
    "province": "",
-   "source": "IRGC via Fars / Al Jazeera live blog",
-   "status": "claim",
-   "time": "Sat 2 Jan, reported by 13:47 GMT",
-   "title": "IRGC claims refinery attacks in Saudi Arabia",
+   "source": "Saudi Defence Ministry via Reuters reporting; IRGC via Fars",
+   "status": "reported",
+   "time": "Sat 2 Jan, reported by 15:12 GMT",
+   "title": "Ras Tanura and Tanajib attacked, Saudi Arabia says",
    "type": "retaliation",
-   "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300339"
+   "url": "https://www.moneycontrol.com/world/iran-targets-saudi-arabia-s-key-ras-tanura-oil-refinery-as-tehran-retaliates-across-gulf-article-14115443.html"
   },
   {
    "country": "United Arab Emirates",
@@ -740,6 +740,21 @@
    "source": "Iranian media via Times of Israel",
    "time": "Sat 2 Jan, reported by afternoon GMT",
    "url": "https://www.timesofisrael.com/israeli-sources-say-mojtaba-khamenei-irgc-chief-killed-in-overnight-strike-iran-denies-it/"
+  },
+  {
+   "id": "eight-vessels-claim",
+   "country": "Gulf and Sea of Oman",
+   "place": "Gulf and Sea of Oman ports area",
+   "province": "",
+   "lat": 26.5,
+   "lng": 56.0,
+   "type": "retaliation",
+   "status": "claim",
+   "title": "Guards claim eight ships hit near oil ports",
+   "detail": "Iran's Guards CLAIM they hit eight ships. Six were oil tankers. Two carried liquid gas. A tanker is a huge ship carrying oil. They say five ships were near Gulf oil ports. They say three ships were in the Sea of Oman. They say the ships ignored warnings to leave. Reuters could not check this claim yet. Treat it as a claim, not proven fact.",
+   "source": "IRGC Navy via Iranian state media and Reuters reporting",
+   "time": "Sat 2 Jan, reported by 16:10 GMT",
+   "url": "https://www.telegraphindia.com/world/us-israel-launch-fresh-airstrikes-against-iran-on-january-2-2027-live-updates/cid/2197192"
   }
  ],
  "honestNote": "Live here means latest public reports. No report about a place does not mean that place is safe. Iran's emergency service says 28 of 31 provinces were hit. The Red Crescent earlier said 27. Many hit places are not named yet.",
@@ -798,7 +813,7 @@
   "Iraq",
   "Cyprus (suspected)"
  ],
- "summary": "Early Saturday, the US and Israel attacked Iran again in many cities. Iran's emergency service says 161 people died. It says 765 people were hurt. The earlier Health Ministry count was 97 dead. So the number is still growing. America's president says attacks will continue. He says he is not looking for talks now. Israel's prime minister called the operation limited so far. He said its scope could change. Iran's foreign minister says the Supreme Leader was not killed. Israel says it is too early to know. His fate is still UNCONFIRMED. Iran's Guards chief spoke by phone on state TV. He said he and the Supreme Leader are alive. People heard a voice. They did not see him on camera. Iran's Guards CLAIM they hit refineries in Saudi Arabia and the UAE. Damage is not checked by other people. British officials say a suspected missile toward Cyprus was stopped. Cyprus officials say there is no proof Cyprus was the target. Iran's Guards gave oil tankers one hour to leave Gulf ports. This page shows only public reports. It is not radar.",
+ "summary": "Early Saturday, the US and Israel attacked Iran again in many cities. Iran's emergency service says 161 people died. It says 765 people were hurt. America says a second wave of strikes has started. America's president says strikes will continue until total victory. He says there is no deal with Iran now. America's spy chief CLAIMS Iran allowed poison and germ weapons. Germ weapons use sickness to hurt people. Iran denied poison weapons earlier. Public proof for that claim is not shown here. Iran's foreign minister says the Supreme Leader was not killed. Israel says it is too early to know. His fate is still UNCONFIRMED. Saudi Arabia says the Ras Tanura refinery was attacked from Iran. A refinery is a factory that cleans oil into fuel. Saudi Arabia also says the Tanajib gas plant was attacked. Damage there is not known yet. Iran's Guards CLAIM they hit eight ships near oil ports. Six were oil tankers. Two carried liquid gas. A tanker is a huge ship carrying oil. Reuters could not check that ship claim yet. Cyprus emptied a village near a British air base. Evacuation means people must leave home for safety. Officials say two air threats were stopped. One fell in the sea. There is still no proof Cyprus was the target. This page shows only public reports. It is not radar.",
  "title": "Iran live — what is happening",
- "updatedAt": "2027-01-02T16:15:00Z"
+ "updatedAt": "2027-01-02T16:42:00Z"
 }
