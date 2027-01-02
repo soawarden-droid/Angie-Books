@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T14:20:00Z",
+ "updatedAt": "2027-01-02T14:12:40Z",
  "title": "War Intelligence",
  "sections": {
   "arsenals": {
@@ -396,6 +396,16 @@
      "url": "https://gemseconomy.com/2027/01/02/hormuz-war-risk-lifted-tanker-earnings-but-freight-rates-fell-from-their-october-peak/",
      "time": "2027-01-02",
      "status": "reported analysis"
+    },
+    {
+     "tag": "HORMUZ CLAIM",
+     "title": "White House: 3 mine attempts foiled in 30 days",
+     "simple": "The White House CLAIMED US forces stopped Iran trying to lay mines in Hormuz three times in 30 days. No independent proof shown in that report.",
+     "detail": "A claim by one side in a war. Mines would be a big danger to ships, but this page labels it claim until independent evidence is public.",
+     "source": "White House via Times of India live blog",
+     "url": "https://timesofindia.indiatimes.com/world/middle-east/iran-war-live-updates-us-israel-launch-fresh-strikes-on-tehran-iran-retaliates-missile-attacks-trump-strait-of-hormuz/liveblog/137238312.cms",
+     "time": "2027-01-02 13:41 GMT",
+     "status": "official claim"
     }
    ]
   },
@@ -891,6 +901,20 @@
    "risk": "Big-media interviews: people chosen by reporters, names not shown. Useful beside local posts, not alone.",
    "source": "Wall Street Journal",
    "url": "https://www.wsj.com/livecoverage/us-iran-war-latest-news/card/tehran-residents-report-explosions-near-supreme-leader-s-compound-u4cQtHgmOnWfgUaXMX0B",
+   "kind": "local"
+  },
+  {
+   "who": "Limassol residents via Cyprus Mail reporting",
+   "where": "Limassol, Cyprus",
+   "lat": 34.68,
+   "lng": 33.04,
+   "time": "2027-01-02 morning",
+   "claim": "Residents reported hearing explosions as air defences were reported active near the British base area; phone alerts told people to stay indoors, then all-clear.",
+   "verify": "single",
+   "verifyLabel": "Single-source unverified for the sounds; alerts and missile detection corroborated by Cyprus officials, target unconfirmed",
+   "risk": "Local sounds do not prove who aimed where. Big-media and official claims disagree on the target.",
+   "source": "Cyprus Mail via Palestine Chronicle",
+   "url": "https://www.palestinechronicle.com/war-reaches-europes-doorstep-explosions-reported-near-british-base-in-cyprus/",
    "kind": "local"
   }
  ],
