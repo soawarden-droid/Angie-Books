@@ -1,6 +1,6 @@
-// v218 WAR INTELLIGENCE — public journalism + think-tank sources only.
+// v219 WAR INTELLIGENCE — public journalism + think-tank sources only.
 // City-level map, educational models, no tactical detail. Not radar.
-let warData=null,warIntel=null,warFilter='all',warTimer=null,warSel=null,warTab='live',warLayers={arcs:true,labels:true,local:true};
+let warData=null,warIntel=null,warArchive=null,warFilter='all',warTimer=null,warSel=null,warTab='live',warLayers={arcs:true,labels:true,local:true};
 let warModel={phase:2,layer:1,alt:120,chain:1,pipe:1};let warSrcFilter='all';let warSecretFilter='all';
 const WAR_TYPES={'strike-iran':{label:'Hit in Iran',color:'#ff4d3d'},'retaliation':{label:'Iran answered',color:'#ffb020'},'interception':{label:'Intercepted in sky',color:'#38b6ff'},'warning':{label:'Alert / debris',color:'#b78cff'}};
 const WAR_TABS=[['live','LIVE MAP'],['models','MODELS'],['zero','ZERO → 100'],['israel','ISRAEL 0→100'],['arsenals','ARSENALS'],['aicyber','AI · CYBER · SPACE'],['economy','ECONOMY'],['people','PEOPLE · LEADERS'],['local','LOCAL VOICES'],['timeline','TIMELINE'],['scenarios','SCENARIOS'],['secret','🔒 SECRET PART']];
@@ -18,7 +18,7 @@ function warVisible(){if(!warData)return[];return warData.events.filter(e=>warFi
 function openWar(){const p=$('warPage');if(!p)return;p.hidden=false;angiPanelOpen('warPage');requestAnimationFrame(()=>p.classList.add('open'));warLoad();clearInterval(warTimer);warTimer=setInterval(()=>{if(!$('warPage').hidden)warLoad(true);},180000);}
 function closeWar(){const p=$('warPage');if(!p)return;angiPanelClose('warPage',()=>{p.classList.remove('open');clearInterval(warTimer);setTimeout(()=>{p.hidden=true;angiPanelsChanged();},300);});}
 async function warFetch(url,key){try{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();try{localStorage.setItem(key,JSON.stringify(j));}catch(e){}return j;}catch(e){try{return JSON.parse(localStorage.getItem(key)||'null');}catch(_){return null;}}}
-async function warLoad(quiet){const st=$('warStatus');const[a,b]=await Promise.all([warFetch('/data/war.json','angi-war-cache'),warFetch('/data/war-intel.json','angi-war-intel-cache')]);warData=a;warIntel=b;if(st&&!quiet)st.textContent=warData?'':'Could not load reports. Check internet, then tap Refresh.';warRender();}
+async function warLoad(quiet){const st=$('warStatus');const[a,b,c]=await Promise.all([warFetch('/data/war.json','angi-war-cache'),warFetch('/data/war-intel.json','angi-war-intel-cache'),warFetch('/data/secret-archive.json','angi-secret-archive-cache')]);warData=a;warIntel=b;warArchive=c;if(st&&!quiet)st.textContent=warData?'':'Could not load reports. Check internet, then tap Refresh.';warRender();}
 function warSetFilter(f){warFilter=f;warRender();}
 function warSetTab(t){warTab=t;warRender();const b=$('warBody');if(b)b.scrollTop=0;window.scrollTo(0,0);}
 function warToggleLayer(k){warLayers[k]=!warLayers[k];warRender();}
@@ -160,19 +160,30 @@ function warZero(){const z=(warIntel&&warIntel.zero100)||[];return '<div class="
 /* ---------- SECRET PART (inside PIN chat; labels on every card) ---------- */
 const WAR_LABELS={'FACT':'#1d7a3a','DOCUMENTED SECRET':'#7a1d1d','CLAIM':'#b97a00','NO EVIDENCE':'#555f6e'};
 function warSecretCard(c){return '<article class="warCard2"><div class="warCardTop"><span class="warTag" style="background:'+(WAR_LABELS[c.label]||'#444')+'">'+warEsc(c.label)+'</span>'+warSrc(c)+'</div><h3>'+warEsc(c.title)+'</h3><p class="warSimple">'+warEsc(c.simple)+'</p>'+(c.detail?'<p>'+warEsc(c.detail)+'</p>':'')+(c.claim?'<p>🚩 <b>Claim:</b> '+warEsc(c.claim)+'</p><p>💰 <b>Who benefits:</b> '+warEsc(c.whoBenefits||'')+'</p><p>🔎 <b>Evidence:</b> '+warEsc(c.evidence||'')+'</p><p>⚖️ <b>Verdict:</b> '+warEsc(c.verdict||'')+'</p>':'')+(c.caution?'<p><b>Caution:</b> '+warEsc(c.caution)+'</p>':'')+'</article>';}
+
+function warSecretSeen(){try{return JSON.parse(localStorage.getItem('angi-secret-seen')||'[]');}catch(e){return[];}}
+function warSecretUnread(){const es=(warArchive&&warArchive.entries)||[];const seen=warSecretSeen();return es.filter(x=>!seen.includes(x.id));}
+function warSecretMarkSeen(){const es=(warArchive&&warArchive.entries)||[];try{localStorage.setItem('angi-secret-seen',JSON.stringify(es.map(x=>x.id)));localStorage.setItem('angi-secret-lastseen',new Date().toISOString());}catch(e){}warRender();}
+function warArchiveHtml(match){const es=((warArchive&&warArchive.entries)||[]).filter(match);if(!es.length)return '';
+ const seen=warSecretSeen();const chapters=[...new Set(es.map(x=>x.chapter))];
+ return chapters.map(ch=>'<div class="warSecHead"><h2>'+warEsc(ch)+'</h2><p>Archive — never deleted. New entries are added with dates; if you did not check, they stay here unread.</p></div>'+
+ es.filter(x=>x.chapter===ch).map(x=>{const isNew=!seen.includes(x.id);
+  return '<article class="warCard2"><div class="warCardTop"><span class="warTag" style="background:'+(WAR_LABELS[x.label]||'#444')+'">'+warEsc(x.label)+'</span>'+(isNew?'<span class="warTag" style="background:#ff4d3d">NEW</span>':'')+'<span class="warSrc">added '+warEsc(x.dateAdded)+'</span>'+warSrc(x)+'</div><h3>'+warEsc(x.title)+'</h3><p class="warSimple">'+warEsc(x.simple)+'</p><p>'+warEsc(x.detail)+'</p></article>';}).join('')).join('');}
 function warSecret(){const sec=warIntel&&warIntel.secret;if(!sec)return '<p class="warEmpty">Secret part loading… tap Refresh.</p>';
  const filters=['all','FACT','DOCUMENTED SECRET','CLAIM','NO EVIDENCE'];
  const match=c=>warSecretFilter==='all'||c.label===warSecretFilter;
- return '<div class="warSecHead"><h2>🔒 SECRET PART</h2><p>'+warEsc(sec.simple)+'</p><p><b>Updated daily</b> · last '+warEsc(sec.updatedAt)+' · war map updates every 30 min</p></div>'+
+ const unread=warSecretUnread().length;
+ return '<div class="warSecHead"><h2>🔒 SECRET PART</h2><p>'+warEsc(sec.simple)+'</p><p><b>Hourly scan, daily digest</b> · last '+warEsc(sec.updatedAt)+' · war map updates every 30 min</p>'+(unread?'<p><b>'+unread+' unread archive '+(unread===1?'entry':'entries')+'</b> — they stay until you mark them seen. Nothing is overwritten.</p><div class="warBtnRow"><button onclick="warSecretMarkSeen()">✓ Mark all seen</button></div>':'<p>All archive entries seen on this phone ✓</p>')+'</div>'+
  (sec.dailyFlag?warSecretCard(sec.dailyFlag):'')+
  '<div class="warBtnRow">'+filters.map(f=>'<button class="'+(warSecretFilter===f?'on':'')+'" onclick="warSecretFilter=\''+f+'\';warRender()">'+(f==='all'?'ALL LABELS':f)+'</button>').join('')+'</div>'+
  sec.sections.map(s=>{const cards=s.cards.filter(match);if(!cards.length)return '';return '<div class="warSecHead"><h2>'+warEsc(s.title)+'</h2><p>'+warEsc(s.simple)+'</p></div>'+cards.map(warSecretCard).join('');}).join('')+
+ warArchiveHtml(match)+
  '<div class="warSecHead"><h2>📚 BOOKS SHELF</h2><p>Public books. Read slowly. Every book has a caution.</p></div>'+
  sec.books.filter(match).map(warSecretCard).join('')+
  '<section class="warCard2"><h3>How to help humanity see clearly</h3><p>1) Label before sharing: fact, documented secret, claim, or no evidence. 2) Two independent sources. 3) Follow money, but do not stop there. 4) Distrust is a start, not a finish — evidence is the finish.</p></section>';}
 
 function warRender(){const body=$('warBody');if(!body)return;
- const tabs=$('warTabs');if(tabs)tabs.innerHTML=WAR_TABS.map(t=>'<button data-t="'+t[0]+'" class="'+(warTab===t[0]?'on':'')+'" onclick="warSetTab(\''+t[0]+'\')">'+t[1]+'</button>').join('');
+ const tabs=$('warTabs');if(tabs)tabs.innerHTML=WAR_TABS.map(t=>{const badge=t[0]==='secret'&&warSecretUnread().length?' ('+warSecretUnread().length+' new)':'';return '<button data-t="'+t[0]+'" class="'+(warTab===t[0]?'on':'')+'" onclick="warSetTab(\''+t[0]+'\')">'+t[1]+badge+'</button>';}).join('');
  const filt=$('warFilters');if(filt)filt.style.display=(warTab==='live'||warTab==='timeline')?'flex':'none';
  if(!warData&&warTab!=='models'){body.innerHTML='<p class="warEmpty">No reports loaded yet. Tap Refresh when internet is back.</p>';return;}
  let html='';
