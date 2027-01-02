@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The skull: a living helmet — see how it works</title>
+<style>
+:root{--bg:#fff;--ink:#161616;--muted:#6b6b6b;--line:#e4e4e4;--accent:#0e7c86;--soft:#f5f5f3}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--ink:#f2f2f2;--muted:#a8a8a8;--line:#2e2e2e;--accent:#4fd1d9;--soft:#1e1e1e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:14px}
+h1{font-size:16px;margin:0 0 2px}.sub{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+canvas{width:100%;height:270px;display:block;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.controls{display:flex;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}
+#stepText{font-size:15.5px;line-height:1.65;margin:0 0 12px;min-height:50px}#stepText b{color:var(--accent)}
+.labels{display:grid;gap:6px;font-size:13.5px;line-height:1.55;color:var(--muted)}.labels b{color:var(--ink)}
+</style></head><body>
+<h1>The skull: a living helmet</h1>
+<p class="sub">See how it works — bone, three soft layers, and a clear floating sea guard your brain.</p>
+<canvas id="c" aria-label="Animation: skull bones joined by zigzag sutures with a moving jaw, a baby fontanelle closing, brain floating in fluid inside three membranes, and openings for nerves with a concussion warning."></canvas>
+<div class="controls"><button id="play" class="on">⏸ Pause</button>
+<button data-step="1">1 · Bones</button><button data-step="2">2 · Baby soft spot</button><button data-step="3">3 · Floating brain</button><button data-step="4">4 · Doors + limit</button></div>
+<p id="stepText"></p>
+<div class="labels">
+<div><b>cranium</b> = the round braincase that holds the brain</div>
+<div><b>suture</b> = the wavy join where two skull bones meet</div>
+<div><b>fontanelle</b> = the soft gap between a baby's skull bones</div>
+<div><b>meninges</b> = the three membranes wrapping the brain</div>
+<div><b>cerebrospinal fluid</b> = the clear fluid the brain floats in</div>
+<div><b>concussion</b> = a shaking injury of the brain</div>
+</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const steps={1:"<b>1 · Bones.</b> 22 skull bones: 8 form the cranium, 14 the face. Only the lower jaw moves freely. Zigzag sutures spread force like a zipper's teeth.",
+2:"<b>2 · Baby soft spot.</b> The fontanelle lets the head pass through birth and the skull expand as the brain grows. The main one closes by about 1½–2 years.",
+3:"<b>3 · Floating brain.</b> Three meninges — tough, webbed, close — and about 150 ml of cerebrospinal fluid. Floating, the brain's effective weight falls from ~1.3 kg to ~50 g.",
+4:"<b>4 · Doors + honest limit.</b> Openings pass the spinal cord, nerves and vessels. But in a sudden stop the soft brain can strike the inner bone: a concussion, even with no break."};
+let playing=true,step=1,t=0,last=performance.now();
+const txt=document.getElementById('stepText');
+function setStep(s){step=s;txt.innerHTML=steps[s];
+ document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('on',+b.dataset.step===s));}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{setStep(+b.dataset.step);t=(step-1)*3;});
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?"⏸ Pause":"▶ Play";playBtn.classList.toggle('on',playing);};
+setStep(1);
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function dome(cx,cy,r,ink,acc){ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,r,Math.PI*.95,Math.PI*2.05);ctx.stroke();ctx.lineWidth=1;
+ // zigzag suture across the dome
+ ctx.strokeStyle=acc;ctx.lineWidth=2;ctx.beginPath();
+ for(let i=0;i<=14;i++){const a=Math.PI*(1.18+.64*i/14),rr=r+(i%2?5:-5);
+  const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+ ctx.stroke();ctx.lineWidth=1;}
+function brain(cx,cy,r,acc,mut){ctx.fillStyle=acc;ctx.globalAlpha=.85;
+ ctx.beginPath();ctx.ellipse(cx,cy,r,r*.72,0,0,7);ctx.fill();ctx.globalAlpha=1;
+ ctx.strokeStyle=css('--bg');ctx.lineWidth=2;ctx.beginPath();
+ for(let i=0;i<=20;i++){const x=cx-r+2*r*i/20,y=cy+Math.sin(i*1.7)*r*.3;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+ ctx.stroke();ctx.lineWidth=1;}
+function draw(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(playing){t+=dt;if(t>=12)t=0;const s=Math.floor(t/3)+1;if(s!==step)setStep(s);}
+ const W=cv.clientWidth,H=cv.clientHeight,dpr=window.devicePixelRatio||1;
+ if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const ink=css('--ink'),mut=css('--muted'),acc=css('--accent'),line=css('--line');
+ const cx=W/2,cy=H/2+16,k=(t%3)/3;
+ ctx.textAlign='center';
+ if(step===1){
+  dome(cx,cy,78,ink,acc);brain(cx,cy-18,46,acc,mut);
+  const jaw=6+5*Math.sin(t*3);
+  ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy+44+jaw,44,Math.PI*.15,Math.PI*.85);ctx.stroke();ctx.lineWidth=1;
+  ctx.fillStyle=ink;ctx.font='600 13px -apple-system,sans-serif';
+  ctx.fillText('22 BONES · zigzag sutures',cx,30);
+  ctx.fillStyle=mut;ctx.font='12px -apple-system,sans-serif';
+  ctx.fillText('cranium (8) guards the brain · jaw = the one moving bone',cx,H-16);
+ } else if(step===2){
+  const grow=.72+.28*Math.min(1,k*1.3),r=78*grow;
+  dome(cx,cy+10,r,ink,acc);brain(cx,cy-6,46*grow,acc,mut);
+  const gap=Math.max(0,26*(1-k*1.15));
+  if(gap>1){ctx.fillStyle=acc;ctx.beginPath();ctx.ellipse(cx,cy+10-r,gap,7,0,0,7);ctx.fill();}
+  ctx.fillStyle=ink;ctx.font='600 13px -apple-system,sans-serif';
+  ctx.fillText(gap>1?'FONTANELLE · the soft window':'fontanelle closed · helmet firm',cx,30);
+  ctx.fillStyle=mut;ctx.font='12px -apple-system,sans-serif';
+  ctx.fillText('soft gaps let the skull grow with the brain',cx,H-16);
+ } else if(step===3){
+  dome(cx,cy,84,ink,acc);
+  [70,60,52].forEach((r,i)=>{ctx.strokeStyle=i===1?mut:acc;ctx.setLineDash(i===1?[3,4]:[]);
+   ctx.beginPath();ctx.ellipse(cx,cy-14,r,r*.78,0,0,7);ctx.stroke();ctx.setLineDash([]);});
+  const bob=Math.sin(t*2.2)*5;
+  brain(cx,cy-14+bob,40,acc,mut);
+  ctx.fillStyle=ink;ctx.font='600 13px -apple-system,sans-serif';
+  ctx.fillText('3 MENINGES · brain floats',cx,30);
+  ctx.fillStyle=mut;ctx.font='12px -apple-system,sans-serif';
+  ctx.fillText('~150 ml fluid · effective weight ~1.3 kg → ~50 g',cx,H-16);
+ } else {
+  dome(cx,cy,78,ink,acc);
+  const shift=Math.sin(Math.min(1,k*1.6)*Math.PI)*16;
+  brain(cx+shift,cy-18,44,acc,mut);
+  ctx.strokeStyle=mut;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx-6,cy+52);ctx.lineTo(cx-6,cy+92);ctx.stroke();ctx.lineWidth=1;
+  [[-52,26],[52,26],[-64,-6],[64,-6]].forEach(p=>{ctx.strokeStyle=line;ctx.beginPath();
+   ctx.moveTo(cx+p[0]*.55,cy+p[1]*.4);ctx.lineTo(cx+p[0],cy+p[1]+34);ctx.stroke();});
+  ctx.fillStyle=ink;ctx.font='600 13px -apple-system,sans-serif';
+  ctx.fillText('doors for cord, nerves, vessels',cx,30);
+  ctx.fillStyle=mut;ctx.font='12px -apple-system,sans-serif';
+  ctx.fillText('sudden stop: soft brain can strike bone — concussion',cx,H-16);
+ }
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script></body></html>

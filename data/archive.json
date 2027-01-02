@@ -44,7 +44,84 @@
         "NASA Science, How Can Webb Study the Early Universe?",
         "OpenStax Astronomy, light and telescopes chapters",
         "ESA Webb mission overview"
-      ]
+      ],
+      "voice": "/assets/audio/2027-01-02-science-voice.mp3",
+      "debate": "/assets/audio/2027-01-02-science-debate.mp3",
+      "debateLines": [
+        [
+          "Angie",
+          "Ha! Zain, light is a time machine? Should I pack a bag before I look at the Moon tonight, professor?"
+        ],
+        [
+          "Zain",
+          "Ha ha, pack only your eyes, Angie. Light is the fastest thing we know, about two hundred ninety-nine thousand, seven hundred ninety-two kilometres every second. But fast is not instant. It still needs time to travel, so everything we see is a little bit old."
+        ],
+        [
+          "Angie",
+          "A little bit old? Like you before your morning tea, Zain?"
+        ],
+        [
+          "Zain",
+          "Exactly like that, only more honest. The Moon is about three hundred eighty-four thousand kilometres away, so its light needs about one point three seconds to reach us. You never see the Moon of now. You see the Moon of one point three seconds ago."
+        ],
+        [
+          "Angie",
+          "And the Sun? Please tell me the sunshine is at least from today, Zain."
+        ],
+        [
+          "Zain",
+          "From today, yes, but from more than eight minutes ago. Sunlight needs about eight minutes and twenty seconds to cross the space to Earth. The warm light on your face left the Sun before you finished your last small task."
+        ],
+        [
+          "Angie",
+          "Okay, that is strange and a little beautiful. What about a star? Is its light older than my jokes?"
+        ],
+        [
+          "Zain",
+          "Much older, and your jokes are not that old, Angie. Proxima Centauri, the nearest star after the Sun, is about four point two four light-years away. A light-year, remember, is a distance: how far light travels in one year. So its light left more than four years ago."
+        ],
+        [
+          "Angie",
+          "And that big red star, Betelgeuse? I feel you are saving a scary number for me."
+        ],
+        [
+          "Zain",
+          "Only a kind scary number. Betelgeuse is roughly six hundred forty light-years away, so we see it as it was about six hundred forty years ago, before telescopes. Andromeda, our large neighbouring galaxy — a galaxy is a huge family of stars, gas and dust held by gravity — is about two point five million light-years away. Its light began before our species existed."
+        ],
+        [
+          "Angie",
+          "Wait. So a telescope is not just making things bigger. It is collecting old light?"
+        ],
+        [
+          "Zain",
+          "Yes, and astronomers call the travelling time lookback time, which simply means how long the light travelled before reaching us. The James Webb Space Telescope receives light that left distant galaxies more than thirteen billion years ago. We see them as they were only a few hundred million years after the beginning, about thirteen point eight billion years ago."
+        ],
+        [
+          "Angie",
+          "But if that light is so old, why does Webb look for infrared light? That is light with waves longer than red, invisible to our eyes, yes?"
+        ],
+        [
+          "Zain",
+          "Perfect, professor Angie. While the light travels, space itself expands and stretches it. The waves become longer, shifting toward and beyond the red. That stretching is redshift: light stretched to longer waves by expanding space. So the oldest visible light arrives as infrared, carrying the story of the journey inside it."
+        ],
+        [
+          "Angie",
+          "So one deep photo is many ages in one picture. Nearby galaxies younger in the story, far ones almost at the beginning. Zain, that is a history book that took itself."
+        ],
+        [
+          "Zain",
+          "Ha ha, exactly. But here is the honest limit, Angie. We cannot see far places as they are now, and we cannot see the future at all. For roughly the first three hundred eighty thousand years, the universe was a hot glowing fog, and light could not travel freely through it. The oldest free light comes from just after that fog cleared."
+        ],
+        [
+          "Angie",
+          "So the time machine has a first page we cannot read with ordinary light. Fine. Tonight I look at the Moon, count one, and remember: to look far away is to look long ago."
+        ],
+        [
+          "Zain",
+          "And the night sky, Angie, is the oldest story still being told, arriving fresh at your eyes every night."
+        ]
+      ],
+      "visual": "/assets/visual/2027-01-02-science.html"
     },
     {
       "date": "2027-01-02",
@@ -94,7 +171,76 @@
         "OpenStax Anatomy & Physiology, skull and meninges chapters",
         "NIH NINDS Brain Basics",
         "Human Anatomy (Lange et al.), Support and Protection of the Brain, LibreTexts"
-      ]
+      ],
+      "voice": "/assets/audio/2027-01-02-medical-voice.mp3",
+      "debate": "/assets/audio/2027-01-02-medical-debate.mp3",
+      "debateLines": [
+        [
+          "Angie",
+          "Ha! Zain, my skull is a living helmet? Then who has been knocking on it every time I forget my keys, professor?"
+        ],
+        [
+          "Zain",
+          "Ha ha, maybe the keys are hiding, Angie. Put your hand on your head. That hard round house is not one bone. The whole skull has twenty-two bones. Eight form the cranium, the round braincase that holds and protects the brain. Fourteen form the face."
+        ],
+        [
+          "Angie",
+          "Twenty-two? And only one moves, yes? The lower jaw, so I can chew and also win arguments."
+        ],
+        [
+          "Zain",
+          "Exactly, the jaw moves for chewing, speaking, and winning arguments. The others are locked where they meet. That wavy join is a suture, like the teeth of a zipper. The zigzag spreads force, so one straight crack cannot run easily through."
+        ],
+        [
+          "Angie",
+          "But a baby's head is soft on top. Is the helmet unfinished, Zain?"
+        ],
+        [
+          "Zain",
+          "Beautifully unfinished, Angie. A baby must pass through a narrow birth canal, and then the brain grows very fast. So there are soft gaps between the bones. The soft spot is a fontanelle, a little soft window. It lets the head change shape a little at birth and lets the skull expand as the brain grows. By about one and a half to two years, the main one closes."
+        ],
+        [
+          "Angie",
+          "Okay, bone outside. But the brain is soft, like jelly. Does it just sit on the bone and get shaken like soup in a bowl?"
+        ],
+        [
+          "Zain",
+          "No soup, I promise. Inside the bone, the brain is wrapped in three membranes called meninges. A membrane is a thin sheet of tissue. The outer dura mater is tough like leather. The middle arachnoid mater is web-like, named for the spider. The inner pia mater hugs every fold like fitted cloth."
+        ],
+        [
+          "Angie",
+          "Tough, webbed, and close. And between them there is that clear fluid with the long name?"
+        ],
+        [
+          "Zain",
+          "Cerebrospinal fluid, which simply means the clear fluid around the brain and spinal cord. Only about one hundred fifty millilitres, less than a small glass, and the body makes fresh fluid all day. The brain weighs about one point three kilograms, but floating in this fluid, its effective weight falls to about fifty grams."
+        ],
+        [
+          "Angie",
+          "Fifty grams? Zain, my thoughts are floating. That explains why they drift away during boring meetings."
+        ],
+        [
+          "Zain",
+          "Ha ha, only during boring meetings, Angie. The floating also softens small bumps and shakes. And the skull is not a sealed ball. At the bottom back is a large opening, the foramen magnum, where the brain continues into the spinal cord. Smaller holes let nerves and blood vessels pass, for seeing, hearing, smelling, and moving the face."
+        ],
+        [
+          "Angie",
+          "So protection and connection together. But tell me the honest limit, Zain. Can this helmet still fail?"
+        ],
+        [
+          "Zain",
+          "Yes, and we must respect that. In a hard fall or sudden stop, the head may stop while the soft brain inside keeps moving for a moment and strikes the inner bone. That is one reason a concussion, a shaking injury of the brain, can happen even when the skull is not broken."
+        ],
+        [
+          "Angie",
+          "So the helmet is wonderful, not magic. Bicycle helmets, seatbelts, and care with falls. And the bone itself is alive, growing and healing with me."
+        ],
+        [
+          "Zain",
+          "Exactly, Angie. Your brain does not live in a box. It lives in a living helmet that grew with you, and still guards you quietly every day."
+        ]
+      ],
+      "visual": "/assets/visual/2027-01-02-medical.html"
     },
     {
       "date": "2027-01-01",

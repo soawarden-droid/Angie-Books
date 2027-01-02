@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light is a time machine — see how it works</title>
+<style>
+:root{--bg:#fff;--ink:#161616;--muted:#6b6b6b;--line:#e4e4e4;--accent:#0e7c86;--soft:#f5f5f3}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--ink:#f2f2f2;--muted:#a8a8a8;--line:#2e2e2e;--accent:#4fd1d9;--soft:#1e1e1e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:14px}
+h1{font-size:16px;margin:0 0 2px}.sub{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+canvas{width:100%;height:270px;display:block;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.controls{display:flex;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}
+#stepText{font-size:15.5px;line-height:1.65;margin:0 0 12px;min-height:50px}#stepText b{color:var(--accent)}
+.labels{display:grid;gap:6px;font-size:13.5px;line-height:1.55;color:var(--muted)}.labels b{color:var(--ink)}
+</style></head><body>
+<h1>Light is a time machine</h1>
+<p class="sub">See how it works — light needs time to travel, so looking far away means looking long ago.</p>
+<canvas id="c" aria-label="Animation: light travelling from Moon and Sun to Earth, then from stars and Andromeda, then a deep telescope field of many ages, then light stretched by expanding space."></canvas>
+<div class="controls"><button id="play" class="on">⏸ Pause</button>
+<button data-step="1">1 · Moon and Sun</button><button data-step="2">2 · Stars</button><button data-step="3">3 · Deep photo</button><button data-step="4">4 · Stretched light</button></div>
+<p id="stepText"></p>
+<div class="labels">
+<div><b>light-year</b> = the distance light travels in one year</div>
+<div><b>lookback time</b> = how long light travelled before reaching us</div>
+<div><b>infrared light</b> = light with waves longer than red, invisible to our eyes</div>
+<div><b>redshift</b> = light stretched to longer waves by expanding space</div>
+<div><b>galaxy</b> = a huge family of stars, gas and dust held by gravity</div>
+</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const steps={1:"<b>1 · Moon and Sun.</b> Moonlight needs about 1.3 seconds to reach you. Sunlight needs about 8 minutes 20 seconds. Even sunshine is a message from the past.",
+2:"<b>2 · Stars.</b> Proxima Centauri's light is over 4 years old, Betelgeuse's about 640 years, Andromeda's about 2.5 million years — older than our species.",
+3:"<b>3 · Deep photo.</b> One telescope picture holds many ages: nearby galaxies hundreds of millions of years ago, the faintest over 13 billion years ago.",
+4:"<b>4 · Stretched light.</b> Expanding space stretches travelling light to longer waves — redshift — so the oldest light arrives as infrared. The first ~380,000 years were a glowing fog light could not cross."};
+let playing=true,step=1,t=0,last=performance.now();
+const txt=document.getElementById('stepText');
+function setStep(s){step=s;txt.innerHTML=steps[s];
+ document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('on',+b.dataset.step===s));}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{setStep(+b.dataset.step);t=(step-1)*3;});
+const playBtn=document.getElementById('play');
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?"⏸ Pause":"▶ Play";playBtn.classList.toggle('on',playing);};
+setStep(1);
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function stars(W,H,n,seed){let s=seed;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+ ctx.fillStyle=css('--muted');for(let i=0;i<n;i++){ctx.globalAlpha=.25+rnd()*.6;ctx.beginPath();ctx.arc(rnd()*W,rnd()*H,1.3,0,7);ctx.fill();}ctx.globalAlpha=1;}
+function draw(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(playing){t+=dt;if(t>=12)t=0;const s=Math.floor(t/3)+1;if(s!==step)setStep(s);}
+ const W=cv.clientWidth,H=cv.clientHeight,dpr=window.devicePixelRatio||1;
+ if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const ink=css('--ink'),mut=css('--muted'),acc=css('--accent'),line=css('--line');
+ const cx=W/2,cy=H/2+8,k=(t%3)/3;
+ ctx.textAlign='center';stars(W,H,36,11);
+ if(step===1){
+  const sx=52,ex=W-58;
+  ctx.fillStyle=acc;ctx.beginPath();ctx.arc(sx,cy-34,24,0,7);ctx.fill();
+  ctx.fillStyle=ink;ctx.font='600 12px -apple-system,sans-serif';ctx.fillText('SUN',sx,cy+8);
+  ctx.fillStyle=mut;ctx.beginPath();ctx.arc(ex-52,cy+52,10,0,7);ctx.fill();
+  ctx.fillStyle=ink;ctx.fillText('MOON · 1.3 s',ex-52,cy+80);
+  ctx.fillStyle=acc;ctx.beginPath();ctx.arc(ex,cy-20,14,0,7);ctx.fill();
+  ctx.fillStyle=ink;ctx.fillText('YOU',ex,cy+14);
+  [[sx+26,cy-34,ex-16,cy-20],[ex-42,cy+46,ex-8,cy-8]].forEach((p,i)=>{
+   ctx.strokeStyle=line;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[2],p[3]);ctx.stroke();ctx.setLineDash([]);
+   const q=(k+i*.45)%1;ctx.fillStyle=acc;ctx.beginPath();ctx.arc(p[0]+(p[2]-p[0])*q,p[1]+(p[3]-p[1])*q,4.5,0,7);ctx.fill();});
+  ctx.fillStyle=ink;ctx.font='600 13px -apple-system,sans-serif';
+  ctx.fillText('sunlight: about 8 minutes 20 seconds old',cx,30);
+  ctx.fillStyle=mut;ctx.font='12px -apple-system,sans-serif';
+  ctx.fillText('light: about 299,792 km every second — fast, not instant',cx,H-16);
+ } else if(step===2){
+  const rows=[['Proxima Centauri','4.24 years',.18],['Betelgeuse','about 640 years',.5],['Andromeda galaxy','about 2.5 million years',.86]];
+  rows.forEach((r,i)=>{const y=64+i*62,x0=34,x1=W-34;
+   ctx.strokeStyle=line;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
+   ctx.fillStyle=acc;ctx.beginPath();ctx.arc(x0,y,6-i,0,7);ctx.fill();
+   const q=Math.min(1,k*1.25);ctx.fillStyle=acc;ctx.beginPath();ctx.arc(x0+(x1-x0)*q*r[2]+(x1-x0)*(1-r[2])*q,y,4,0,7);ctx.fill();
+   ctx.fillStyle=ink;ctx.font='600 12.5px -apple-system,sans-serif';ctx.textAlign='left';ctx.fillText(r[0],x0,y-12);
+   ctx.fillStyle=mut;ctx.font='12px -apple-system,sans-serif';ctx.textAlign='right';ctx.fillText('light left '+r[1]+' ago',x1,y-12);ctx.textAlign='center';});
+  ctx.fillStyle=ink;ctx.font='600 13px -apple-system,sans-serif';
+  ctx.fillText('older light, arriving tonight',cx,30);
+ } else if(step===3){
+  let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+  for(let i=0;i<46;i++){const x=26+rnd()*(W-52),y=44+rnd()*(H-92),old=rnd();
+   ctx.fillStyle=old>.72?acc:mut;ctx.globalAlpha=.35+.65*(1-old*.6);
+   ctx.beginPath();ctx.ellipse(x,y,3+old*7,2+old*3.4,rnd()*3,0,7);ctx.fill();}
+  ctx.globalAlpha=1;ctx.fillStyle=ink;ctx.font='600 13px -apple-system,sans-serif';
+  ctx.fillText('ONE PHOTO · MANY AGES',cx,30);
+  ctx.fillStyle=mut;ctx.font='12px -apple-system,sans-serif';
+  ctx.fillText('faintest smudges: light over 13 billion years old',cx,H-16);
+  const px=30+(W-60)*k;ctx.strokeStyle=acc;ctx.globalAlpha=.55;ctx.beginPath();ctx.moveTo(px,40);ctx.lineTo(px,H-34);ctx.stroke();ctx.globalAlpha=1;
+ } else {
+  // wave stretching: wavelength grows left to right, colour label changes
+  ctx.strokeStyle=acc;ctx.lineWidth=2.4;ctx.beginPath();
+  for(let x=24;x<=W-24;x+=3){const u=(x-24)/(W-48),wl=16+u*74;
+   const y=cy-26+Math.sin((x-24)/wl*6.283 - t*4)*20*(1-u*.25);
+   x===24?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+  ctx.stroke();ctx.lineWidth=1;
+  ctx.fillStyle=ink;ctx.font='600 12.5px -apple-system,sans-serif';
+  ctx.fillText('visible light',86,cy-66);ctx.fillText('infrared (Webb sees this)',W-104,cy-66);
+  ctx.fillStyle=mut;ctx.font='12px -apple-system,sans-serif';
+  ctx.fillText('space expands → waves stretch → redshift',cx,cy+34);
+  ctx.fillText('honest limit: first ~380,000 years = glowing fog, no free light',cx,H-16);
+ }
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script></body></html>
