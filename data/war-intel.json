@@ -366,6 +366,36 @@
      "url": "https://thefactum.ai/articles/52cf56ba-8b4c-4978-a1ee-38a98a96c66b",
      "time": "2026-12",
      "status": "estimate"
+    },
+    {
+     "tag": "WAR COST",
+     "title": "America $48.3B by Nov 2026",
+     "simple": "Pentagon: $48.3 billion to 13 Nov 2026, excluding base damage and January strikes. First 6 days at least $11.3B.",
+     "detail": "THAAD interceptor ~$12.7M, Patriot PAC-3 ~$3.7M vs Shahed ~$35k — ratio about 363:1 (estimates). Israel: NIS 35B ($11.5B) budgetary cost initial estimate; wider 48-day cost NIS 65B ($22B).",
+     "source": "Pentagon via AP / Israel Finance Ministry",
+     "url": "https://www.wvlt.tv/2026/11/20/pentagon-puts-iran-war-cost-483-billion-excluding-base-damage/",
+     "time": "2026-11-20",
+     "status": "official estimate"
+    },
+    {
+     "tag": "IRAN HOUSEHOLDS",
+     "title": "Rial 3.01 million per dollar, inflation 91%",
+     "simple": "Food +114% year-on-year. Minimum wage worth ~$70, was ~$117. Economy shrank ~11% in first 6 months of war (official figures via AFP).",
+     "detail": "Oil sales stopped (Pezeshkian, 31 Dec); no oil loaded since 25 Aug 2026 (US Treasury claim); final delayed oil payments end mid-Jan 2027 (Kpler).",
+     "source": "Official figures via Al Jazeera/AFP",
+     "url": "https://thebostonreport.com/2026/12/31/iran-rial-3-million-inflation-war-budget/",
+     "time": "2026-12-31",
+     "status": "reported"
+    },
+    {
+     "tag": "WHO PROFITS",
+     "title": "Tanker owners + insurers win big",
+     "simple": "Top 20 tanker firms: $27B+ profit in 9 months 2026. Frontline bookings $562,600/day. Insurance 7% of ship value per crossing vs 0.25% pre-war.",
+     "detail": "Defence stocks: no move today (markets shut); March day-1 rose, by September below prewar. Backlogs record: Lockheed $292B, RTX $340B. Losers: Iran households, Qatar/Kuwait/Bahrain, airlines, fuel buyers, taxpayers.",
+     "source": "FT analysis / FinFlash",
+     "url": "https://gemseconomy.com/2027/01/02/hormuz-war-risk-lifted-tanker-earnings-but-freight-rates-fell-from-their-october-peak/",
+     "time": "2027-01-02",
+     "status": "reported analysis"
     }
    ]
   },
@@ -378,7 +408,7 @@
      "tag": "CASUALTIES",
      "title": "Today's reported toll",
      "simple": "Iran Health Ministry: at least 97 killed, 389 wounded. Iraq: 42 killed, 165 injured. Riyadh debris: 12 killed.",
-     "detail": "Firuzabad strike: 13 killed, 20 injured (Fars). Numbers rise and sources differ; every figure here carries its source and time on the LIVE tab. Leader-death reports unconfirmed.",
+     "detail": "Firuzabad 13 killed/20 injured. Israel: 134 injured rushing to shelters, 84 hospitalised, 1 seriously wounded by debris near Jerusalem (Magen David Adom). Kuwait debris 3 killed, Dubai debris 1 killed/12 wounded, Jordan 18 debris reports no casualties. Numbers rise; source+time on LIVE tab.",
      "source": "Al Jazeera live blog",
      "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
      "time": "2027-01-02 12:11 GMT",
@@ -387,8 +417,8 @@
     {
      "tag": "LEADERS",
      "title": "Who is leading",
-     "simple": "Trump (US), Netanyahu (Israel), Mojtaba Khamenei (Iran Supreme Leader, fate unconfirmed), Pezeshkian (Iran President).",
-     "detail": "IRGC commander Ahmad Vahidi posted indicating alive. Saeed Jalili + Ali Bagheri Kani confirmed killed by Iranian officials. Araghchi foreign minister, Rezaei security council.",
+     "simple": "Trump (US), Gadi Eisenkot (Israel PM — Netanyahu is former PM), Mojtaba Khamenei (Iran Supreme Leader, fate UNCONFIRMED), Pezeshkian (Iran President).",
+     "detail": "Israeli sources say Khamenei+Vahidi killed; Iran says both alive; Trump said 50-50/70-30. No independent confirmation. Jalili + Bagheri Kani confirmed killed by Iran. Araghchi, Rezaei, Ghalibaf, Ejei, Zolfaghari, IDF spokesman Defrin named in reporting.",
      "source": "Al Jazeera / Reuters",
      "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
      "time": "2027-01-02",
@@ -401,6 +431,16 @@
      "detail": "Morale is a battlefield: each side shows strength, hides losses, floods phones with claims. Check source + time before believing any video — old clips return every war.",
      "source": "Al Jazeera reporting",
      "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
+     "time": "2027-01-02",
+     "status": "reported"
+    },
+    {
+     "tag": "DAILY LIFE",
+     "title": "Hospitals, shelters, schools",
+     "simple": "Iran hospitals on full alert; Tehran families offered hotels, free metro/buses. Tel Aviv people in shelters/underground car parks. UAE distance learning from Monday.",
+     "detail": "No total displacement number found. Airspace virtually empty over Iran/Iraq/Kuwait/Israel/Syria/Bahrain/Jordan (Flightradar24 via Reuters).",
+     "source": "Al Jazeera / AFP / Reuters",
+     "url": "https://www.reuters.com/world/middle-east/airlines-cancel-flights-after-us-israeli-strikes-iran-2027-01-02/",
      "time": "2027-01-02",
      "status": "reported"
     }
@@ -469,6 +509,16 @@
      "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
      "time": "2027-01-02",
      "status": "watch list"
+    },
+    {
+     "tag": "PREDICTION",
+     "title": "Analyst oil lines: $100 / $130 / $150+",
+     "simple": "Near-term Brent toward/above $100 Monday (Eurasia/Reuters analysts). Goldman: $130 if Gulf output stays low. $150-200 was older full-closure worst case, not consensus.",
+     "detail": "Tehran 3 Jan five-foreign-minister meeting (Pakistan/Qatar/Egypt/Saudi/Türkiye) may become ceasefire channel — unconfirmed after strikes. Watch Sunday 18:00 NY futures reopen.",
+     "source": "Reuters analysts / Goldman",
+     "url": "https://live.euronext.com/en/financial-news/renewed-attacks-iran-put-fresh-upward-pressure-oil-prices",
+     "time": "2027-01-02",
+     "status": "prediction"
     }
    ]
   }
