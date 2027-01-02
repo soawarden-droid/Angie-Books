@@ -1,7 +1,7 @@
 {
  "casualties": {
   "source": "Iran emergency service via ISNA; Iraqi Security Media Cell; Saudi Civil Defence; Kuwait army; UAE Defence Ministry and Dubai officials",
-  "text": "Iran's emergency service says 161 people died and 765 were hurt. That report came at 14:28 GMT. Earlier, Iran's Health Ministry said 97 died and 389 were hurt. The true total may still grow. Iraq now says 47 killed and 252 injured. Earlier Iraq said 42 killed and 165 injured. Saudi Civil Defence says debris in Riyadh killed 12 and wounded 13. Kuwait's army says falling debris killed 3 people there. UAE officials say one person was killed. Injury reports there differ: 12 to 14 people.",
+  "text": "Iran's emergency service says 161 people died. It says 765 people were hurt. CNN reported 756 hurt from the same service. The hurt count is not fully agreed. That report came at 14:28 GMT. Earlier, Iran's Health Ministry said 97 died and 389 were hurt. The true total may still grow. Iraq now says 47 killed and 252 injured. Earlier Iraq said 42 killed and 165 injured. Saudi Civil Defence says debris in Riyadh killed 12 and wounded 13. Kuwait's army says falling debris killed 3 people there. UAE officials say one person was killed. Injury reports there differ: 12 to 14 people.",
   "time": "2027-01-02 14:28 GMT to evening GMT",
   "url": "https://www.shafaq.com/en/Security/Attacks-across-Iraq-kill-47-wound-252"
  },
@@ -770,6 +770,36 @@
    "title": "Guards claim attack on US destroyer",
    "type": "retaliation",
    "url": "https://www.dawn.com/news/2055621/iran-guards-say-they-targeted-us-destroyer-with-missiles"
+  },
+  {
+   "id": "uae-intercepts",
+   "country": "United Arab Emirates",
+   "place": "United Arab Emirates",
+   "province": "",
+   "lat": 24.2,
+   "lng": 55.3,
+   "type": "interception",
+   "status": "reported",
+   "title": "UAE says it stopped many missiles and drones",
+   "detail": "The UAE Defence Ministry says this. It says air defences stopped 21 ballistic missiles. Ballistic means the missile flies high, then falls fast. It says six cruise missiles were also stopped. A cruise missile flies low, like a small plane. It says 75 drones were stopped too. This is the UAE's own count.",
+   "source": "UAE Ministry of Defence via Gulf News live updates",
+   "time": "Sat 2 Jan, reported evening GMT",
+   "url": "https://gulfnews.com/uae/middle-east-war-us-drops-mother-of-all-bombs-on-iran-uae-issues-missile-warnings-1.500802959"
+  },
+  {
+   "id": "greece-frigate-cyprus",
+   "country": "Cyprus",
+   "place": "Cyprus area",
+   "province": "",
+   "lat": 34.6,
+   "lng": 33.0,
+   "type": "warning",
+   "status": "reported",
+   "title": "Greece also sends a warship to help Cyprus",
+   "detail": "Cyprus says Greece agreed to send a warship. A frigate is a navy warship that guards other ships. France and Italy are also sending frigates. Cyprus asked them for help with air defence. Air defence means stopping missiles and drones in the sky. The ships are for defence, officials say.",
+   "source": "Cyprus government spokesman and defence minister via Straits Times",
+   "time": "Sat 2 Jan, reported evening GMT",
+   "url": "https://www.straitstimes.com/world/europe/cyprus-intercepts-aerial-threats-amid-iran-conflict-orders-evacuation-near-uk-air-base"
   }
  ],
  "honestNote": "Live here means latest public reports. No report about a place does not mean that place is safe. Iran's emergency service says 28 of 31 provinces were hit. The Red Crescent earlier said 27. Many hit places are not named yet.",
@@ -828,7 +858,7 @@
   "Iraq",
   "Cyprus (claimed, damage unconfirmed)"
  ],
- "summary": "Early Saturday, the US and Israel attacked Iran again in many cities. Iran's emergency service says 161 people died. It says 765 people were hurt. Iraq now says 47 people died there. It says 252 people were injured there. America says strikes will continue until total victory. America's president says there is no deal with Iran now. America's spy chief CLAIMS Iran allowed poison and germ weapons. Germ weapons use sickness to hurt people. Some US sources told CNN no near attack was identified. Near means about to happen soon. Public proof is still not shown here. Iran's foreign minister says the Supreme Leader was not killed. Israel says it is too early to know. His fate is still UNCONFIRMED. Iran's Guards CLAIM they pounded a base in Cyprus. Cyprus and British officials reported no damage. Iran's Guards also CLAIM they attacked a US destroyer. A destroyer is a big navy warship. America has not confirmed that hit. France and Italy are sending warships toward Cyprus. A frigate is a navy warship that guards other ships. This page shows only public reports. It is not radar.",
+ "summary": "Early Saturday, the US and Israel attacked Iran again in many cities. Iran's emergency service says 161 people died. It says 765 people were hurt. Iraq now says 47 people died there. It says 252 people were injured there. America says strikes will continue until total victory. America's president says there is no deal with Iran now. America's spy chief CLAIMS Iran allowed poison and germ weapons. Germ weapons use sickness to hurt people. Some US sources told CNN no near attack was identified. Near means about to happen soon. Public proof is still not shown here. Iran's foreign minister says the Supreme Leader was not killed. Israel says it is too early to know. His fate is still UNCONFIRMED. Iran's Guards CLAIM they pounded a base in Cyprus. Cyprus and British officials reported no damage. Iran's Guards also CLAIM they attacked a US destroyer. A destroyer is a big navy warship. America has not confirmed that hit. France, Italy and Greece are sending warships toward Cyprus. The UAE says it stopped 21 ballistic missiles today. Ballistic means the missile flies high, then falls fast. It also says it stopped 75 drones. America says its own forces had no casualties. Casualties means people killed or hurt. A frigate is a navy warship that guards other ships. This page shows only public reports. It is not radar.",
  "title": "Iran live — what is happening",
- "updatedAt": "2027-01-02T17:13:38Z"
+ "updatedAt": "2027-01-02T17:42:08Z"
 }
