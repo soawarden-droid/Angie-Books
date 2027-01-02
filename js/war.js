@@ -1,4 +1,4 @@
-// v217 WAR INTELLIGENCE — public journalism + think-tank sources only.
+// v218 WAR INTELLIGENCE — public journalism + think-tank sources only.
 // City-level map, educational models, no tactical detail. Not radar.
 let warData=null,warIntel=null,warFilter='all',warTimer=null,warSel=null,warTab='live',warLayers={arcs:true,labels:true,local:true};
 let warModel={phase:2,layer:1,alt:120,chain:1,pipe:1};let warSrcFilter='all';let warSecretFilter='all';
@@ -159,7 +159,7 @@ function warZero(){const z=(warIntel&&warIntel.zero100)||[];return '<div class="
 
 /* ---------- SECRET PART (inside PIN chat; labels on every card) ---------- */
 const WAR_LABELS={'FACT':'#1d7a3a','DOCUMENTED SECRET':'#7a1d1d','CLAIM':'#b97a00','NO EVIDENCE':'#555f6e'};
-function warSecretCard(c){return '<article class="warCard2"><div class="warCardTop"><span class="warTag" style="background:'+(WAR_LABELS[c.label]||'#444')+'">'+warEsc(c.label)+'</span>'+warSrc(c)+'</div><h3>'+warEsc(c.title)+'</h3><p class="warSimple">'+warEsc(c.simple)+'</p>'+(c.detail?'<p>'+warEsc(c.detail)+'</p>':'')+(c.caution?'<p><b>Caution:</b> '+warEsc(c.caution)+'</p>':'')+'</article>';}
+function warSecretCard(c){return '<article class="warCard2"><div class="warCardTop"><span class="warTag" style="background:'+(WAR_LABELS[c.label]||'#444')+'">'+warEsc(c.label)+'</span>'+warSrc(c)+'</div><h3>'+warEsc(c.title)+'</h3><p class="warSimple">'+warEsc(c.simple)+'</p>'+(c.detail?'<p>'+warEsc(c.detail)+'</p>':'')+(c.claim?'<p>🚩 <b>Claim:</b> '+warEsc(c.claim)+'</p><p>💰 <b>Who benefits:</b> '+warEsc(c.whoBenefits||'')+'</p><p>🔎 <b>Evidence:</b> '+warEsc(c.evidence||'')+'</p><p>⚖️ <b>Verdict:</b> '+warEsc(c.verdict||'')+'</p>':'')+(c.caution?'<p><b>Caution:</b> '+warEsc(c.caution)+'</p>':'')+'</article>';}
 function warSecret(){const sec=warIntel&&warIntel.secret;if(!sec)return '<p class="warEmpty">Secret part loading… tap Refresh.</p>';
  const filters=['all','FACT','DOCUMENTED SECRET','CLAIM','NO EVIDENCE'];
  const match=c=>warSecretFilter==='all'||c.label===warSecretFilter;

@@ -1386,9 +1386,13 @@
   "dailyFlag": {
    "date": "2027-01-02",
    "label": "CLAIM",
-   "title": "🚩 Today's flag: leader-death news",
-   "simple": "Today one side says a leader is dead, other side says alive. Flag = warning sign. When enemy-death news comes fast, with no body, no family, no independent doctor or journalist — wait. It can be true, mistake, or fear trick. Do not share it as fact yet.",
-   "detail": "Pattern to watch: 1) Who said it first? 2) Do enemies agree? 3) Is there a name, place, time? 4) Did the story change in 1 hour? If answers are weak, label stays CLAIM.",
+   "title": "🧠 BRAINWASH FLAG — leader-death news",
+   "claim": "One side says enemy leader is dead; other side says alive.",
+   "whoBenefits": "Side claiming death gains fear + morale. Side denying gains calm + time. News channels gain clicks either way.",
+   "evidence": "No body, no family statement, no independent doctor/journalist yet. Stories changed within hours.",
+   "verdict": "WAIT. Label CLAIM, not fact. Careful: do not share as truth yet.",
+   "simple": "Brainwash flag = warning sign someone may be pushing your feelings. Claim, who benefits, evidence, verdict — check all four before believing.",
+   "detail": "Daily format from now: 🚩 claim → who benefits → evidence → verdict. If evidence weak, verdict is WAIT.",
    "source": "War map reports checked 2027-01-02",
    "time": "2027-01-02",
    "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5298359"
@@ -1642,6 +1646,94 @@
       "source": "Evidence test",
       "time": "2027",
       "url": "https://www.earthdata.nasa.gov/data/alerts-outages/dscovr-epic-level-1b-data"
+     }
+    ]
+   },
+   {
+    "id": "moon",
+    "title": "🌙 MOON — DID HUMANS REALLY LAND?",
+    "simple": "Respectful, no mocking. Claim on one side, proof on other side. You judge with evidence, not with fear or pride.",
+    "cards": [
+     {
+      "label": "CLAIM",
+      "title": "The claim: 'It was filmed in a studio'",
+      "simple": "People point to flag moving, strange shadows, no stars, radiation belt, and 'why never go back?' Governments lied before, so distrust is understandable.",
+      "detail": "A claim needs proof too. Below, each point is tested. Strongest proof is not NASA words — it is things enemies and other countries checked.",
+      "source": "Claim as commonly stated",
+      "time": "1969-now",
+      "url": "https://en.wikipedia.org/wiki/Third-party_evidence_for_Apollo_Moon_landings"
+     },
+     {
+      "label": "FACT",
+      "title": "Mirrors on Moon still answer lasers",
+      "simple": "Apollo 11, 14, 15 left mirror arrays. Observatories in France, Italy, Germany, US, China shoot laser, light returns. Still used after 50+ years.",
+      "detail": "Retroreflector = special mirror sending light back where it came from. Soviet robot rovers left two more; those also answer. Someone placed mirrors at exact Apollo sites.",
+      "source": "NASA ILRS",
+      "time": "1969-now",
+      "url": "https://ilrs.gsfc.nasa.gov/missions/satellite_missions/current_missions/ap11_general.html"
+     },
+     {
+      "label": "FACT",
+      "title": "382 kg Moon rocks in world laboratories",
+      "simple": "Six crews brought 382 kg rock/soil. About 50,000 samples sent to 500 labs in 15+ countries. USSR swapped its own Luna samples for Apollo samples.",
+      "detail": "Rocks have tiny impact pits, solar-wind gases, no water minerals, ages 3.1–4.5 billion years. Later Chinese samples match Apollo chemistry. Faking this in 1969 needed future science.",
+      "source": "Scientific American",
+      "time": "1969-now",
+      "url": "https://www.scientificamerican.com/article/apollos-bounty-the-science-of-the-moon-rocks/"
+     },
+     {
+      "label": "FACT",
+      "title": "Other countries photographed landing sites",
+      "simple": "Japan Kaguya saw Apollo 15 blasted soil 2008. India Chandrayaan-2 photographed Apollo 11 lander 2021. South Korea Danuri imaged Apollo 11 and 17 sites 2023. NASA LRO photographed all six, footpaths and rover tracks.",
+      "detail": "Enemies and rivals had every reason to expose a fake. USSR tracked Apollo radio signals in 1969 and congratulated, while racing to beat America.",
+      "source": "Third-party evidence summary",
+      "time": "2008-2023",
+      "url": "https://en.wikipedia.org/wiki/Third-party_evidence_for_Apollo_Moon_landings"
+     },
+     {
+      "label": "FACT",
+      "title": "Flag, shadows, stars explained",
+      "simple": "Flag had horizontal rod on top, so it hangs open; it moved when astronaut twisted pole. No air, so movement lasts. Shadows bend because ground is uneven and wide camera lens bends lines. No stars because camera exposure was set for bright sunlit ground.",
+      "detail": "Try phone photo at night with bright lamp: stars disappear. Same camera truth on Moon.",
+      "source": "Apollo photo analysis",
+      "time": "1969-1972",
+      "url": "https://factneros.space/articles/can-you-see-the-apollo-landing-sites-from-earth/"
+     },
+     {
+      "label": "FACT",
+      "title": "Radiation belt — path and time",
+      "simple": "Van Allen belt = radiation rings around Earth. Apollo path went through thinner edge, fast, hours not days. Ship walls and equipment in middle gave shielding. Dose was measured, like some medical scans.",
+      "detail": "Radiation is real danger for long stay. Short fast crossing is different. Modern Artemis still plans path and shielding carefully.",
+      "source": "Apollo dosimetry / mission design",
+      "time": "1969-1972",
+      "url": "https://azmth.space/moon/learn/how-we-know-apollo-landed"
+     },
+     {
+      "label": "FACT",
+      "title": "Saturn V engineering",
+      "simple": "Saturn V was tallest, strongest rocket flown then: 111 m, 3 stages, built by 400,000 people, tested in public, launches seen by crowds and tracked worldwide.",
+      "detail": "Faking landing still needed real rocket, real tracking, real samples, real mirrors, silence of 400,000 workers and rival USSR. Real landing is simpler explanation.",
+      "source": "Apollo programme record",
+      "time": "1961-1973",
+      "url": "https://www.scirealm.org/MoonLanding.html"
+     },
+     {
+      "label": "FACT",
+      "title": "Why no return for 50 years?",
+      "simple": "Money, politics, risk. Apollo peak cost about 4% of US federal spending. Race won, public interest fell, Vietnam war needed money, last missions cancelled. Saturn V factory closed, engineers retired.",
+      "detail": "Not 'technology lost like magic' — production line closed, like closing a factory. Rebuilding safe human system takes decade and sustained money presidents keep cancelling.",
+      "source": "Phys.org / historians",
+      "time": "1972-now",
+      "url": "https://phys.org/news/2026-03-moon.html"
+     },
+     {
+      "label": "NO EVIDENCE",
+      "title": "Verdict on studio claim",
+      "simple": "No good evidence for studio filming. Physical evidence held by many countries points one way: humans landed six times, 1969–1972.",
+      "detail": "You can still distrust governments on war and money — documented lies are real. This one claim fails evidence test. Careful mind separates each claim.",
+      "source": "Evidence summary",
+      "time": "2027",
+      "url": "https://www.edgepedia.org/third-party-evidence-for-apollo-moon-landings"
      }
     ]
    },
