@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T13:33:00Z",
+ "updatedAt": "2027-01-02T13:42:56Z",
  "title": "War Intelligence",
  "sections": {
   "arsenals": {
@@ -330,11 +330,11 @@
     {
      "tag": "HORMUZ",
      "title": "IRGC tanker ban from 17:00 Tehran",
-     "simple": "IRGC banned tankers docking at Gulf + Gulf of Oman terminals; violating terminals 'legitimate target'.",
-     "detail": "Threat, not yet proven enforcement. War-risk insurance ~7% of ship value — about $7M per $100M tanker per transit, vs ~0.25% pre-war. Insurance price alone can stop ships.",
-     "source": "IRGC via Reuters / Al Jazeera",
-     "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
-     "time": "2027-01-02",
+     "simple": "Iran's foreign minister claims Hormuz is now closed — a claim, not proven. The US military suspended shipping protection, Qatar suspended loadings, and Oman told vessels to leave, reports say.",
+     "detail": "IRGC tanker-docking ban began 17:00 Tehran (13:30 GMT); violating terminals called legitimate targets. Whether ships still move is the real test. War-risk insurance was already about 7% of ship value per transit.",
+     "source": "Reuters / Bloomberg via reports",
+     "url": "https://asia.nikkei.com/spotlight/iran-tensions/iran-war/oil-prices-seen-nearing-100-after-us-and-israeli-strikes-on-iran",
+     "time": "2027-01-02 early afternoon GMT",
      "status": "official claim"
     },
     {
@@ -407,21 +407,21 @@
     {
      "tag": "CASUALTIES",
      "title": "Today's reported toll",
-     "simple": "Iran Health Ministry: at least 97 killed, 389 wounded. Iraq: 42 killed, 165 injured. Riyadh debris: 12 killed.",
-     "detail": "Firuzabad 13 killed/20 injured. Israel: 134 injured rushing to shelters, 84 hospitalised, 1 seriously wounded by debris near Jerusalem (Magen David Adom). Kuwait debris 3 killed, Dubai debris 1 killed/12 wounded, Jordan 18 debris reports no casualties. Numbers rise; source+time on LIVE tab.",
+     "simple": "Iran Health Ministry: at least 97 killed, 389 wounded. Later an Alborz official said 27 workers died at one car factory — that may not be inside the 97, so the true total may be higher.",
+     "detail": "Iraq: 42 killed, 165 injured. Riyadh debris: 12 killed, 13 wounded. Firuzabad 13 killed/20 injured. Shazand plant: 8 killed or injured in total, reports differ on deaths. Kuwait debris 3 killed, Dubai debris 1 killed/12 wounded. Numbers rise and reports can overlap — do not add them together.",
      "source": "Al Jazeera live blog",
-     "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
-     "time": "2027-01-02 12:11 GMT",
+     "url": "https://www.newindianexpress.com/live/2027/Jan/02/west-asia-conflict-live-updates",
+     "time": "2027-01-02 11:44-13:10 GMT",
      "status": "reported"
     },
     {
      "tag": "LEADERS",
      "title": "Who is leading",
-     "simple": "Trump (US), Gadi Eisenkot (Israel PM — Netanyahu is former PM), Mojtaba Khamenei (Iran Supreme Leader, fate UNCONFIRMED), Pezeshkian (Iran President).",
-     "detail": "Israeli sources say Khamenei+Vahidi killed; Iran says both alive; Trump said 50-50/70-30. No independent confirmation. Jalili + Bagheri Kani confirmed killed by Iran. Araghchi, Rezaei, Ghalibaf, Ejei, Zolfaghari, IDF spokesman Defrin named in reporting.",
-     "source": "Al Jazeera / Reuters",
-     "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
-     "time": "2027-01-02",
+     "simple": "Supreme Leader Mojtaba Khamenei: fate still UNCONFIRMED. Iran's foreign minister says he was not killed but admits he has not spoken to him. Israel says too early to know.",
+     "detail": "IRGC chief Ahmad Vahidi spoke by phone on state TV, rejecting reports he was killed and vowing a firm response — a voice, not seen on camera. Iran state TV said former acting defence minister Majid Ebnelreza was killed with his wife. Jalili and Bagheri Kani deaths confirmed by Iran. Trump said 50-50, maybe 70-30, on Khamenei. No independent confirmation either way.",
+     "source": "AFP / CNN via reports / Iran state TV",
+     "url": "https://clashreport.com/world/articles/araghchi-tells-cnn-mojtaba-khamenei-survives-latest-u-s-israeli-strikes-eaqh1dz9az",
+     "time": "2027-01-02 ~13:28 GMT",
      "status": "reported / unconfirmed labelled"
     },
     {
@@ -635,6 +635,34 @@
    "source": "CNN Facebook",
    "url": "https://www.facebook.com/reel/2468776660558134/",
    "kind": "bigmedia"
+  },
+  {
+   "who": "Xinhua reporters on the ground in Tehran + resident Ojagh",
+   "where": "Tehran",
+   "lat": 35.7,
+   "lng": 51.42,
+   "time": "2027-01-02 02:07 Tehran",
+   "claim": "Five consecutive explosions at 2:07 a.m.; a resident said: when I heard the explosions, I knew the war had started again. Streets later largely functioning, gatherings in squares.",
+   "verify": "corroborated",
+   "verifyLabel": "Corroborated — matches many Tehran witness reports same hour",
+   "risk": "Xinhua is Chinese state media; first-person account, but employer has a side.",
+   "source": "Xinhua",
+   "url": "https://english.news.cn/20270102/03d8f31a17454d54bb8b5caec311fe27/c.html",
+   "kind": "local"
+  },
+  {
+   "who": "Tehran residents speaking to WSJ; Mashhad resident",
+   "where": "Tehran and Mashhad",
+   "lat": 35.72,
+   "lng": 51.39,
+   "time": "2027-01-02 early hours Tehran",
+   "claim": "Residents heard at least ten consecutive explosions across several areas and did not hear aircraft or incoming missiles, only explosions and air defence. A Mashhad resident confirmed explosions there.",
+   "verify": "corroborated",
+   "verifyLabel": "Corroborated 2+ independent — residents in two cities, matches other witnesses",
+   "risk": "Big-media interviews: people chosen by reporters, names not shown. Useful beside local posts, not alone.",
+   "source": "Wall Street Journal",
+   "url": "https://www.wsj.com/livecoverage/us-iran-war-latest-news/card/tehran-residents-report-explosions-near-supreme-leader-s-compound-u4cQtHgmOnWfgUaXMX0B",
+   "kind": "local"
   }
  ],
  "zero100": [
