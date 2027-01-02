@@ -1,4 +1,4 @@
-const C='angi-v220';
+const C='angi-v221';
 const TILEC='angi-tiles-v1'; // v148: map tiles cached on phone — repeat zoom paints instantly
 // v212 RESCUE (white/blank screen on installed Android after v210/v211):
 // first paint must never wait on a hanging network, and an update must
@@ -10,14 +10,14 @@ const TILEC='angi-tiles-v1'; // v148: map tiles cached on phone — repeat zoom 
 //   deadline instead of resolving undefined (= dead script = blank).
 // - skipWaiting only after the CORE shell is truly cached; otherwise the
 //   old working SW keeps serving instead of a half-installed rescue.
-const PRECACHE=['/','/index.html','/manifest.webmanifest','/css/angi.css?v=220',
- '/js/boot.js?v=220','/js/chat-core.js?v=220','/js/app.js?v=220','/js/call.js?v=220',
- '/js/movie.js?v=220','/js/yalda.js?v=220','/js/knowledge.js?v=220','/js/physics-lab.js?v=220',
- '/js/boxing.js?v=220','/js/noor.js?v=220','/js/trx.js?v=220','/js/feed.js?v=220','/js/milestones.js?v=220','/js/war.js?v=220',
+const PRECACHE=['/','/index.html','/manifest.webmanifest','/css/angi.css?v=221',
+ '/js/boot.js?v=221','/js/chat-core.js?v=221','/js/app.js?v=221','/js/call.js?v=221',
+ '/js/movie.js?v=221','/js/yalda.js?v=221','/js/knowledge.js?v=221','/js/physics-lab.js?v=221',
+ '/js/boxing.js?v=221','/js/noor.js?v=221','/js/trx.js?v=221','/js/feed.js?v=221','/js/milestones.js?v=221','/js/war.js?v=221',
  '/data/daily.json','/data/archive.json','/data/verses.json','/data/movies.json',
  '/data/milestones.json','/data/war.json','/data/war-intel.json','/data/secret-archive.json','/data/boxing.json','/data/noor-surahs.json','/data/trx.json','/data/real-stars.json','/data/molecules.json',
  '/assets/icon-192.png','/assets/icon-512.png'];
-const CORE=['/','/css/angi.css?v=220','/js/boot.js?v=220','/js/app.js?v=220'];
+const CORE=['/','/css/angi.css?v=221','/js/boot.js?v=221','/js/app.js?v=221'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
  const c=await caches.open(C);
  await Promise.allSettled(PRECACHE.map(u=>c.add(u)));

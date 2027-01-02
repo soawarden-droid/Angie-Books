@@ -1,4 +1,4 @@
-// v220 WAR INTELLIGENCE — public journalism + think-tank sources only.
+// v221 WAR INTELLIGENCE — public journalism + think-tank sources only.
 // City-level map, educational models, no tactical detail. Not radar.
 let warData=null,warIntel=null,warArchive=null,warFilter='all',warTimer=null,warSel=null,warTab='live',warLayers={arcs:true,labels:true,local:true};
 let warModel={phase:2,layer:1,alt:120,chain:1,pipe:1};let warSrcFilter='all';let warSecretFilter='all';
@@ -118,6 +118,10 @@ const WAR_WORDS={
 'disinformation':'false stories spread on purpose',
 'censorship':'power stops people seeing or saying things',
 'surveillance':'watching people all the time',
+'chemical weapon':'poison used as a weapon to hurt or kill people',
+'fentanyl':'a very strong drug; a tiny amount can kill',
+'redacted':'words blacked out so you cannot read them',
+'fact check':'checking if a story or video is true',
 'whistleblower':'inside person who tells secret wrongdoing to public',
 'exile':'forced to live outside your country',
 'treason':'betraying your country, in law',

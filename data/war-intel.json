@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T14:12:40Z",
+ "updatedAt": "2027-01-02T15:15:24Z",
  "title": "War Intelligence",
  "sections": {
   "arsenals": {
@@ -417,18 +417,18 @@
     {
      "tag": "CASUALTIES",
      "title": "Today's reported toll",
-     "simple": "Iran Health Ministry: at least 97 killed, 389 wounded. Later an Alborz official said 27 workers died at one car factory. That may not be inside the 97, so the true total may be higher.",
-     "detail": "Iraq: 42 killed, 165 injured. Riyadh debris: 12 killed, 13 wounded. Firuzabad 13 killed/20 injured. Shazand plant: 8 killed or injured in total, reports differ on deaths. Kuwait debris 3 killed, Dubai debris 1 killed/12 wounded. Numbers rise and reports can overlap — do not add them together.",
-     "source": "Al Jazeera live blog",
-     "url": "https://www.newindianexpress.com/live/2027/Jan/02/west-asia-conflict-live-updates",
-     "time": "2027-01-02 11:44-13:10 GMT",
+     "simple": "Iran's emergency service now says 161 people died. It says 765 people were hurt. Earlier, the Health Ministry said 97 died. The number is still growing.",
+     "detail": "That report came at 14:28 GMT on Saturday. It covers 28 provinces. Iraq says 42 killed and 165 injured. Riyadh debris killed 12 and wounded 13, Saudi officials say. Kuwait debris killed 3 people. Dubai debris killed 1 person and hurt 12. Numbers can overlap. Do not add them together.",
+     "source": "Iran emergency service via ISNA / Shafaq",
+     "url": "https://www.shafaq.com/en/World/Iran-airstrike-toll-rises-161-dead-765-wounded",
+     "time": "2027-01-02 14:28 GMT",
      "status": "reported"
     },
     {
      "tag": "LEADERS",
      "title": "Who is leading",
      "simple": "Supreme Leader Mojtaba Khamenei: fate still UNCONFIRMED. Iran's foreign minister says he was not killed but admits he has not spoken to him. Israel says too early to know.",
-     "detail": "IRGC chief Ahmad Vahidi spoke by phone on state TV, rejecting reports he was killed and vowing a firm response. A voice, not seen on camera. Iran state TV said former acting defence minister Majid Ebnelreza was killed with his wife. Jalili and Bagheri Kani deaths confirmed by Iran. Trump said 50-50, maybe 70-30, on Khamenei. No independent confirmation either way.",
+     "detail": "IRGC chief Ahmad Vahidi spoke by phone on state TV, rejecting reports he was killed and vowing a firm response. A voice, not seen on camera. Times of Israel reported he also said Khamenei was alive. Iran state TV said former acting defence minister Majid Ebnelreza was killed with his wife. Jalili and Bagheri Kani deaths confirmed by Iran. Trump said 50-50, maybe 70-30, on Khamenei. No independent confirmation either way.",
      "source": "AFP / CNN via reports / Iran state TV",
      "url": "https://clashreport.com/world/articles/araghchi-tells-cnn-mojtaba-khamenei-survives-latest-u-s-israeli-strikes-eaqh1dz9az",
      "time": "2027-01-02 ~13:28 GMT",
@@ -915,6 +915,20 @@
    "risk": "Local sounds do not prove who aimed where. Big-media and official claims disagree on the target.",
    "source": "Cyprus Mail via Palestine Chronicle",
    "url": "https://www.palestinechronicle.com/war-reaches-europes-doorstep-explosions-reported-near-british-base-in-cyprus/",
+   "kind": "local"
+  },
+  {
+   "who": "Viral X videos shared 2 Jan, checked by NewsMeter",
+   "where": "Claimed Iran today; fact check says Negev, Israel, Oct 2024",
+   "lat": 31.0,
+   "lng": 34.9,
+   "time": "2027-01-02",
+   "claim": "Two viral videos claim to show today's missile attacks in Iran.",
+   "verify": "unverified",
+   "verifyLabel": "Old-video warning — fact check found both clips from October 2024. They show missiles over Israel then, not Iran today.",
+   "risk": "High: old war video spreads fear fast. Check date and place before sharing.",
+   "source": "NewsMeter fact check",
+   "url": "https://newsmeter.in/fact-check/videos-show-recent-missile-attacks-amid-us-israel-iran-conflict-no-both-clips-are-from-october-2024-782514",
    "kind": "local"
   }
  ],
