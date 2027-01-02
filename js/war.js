@@ -1,0 +1,39 @@
+// v214 Live War panel — public news reports only, calm and honest.
+// City-level markers from reputable reporting. Not radar, no tactical detail.
+let warData=null,warFilter='all',warTimer=null,warSel=null;
+const WAR_TYPES={'strike-iran':{label:'Hit in Iran',color:'#ff7a59'},'retaliation':{label:'Iran answered',color:'#ffb347'},'interception':{label:'Intercepted in sky',color:'#6ec3ff'},'warning':{label:'Alert / debris',color:'#c9a7ff'}};
+function warEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function warXY(lat,lng){const x=(lng-33)/(64-33)*760+20,y=(41-lat)/(41-11)*520+20;return[x,y];}
+const WAR_IRAN=[[44.0,39.7],[47.0,39.0],[48.9,38.4],[50.9,37.2],[54.0,37.9],[57.0,37.6],[60.0,36.8],[61.6,35.5],[61.0,33.0],[62.0,31.0],[61.7,29.5],[61.6,27.0],[61.6,25.2],[57.8,26.6],[56.3,27.1],[53.0,26.6],[50.8,29.0],[48.7,30.0],[47.8,31.8],[46.0,33.0],[45.0,35.0],[44.8,37.0],[44.0,38.5]];
+function warIranPath(){return WAR_IRAN.map((p,i)=>{const[x,y]=warXY(p[1],p[0]);return(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}).join(' ')+' Z';}
+function warVisible(){if(!warData)return[];return warData.events.filter(e=>warFilter==='all'||(warFilter==='iran'?e.type==='strike-iran':e.type!=='strike-iran'));}
+function openWar(){const p=$('warPage');if(!p)return;p.hidden=false;angiPanelOpen('warPage');requestAnimationFrame(()=>p.classList.add('open'));warLoad();clearInterval(warTimer);warTimer=setInterval(()=>{if(!$('warPage').hidden)warLoad(true);},180000);}
+function closeWar(){const p=$('warPage');if(!p)return;angiPanelClose('warPage',()=>{p.classList.remove('open');clearInterval(warTimer);setTimeout(()=>{p.hidden=true;angiPanelsChanged();},300);});}
+async function warLoad(quiet){const st=$('warStatus');try{const r=await fetch('/data/war.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('no');warData=await r.json();try{localStorage.setItem('angi-war-cache',JSON.stringify(warData));}catch(e){}}catch(e){try{warData=JSON.parse(localStorage.getItem('angi-war-cache')||'null');}catch(_){warData=null;}if(st&&!quiet)st.textContent=warData?'Showing the last saved reports. Internet is weak right now.':'Could not load reports. Check internet, then tap Refresh.';}warRender();}
+function warSetFilter(f){warFilter=f;document.querySelectorAll('#warFilters button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));warRender();}
+function warPick(id){warSel=id;warRenderDetail();document.querySelectorAll('.warmark').forEach(m=>m.classList.toggle('sel',m.dataset.id===id));const d=$('warDetail');if(d)d.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function warAge(){if(!warData||!warData.updatedAt)return'';const m=Math.max(0,Math.round((Date.now()-Date.parse(warData.updatedAt))/60000));return m<2?'just now':m<60?m+' min ago':Math.floor(m/60)+'h '+(m%60)+'m ago';}
+function warRender(){const body=$('warBody');if(!body)return;if(!warData){body.innerHTML='<p class="warEmpty">No reports loaded yet. Tap Refresh when internet is back.</p>';return;}
+ const ev=warVisible();const counts={};warData.events.forEach(e=>counts[e.type]=(counts[e.type]||0)+1);
+ const maxC=Math.max(1,...Object.values(counts));
+ const bars=Object.keys(WAR_TYPES).map(k=>'<div class="warBar"><span>'+WAR_TYPES[k].label+'</span><i><b style="width:'+Math.round((counts[k]||0)/maxC*100)+'%;background:'+WAR_TYPES[k].color+'"></b></i><em>'+(counts[k]||0)+'</em></div>').join('');
+ const marks=ev.map(e=>{const[x,y]=warXY(e.lat,e.lng);const c=WAR_TYPES[e.type].color;return '<g class="warmark'+(warSel===e.id?' sel':'')+'" data-id="'+warEsc(e.id)+'" onclick="warPick(\''+warEsc(e.id)+'\')" tabindex="0" role="button" aria-label="'+warEsc(e.place)+'"><circle cx="'+x+'" cy="'+y+'" r="16" fill="'+c+'" opacity=".18"><animate attributeName="r" values="10;20;10" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".28;.05;.28" dur="2.6s" repeatCount="indefinite"/></circle><circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+c+'" stroke="#0b1020" stroke-width="1.6"/><text x="'+(x+9)+'" y="'+(y+4)+'" class="warLabel">'+warEsc(e.place)+'</text></g>';}).join('');
+ const labels=[['IRAN',32.5,53.5],['IRAQ',33.5,44],['SAUDI ARABIA',23,45],['ISRAEL',31,34.3],['TURKEY',39,35],['AFGHANISTAN',34,67-4],['PAKISTAN',30,69.5],['Gulf',26.5,52]].map(l=>{const[x,y]=warXY(l[1],l[2]);return '<text x="'+x+'" y="'+y+'" class="warCountry">'+l[0]+'</text>';}).join('');
+ body.innerHTML=
+ '<div class="warSummary"><p>'+warEsc(warData.summary)+'</p><p class="warHonest">'+warEsc(warData.honestNote)+'</p>'+
+ (warData.casualties?'<p class="warCas">'+warEsc(warData.casualties.text)+' <small>'+warEsc(warData.casualties.source)+' · '+warEsc(warData.casualties.time)+'</small></p>':'')+
+ (warData.internet?'<p class="warNet">📶 '+warEsc(warData.internet.text)+' <small>'+warEsc(warData.internet.source)+'</small></p>':'')+'</div>'+
+ '<div class="warMapWrap"><svg id="warMap" viewBox="0 0 800 560" role="img" aria-label="Map of reported strikes in Iran and retaliation in the region"><defs><radialGradient id="warGlow" cx="62%" cy="38%"><stop offset="0%" stop-color="#24365e"/><stop offset="100%" stop-color="#0b1020"/></radialGradient></defs><rect width="800" height="560" fill="url(#warGlow)"/><path d="'+warIranPath()+'" fill="rgba(255,122,89,.13)" stroke="#ff9a7a" stroke-width="1.6" stroke-linejoin="round"/>'+labels+marks+'</svg>'+
+ '<div class="warLegend">'+Object.keys(WAR_TYPES).map(k=>'<span><i style="background:'+WAR_TYPES[k].color+'"></i>'+WAR_TYPES[k].label+'</span>').join('')+'</div></div>'+
+ '<div id="warDetail"></div>'+
+ '<section class="warCard"><h3>Picture in numbers</h3>'+bars+
+ '<p class="warNum"><b>'+warData.provincesClaimedHit+' of '+warData.provincesTotal+'</b> provinces targeted, Iran Red Crescent says. <b>'+warData.provincesReported.length+'</b> provinces are named in reports checked so far.</p>'+
+ '<h4>Provinces named in reports</h4><div class="warChips">'+warData.provincesReported.map(p=>'<span class="hit">'+warEsc(p)+'</span>').join('')+'</div>'+
+ '<h4>Not named yet — this does not mean safe</h4><div class="warChips">'+warData.provincesNotNamedYet.map(p=>'<span>'+warEsc(p)+'</span>').join('')+'</div>'+
+ '<h4>Iran answered toward</h4><div class="warChips">'+warData.retaliationCountries.map(c=>'<span class="ret">'+warEsc(c)+'</span>').join('')+'</div></section>'+
+ '<section class="warCard"><h3>Timeline — newest reports first</h3><div class="warTime">'+[...ev].reverse().map(e=>'<button class="warItem" onclick="warPick(\''+warEsc(e.id)+'\')"><i style="background:'+WAR_TYPES[e.type].color+'"></i><span><b>'+warEsc(e.place)+'</b> — '+warEsc(e.title)+'<small>'+warEsc(e.time)+' · '+warEsc(e.status)+' · '+warEsc(e.source)+'</small></span></button>').join('')+'</div></section>'+
+ '<p class="warFoot">Sources are public journalism and official statements labelled as claims. City level only. If someone you love is there: a quiet phone can mean no internet, not the worst. Stay close, keep trying gently. 🕊️</p>';
+ const up=$('warUpdated');if(up)up.textContent='Updated '+warAge()+' · reports checked '+new Date(warData.updatedAt).toUTCString().slice(0,25)+' GMT';
+ warRenderDetail();}
+function warRenderDetail(){const d=$('warDetail');if(!d||!warData)return;const e=warData.events.find(x=>x.id===warSel);if(!e){d.innerHTML='<p class="warTapHint">Tap a glowing point on the map to read what was reported there.</p>';return;}
+ d.innerHTML='<article class="warDetailCard"><div class="warDetailHead"><i style="background:'+WAR_TYPES[e.type].color+'"></i><div><b>'+warEsc(e.place)+(e.province?' · '+warEsc(e.province):'')+' · '+warEsc(e.country)+'</b><small>'+WAR_TYPES[e.type].label+' · '+warEsc(e.status)+' · '+warEsc(e.time)+'</small></div></div><h3>'+warEsc(e.title)+'</h3><p>'+warEsc(e.detail)+'</p><a href="'+warEsc(e.url)+'" target="_blank" rel="noopener">Source: '+warEsc(e.source)+' ↗</a></article>';}

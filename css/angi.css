@@ -2204,3 +2204,47 @@ body.gift-hidden .giftshine,body.gift-hidden .giftfloat,body.gift-hidden .giftha
 #chatMsgs .msg .qstate{display:block;margin-top:5px;font-size:12px;font-weight:700;opacity:.92}
 #chatMsgs .msg .qstate[hidden]{display:none}
 #chatMsgs .msg .qretry,#chatMsgs .msg .qdel{border:0;border-radius:999px;padding:4px 10px;margin-left:5px;font:inherit;font-size:12px;font-weight:700;background:rgba(255,255,255,.9);color:#8a2f5b;cursor:pointer}
+
+/* v214 Live War panel — calm dark news map inside chat */
+#warPage{position:fixed;inset:0;z-index:1760;overflow-y:auto;overflow-x:hidden;color:#eef2ff;background:linear-gradient(180deg,#0b1020,#101831 55%,#0b1020);opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s;padding:14px 14px 40px;box-sizing:border-box}
+#warPage[hidden]{display:none!important}
+#warPage.open{opacity:1;transform:none}
+.warHead{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+.warHead b{font-size:19px;display:block}
+.warHead small{opacity:.72;display:block;font-size:12px}
+#warFilters{display:flex;gap:6px;flex-wrap:wrap;max-width:760px;margin:12px auto}
+#warFilters button{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#eef2ff;border-radius:999px;padding:8px 14px;font-size:14px}
+#warFilters button.on{background:#eef2ff;color:#0b1020;font-weight:700}
+#warBody{max-width:760px;margin:0 auto}
+.warSummary{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px;line-height:1.55}
+.warSummary p{margin:6px 0}
+.warHonest{color:#ffd9a8}
+.warCas small,.warNet small{display:block;opacity:.7;font-size:12px}
+.warMapWrap{margin:14px 0;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0b1020}
+#warMap{width:100%;height:auto;display:block}
+.warLabel{fill:#eef2ff;font-size:12.5px;font-weight:600;paint-order:stroke;stroke:#0b1020;stroke-width:3px}
+.warCountry{fill:rgba(238,242,255,.4);font-size:15px;font-weight:800;letter-spacing:2px;text-anchor:middle}
+.warmark{cursor:pointer}
+.warmark.sel circle:nth-child(2){stroke:#fff;stroke-width:3}
+.warLegend{display:flex;gap:12px;flex-wrap:wrap;padding:10px 14px;font-size:12.5px;background:rgba(255,255,255,.04)}
+.warLegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.warTapHint{text-align:center;opacity:.75}
+.warDetailCard,.warCard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px;margin:12px 0;line-height:1.55}
+.warDetailHead{display:flex;gap:10px;align-items:center}
+.warDetailHead i{width:14px;height:14px;border-radius:50%;flex:none}
+.warDetailHead small{display:block;opacity:.72}
+.warDetailCard a{color:#8fd0ff}
+.warBar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.warBar span{width:150px;flex:none}
+.warBar i{flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.warBar i b{display:block;height:100%;border-radius:99px}
+.warChips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.warChips span{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 10px;font-size:13px;opacity:.85}
+.warChips span.hit{background:rgba(255,122,89,.18);border-color:rgba(255,122,89,.55);opacity:1}
+.warChips span.ret{background:rgba(255,179,71,.16);border-color:rgba(255,179,71,.55);opacity:1}
+.warItem{display:flex;gap:10px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.09);color:#eef2ff;padding:11px 2px;font-size:15px;line-height:1.45}
+.warItem i{width:11px;height:11px;border-radius:50%;flex:none;margin-top:6px}
+.warItem small{display:block;opacity:.68;font-size:12.5px}
+.warFoot{opacity:.8;line-height:1.6;text-align:center;padding:8px}
+.warEmpty{text-align:center;opacity:.8;padding:30px}
+@media (prefers-reduced-motion:reduce){#warPage{transition:none}}
