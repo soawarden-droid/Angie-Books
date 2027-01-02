@@ -1,9 +1,9 @@
 {
  "casualties": {
-  "source": "Iran Health Ministry, Iraqi authorities and Saudi Civil Defence via Al Jazeera/AFP; Alborz deputy governor via Mizan",
-  "text": "Iran's Health Ministry said at least 97 killed and 389 wounded across Iran (reported 11:44 GMT). Later, an Alborz official said 27 workers were killed at one car factory. That may not be inside the 97. So Iran's true total may be higher. Iraq says 42 killed and 165 injured. Saudi Civil Defence says debris in Riyadh killed 12 and wounded 13.",
-  "time": "2027-01-02 11:44-13:10 GMT",
-  "url": "https://www.newindianexpress.com/live/2027/Jan/02/west-asia-conflict-live-updates"
+  "source": "Iran emergency service via ISNA; Iran Health Ministry; Iraqi authorities; Saudi Civil Defence; Kuwait army; Dubai officials via reports",
+  "text": "Iran's emergency service says 161 people died and 765 were hurt. That report came at 14:28 GMT. Earlier, Iran's Health Ministry said 97 died and 389 were hurt. The true total may still grow. Iraq says 42 killed and 165 injured. Saudi Civil Defence says debris in Riyadh killed 12 and wounded 13. Kuwait's army says falling debris killed 3 people there. Dubai officials say debris killed 1 person and hurt 12.",
+  "time": "2027-01-02 11:44-14:28 GMT",
+  "url": "https://www.shafaq.com/en/World/Iran-airstrike-toll-rises-161-dead-765-wounded"
  },
  "events": [
   {
@@ -680,16 +680,31 @@
    "title": "IRGC claims refinery attack in the UAE",
    "type": "retaliation",
    "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300339"
+  },
+  {
+   "country": "Iran",
+   "detail": "Iran state television said Guards general Majid Ebnelreza was killed with his wife. He was acting defence minister for some months before. The place of the attack was not named in this report.",
+   "id": "ebnelreza",
+   "lat": 35.7,
+   "lng": 51.4,
+   "place": "Iran (place not named)",
+   "province": "",
+   "source": "Iran state TV via AFP",
+   "status": "reported",
+   "time": "Sat 2 Jan, reported 13:10 GMT",
+   "title": "Guards general killed, state TV says",
+   "type": "strike-iran",
+   "url": "https://www.newindianexpress.com/live/2027/Jan/02/west-asia-conflict-live-updates"
   }
  ],
- "honestNote": "Live here means latest public reports. No report about a place does not mean that place is safe. Iran's Red Crescent says at least 27 of 31 provinces were targeted, so many places are hit that are not named yet.",
+ "honestNote": "Live here means latest public reports. No report about a place does not mean that place is safe. Iran's emergency service says 28 of 31 provinces were hit. The Red Crescent earlier said 27. Many hit places are not named yet.",
  "internet": {
   "source": "NetBlocks via Al Jazeera",
   "text": "Internet inside Iran fell to about 2 percent on Saturday morning, says NetBlocks. Messages may not arrive. Silence does not mean the worst.",
   "time": "2027-01-02 morning GMT",
   "url": "https://www.aljazeera.com/news/2027/1/2/iran-pledges-military-response-after-new-us-israel-attacks-on-key-officials"
  },
- "provincesClaimedHit": 27,
+ "provincesClaimedHit": 28,
  "provincesNotNamedYet": [
   "Ardabil",
   "Bushehr",
@@ -738,7 +753,7 @@
   "Iraq",
   "Cyprus (suspected)"
  ],
- "summary": "Early Saturday, the US and Israel attacked Iran again in many cities. NEW: British officials say a suspected Iranian missile toward Cyprus was intercepted. Cyprus officials say there is no proof Cyprus was the target. So the target is UNCONFIRMED. Iran's Guards also CLAIM they hit refineries in Saudi Arabia and the UAE. Damage is not checked by other people. An Alborz official says 27 workers died at a car factory, so Iran's death total may be higher than the official 97. Iran's foreign minister says the Supreme Leader was not killed. Israel says it is too early to know. His fate is still UNCONFIRMED. This page shows only public reports with source and time. It is not radar.",
+ "summary": "Early Saturday, the US and Israel attacked Iran again in many cities. NEW: Iran's emergency service now says 161 people died. It says 765 people were hurt. The earlier Health Ministry count was 97 dead. So the number is still growing. Iran's foreign minister says the Supreme Leader was not killed. Israel says it is too early to know. His fate is still UNCONFIRMED. Iran's Guards CLAIM they hit refineries in Saudi Arabia and the UAE. Damage is not checked by other people. British officials say a suspected missile toward Cyprus was stopped. Cyprus officials say there is no proof Cyprus was the target. This page shows only public reports. It is not radar.",
  "title": "Iran live — what is happening",
- "updatedAt": "2027-01-02T14:12:40Z"
+ "updatedAt": "2027-01-02T14:41:44Z"
 }
