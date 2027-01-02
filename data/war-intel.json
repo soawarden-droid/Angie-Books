@@ -1379,5 +1379,362 @@
     ]
    ]
   }
- ]
+ ],
+ "secret": {
+  "updatedAt": "2027-01-02",
+  "simple": "For two people only, inside the PIN chat. Kid-simple first. Every card has a label: FACT = proven. DOCUMENTED SECRET = it was secret, papers later proved it. CLAIM = someone says it, not proven. NO EVIDENCE = story with no good proof; we show why people believe it and what evidence really shows. No one here can tap secret phones. We connect public dots, honestly.",
+  "dailyFlag": {
+   "date": "2027-01-02",
+   "label": "CLAIM",
+   "title": "🚩 Today's flag: leader-death news",
+   "simple": "Today one side says a leader is dead, other side says alive. Flag = warning sign. When enemy-death news comes fast, with no body, no family, no independent doctor or journalist — wait. It can be true, mistake, or fear trick. Do not share it as fact yet.",
+   "detail": "Pattern to watch: 1) Who said it first? 2) Do enemies agree? 3) Is there a name, place, time? 4) Did the story change in 1 hour? If answers are weak, label stays CLAIM.",
+   "source": "War map reports checked 2027-01-02",
+   "time": "2027-01-02",
+   "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5298359"
+  },
+  "sections": [
+   {
+    "id": "game",
+    "title": "🎲 THE GAME",
+    "simple": "War is not only bombs. It is power, money, fear and testing. Leaders play chess; normal people are the board.",
+    "cards": [
+     {
+      "label": "FACT",
+      "title": "Timing game — holidays",
+      "simple": "Attacks often start when people rest: night, weekend, New Year. News is slow, markets closed, leaders at home.",
+      "detail": "This round began around 1–2 January. That timing is fact. Why leaders chose it is analysis, not proof: surprise + slow reaction is a known military advantage.",
+      "source": "Live reports",
+      "time": "2027-01-02",
+      "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5298359"
+     },
+     {
+      "label": "FACT",
+      "title": "Money game — oil jumps",
+      "simple": "Hormuz = narrow sea door. About 1/5 of world oil passed there. Fear alone raises oil price, ship insurance, food price.",
+      "detail": "Oil companies, weapon companies and insurers can earn more in war. Poor families pay more for fuel and bread. Follow money, but money alone does not prove who ordered war.",
+      "source": "Economy tab sources",
+      "time": "2027-01-02",
+      "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5298359"
+     },
+     {
+      "label": "FACT",
+      "title": "Fear game",
+      "simple": "Scared people obey leaders more. Every side uses fear: 'enemy is coming, stay with me.'",
+      "detail": "Propaganda = words made to control feelings, not only to inform. Fear is real in war, and leaders can also use real fear for power. Both can be true.",
+      "source": "Manufacturing Consent summary",
+      "time": "1988 book",
+      "url": "https://readingants.com/books/manufacturing-consent.html"
+     },
+     {
+      "label": "CLAIM",
+      "title": "Test game — weapons laboratory",
+      "simple": "New drones, AI targeting and shields get tested in real war. Companies learn, then sell.",
+      "detail": "Public reports show systems used and sold after wars. Claim that war was started only to test weapons: no evidence. Testing is a benefit, not proven cause.",
+      "source": "Arsenals tab sources",
+      "time": "2026-2027",
+      "url": "https://spectrum.ieee.org/us-long-engaged-in-cyberwar-against-iran-has-now-declared-it"
+     },
+     {
+      "label": "FACT",
+      "title": "Map game — Iran's big card",
+      "simple": "Iran cannot beat America plane for plane. But Iran can scare the Hormuz door. That hurts whole world economy.",
+      "detail": "This is why a weaker country can still make strong countries careful. Leverage = a small power that moves a big thing.",
+      "source": "War map / economy",
+      "time": "2027-01-02",
+      "url": "https://www.aljazeera.com/news/2027/1/1/explosions-heard-in-tehran-mashhad-and-other-iranian-cities"
+     }
+    ]
+   },
+   {
+    "id": "tricks",
+    "title": "🚩 TRICKS LEADERS USE",
+    "simple": "False flag = attack your own side, blame enemy, to start war. It was really proposed once. That does not mean every attack is false flag.",
+    "cards": [
+     {
+      "label": "DOCUMENTED SECRET",
+      "title": "Operation Northwoods, 1962",
+      "simple": "US generals proposed fake attacks, blame Cuba, justify war. President Kennedy said no. Papers opened in 1997.",
+      "detail": "Proposed, never done. Lesson: powerful men can plan dirty tricks on paper. Second lesson: proof came from documents, not from guessing.",
+      "source": "Declassified memorandum summary",
+      "time": "13 Mar 1962 / opened 1997",
+      "url": "https://en.wikipedia.org/wiki/Operation_Northwoods"
+     },
+     {
+      "label": "DOCUMENTED SECRET",
+      "title": "Operation Ajax, Iran 1953",
+      "simple": "CIA + British MI6 helped remove Iran's prime minister Mosaddegh. Oil and communism fear were reasons.",
+      "detail": "Secret for decades, now in US government papers. This is why many Iranians do not trust America today. Old secret, long shadow.",
+      "source": "National Security Archive / FRUS",
+      "time": "1953 / papers 2013-2017",
+      "url": "https://nsarchive.gwu.edu/briefing-book/iran/2018-02-12/cia-declassifies-more-zendebad-shah-internal-study-1953-iran-coup"
+     },
+     {
+      "label": "FACT",
+      "title": "Propaganda flags checklist",
+      "simple": "🚩 Only one source. 🚩 Old video, new war. 🚩 Enemy death, no proof. 🚩 Words 'animals, monsters' for whole people. 🚩 'Trust us, secret proof.' 🚩 Story changes every hour.",
+      "detail": "When you see 3 flags together: slow down. Wait for second source, local people + official + journalist agreeing. Fast sharing is how tricks travel.",
+      "source": "Local Voices method",
+      "time": "2027-01-02",
+      "url": "https://citizenlab.ca/research/stopping-the-press-new-york-times-journalist-targeted-by-saudi-linked-pegasus-spyware-operator/"
+     },
+     {
+      "label": "NO EVIDENCE",
+      "title": "'Every attack is false flag'",
+      "simple": "Some people say every bomb is theatre and leaders all work together.",
+      "detail": "No evidence for that as a general rule. Real documented tricks exist, and real enemies also really attack each other. Each event needs its own proof.",
+      "source": "Northwoods record",
+      "time": "1962-1997",
+      "url": "https://blackopsarchive.com/articles/operation-northwoods/"
+     }
+    ]
+   },
+   {
+    "id": "services",
+    "title": "🕵️ SECRET SERVICES — DOCUMENTED DIRTY HISTORY",
+    "simple": "CIA = America secret service. Mossad = Israel secret service. FBI = America inside police. Real dirty history exists in papers.",
+    "cards": [
+     {
+      "label": "DOCUMENTED SECRET",
+      "title": "MKUltra — mind experiments",
+      "simple": "CIA gave LSD and other drugs to people who did not agree, 1953–1973, to study mind control. Files were burned; surviving papers + Senate hearings proved it.",
+      "detail": "It did not create perfect robot humans. It hurt people and showed agencies can break law in secret. Full scope unknown because files destroyed.",
+      "source": "Church Committee / Senate hearings",
+      "time": "1953-1977",
+      "url": "https://shadowdossier.com/files-they-never-wanted-you-to-read-americas-declassified-secrets/"
+     },
+     {
+      "label": "DOCUMENTED SECRET",
+      "title": "COINTELPRO — FBI against own people",
+      "simple": "FBI secretly spied, lied and broke groups: civil rights, anti-war, Black leaders, 1956–1971. Even sent Martin Luther King a suicide letter package.",
+      "detail": "Exposed when activists stole FBI files in 1971 and sent them to newspapers. Proof = FBI's own papers.",
+      "source": "FBI Vault / Church Committee",
+      "time": "1956-1971",
+      "url": "https://holesinthestory.com/article/conspiracy-theory-to-declassified/"
+     },
+     {
+      "label": "DOCUMENTED SECRET",
+      "title": "Stuxnet — code that broke machines",
+      "simple": "Computer worm broke Iran centrifuges at Natanz. Reporting says US + Israel Unit 8200 built it, codename Olympic Games. Governments never fully admitted.",
+      "detail": "Centrifuge = spinning machine that enriches uranium. First famous cyber weapon causing physical breakage. Attribution is strong reporting, not official confession.",
+      "source": "IEEE Spectrum / NYT reporting",
+      "time": "2010-2012",
+      "url": "https://spectrum.ieee.org/us-long-engaged-in-cyberwar-against-iran-has-now-declared-it"
+     },
+     {
+      "label": "FACT",
+      "title": "Pegasus — phone spyware",
+      "simple": "Israeli company NSO sells Pegasus to governments. Researchers found it on journalists' and activists' phones in many countries.",
+      "detail": "Spyware = secret program inside phone: messages, mic, camera, location. NSO says only for crime/terror. Documented abuse says otherwise in cases checked.",
+      "source": "Citizen Lab",
+      "time": "2016-2021",
+      "url": "https://citizenlab.ca/research/stopping-the-press-new-york-times-journalist-targeted-by-saudi-linked-pegasus-spyware-operator/"
+     },
+     {
+      "label": "DOCUMENTED SECRET",
+      "title": "CIA plots to kill Castro",
+      "simple": "Church Committee documented CIA assassination plots against foreign leaders, including Cuba's Fidel Castro, with mafia contacts.",
+      "detail": "So 'secret services never plan killing' is false. But each new killing claim still needs its own proof.",
+      "source": "Church Committee",
+      "time": "1975",
+      "url": "https://en.wikipedia.org/wiki/United_States_Senate_Select_Committee_on_Intelligence_Activities"
+     },
+     {
+      "label": "CLAIM",
+      "title": "JFK — who killed President Kennedy?",
+      "simple": "Official: Lee Harvey Oswald shot him alone. Many claim CIA/mafia/others helped. New papers released 2025 showed new details, no document proving another shooter.",
+      "detail": "Why people believe: Oswald was killed quickly, agencies hid papers, Kennedy had many enemies. Hiding papers is documented. Second shooter is not proven.",
+      "source": "National Archives releases summary",
+      "time": "1963 / 2025",
+      "url": "https://shadowdossier.com/files-they-never-wanted-you-to-read-americas-declassified-secrets/"
+     },
+     {
+      "label": "NO EVIDENCE",
+      "title": "'They kill every worker who resigns, label suicide'",
+      "simple": "Secret services have killed and threatened people in documented cases. But a general rule that resigning workers are secretly killed: no evidence.",
+      "detail": "Famous whistleblowers lived and spoke: Snowden, Ellsberg, many CIA/FBI retirees write books. Some deaths are truly suspicious and need case proof, not pattern guessing.",
+      "source": "Public record",
+      "time": "2027",
+      "url": "https://holesinthestory.com/article/conspiracy-theory-to-declassified/"
+     }
+    ]
+   },
+   {
+    "id": "mind",
+    "title": "🧠 MIND CONTROL — REAL vs CLAIM",
+    "simple": "Real control is mostly boring: money, media, fear, phone algorithms. Magic mind rays: no evidence.",
+    "cards": [
+     {
+      "label": "FACT",
+      "title": "Media filters",
+      "simple": "News owners, advertisers, official sources and fear of attack shape news without a censor in the room.",
+      "detail": "Manufacturing Consent calls these five filters. You do not need a secret meeting when money and habit push same direction.",
+      "source": "Herman & Chomsky",
+      "time": "1988",
+      "url": "https://readingants.com/books/manufacturing-consent.html"
+     },
+     {
+      "label": "FACT",
+      "title": "Algorithm = robot editor",
+      "simple": "Phone apps show what makes you angry or afraid, because anger keeps you scrolling. Scrolling = money.",
+      "detail": "Algorithm = rules computer follows. It does not need to hate you. It only needs your attention.",
+      "source": "Media research",
+      "time": "2020s",
+      "url": "https://insightbooks.app/books/manufacturing-consent"
+     },
+     {
+      "label": "DOCUMENTED SECRET",
+      "title": "Real persuasion units",
+      "simple": "Armies run psychological operations: leaflets, radio, fake accounts, bots. Iran, Israel, US, Russia all documented doing influence work.",
+      "detail": "Influence operation = secret accounts/messages to change feelings. Real, common, and usually weaker than people fear.",
+      "source": "Local Voices / cyber tab",
+      "time": "2026-2027",
+      "url": "https://citizenlab.ca/research/stopping-the-press-new-york-times-journalist-targeted-by-saudi-linked-pegasus-spyware-operator/"
+     },
+     {
+      "label": "NO EVIDENCE",
+      "title": "Matrix simulation",
+      "simple": "Idea: we live inside computer simulation, controllers hide real world.",
+      "detail": "It is a philosophy idea and movie idea. No testable evidence. Real control we can prove — money, media, algorithms, fear — already explains much, without simulation.",
+      "source": "Philosophy, no empirical proof",
+      "time": "2027",
+      "url": "https://readingants.com/books/manufacturing-consent.html"
+     }
+    ]
+   },
+   {
+    "id": "earth",
+    "title": "🌍 EARTH / SKY TRUTH",
+    "simple": "Earth is a ball. We have new full-Earth photos almost every day. Old Apollo photo is famous, not the only one.",
+    "cards": [
+     {
+      "label": "FACT",
+      "title": "DSCOVR/EPIC — Earth photo every few hours",
+      "simple": "NASA camera 1.5 million km away photographs whole sunlit Earth every 1–2 hours. Pictures published with date/time, usually 12–36 hours later.",
+      "detail": "So 'no real picture for decades' is not true. Apollo Blue Marble 1972 is famous because humans took it. EPIC is robot camera, newer, daily.",
+      "source": "NASA Science",
+      "time": "2015-now",
+      "url": "https://science.nasa.gov/earth/earth-observatory/an-epic-view-of-the-seasons/"
+     },
+     {
+      "label": "FACT",
+      "title": "Composite explained honestly",
+      "simple": "Some Earth pictures are composite = many photos joined. EPIC colour = red+green+blue photos joined, like phone camera colours.",
+      "detail": "Composite does not automatically mean fake. Ask: raw data public? Time given? Other countries' satellites agree? For EPIC: yes.",
+      "source": "NASA Earthdata",
+      "time": "2026",
+      "url": "https://www.earthdata.nasa.gov/data/alerts-outages/dscovr-epic-level-1b-data"
+     },
+     {
+      "label": "FACT",
+      "title": "ISS live + many countries",
+      "simple": "Space station live video, plus satellites from China, India, Japan, Europe, Iran, Israel — enemies agree Earth is round and where continents are.",
+      "detail": "If Earth were flat with ice wall, flights, GPS, seasons, eclipses and southern stars would break. They work daily for pilots and sailors, including Muslim astronomers for 1,000 years.",
+      "source": "NASA / space agencies",
+      "time": "now",
+      "url": "https://science.nasa.gov/earth/earth-observatory/an-epic-view-of-the-seasons/"
+     },
+     {
+      "label": "NO EVIDENCE",
+      "title": "Flat Earth / ice wall guards",
+      "simple": "People believe because horizon looks flat, space agencies lied before about other things, and videos feel convincing.",
+      "detail": "Distrust of agencies is understandable after documented lies. But flat model cannot predict eclipses, flight times Sydney–Santiago, or 24-hour Antarctic sun. Ball model predicts all.",
+      "source": "Evidence test",
+      "time": "2027",
+      "url": "https://www.earthdata.nasa.gov/data/alerts-outages/dscovr-epic-level-1b-data"
+     }
+    ]
+   },
+   {
+    "id": "ai",
+    "title": "🤖 AI SECRET HISTORY",
+    "simple": "Movie showed AI agent in 1968. Idea is old. Real working agents are new because computers, data and maths became strong.",
+    "cards": [
+     {
+      "label": "FACT",
+      "title": "HAL 9000, 1968",
+      "simple": "2001: A Space Odyssey showed HAL: talks, reads lips, controls ship, kills crew. Writer Arthur C. Clarke knew scientists.",
+      "detail": "Movie did not prove secret AI existed. Artists often imagine future first: submarines, phones, moon travel were in stories before real.",
+      "source": "AI timeline",
+      "time": "3 Apr 1968",
+      "url": "https://aitimeline.world/"
+     },
+     {
+      "label": "FACT",
+      "title": "AI winters",
+      "simple": "AI money came, promises failed, money stopped — twice. DARPA funded speech, robots, expert systems; many failed.",
+      "detail": "DARPA = US military research agency. It funded internet roots and AI. Secret military AI research is real; magic 1968 agent is not documented.",
+      "source": "AI history",
+      "time": "1969-1990s",
+      "url": "https://curiouspulseai.com/timeline"
+     },
+     {
+      "label": "FACT",
+      "title": "Why agents now",
+      "simple": "Three things met: huge data (internet), strong chips (GPU), better maths (transformer, 2017). Then chatbots, then agents using tools.",
+      "detail": "Agent = AI that plans steps and uses tools, not only answers. Idea old, engine new. Like flying idea old, engine made plane real.",
+      "source": "AI timeline",
+      "time": "2017-now",
+      "url": "https://hackernoon.ai/ai-timeline"
+     },
+     {
+      "label": "CLAIM",
+      "title": "'They had today's AI secretly for decades'",
+      "simple": "Militaries hide research, sometimes 10–20 years ahead in narrow tools like spy satellites.",
+      "detail": "But today's AI needs giant data centres and chips industry cannot hide easily; scientists publish, workers move, papers leak. Narrow secret lead: plausible. Whole secret AI world: no evidence.",
+      "source": "Analysis",
+      "time": "2027",
+      "url": "https://www.museumofai.org.uk/timeline"
+     }
+    ]
+   }
+  ],
+  "books": [
+   {
+    "title": "Legacy of Ashes — Tim Weiner",
+    "simple": "History of CIA: coups, lies, failures, from documents and interviews.",
+    "caution": "Strong research; still one author's selection. Read with documents.",
+    "label": "FACT",
+    "source": "Book",
+    "time": "2007",
+    "url": "https://webuzz.org/post/7c08c6fd-4003-4323-b421-1ea7fc9cd5d8/"
+   },
+   {
+    "title": "Manufacturing Consent — Herman & Chomsky",
+    "simple": "How free media can still serve power: ownership, ads, sources, flak, enemy fear.",
+    "caution": "Model, not proof every story is propaganda. Test it on today's news.",
+    "label": "FACT",
+    "source": "Book",
+    "time": "1988",
+    "url": "https://readingants.com/books/manufacturing-consent.html"
+   },
+   {
+    "title": "The Shock Doctrine — Naomi Klein",
+    "simple": "Claim: leaders use crisis shock to push economic changes people would refuse in calm times.",
+    "caution": "CLAIM with examples; economists dispute parts. Read as argument, check each case.",
+    "label": "CLAIM",
+    "source": "Book",
+    "time": "2007",
+    "url": "https://webuzz.org/post/7c08c6fd-4003-4323-b421-1ea7fc9cd5d8/"
+   },
+   {
+    "title": "Church Committee Reports",
+    "simple": "US Senate's own investigation: MKUltra, COINTELPRO, assassination plots. Primary papers.",
+    "caution": "Dry and long. Start with summaries, then original pages.",
+    "label": "DOCUMENTED SECRET",
+    "source": "US Senate",
+    "time": "1975-1976",
+    "url": "https://en.wikipedia.org/wiki/United_States_Senate_Select_Committee_on_Intelligence_Activities"
+   },
+   {
+    "title": "Confront and Conceal — David Sanger",
+    "simple": "Stuxnet / Olympic Games reporting from officials who were there.",
+    "caution": "Officials leak for reasons. Strong reporting, not official confession.",
+    "label": "CLAIM",
+    "source": "Book / NYT reporting",
+    "time": "2012",
+    "url": "https://spectrum.ieee.org/us-long-engaged-in-cyberwar-against-iran-has-now-declared-it"
+   }
+  ]
+ }
 }

@@ -1,9 +1,9 @@
-// v216 WAR INTELLIGENCE — public journalism + think-tank sources only.
+// v217 WAR INTELLIGENCE — public journalism + think-tank sources only.
 // City-level map, educational models, no tactical detail. Not radar.
 let warData=null,warIntel=null,warFilter='all',warTimer=null,warSel=null,warTab='live',warLayers={arcs:true,labels:true,local:true};
-let warModel={phase:2,layer:1,alt:120,chain:1,pipe:1};let warSrcFilter='all';
+let warModel={phase:2,layer:1,alt:120,chain:1,pipe:1};let warSrcFilter='all';let warSecretFilter='all';
 const WAR_TYPES={'strike-iran':{label:'Hit in Iran',color:'#ff4d3d'},'retaliation':{label:'Iran answered',color:'#ffb020'},'interception':{label:'Intercepted in sky',color:'#38b6ff'},'warning':{label:'Alert / debris',color:'#b78cff'}};
-const WAR_TABS=[['live','LIVE MAP'],['models','MODELS'],['zero','ZERO → 100'],['israel','ISRAEL 0→100'],['arsenals','ARSENALS'],['aicyber','AI · CYBER · SPACE'],['economy','ECONOMY'],['people','PEOPLE · LEADERS'],['local','LOCAL VOICES'],['timeline','TIMELINE'],['scenarios','SCENARIOS']];
+const WAR_TABS=[['live','LIVE MAP'],['models','MODELS'],['zero','ZERO → 100'],['israel','ISRAEL 0→100'],['arsenals','ARSENALS'],['aicyber','AI · CYBER · SPACE'],['economy','ECONOMY'],['people','PEOPLE · LEADERS'],['local','LOCAL VOICES'],['timeline','TIMELINE'],['scenarios','SCENARIOS'],['secret','🔒 SECRET PART']];
 function warEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function warIcon(sz){sz=sz||22;return '<svg class="warIcon" width="'+sz+'" height="'+sz+'" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 10v14c0 11-8 18-18 21C14 42 6 35 6 24V10Z" fill="#141a24" stroke="#ff4d3d" stroke-width="2.6"/><path d="M11 33a15 15 0 0 1 22-13" fill="none" stroke="#38b6ff" stroke-width="2.4"/><path d="M14 36a11 11 0 0 1 16-9" fill="none" stroke="#ffb020" stroke-width="2.2"/><path d="M33 8l3 9-8-3 8-1z" fill="#e8edf5"/><circle cx="17" cy="36" r="3" fill="#ff4d3d"/></svg>';}
 function warXY(lat,lng){const x=(lng-32)/(66-32)*760+20,y=(42-lat)/(42-10)*520+20;return[x,y];}
@@ -156,6 +156,21 @@ function warLocal(){const lv=((warIntel&&warIntel.localVoices)||[]).filter(v=>wa
  '<section class="warCard2"><h3>How to read a war video</h3><p>1) Same video from 6 accounts = 1 source, not 6. 2) Old videos return every war — check date, weather, clothes, shadows. 3) A real explosion video still does not prove who fired or what was hit. 4) When local and big media disagree, this page shows both and labels the disagreement.</p></section>';}
 function warZero(){const z=(warIntel&&warIntel.zero100)||[];return '<div class="warSecHead"><h2>Zero → 100</h2><p>Scroll the whole story: how these systems are built, where the infrastructure lives in general, how the network works. Accuracy first — best evidence wins, whoever the source is.</p></div>'+
  z.map(ch=>'<section class="warCard2 warChapter"><h3>'+warEsc(ch.chapter)+'</h3><p class="warSimple">'+warEsc(ch.simple)+'</p><div class="warSteps">'+ch.steps.map(st=>'<div class="warStep"><b>'+warEsc(st[0])+'</b><p>'+warEsc(st[1])+'</p></div>').join('')+'</div>'+warSrc(ch)+'</section>').join('');}
+
+/* ---------- SECRET PART (inside PIN chat; labels on every card) ---------- */
+const WAR_LABELS={'FACT':'#1d7a3a','DOCUMENTED SECRET':'#7a1d1d','CLAIM':'#b97a00','NO EVIDENCE':'#555f6e'};
+function warSecretCard(c){return '<article class="warCard2"><div class="warCardTop"><span class="warTag" style="background:'+(WAR_LABELS[c.label]||'#444')+'">'+warEsc(c.label)+'</span>'+warSrc(c)+'</div><h3>'+warEsc(c.title)+'</h3><p class="warSimple">'+warEsc(c.simple)+'</p>'+(c.detail?'<p>'+warEsc(c.detail)+'</p>':'')+(c.caution?'<p><b>Caution:</b> '+warEsc(c.caution)+'</p>':'')+'</article>';}
+function warSecret(){const sec=warIntel&&warIntel.secret;if(!sec)return '<p class="warEmpty">Secret part loading… tap Refresh.</p>';
+ const filters=['all','FACT','DOCUMENTED SECRET','CLAIM','NO EVIDENCE'];
+ const match=c=>warSecretFilter==='all'||c.label===warSecretFilter;
+ return '<div class="warSecHead"><h2>🔒 SECRET PART</h2><p>'+warEsc(sec.simple)+'</p><p><b>Updated daily</b> · last '+warEsc(sec.updatedAt)+' · war map updates every 30 min</p></div>'+
+ (sec.dailyFlag?warSecretCard(sec.dailyFlag):'')+
+ '<div class="warBtnRow">'+filters.map(f=>'<button class="'+(warSecretFilter===f?'on':'')+'" onclick="warSecretFilter=\''+f+'\';warRender()">'+(f==='all'?'ALL LABELS':f)+'</button>').join('')+'</div>'+
+ sec.sections.map(s=>{const cards=s.cards.filter(match);if(!cards.length)return '';return '<div class="warSecHead"><h2>'+warEsc(s.title)+'</h2><p>'+warEsc(s.simple)+'</p></div>'+cards.map(warSecretCard).join('');}).join('')+
+ '<div class="warSecHead"><h2>📚 BOOKS SHELF</h2><p>Public books. Read slowly. Every book has a caution.</p></div>'+
+ sec.books.filter(match).map(warSecretCard).join('')+
+ '<section class="warCard2"><h3>How to help humanity see clearly</h3><p>1) Label before sharing: fact, documented secret, claim, or no evidence. 2) Two independent sources. 3) Follow money, but do not stop there. 4) Distrust is a start, not a finish — evidence is the finish.</p></section>';}
+
 function warRender(){const body=$('warBody');if(!body)return;
  const tabs=$('warTabs');if(tabs)tabs.innerHTML=WAR_TABS.map(t=>'<button data-t="'+t[0]+'" class="'+(warTab===t[0]?'on':'')+'" onclick="warSetTab(\''+t[0]+'\')">'+t[1]+'</button>').join('');
  const filt=$('warFilters');if(filt)filt.style.display=(warTab==='live'||warTab==='timeline')?'flex':'none';
@@ -167,6 +182,7 @@ function warRender(){const body=$('warBody');if(!body)return;
  else if(warTab==='models')html=warModels();
  else if(warTab==='zero')html=warZero();
  else if(warTab==='israel')html=warIsrael();
+ else if(warTab==='secret')html=warSecret();
  else html=warSection(warTab);
  html+='<p class="warFoot">Public journalism, official statements labelled as claims, think tanks (CSIS, RUSI, SIPRI, IISS). City level only. Numbers carry source + time. Predictions are labelled prediction. If someone you love is there: a quiet phone can mean no internet, not the worst.</p>';
  body.innerHTML=html;
