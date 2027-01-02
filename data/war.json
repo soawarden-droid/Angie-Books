@@ -695,6 +695,36 @@
    "title": "Guards general killed, state TV says",
    "type": "strike-iran",
    "url": "https://www.newindianexpress.com/live/2027/Jan/02/west-asia-conflict-live-updates"
+  },
+  {
+   "id": "al-kharj-intercept",
+   "country": "Saudi Arabia",
+   "place": "Al Kharj area",
+   "province": "",
+   "lat": 24.15,
+   "lng": 47.3,
+   "type": "interception",
+   "status": "reported",
+   "title": "Saudi Arabia says it stopped seven missiles",
+   "detail": "Saudi Arabia said its air defences stopped seven ballistic missiles from Iran. Ballistic means the missile flies high, then falls fast. They were heading toward the Al Kharj area. Al Kharj is south-east of Riyadh.",
+   "source": "Saudi Arabia via Times Now reporting",
+   "time": "Sat 2 Jan, reported by 13:43 GMT",
+   "url": "https://www.timesnownews.com/world/middle-east/iran-strikes-saudi-uae-energy-giants-al-jubail-ras-tanura-and-ruwais-targeted-article-156750704"
+  },
+  {
+   "id": "tanker-ultimatum",
+   "country": "Qatar",
+   "place": "Gulf ports area",
+   "province": "",
+   "lat": 26.5,
+   "lng": 51.5,
+   "type": "warning",
+   "status": "claim",
+   "title": "Guards give oil tankers one hour to leave",
+   "detail": "Iran's Guards warned oil tankers in Gulf ports. They said tankers must leave within one hour. They said tankers must stay far from the ports. This is a warning. It is not proof that ships were hit. QatarEnergy stopped work at two ports, reports say. The ports are Ras Laffan and Mesaieed.",
+   "source": "IRGC via Al Jazeera live blog; Tribune India",
+   "time": "Sat 2 Jan, reported by 14:27 GMT",
+   "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300745"
   }
  ],
  "honestNote": "Live here means latest public reports. No report about a place does not mean that place is safe. Iran's emergency service says 28 of 31 provinces were hit. The Red Crescent earlier said 27. Many hit places are not named yet.",
@@ -753,7 +783,7 @@
   "Iraq",
   "Cyprus (suspected)"
  ],
- "summary": "Early Saturday, the US and Israel attacked Iran again in many cities. NEW: Iran's emergency service now says 161 people died. It says 765 people were hurt. The earlier Health Ministry count was 97 dead. So the number is still growing. Iran's foreign minister says the Supreme Leader was not killed. Israel says it is too early to know. His fate is still UNCONFIRMED. Iran's Guards chief spoke by phone on state TV. He said he and the Supreme Leader are alive. People heard a voice. They did not see him on camera. Iran's Guards CLAIM they hit refineries in Saudi Arabia and the UAE. Damage is not checked by other people. British officials say a suspected missile toward Cyprus was stopped. Cyprus officials say there is no proof Cyprus was the target. This page shows only public reports. It is not radar.",
+ "summary": "Early Saturday, the US and Israel attacked Iran again in many cities. NEW: Iran's emergency service now says 161 people died. It says 765 people were hurt. The earlier Health Ministry count was 97 dead. So the number is still growing. Iran's foreign minister says the Supreme Leader was not killed. Israel says it is too early to know. His fate is still UNCONFIRMED. Iran's Guards chief spoke by phone on state TV. He said he and the Supreme Leader are alive. People heard a voice. They did not see him on camera. Iran's Guards CLAIM they hit refineries in Saudi Arabia and the UAE. Damage is not checked by other people. British officials say a suspected missile toward Cyprus was stopped. Cyprus officials say there is no proof Cyprus was the target. Saudi Arabia says it stopped seven missiles toward Al Kharj. Iran's Guards gave oil tankers one hour to leave Gulf ports. This page shows only public reports. It is not radar.",
  "title": "Iran live — what is happening",
- "updatedAt": "2027-01-02T15:15:24Z"
+ "updatedAt": "2027-01-02T15:41:55Z"
 }
