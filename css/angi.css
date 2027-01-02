@@ -2248,3 +2248,42 @@ body.gift-hidden .giftshine,body.gift-hidden .giftfloat,body.gift-hidden .giftha
 .warFoot{opacity:.8;line-height:1.6;text-align:center;padding:8px}
 .warEmpty{text-align:center;opacity:.8;padding:30px}
 @media (prefers-reduced-motion:reduce){#warPage{transition:none}}
+
+/* v215 WAR INTELLIGENCE — brutal dark, red/steel */
+#warPage{background:radial-gradient(900px 500px at 80% -10%,rgba(255,77,61,.16),transparent),linear-gradient(180deg,#05080f,#0a111f 55%,#05080f)}
+.warIcon{vertical-align:-5px;margin-right:6px;filter:drop-shadow(0 0 6px rgba(255,77,61,.55))}
+.warHead b{letter-spacing:.06em;text-transform:uppercase}
+#warTabs{display:flex;gap:6px;flex-wrap:wrap;max-width:760px;margin:12px auto 0}
+#warTabs button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#dbe6f5;border-radius:8px;padding:8px 11px;font-size:12px;font-weight:800;letter-spacing:.05em;cursor:pointer}
+#warTabs button.on{background:#ff4d3d;border-color:#ff4d3d;color:#fff;box-shadow:0 0 16px rgba(255,77,61,.45)}
+.warSecHead{max-width:760px;margin:16px auto 4px}
+.warSecHead h2{margin:0 0 6px;font-size:24px;letter-spacing:.04em;text-transform:uppercase}
+.warSecHead p{opacity:.85;line-height:1.55;margin:0}
+.warCard2{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-left:3px solid #ff4d3d;border-radius:14px;padding:14px 16px;margin:12px auto;max-width:760px;line-height:1.58}
+.warCard2 h3{margin:4px 0 8px;font-size:18px}
+.warCard2 h4{margin:14px 0 4px}
+.warSimple{font-size:16.5px;color:#ffe2b8}
+.warCardTop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.warTag{background:#ff4d3d;color:#fff;font-size:11px;font-weight:900;letter-spacing:.07em;border-radius:6px;padding:3px 8px;text-transform:uppercase}
+.warSrc{display:inline-block;margin-top:6px;font-size:12.5px;color:#8fd0ff;text-decoration:none;opacity:.95}
+.warNote{display:block;opacity:.68;font-size:12.5px;margin:-2px 0 8px 160px}
+.warGrid{stroke:rgba(140,175,220,.09)}
+.warLayerRow{display:flex;gap:6px;margin:12px auto 0;max-width:760px}
+.warLayerRow button,.warBtnRow button{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#eef2ff;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
+.warLayerRow button.on,.warBtnRow button.on{background:#38b6ff;color:#04101e;font-weight:800;border-color:#38b6ff}
+.warBtnRow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.warSvg{width:100%;height:auto;display:block;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+.warSvgTxt{fill:#cfe0f2;font-size:14px;font-weight:600;paint-order:stroke;stroke:#05080f;stroke-width:3px}
+.warSvgNum{fill:#fff;font-size:14px;font-weight:900}
+.warRange{width:100%;accent-color:#ffb020;height:36px}
+.warChain{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.warChain button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#eef2ff;border-radius:12px;padding:12px;font-size:15px;font-weight:700;cursor:pointer}
+.warChain button.on{background:#ffb020;color:#1a1200;border-color:#ffb020}
+.warChain span{opacity:.6;font-weight:900}
+@media (max-width:480px){.warBar span{width:104px;font-size:12.5px}.warNote{margin-left:0}.warSecHead h2{font-size:20px}}
+.warChapter{border-left-color:#ffb020}
+.warSteps{position:relative;margin:10px 0 4px 8px;padding-left:22px;border-left:2px solid rgba(255,176,32,.4)}
+.warStep{position:relative;padding:8px 0}
+.warStep:before{content:"";position:absolute;left:-29px;top:14px;width:12px;height:12px;border-radius:50%;background:#ffb020;box-shadow:0 0 10px rgba(255,176,32,.8)}
+.warStep b{color:#ffd27a;letter-spacing:.03em}
+.warStep p{margin:3px 0 0;opacity:.92}

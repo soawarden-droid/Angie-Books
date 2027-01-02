@@ -1,39 +1,153 @@
-// v214 Live War panel — public news reports only, calm and honest.
-// City-level markers from reputable reporting. Not radar, no tactical detail.
-let warData=null,warFilter='all',warTimer=null,warSel=null;
-const WAR_TYPES={'strike-iran':{label:'Hit in Iran',color:'#ff7a59'},'retaliation':{label:'Iran answered',color:'#ffb347'},'interception':{label:'Intercepted in sky',color:'#6ec3ff'},'warning':{label:'Alert / debris',color:'#c9a7ff'}};
+// v215 WAR INTELLIGENCE — public journalism + think-tank sources only.
+// City-level map, educational models, no tactical detail. Not radar.
+let warData=null,warIntel=null,warFilter='all',warTimer=null,warSel=null,warTab='live',warLayers={arcs:true,labels:true,local:true};
+let warModel={phase:2,layer:1,alt:120,chain:1};let warSrcFilter='all';
+const WAR_TYPES={'strike-iran':{label:'Hit in Iran',color:'#ff4d3d'},'retaliation':{label:'Iran answered',color:'#ffb020'},'interception':{label:'Intercepted in sky',color:'#38b6ff'},'warning':{label:'Alert / debris',color:'#b78cff'}};
+const WAR_TABS=[['live','LIVE MAP'],['models','MODELS'],['zero','ZERO → 100'],['arsenals','ARSENALS'],['aicyber','AI · CYBER · SPACE'],['economy','ECONOMY'],['people','PEOPLE · LEADERS'],['local','LOCAL VOICES'],['timeline','TIMELINE'],['scenarios','SCENARIOS']];
 function warEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function warXY(lat,lng){const x=(lng-33)/(64-33)*760+20,y=(41-lat)/(41-11)*520+20;return[x,y];}
+function warIcon(sz){sz=sz||22;return '<svg class="warIcon" width="'+sz+'" height="'+sz+'" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 10v14c0 11-8 18-18 21C14 42 6 35 6 24V10Z" fill="#141a24" stroke="#ff4d3d" stroke-width="2.6"/><path d="M11 33a15 15 0 0 1 22-13" fill="none" stroke="#38b6ff" stroke-width="2.4"/><path d="M14 36a11 11 0 0 1 16-9" fill="none" stroke="#ffb020" stroke-width="2.2"/><path d="M33 8l3 9-8-3 8-1z" fill="#e8edf5"/><circle cx="17" cy="36" r="3" fill="#ff4d3d"/></svg>';}
+function warXY(lat,lng){const x=(lng-32)/(66-32)*760+20,y=(42-lat)/(42-10)*520+20;return[x,y];}
 const WAR_IRAN=[[44.0,39.7],[47.0,39.0],[48.9,38.4],[50.9,37.2],[54.0,37.9],[57.0,37.6],[60.0,36.8],[61.6,35.5],[61.0,33.0],[62.0,31.0],[61.7,29.5],[61.6,27.0],[61.6,25.2],[57.8,26.6],[56.3,27.1],[53.0,26.6],[50.8,29.0],[48.7,30.0],[47.8,31.8],[46.0,33.0],[45.0,35.0],[44.8,37.0],[44.0,38.5]];
-function warIranPath(){return WAR_IRAN.map((p,i)=>{const[x,y]=warXY(p[1],p[0]);return(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}).join(' ')+' Z';}
+const WAR_LAND=[
+ // rough region landmass (schematic, city-level news map)
+ [[32,42],[66,42],[66,30],[62,25],[58,23],[55,24],[52,25],[50,26],[48,28],[47,30],[44,29],[43,12],[39,15],[35,28],[34,31],[36,36],[32,37]],
+ [[44,29],[48,28],[50,26],[52,25],[55,24],[58,23],[60,22],[55,17],[48,14],[43,12],[42,15],[39,21],[35,28],[38,30],[42,32]]
+];
+function warPath(pts){return pts.map((p,i)=>{const[x,y]=warXY(p[1],p[0]);return(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}).join(' ')+' Z';}
 function warVisible(){if(!warData)return[];return warData.events.filter(e=>warFilter==='all'||(warFilter==='iran'?e.type==='strike-iran':e.type!=='strike-iran'));}
 function openWar(){const p=$('warPage');if(!p)return;p.hidden=false;angiPanelOpen('warPage');requestAnimationFrame(()=>p.classList.add('open'));warLoad();clearInterval(warTimer);warTimer=setInterval(()=>{if(!$('warPage').hidden)warLoad(true);},180000);}
 function closeWar(){const p=$('warPage');if(!p)return;angiPanelClose('warPage',()=>{p.classList.remove('open');clearInterval(warTimer);setTimeout(()=>{p.hidden=true;angiPanelsChanged();},300);});}
-async function warLoad(quiet){const st=$('warStatus');try{const r=await fetch('/data/war.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('no');warData=await r.json();try{localStorage.setItem('angi-war-cache',JSON.stringify(warData));}catch(e){}}catch(e){try{warData=JSON.parse(localStorage.getItem('angi-war-cache')||'null');}catch(_){warData=null;}if(st&&!quiet)st.textContent=warData?'Showing the last saved reports. Internet is weak right now.':'Could not load reports. Check internet, then tap Refresh.';}warRender();}
-function warSetFilter(f){warFilter=f;document.querySelectorAll('#warFilters button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));warRender();}
+async function warFetch(url,key){try{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();try{localStorage.setItem(key,JSON.stringify(j));}catch(e){}return j;}catch(e){try{return JSON.parse(localStorage.getItem(key)||'null');}catch(_){return null;}}}
+async function warLoad(quiet){const st=$('warStatus');const[a,b]=await Promise.all([warFetch('/data/war.json','angi-war-cache'),warFetch('/data/war-intel.json','angi-war-intel-cache')]);warData=a;warIntel=b;if(st&&!quiet)st.textContent=warData?'':'Could not load reports. Check internet, then tap Refresh.';warRender();}
+function warSetFilter(f){warFilter=f;warRender();}
+function warSetTab(t){warTab=t;warRender();const b=$('warBody');if(b)b.scrollTop=0;window.scrollTo(0,0);}
+function warToggleLayer(k){warLayers[k]=!warLayers[k];warRender();}
 function warPick(id){warSel=id;warRenderDetail();document.querySelectorAll('.warmark').forEach(m=>m.classList.toggle('sel',m.dataset.id===id));const d=$('warDetail');if(d)d.scrollIntoView({behavior:'smooth',block:'nearest'});}
 function warAge(){if(!warData||!warData.updatedAt)return'';const m=Math.max(0,Math.round((Date.now()-Date.parse(warData.updatedAt))/60000));return m<2?'just now':m<60?m+' min ago':Math.floor(m/60)+'h '+(m%60)+'m ago';}
-function warRender(){const body=$('warBody');if(!body)return;if(!warData){body.innerHTML='<p class="warEmpty">No reports loaded yet. Tap Refresh when internet is back.</p>';return;}
- const ev=warVisible();const counts={};warData.events.forEach(e=>counts[e.type]=(counts[e.type]||0)+1);
- const maxC=Math.max(1,...Object.values(counts));
+function warSrc(c){if(!c||!c.source)return'';const inner=warEsc(c.source)+(c.time?' · '+warEsc(c.time):'')+(c.status?' · '+warEsc(c.status):'');return c.url?'<a class="warSrc" href="'+warEsc(c.url)+'" target="_blank" rel="noopener">'+inner+' ↗</a>':'<span class="warSrc">'+inner+'</span>';}
+function warCard(c){return '<article class="warCard2"><div class="warCardTop"><span class="warTag">'+warEsc(c.tag||'')+'</span>'+warSrc(c)+'</div><h3>'+warEsc(c.title)+'</h3><p class="warSimple">'+warEsc(c.simple)+'</p>'+(c.detail?'<p>'+warEsc(c.detail)+'</p>':'')+'</article>';}
+function warChart(ch){const max=Math.max(1,...ch.bars.map(b=>b.value));return '<section class="warCard2"><h3>'+warEsc(ch.title)+'</h3>'+(ch.simple?'<p class="warSimple">'+warEsc(ch.simple)+'</p>':'')+ch.bars.map(b=>'<div class="warBar"><span>'+warEsc(b.label)+'</span><i><b style="width:'+Math.max(2,Math.round(b.value/max*100))+'%;background:'+(b.color||'#38b6ff')+'"></b></i><em>'+warEsc(b.display||b.value)+'</em></div>'+(b.note?'<small class="warNote">'+warEsc(b.note)+'</small>':'')).join('')+warSrc(ch)+'</section>';}
+function warSection(key){const s=warIntel&&warIntel.sections&&warIntel.sections[key];if(!s)return '<p class="warEmpty">Research loading… tap Refresh.</p>';
+ return '<div class="warSecHead"><h2>'+warEsc(s.title)+'</h2><p>'+warEsc(s.simple)+'</p></div>'+(s.charts||[]).map(warChart).join('')+(s.cards||[]).map(warCard).join('');}
+function warArcs(ev){if(!warLayers.arcs)return'';const[tx,ty]=warXY(35.69,51.39);return ev.filter(e=>e.type!=='strike-iran').map(e=>{const[x,y]=warXY(e.lat,e.lng);const mx=(x+tx)/2,my=Math.min(y,ty)-70;return '<path d="M'+tx+' '+ty+' Q'+mx+' '+my+' '+x+' '+y+'" fill="none" stroke="'+WAR_TYPES[e.type].color+'" stroke-width="1.4" opacity=".45" stroke-dasharray="5 6"><animate attributeName="stroke-dashoffset" values="44;0" dur="2.2s" repeatCount="indefinite"/></path>';}).join('')+
+ ev.filter(e=>e.type==='strike-iran').slice(0,8).map(e=>{const[x,y]=warXY(e.lat,e.lng);const[sx,sy]=warXY(31.5,35);const mx=(x+sx)/2,my=Math.min(y,sy)-60;return '<path d="M'+sx+' '+sy+' Q'+mx+' '+my+' '+x+' '+y+'" fill="none" stroke="#ff4d3d" stroke-width="1.1" opacity=".28" stroke-dasharray="4 7"><animate attributeName="stroke-dashoffset" values="44;0" dur="2.8s" repeatCount="indefinite"/></path>';}).join('');}
+function warLive(){const ev=warVisible();const counts={};warData.events.forEach(e=>counts[e.type]=(counts[e.type]||0)+1);const maxC=Math.max(1,...Object.values(counts));
  const bars=Object.keys(WAR_TYPES).map(k=>'<div class="warBar"><span>'+WAR_TYPES[k].label+'</span><i><b style="width:'+Math.round((counts[k]||0)/maxC*100)+'%;background:'+WAR_TYPES[k].color+'"></b></i><em>'+(counts[k]||0)+'</em></div>').join('');
- const marks=ev.map(e=>{const[x,y]=warXY(e.lat,e.lng);const c=WAR_TYPES[e.type].color;return '<g class="warmark'+(warSel===e.id?' sel':'')+'" data-id="'+warEsc(e.id)+'" onclick="warPick(\''+warEsc(e.id)+'\')" tabindex="0" role="button" aria-label="'+warEsc(e.place)+'"><circle cx="'+x+'" cy="'+y+'" r="16" fill="'+c+'" opacity=".18"><animate attributeName="r" values="10;20;10" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".28;.05;.28" dur="2.6s" repeatCount="indefinite"/></circle><circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+c+'" stroke="#0b1020" stroke-width="1.6"/><text x="'+(x+9)+'" y="'+(y+4)+'" class="warLabel">'+warEsc(e.place)+'</text></g>';}).join('');
- const labels=[['IRAN',32.5,53.5],['IRAQ',33.5,44],['SAUDI ARABIA',23,45],['ISRAEL',31,34.3],['TURKEY',39,35],['AFGHANISTAN',34,67-4],['PAKISTAN',30,69.5],['Gulf',26.5,52]].map(l=>{const[x,y]=warXY(l[1],l[2]);return '<text x="'+x+'" y="'+y+'" class="warCountry">'+l[0]+'</text>';}).join('');
- body.innerHTML=
- '<div class="warSummary"><p>'+warEsc(warData.summary)+'</p><p class="warHonest">'+warEsc(warData.honestNote)+'</p>'+
- (warData.casualties?'<p class="warCas">'+warEsc(warData.casualties.text)+' <small>'+warEsc(warData.casualties.source)+' · '+warEsc(warData.casualties.time)+'</small></p>':'')+
- (warData.internet?'<p class="warNet">📶 '+warEsc(warData.internet.text)+' <small>'+warEsc(warData.internet.source)+'</small></p>':'')+'</div>'+
- '<div class="warMapWrap"><svg id="warMap" viewBox="0 0 800 560" role="img" aria-label="Map of reported strikes in Iran and retaliation in the region"><defs><radialGradient id="warGlow" cx="62%" cy="38%"><stop offset="0%" stop-color="#24365e"/><stop offset="100%" stop-color="#0b1020"/></radialGradient></defs><rect width="800" height="560" fill="url(#warGlow)"/><path d="'+warIranPath()+'" fill="rgba(255,122,89,.13)" stroke="#ff9a7a" stroke-width="1.6" stroke-linejoin="round"/>'+labels+marks+'</svg>'+
- '<div class="warLegend">'+Object.keys(WAR_TYPES).map(k=>'<span><i style="background:'+WAR_TYPES[k].color+'"></i>'+WAR_TYPES[k].label+'</span>').join('')+'</div></div>'+
+ const marks=ev.map(e=>{const[x,y]=warXY(e.lat,e.lng);const c=WAR_TYPES[e.type].color;return '<g class="warmark'+(warSel===e.id?' sel':'')+'" data-id="'+warEsc(e.id)+'" onclick="warPick(\''+warEsc(e.id)+'\')" tabindex="0" role="button" aria-label="'+warEsc(e.place)+'"><circle cx="'+x+'" cy="'+y+'" r="16" fill="'+c+'" opacity=".18"><animate attributeName="r" values="10;21;10" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".3;.04;.3" dur="2.6s" repeatCount="indefinite"/></circle><circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+c+'" stroke="#05080f" stroke-width="1.6"/>'+(warLayers.labels?'<text x="'+(x+9)+'" y="'+(y+4)+'" class="warLabel">'+warEsc(e.place)+'</text>':'')+'</g>';}).join('');
+ const labels=[['IRAN',32.2,54],['IRAQ',33.2,43.6],['SAUDI ARABIA',22.5,45],['ISRAEL',30.6,34.2],['TURKEY',39.4,35],['AFGHANISTAN',34.2,63.5],['PAKISTAN',29.5,64.5],['PERSIAN GULF',26.8,51.8],['STRAIT OF HORMUZ',25.9,56.6],['OMAN',21.5,57]].map(l=>{const[x,y]=warXY(l[1],l[2]);return '<text x="'+x+'" y="'+y+'" class="warCountry">'+l[0]+'</text>';}).join('');
+ const grid=Array.from({length:9},(_,i)=>'<line x1="'+(20+i*95)+'" y1="20" x2="'+(20+i*95)+'" y2="540" class="warGrid"/>').join('')+Array.from({length:7},(_,i)=>'<line x1="20" y1="'+(20+i*86)+'" x2="780" y2="'+(20+i*86)+'" class="warGrid"/>').join('');
+ return '<div class="warSummary"><p>'+warEsc(warData.summary)+'</p><p class="warHonest">'+warEsc(warData.honestNote)+'</p>'+
+ (warData.casualties?'<p class="warCas">'+warEsc(warData.casualties.text)+warSrc(warData.casualties)+'</p>':'')+
+ (warData.internet?'<p class="warNet">📶 '+warEsc(warData.internet.text)+warSrc(warData.internet)+'</p>':'')+'</div>'+
+ '<div class="warLayerRow"><button class="'+(warLayers.arcs?'on':'')+'" onclick="warToggleLayer(\'arcs\')">Flight arcs</button><button class="'+(warLayers.labels?'on':'')+'" onclick="warToggleLayer(\'labels\')">City names</button></div>'+
+ '<div class="warMapWrap"><svg id="warMap" viewBox="0 0 800 560" role="img" aria-label="Map of reported strikes in Iran and retaliation in the region"><defs><radialGradient id="warGlow" cx="62%" cy="36%"><stop offset="0%" stop-color="#1b2a44"/><stop offset="100%" stop-color="#05080f"/></radialGradient></defs><rect width="800" height="560" fill="url(#warGlow)"/>'+grid+
+ WAR_LAND.map(p=>'<path d="'+warPath(p)+'" fill="rgba(120,150,190,.10)" stroke="rgba(150,180,220,.35)" stroke-width="1.2"/>').join('')+
+ '<path d="'+warPath(WAR_IRAN)+'" fill="rgba(255,77,61,.14)" stroke="#ff6a55" stroke-width="2" stroke-linejoin="round"/>'+warArcs(ev)+(warLayers.local?warLocalMarks():'')+labels+marks+'</svg>'+
+ '<div class="warLegend">'+Object.keys(WAR_TYPES).map(k=>'<span><i style="background:'+WAR_TYPES[k].color+'"></i>'+WAR_TYPES[k].label+'</span>').join('')+'<span>Arcs = direction reported, city level, not flight paths</span></div></div>'+
  '<div id="warDetail"></div>'+
- '<section class="warCard"><h3>Picture in numbers</h3>'+bars+
- '<p class="warNum"><b>'+warData.provincesClaimedHit+' of '+warData.provincesTotal+'</b> provinces targeted, Iran Red Crescent says. <b>'+warData.provincesReported.length+'</b> provinces are named in reports checked so far.</p>'+
+ '<section class="warCard2"><h3>Picture in numbers</h3>'+bars+
+ '<p class="warNum"><b>'+warData.provincesClaimedHit+' of '+warData.provincesTotal+'</b> provinces targeted, Iran Red Crescent says. <b>'+warData.provincesReported.length+'</b> provinces named in reports checked so far.</p>'+
  '<h4>Provinces named in reports</h4><div class="warChips">'+warData.provincesReported.map(p=>'<span class="hit">'+warEsc(p)+'</span>').join('')+'</div>'+
  '<h4>Not named yet — this does not mean safe</h4><div class="warChips">'+warData.provincesNotNamedYet.map(p=>'<span>'+warEsc(p)+'</span>').join('')+'</div>'+
- '<h4>Iran answered toward</h4><div class="warChips">'+warData.retaliationCountries.map(c=>'<span class="ret">'+warEsc(c)+'</span>').join('')+'</div></section>'+
- '<section class="warCard"><h3>Timeline — newest reports first</h3><div class="warTime">'+[...ev].reverse().map(e=>'<button class="warItem" onclick="warPick(\''+warEsc(e.id)+'\')"><i style="background:'+WAR_TYPES[e.type].color+'"></i><span><b>'+warEsc(e.place)+'</b> — '+warEsc(e.title)+'<small>'+warEsc(e.time)+' · '+warEsc(e.status)+' · '+warEsc(e.source)+'</small></span></button>').join('')+'</div></section>'+
- '<p class="warFoot">Sources are public journalism and official statements labelled as claims. City level only. If someone you love is there: a quiet phone can mean no internet, not the worst. Stay close, keep trying gently. 🕊️</p>';
- const up=$('warUpdated');if(up)up.textContent='Updated '+warAge()+' · reports checked '+new Date(warData.updatedAt).toUTCString().slice(0,25)+' GMT';
- warRenderDetail();}
+ '<h4>Iran answered toward</h4><div class="warChips">'+warData.retaliationCountries.map(c=>'<span class="ret">'+warEsc(c)+'</span>').join('')+'</div></section>';}
+function warTimeline(){const ev=warVisible();return '<div class="warSecHead"><h2>Timeline</h2><p>Newest reports first. Tap any line to read it. Times are when news reported it, not always when it happened.</p></div><section class="warCard2"><div class="warTime">'+[...ev].reverse().map(e=>'<button class="warItem" onclick="warTab=\'live\';warPick(\''+warEsc(e.id)+'\');warRender();warPick(\''+warEsc(e.id)+'\')"><i style="background:'+WAR_TYPES[e.type].color+'"></i><span><b>'+warEsc(e.place)+'</b> — '+warEsc(e.title)+'<small>'+warEsc(e.time)+' · '+warEsc(e.status)+' · '+warEsc(e.source)+'</small></span></button>').join('')+'</div></section><div id="warDetail"></div>';}
+/* ---------- MODELS (educational, public ranges, not to scale where labelled) ---------- */
+const WAR_PHASES=[
+ ['1 · Launch','The missile leaves the ground. Fire pushes it up. This is the brightest moment — satellites can see the hot flame.'],
+ ['2 · Boost','Motors burn for about 1–3 minutes and push it faster than sound many times over. Then empty parts fall away.'],
+ ['3 · Midcourse — in space','It coasts high above the air, sometimes 100+ km up, on a curved path gravity decides. No engine needed. This is the longest part.'],
+ ['4 · Re-entry','It falls back into the air very fast and gets hot. Air defence has only a short time now.'],
+ ['5 · Impact','It reaches the ground. Whole flight for ~1,500 km takes roughly 10–15 minutes.']];
+const WAR_LAYERS=[
+ ['Iron Dome','Short rockets & shells','about 4–70 km range, low sky','#38b6ff','Small fast rockets close to the border. The computer only shoots rockets it thinks will land on people — it lets empty-field rockets fall, to save interceptors.'],
+ ['Patriot','Planes, cruise & ballistic (lower)','tens of km, low–medium sky','#7ee787','American system in Gulf states and Israel. Radar sees, computer decides, interceptor flies to meet the target.'],
+ ['David\'s Sling','Medium missiles, cruise, drones','about 40–300 km, medium sky','#ffb020','Middle layer of Israel\'s shield. Built for bigger, faster threats than Iron Dome.'],
+ ['Arrow 2 / 3 + THAAD','Ballistic missiles, very high','Arrow 3 hits above the air, in space','#ff4d3d','Top layer. It must hit a bullet with a bullet, outside the atmosphere, before re-entry. Each interceptor is very expensive and stocks are limited.']];
+const WAR_CHAIN=[
+ ['👁️ Sensors','Satellites, drones, radar and listening systems collect pictures and signals.'],
+ ['🗄️ Data joins','Computers put many pictures and reports into one map. Palantir Maven is a public example.'],
+ ['🤖 AI suggests','AI can rank what looks important. Reports about Lavender/Gospel are disputed — Israel says humans must check. No public logs prove accuracy.'],
+ ['🧑 Human decides','Officially, a human officer approves. How real that check is under time pressure is the big public question.']];
+function warModelSet(k,v){warModel[k]=v;warRender();}
+function warModels(){
+ const ph=WAR_PHASES[warModel.phase];const px=[70,190,400,610,730][warModel.phase],py=[430,300,90,300,430][warModel.phase];
+ const lay=WAR_LAYERS[warModel.layer];
+ const alt=warModel.alt;const seen=alt<60?'Radar may see it late — Earth curve hides low things.':alt<300?'Radar sees it sooner. More warning time.':'High and early — radar sees it far away.';
+ const chain=WAR_CHAIN[warModel.chain];
+ return '<div class="warSecHead"><h2>How the systems work</h2><p>Touch every model. Real public ranges, pictures not to scale. This teaches how things work — it is not a guide to use them.</p></div>'+
+ // 1 ballistic
+ '<section class="warCard2 warModel"><h3>🚀 Ballistic missile — the big arc</h3><p class="warSimple">Like throwing a stone very, very hard: up into space, then gravity pulls it down.</p>'+
+ '<svg viewBox="0 0 800 500" class="warSvg"><defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02040a"/><stop offset=".55" stop-color="#0d1d38"/><stop offset="1" stop-color="#274a73"/></linearGradient></defs><rect width="800" height="500" fill="url(#sky1)"/>'+
+ [430,340,240,140].map((y,i)=>'<line x1="0" y1="'+y+'" x2="800" y2="'+y+'" stroke="rgba(255,255,255,.14)" stroke-dasharray="4 6"/><text x="10" y="'+(y-6)+'" class="warSvgTxt">'+['ground','10 km — planes fly here','50 km — thin air','100 km — space begins (Kármán line)'][i]+'</text>').join('')+
+ '<path d="M0 452 Q200 428 400 446 T800 440 V500 H0Z" fill="#1c2b1e"/><path d="M0 452 Q200 428 400 446 T800 440" fill="none" stroke="#7ee787" stroke-width="2"/>'+
+ '<path d="M70 430 Q400 -60 730 430" fill="none" stroke="#ffb020" stroke-width="3" stroke-dasharray="8 7"><animate attributeName="stroke-dashoffset" values="60;0" dur="2s" repeatCount="indefinite"/></path>'+
+ WAR_PHASES.map((p,i)=>{const x=[70,190,400,610,730][i],y=[430,300,90,300,430][i];return '<g class="warmark" onclick="warModelSet(\'phase\','+i+')"><circle cx="'+x+'" cy="'+y+'" r="'+(warModel.phase===i?17:12)+'" fill="'+(warModel.phase===i?'#ff4d3d':'#ffb020')+'" stroke="#fff" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" class="warSvgNum">'+(i+1)+'</text></g>';}).join('')+
+ '<circle cx="'+px+'" cy="'+py+'" r="26" fill="none" stroke="#ff4d3d" stroke-width="2"><animate attributeName="r" values="18;30;18" dur="1.6s" repeatCount="indefinite"/></circle></svg>'+
+ '<div class="warBtnRow">'+WAR_PHASES.map((p,i)=>'<button class="'+(warModel.phase===i?'on':'')+'" onclick="warModelSet(\'phase\','+i+')">'+p[0]+'</button>').join('')+'</div>'+
+ '<p><b>'+ph[0]+'.</b> '+ph[1]+'</p><small class="warNote">Public ranges: Shahab-3 ~1,300–2,000 km, Sejjil ~2,000 km, Kheibar Shekan ~1,450 km (CSIS estimates). Height and time change with range.</small></section>'+
+ // 2 layers
+ '<section class="warCard2 warModel"><h3>🛡️ Layered air defence — a shield with floors</h3><p class="warSimple">No single shield stops everything. Layers catch different heights and speeds.</p>'+
+ '<svg viewBox="0 0 800 420" class="warSvg"><rect width="800" height="420" fill="#07101f"/>'+
+ WAR_LAYERS.map((l,i)=>{const r=90+i*72;return '<path d="M '+(400-r)+' 390 A '+r+' '+r+' 0 0 1 '+(400+r)+' 390" fill="none" stroke="'+l[3]+'" stroke-width="'+(warModel.layer===i?7:3)+'" opacity="'+(warModel.layer===i?1:.45)+'"/>';}).join('')+
+ '<path d="M0 392 H800 V420 H0Z" fill="#1c2b1e"/><rect x="378" y="352" width="44" height="40" fill="#9db8d6"/><text x="400" y="412" text-anchor="middle" class="warSvgTxt">city</text>'+
+ '<path d="M90 60 Q300 40 400 200" fill="none" stroke="#ff4d3d" stroke-width="2.5" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" values="48;0" dur="1.6s" repeatCount="indefinite"/></path><text x="80" y="48" class="warSvgTxt">incoming</text></svg>'+
+ '<div class="warBtnRow">'+WAR_LAYERS.map((l,i)=>'<button class="'+(warModel.layer===i?'on':'')+'" onclick="warModelSet(\'layer\','+i+')">'+l[0]+'</button>').join('')+'</div>'+
+ '<p><b>'+lay[0]+'</b> — '+lay[1]+' · '+lay[2]+'</p><p>'+lay[4]+'</p><small class="warNote">Ranges are public estimates. Honest truth: interceptors cost far more than cheap drones, and stocks run out in a long war (RUSI/CSIS estimates).</small></section>'+
+ // 3 low flight
+ '<section class="warCard2 warModel"><h3>🛩️ Drone & cruise missile — flying low</h3><p class="warSimple">Drag the height. Low = hidden longer by Earth\'s curve, but slower and easier to shoot once seen.</p>'+
+ '<svg viewBox="0 0 800 360" class="warSvg"><rect width="800" height="360" fill="#0a1626"/><path d="M0 330 Q400 285 800 330 V360 H0Z" fill="#1c2b1e"/>'+
+ '<circle cx="660" cy="300" r="10" fill="#38b6ff"/><path d="M660 300 L120 '+(330-alt*.75)+'" stroke="#38b6ff" stroke-dasharray="5 6" opacity=".7"/><text x="630" y="285" class="warSvgTxt">radar</text>'+
+ '<g transform="translate(120,'+(330-alt*.75)+')"><path d="M-26 0 L26 0 L10 -7 L-8 -7Z" fill="#ffb020"/><circle cx="0" cy="0" r="5" fill="#ff4d3d"/></g>'+
+ '<text x="60" y="'+(300-alt*.75)+'" class="warSvgTxt">drone / cruise missile</text></svg>'+
+ '<input type="range" min="10" max="320" value="'+alt+'" class="warRange" oninput="warModel.alt=+this.value;warRender()" aria-label="Flight height">'+
+ '<p><b>Height: '+alt+' m</b> — '+seen+'</p><small class="warNote">Shahed-136: slow (~185 km/h public reports), range estimates 1,000–2,500 km (CSIS). Cruise missiles fly low and fast, guided by maps/GPS. GPS jamming can push them off course.</small></section>'+
+ // 4 satellite GPS
+ '<section class="warCard2 warModel"><h3>🛰️ Satellites & GPS war</h3><p class="warSimple">Eyes in space watch the ground. GPS signals are weak — loud fake signals can lie to ships and phones.</p>'+
+ '<svg viewBox="0 0 800 400" class="warSvg"><rect width="800" height="400" fill="#02040a"/>'+
+ Array.from({length:40},(_,i)=>'<circle cx="'+((i*197)%800)+'" cy="'+((i*89)%240)+'" r="1.6" fill="#cfe4ff" opacity=".7"/>').join('')+
+ '<g><rect x="360" y="52" width="80" height="26" fill="#9db8d6"/><rect x="300" y="58" width="52" height="14" fill="#38b6ff"/><rect x="448" y="58" width="52" height="14" fill="#38b6ff"/><text x="400" y="42" text-anchor="middle" class="warSvgTxt">spy satellite (radar sees through cloud, day & night)</text></g>'+
+ '<path d="M400 82 L250 340 L550 340Z" fill="rgba(56,182,255,.13)"/><path d="M0 348 Q400 322 800 348 V400 H0Z" fill="#16263a"/><text x="400" y="382" text-anchor="middle" class="warSvgTxt">ground — ships showed at airports in GPS spoofing reports (Lloyd\'s List, 2026)</text>'+
+ '<path d="M120 120 q30 -24 60 0 M105 145 q45 -36 90 0" stroke="#ff4d3d" fill="none" stroke-width="3"/><text x="70" y="100" class="warSvgTxt">jammer / fake GPS</text></svg>'+
+ '<p>Israel launched Ofek-19 radar satellite in Sept 2025; papers reported 50,000+ satellite photos of Iran in ~40 days of the 2026 war. Iran has Noor/Khayyam satellites, far fewer. Starlink is banned in Iran and jammed, experts told Al Jazeera.</p></section>'+
+ // 5 carrier Hormuz
+ '<section class="warCard2 warModel"><h3>⚓ Carrier group & Strait of Hormuz</h3><p class="warSimple">A carrier is a floating airport with guard ships. Hormuz is the narrow door where about 1/5 of world oil passed.</p>'+
+ '<svg viewBox="0 0 800 420" class="warSvg"><rect width="800" height="420" fill="#07182b"/>'+
+ '<path d="M0 0 H800 V110 Q560 150 470 210 Q400 255 330 210 Q220 140 0 170Z" fill="#24301f"/><text x="400" y="60" text-anchor="middle" class="warSvgTxt">IRAN</text>'+
+ '<path d="M0 420 V330 Q260 300 380 300 Q560 300 800 340 V420Z" fill="#2b2a1c"/><text x="400" y="392" text-anchor="middle" class="warSvgTxt">OMAN / UAE</text>'+
+ '<text x="400" y="262" text-anchor="middle" class="warSvgTxt">STRAIT OF HORMUZ — narrow water</text>'+
+ '<g transform="translate(210,255)"><path d="M-70 0 H70 L52 16 H-52Z" fill="#9db8d6"/><rect x="-40" y="-14" width="80" height="12" fill="#c7d6ea"/><text y="38" text-anchor="middle" class="warSvgTxt">carrier + guard ships</text></g>'+
+ '<g transform="translate(560,250)"><path d="M-55 0 H55 L40 14 H-40Z" fill="#ffb020"/><text y="36" text-anchor="middle" class="warSvgTxt">oil tanker</text></g>'+
+ '<g fill="#ff4d3d">'+[0,1,2,3,4].map(i=>'<circle cx="'+(430+i*36)+'" cy="'+(215+(i%2)*22)+'" r="5"/>').join('')+'</g><text x="500" y="200" class="warSvgTxt">mines / fast boats reported risk</text></svg>'+
+ '<p>US: 11 carriers in total; CENTCOM said two carrier groups launched jets + Tomahawks in this round. Iran\'s leverage is not a big navy — it is mines, fast boats, shore missiles and fear: insurance alone can stop tankers.</p></section>'+
+ // 6 AI chain
+ '<section class="warCard2 warModel"><h3>🤖 AI + cyber targeting chain</h3><p class="warSimple">Tap each step. This is public reporting, with big caveats.</p>'+
+ '<div class="warChain">'+WAR_CHAIN.map((c,i)=>'<button class="'+(warModel.chain===i?'on':'')+'" onclick="warModelSet(\'chain\','+i+')">'+c[0]+'</button>'+(i<3?'<span>→</span>':'')).join('')+'</div>'+
+ '<p><b>'+chain[0]+'.</b> '+chain[1]+'</p>'+
+ '<p>Cyber war runs beside it: Unit 8200 (Israel), APT33/34/35 + Handala (Iran-linked, public attribution), hack-and-leak, fake videos and bots to spread fear. 290 cyber incidents were counted in 5 days of Feb–Mar 2026 by one firm.</p></section>';
+}
+function warLocalMarks(){const lv=(warIntel&&warIntel.localVoices)||[];return lv.map(v=>{const[x,y]=warXY(v.lat,v.lng);const c=v.verify==='unverified'?'#888':v.verify==='single'?'#ffb020':'#7ee787';return '<g class="warmark" onclick="warSetTab(\'local\')"><rect x="'+(x-7)+'" y="'+(y-7)+'" width="14" height="14" transform="rotate(45 '+x+' '+y+')" fill="none" stroke="'+c+'" stroke-width="2.4"/><text x="'+(x+11)+'" y="'+(y-8)+'" class="warLabel">◆ '+warEsc(v.where)+'</text></g>';}).join('');}
+function warLocal(){const lv=((warIntel&&warIntel.localVoices)||[]).filter(v=>warSrcFilter==='all'||v.kind===warSrcFilter);
+ const kinds=[['all','All sources'],['local','Local people'],['official','Official'],['bigmedia','Big media'],['thinktank','Think tank']];
+ return '<div class="warSecHead"><h2>Local voices</h2><p>People inside, public X/Telegram/social only. Local can be faster and truer — and can also be propaganda or old video. Every item shows who, where, time and verification. ◆ diamond on map = local claim, never fact until checked.</p></div>'+
+ '<div class="warBtnRow">'+kinds.map(k=>'<button class="'+(warSrcFilter===k[0]?'on':'')+'" onclick="warSrcFilter=\''+k[0]+'\';warRender()">'+k[1]+'</button>').join('')+'</div>'+
+ (lv.length?lv.map(v=>'<article class="warCard2"><div class="warCardTop"><span class="warTag" style="background:'+(v.verify==='unverified'?'#666':v.verify==='single'?'#b97a00':'#1d7a3a')+'">'+warEsc(v.verifyLabel)+'</span></div><h3>◆ '+warEsc(v.where)+'</h3><p class="warSimple">'+warEsc(v.claim)+'</p><p><b>Who:</b> '+warEsc(v.who)+'<br><b>Time:</b> '+warEsc(v.time)+'<br><b>Propaganda risk:</b> '+warEsc(v.risk)+'</p><a class="warSrc" href="'+warEsc(v.url)+'" target="_blank" rel="noopener">'+warEsc(v.source)+' ↗</a></article>').join(''):'<p class="warEmpty">No items in this source type yet. Official/think-tank items live in Arsenals + Economy tabs with source chips.</p>')+
+ '<section class="warCard2"><h3>How to read a war video</h3><p>1) Same video from 6 accounts = 1 source, not 6. 2) Old videos return every war — check date, weather, clothes, shadows. 3) A real explosion video still does not prove who fired or what was hit. 4) When local and big media disagree, this page shows both and labels the disagreement.</p></section>';}
+function warZero(){const z=(warIntel&&warIntel.zero100)||[];return '<div class="warSecHead"><h2>Zero → 100</h2><p>Scroll the whole story: how these systems are built, where the infrastructure lives in general, how the network works. Accuracy first — best evidence wins, whoever the source is.</p></div>'+
+ z.map(ch=>'<section class="warCard2 warChapter"><h3>'+warEsc(ch.chapter)+'</h3><p class="warSimple">'+warEsc(ch.simple)+'</p><div class="warSteps">'+ch.steps.map(st=>'<div class="warStep"><b>'+warEsc(st[0])+'</b><p>'+warEsc(st[1])+'</p></div>').join('')+'</div>'+warSrc(ch)+'</section>').join('');}
+function warRender(){const body=$('warBody');if(!body)return;
+ const tabs=$('warTabs');if(tabs)tabs.innerHTML=WAR_TABS.map(t=>'<button data-t="'+t[0]+'" class="'+(warTab===t[0]?'on':'')+'" onclick="warSetTab(\''+t[0]+'\')">'+t[1]+'</button>').join('');
+ const filt=$('warFilters');if(filt)filt.style.display=(warTab==='live'||warTab==='timeline')?'flex':'none';
+ if(!warData&&warTab!=='models'){body.innerHTML='<p class="warEmpty">No reports loaded yet. Tap Refresh when internet is back.</p>';return;}
+ let html='';
+ if(warTab==='live')html=warLive();
+ else if(warTab==='local')html=warLocal();
+ else if(warTab==='timeline')html=warTimeline();
+ else if(warTab==='models')html=warModels();
+ else if(warTab==='zero')html=warZero();
+ else html=warSection(warTab);
+ html+='<p class="warFoot">Public journalism, official statements labelled as claims, think tanks (CSIS, RUSI, SIPRI, IISS). City level only. Numbers carry source + time. Predictions are labelled prediction. If someone you love is there: a quiet phone can mean no internet, not the worst.</p>';
+ body.innerHTML=html;
+ const up=$('warUpdated');if(up&&warData)up.textContent='WAR INTELLIGENCE · updated '+warAge()+' · checked '+new Date(warData.updatedAt).toUTCString().slice(0,25)+' GMT · not radar';
+ if(warTab==='live')warRenderDetail();}
 function warRenderDetail(){const d=$('warDetail');if(!d||!warData)return;const e=warData.events.find(x=>x.id===warSel);if(!e){d.innerHTML='<p class="warTapHint">Tap a glowing point on the map to read what was reported there.</p>';return;}
- d.innerHTML='<article class="warDetailCard"><div class="warDetailHead"><i style="background:'+WAR_TYPES[e.type].color+'"></i><div><b>'+warEsc(e.place)+(e.province?' · '+warEsc(e.province):'')+' · '+warEsc(e.country)+'</b><small>'+WAR_TYPES[e.type].label+' · '+warEsc(e.status)+' · '+warEsc(e.time)+'</small></div></div><h3>'+warEsc(e.title)+'</h3><p>'+warEsc(e.detail)+'</p><a href="'+warEsc(e.url)+'" target="_blank" rel="noopener">Source: '+warEsc(e.source)+' ↗</a></article>';}
+ d.innerHTML='<article class="warDetailCard"><div class="warDetailHead"><i style="background:'+WAR_TYPES[e.type].color+'"></i><div><b>'+warEsc(e.place)+(e.province?' · '+warEsc(e.province):'')+' · '+warEsc(e.country)+'</b><small>'+WAR_TYPES[e.type].label+' · '+warEsc(e.status)+' · '+warEsc(e.time)+'</small></div></div><h3>'+warEsc(e.title)+'</h3><p>'+warEsc(e.detail)+'</p>'+warSrc(e)+'</article>';}

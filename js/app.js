@@ -4,7 +4,7 @@ let today=[],library=[],filter='today',currentId=null,fs=18.5;
 const $=id=>document.getElementById(id);window.$=$;
 // v164 audit: new panels (Knowledge/Physics/Boxing/Noor/TRX/BH/Quadrantids)
 // join the phone-back stack + covered-chat + GPS-pill rules like older pages.
-const ANGI_VERSION=214;
+const ANGI_VERSION=215;
 const ANGI_PANELS=['feedPage','trxPage','noorPage','boxPage','labPage','knowPage','bhScene','quadScene'];
 function angiPanelOpen(id){try{if(!(history.state&&history.state.panel===id))history.pushState({panel:id},'','#'+id);}catch(e){}angiPanelsChanged();}
 function angiPanelClose(id,hide){if(history.state&&history.state.panel===id){window.__angiPanelHide=hide;history.back();}else{hide();angiPanelsChanged();}}
@@ -269,7 +269,7 @@ let openWatchdog=null,enterBusy=false;
 function showOpening(){const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='✿';$('openTitle').textContent='Opening Our chat…';$('openMsg').textContent='One moment ✿';$('openBtns').hidden=true;$('openCode').textContent='';c.hidden=false;
  clearTimeout(openWatchdog);openWatchdog=setTimeout(()=>{if(!$('chatMain').hidden){hideOpenCard();return;}showOpenFail('E-TIMEOUT','It is taking too long. Check internet, then tap retry.');},window.__angiOpenTimeoutMs||20000);}
 function hideOpenCard(){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(c)c.hidden=true;}
-function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v214';c.hidden=false;}
+function showOpenFail(code,msg){clearTimeout(openWatchdog);const c=$('chatOpenCard');if(!c)return;$('openSpin').textContent='🥀';$('openTitle').textContent='Chat could not open';$('openMsg').textContent=msg||'Check internet, then tap retry.';$('openBtns').hidden=false;$('openCode').textContent='Error code: '+code+' · Angi v215';c.hidden=false;}
 function chatOpenRetry(){showOpening();enterChat();}
 function chatOpenUseCode(){hideOpenCard();const b=$('chatBox');b.hidden=false;$('chatSetup').hidden=false;$('chatArrow').textContent='‹';setWho(chatWho);const c=savedCode();if(c&&!$('chatCode').value)$('chatCode').value=c;b.scrollIntoView({behavior:'smooth'});}
 async function toggleChat(){try{await toggleChatInner();}catch(e){showOpenFail('E-OPEN','Something stopped the chat opening. Tap retry.');}}
@@ -303,7 +303,7 @@ function diagText(dg){return dg?((dg.category||'db')+(dg.dbStatus?' db'+dg.dbSta
 function showChatLoading(dg){const box=$('chatMsgs');if(!box||box.querySelector('.msg:not(.sending):not(.failed)'))return;
  box.querySelectorAll('#chatEmpty').forEach(el=>el.remove());
  const div=document.createElement('div');div.id='chatEmpty';
- div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v214</small>':'')+'</p>';
+ div.innerHTML='<div class="big">✿</div><b>Loading your messages…</b><p>Your messages are safe.<br>Retrying automatically.'+(dg?'<br><small>'+esc(diagText(dg))+' · Angi v215</small>':'')+'</p>';
  box.appendChild(div);}
 function showChatFirstWord(){const box=$('chatMsgs');if(!box||box.querySelector('.msg'))return;
  box.innerHTML='<div id="chatEmpty"><div class="big">✿</div><b>Your little world</b><p>Only you two are here.<br>Write the first word, send a photo,<br>or draw together from the ⋯ menu.</p></div>';}
@@ -915,7 +915,7 @@ function buildFeaturesDrawer(){const m=$('chatMenu');if(!m||m.dataset.drawer)ret
  const search=document.createElement('input');search.id='featSearch';search.placeholder='Search features…';search.autocomplete='off';search.oninput=()=>filterFeatures(search.value);
  m.insertBefore(head,old);m.insertBefore(search,old);
  const info=[...old.querySelectorAll(':scope > div')];const infoBox=document.createElement('div');infoBox.className='featInfo';info.forEach(x=>{x.removeAttribute('style');infoBox.appendChild(x)});old.insertBefore(infoBox,old.firstChild);
- const groups=[['Together',['Draw','Handwriting','Time capsule','Dream','Magic jar','Together sky','Shared gallery']],['Explore',['Iran live','Sirin','Boxing','Noor','TRX','Feed','Human','summary']],['You & mood',['Status','Mood','Profile','profile picture']],['Chat & phone',['notifications','Wallpaper','Snow','Font','Low data','Select','lock PIN','Disappearing']]];
+ const groups=[['Together',['Draw','Handwriting','Time capsule','Dream','Magic jar','Together sky','Shared gallery']],['Explore',['WAR INTELLIGENCE','Sirin','Boxing','Noor','TRX','Feed','Human','summary']],['You & mood',['Status','Mood','Profile','profile picture']],['Chat & phone',['notifications','Wallpaper','Snow','Font','Low data','Select','lock PIN','Disappearing']]];
  const btns=[...old.querySelectorAll(':scope > button')];const used=new Set();
  groups.forEach(([name,keys])=>{const sec=document.createElement('section');sec.className='featGroup';sec.innerHTML='<h3>'+name+'</h3><div class="featGrid"></div>';const grid=sec.querySelector('.featGrid');
   btns.forEach(b=>{if(!used.has(b)&&keys.some(k=>b.textContent.toLowerCase().includes(k.toLowerCase()))){used.add(b);b.classList.add('featCard');grid.appendChild(b)}});

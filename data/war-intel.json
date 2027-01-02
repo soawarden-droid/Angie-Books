@@ -1,0 +1,788 @@
+{
+ "updatedAt": "2027-01-02T13:33:00Z",
+ "title": "War Intelligence",
+ "sections": {
+  "arsenals": {
+   "title": "Arsenals — what each side has",
+   "simple": "Simple truth: America has the biggest machine. Israel has the sharpest shield and jets. Iran has many cheap missiles and drones, and the Gulf door. Money is not everything — stocks running out is the hidden clock.",
+   "charts": [
+    {
+     "title": "Defence money 2025 (SIPRI estimate)",
+     "simple": "US money is about 20× Israel and about 129× Iran on paper. Iran also has off-budget oil money SIPRI says is hidden.",
+     "source": "SIPRI via Reuters",
+     "url": "https://www.reuters.com/business/aerospace-defense/global-military-spending-rises-29-despite-us-decline-over-ukraine-freeze-2026-04-26/",
+     "time": "2026-04-26",
+     "status": "estimate",
+     "bars": [
+      {
+       "label": "United States",
+       "value": 954,
+       "display": "$954B",
+       "color": "#38b6ff"
+      },
+      {
+       "label": "Israel",
+       "value": 48.3,
+       "display": "$48.3B",
+       "color": "#7ee787",
+       "note": "Still 97% above 2022; 7.8% of GDP — a country living on war footing."
+      },
+      {
+       "label": "Iran",
+       "value": 7.4,
+       "display": "$7.4B",
+       "color": "#ff4d3d",
+       "note": "Official figure likely understates real spending (SIPRI)."
+      }
+     ]
+    },
+    {
+     "title": "Iran missile ranges — public estimates",
+     "simple": "Tehran to Tel Aviv is about 1,500 km. These missiles can reach Israel and every Gulf base.",
+     "source": "CSIS Missile Defense Project via summaries",
+     "url": "https://gulfnews.com/world/mena/inside-irans-missile-playbook-arsenal-range-and-strategy-1.500461891",
+     "time": "2026",
+     "status": "estimate",
+     "bars": [
+      {
+       "label": "Shahab-1",
+       "value": 300,
+       "display": "~300 km",
+       "color": "#ffb020"
+      },
+      {
+       "label": "Shahab-2",
+       "value": 500,
+       "display": "~500 km",
+       "color": "#ffb020"
+      },
+      {
+       "label": "Kheibar Shekan",
+       "value": 1450,
+       "display": "~1,450 km",
+       "color": "#ff4d3d"
+      },
+      {
+       "label": "Shahab-3",
+       "value": 1600,
+       "display": "1,300–2,000 km",
+       "color": "#ff4d3d",
+       "note": "Sources differ by variant."
+      },
+      {
+       "label": "Sejjil (solid fuel)",
+       "value": 2000,
+       "display": "~2,000 km",
+       "color": "#ff4d3d",
+       "note": "Solid fuel = faster to launch than liquid missiles."
+      },
+      {
+       "label": "Shahed-136 drone",
+       "value": 1800,
+       "display": "1,000–2,500 km",
+       "color": "#b78cff"
+      }
+     ]
+    },
+    {
+     "title": "Interceptor stocks burning — CSIS estimate",
+     "simple": "The shield is strong but not endless. CSIS estimated huge use in the 2026 war; rebuilding takes years, not months.",
+     "source": "CSIS Nov 2026 estimate via secondary reporting",
+     "url": "https://thefactum.ai/articles/52cf56ba-8b4c-4978-a1ee-38a98a96c66b",
+     "time": "2026-12",
+     "status": "estimate, not official",
+     "bars": [
+      {
+       "label": "Tomahawk used",
+       "value": 1100,
+       "display": "1,100+ of ~3,100",
+       "color": "#38b6ff"
+      },
+      {
+       "label": "Patriot used",
+       "value": 1650,
+       "display": "~1,600–1,700 of ~2,330",
+       "color": "#7ee787"
+      },
+      {
+       "label": "THAAD used",
+       "value": 245,
+       "display": "~240–250 of ~452",
+       "color": "#ffb020"
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "tag": "USA",
+     "title": "Two carrier groups in this round",
+     "simple": "CENTCOM said USS Theodore Roosevelt + USS George H.W. Bush groups launched jets and Tomahawk cruise missiles.",
+     "detail": "America has 11 carriers total. By Nov 2026 three were in the Middle East for this war, Adm. Paparo said. Bombers ~140 (B-52/B-1/B-2), 500+ F-35A.",
+     "source": "CENTCOM via Al Jazeera / Military.com",
+     "url": "https://www.military.com/iran-war-pulls-19000-pacific-troops-as-missile-stocks-run-low-top-admiral-says",
+     "time": "2027-01-02",
+     "status": "official claim"
+    },
+    {
+     "tag": "USA",
+     "title": "MOAB dropped — first since 2017",
+     "simple": "CENTCOM confirmed one GBU-43 'Mother of All Bombs' on an Iranian island used by IRGC near Hormuz.",
+     "detail": "21,600 lb, GPS-guided, dropped from C-130. It is a huge blast bomb, not a bunker-buster. B-2s used 30,000-lb GBU-57 on Fordow back in June 2025.",
+     "source": "CENTCOM via Jerusalem Post",
+     "url": "https://www.jpost.com/middle-east/article-920077",
+     "time": "2027-01-02",
+     "status": "official claim"
+    },
+    {
+     "tag": "ISRAEL",
+     "title": "F-35I + layered shield",
+     "simple": "About 39 F-35I Adir delivered (75 planned). Shield floors: Iron Dome → David's Sling → Arrow 2/3, plus US THAAD in Israel.",
+     "detail": "RUSI estimated 81% of pre-war Arrow stocks were used by late March 2026. Small country, very high tech, interceptor stocks are the weak point in a long missile war.",
+     "source": "RUSI via Straits Times",
+     "url": "https://www.straitstimes.com/world/middle-east/questions-over-israels-interceptor-stockpiles-as-mid-east-war-drags-on",
+     "time": "2026-03-24",
+     "status": "estimate"
+    },
+    {
+     "tag": "ISRAEL",
+     "title": "Jericho missiles + nuclear shadow",
+     "simple": "SIPRI estimates Jericho III range 4,000+ km and about 90 nuclear warheads.",
+     "detail": "Israel never confirms or denies. These numbers are outside estimates, never official. They are the silent last-resort deterrent behind everything.",
+     "source": "SIPRI Yearbook",
+     "url": "https://www.sipri.org/sites/default/files/SIPRIYB23c07sIX.pdf",
+     "time": "2023 data",
+     "status": "estimate, unconfirmed"
+    },
+    {
+     "tag": "IRAN",
+     "title": "Biggest missile arsenal in the region",
+     "simple": "CSIS calls Iran's missile force the largest and most diverse in the Middle East — built because its air force is old.",
+     "detail": "Ballistic + cruise (Soumar/Hoveyzeh/Paveh, low-flying, up to ~2,500 km assessed) + Shahed drones. Cheap waves stretch expensive defence. That is Iran's real power, honest.",
+     "source": "CSIS Missile Defense Project",
+     "url": "https://gulfnews.com/world/mena/inside-irans-missile-playbook-arsenal-range-and-strategy-1.500461891",
+     "time": "2026-03",
+     "status": "estimate"
+    },
+    {
+     "tag": "IRAN",
+     "title": "Air defence + Gulf navy",
+     "simple": "S-300 (Russian) + home-made Bavar-373/Khordad. IRGC Navy: hundreds of fast boats, mines, shore missiles.",
+     "detail": "Iran cannot win a jet-vs-jet war. Its leverage is Hormuz: mines and fear can stop oil ships without sinking many. Clearing mines is slow work.",
+     "source": "Public reporting summaries",
+     "url": "https://www.dnaindia.com/explainer/report-us-iran-war-5-weapons-tehran-fight-donal-trump-missiles-drones-mines-3207512",
+     "time": "2026",
+     "status": "reported"
+    },
+    {
+     "tag": "HONEST BALANCE",
+     "title": "Who is strongest, really?",
+     "simple": "Air/space/tech/money: US ≫ Israel ≫ Iran. Cheap missile/drone waves + Hormuz fear: Iran punches far above its budget.",
+     "detail": "Weaknesses: US/Israel interceptor stocks burn fast and refill in years. Iran: old jets, no stealth, small budget, economy under sanctions. Long war hurts everyone's stocks and money.",
+     "source": "CSIS / RUSI / SIPRI",
+     "url": "https://thefactum.ai/articles/52cf56ba-8b4c-4978-a1ee-38a98a96c66b",
+     "time": "2026-12",
+     "status": "assessment"
+    }
+   ]
+  },
+  "aicyber": {
+   "title": "AI · Cyber · Space — the invisible war",
+   "simple": "Satellites watch, computers join the pictures, AI suggests, humans officially decide. Cyber attacks and fake videos fight for fear. GPS itself is being lied to.",
+   "charts": [
+    {
+     "title": "Cyber incidents, 5 days Feb–Mar 2026",
+     "simple": "One firm counted 290 incidents; Israel was most targeted. Old videos, AI content and bots spread panic.",
+     "source": "Falcon Feeds",
+     "url": "https://falconfeeds.io/blogs/iran-israel-conflict-cyber-warfare-information-operations-2026/",
+     "time": "2026-03",
+     "status": "count by one firm",
+     "bars": [
+      {
+       "label": "Incidents counted",
+       "value": 290,
+       "display": "290",
+       "color": "#b78cff"
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "tag": "AI",
+     "title": "Lavender & Gospel — disputed",
+     "simple": "Investigative reports said AI flagged ~37,000 people in Gaza. Israel denies AI picks targets; says humans must check.",
+     "detail": "UN commission could not independently verify the numbers. No public code, logs or strike records prove accuracy. Treat every AI-targeting claim with this caveat.",
+     "source": "+972 / IDF denial / UN COI",
+     "url": "https://artificialweapons.com/case-studies/israel-ai-targeting-gaza",
+     "time": "2024–2026",
+     "status": "investigative claim, disputed"
+    },
+    {
+     "tag": "AI",
+     "title": "Palantir Maven — the data brain",
+     "simple": "Maven joins satellite, drone and signal data into one map to help find targets.",
+     "detail": "Contract $480M in 2024, ceiling raised over $1B in May 2025. TITAN Army sensor contract $178M. This is where war money meets AI companies.",
+     "source": "MarketWatch via Chosun Biz",
+     "url": "https://biz.chosun.com/en/en-it/2026/12/31/B7VYQTJ7SBDEZKKZDWZ6KSBKBE/",
+     "time": "2026-12-31",
+     "status": "reported"
+    },
+    {
+     "tag": "AI DRONES",
+     "title": "America copied the Shahed",
+     "simple": "US LUCAS drone is a reverse-made Shahed-136, about $35,000, first combat Feb 2026.",
+     "detail": "Shield AI Hivemind AI pilot planned for swarm demos late 2026 (company claim). Cheap drones changed war for everyone — even the richest army copies them.",
+     "source": "FlightGlobal / CENTCOM reporting",
+     "url": "https://www.flightglobal.com/munitions/2026/05/shieldai-to-demonstrate-ai-equipped-one-way-attack-munitions-later-this-year/",
+     "time": "2026-05",
+     "status": "reported"
+    },
+    {
+     "tag": "SPACE",
+     "title": "Eyes that see through cloud",
+     "simple": "Israel Ofek-19 radar satellite (Sept 2025) sees day/night and through cloud.",
+     "detail": "Papers reported Israeli satellites photographed Iran 50,000+ times in ~40 days. Iran has Noor/Khayyam satellites — far fewer, weaker. Space is a one-sided eye, mostly.",
+     "source": "Jerusalem Post via summaries",
+     "url": "https://www.battlepolicy.com/israel-imaged-iran-50-000-times-from-orbit-during-roaring-lion/",
+     "time": "2026-12",
+     "status": "reported"
+    },
+    {
+     "tag": "GPS WAR",
+     "title": "Ships shown at airports",
+     "simple": "1,100+ Gulf ships reported GPS/AIS trouble in 24h after 28 Feb 2026; fake positions inland = spoofing.",
+     "detail": "GPS signals are weak. A loud fake signal lies to ships, planes and phones. Starlink is banned in Iran (jail 6 months–2 years) and jammed, experts told Al Jazeera. Internet fell to ~2% today (NetBlocks).",
+     "source": "Lloyd's List / Windward via dossier",
+     "url": "https://commandeleven.com/the-gps-war-documenting-the-strait-of-hormuz-spoofing-campaign/",
+     "time": "2026",
+     "status": "reported incidents"
+    },
+    {
+     "tag": "CYBER",
+     "title": "Unit 8200 vs APTs + Handala",
+     "simple": "Israel Unit 8200: signals + cyber. Iran-linked APT33/34/35, MuddyWater, Handala, CyberAv3ngers — public attribution.",
+     "detail": "Reported: camera hacking, command-link disruption, hack-and-leak, doxxing. Attribution is claim by firms/governments, rarely proven in court. Fear is a weapon on both sides.",
+     "source": "Falcon Feeds / Cyble",
+     "url": "https://falconfeeds.io/blogs/iran-israel-conflict-cyber-warfare-information-operations-2026/",
+     "time": "2026-03",
+     "status": "public attribution"
+    }
+   ]
+  },
+  "economy": {
+   "title": "Economy — where the money bleeds and flows",
+   "simple": "Oil is the world's blood pressure. Hormuz fear raises prices for everyone, even far away. Defence companies and oil sellers gain; families everywhere pay.",
+   "charts": [
+    {
+     "title": "Oil price shock",
+     "simple": "Brent closed $90.33 (+7.1%) on 31 Dec as strike rumours spread. Weekend quotes near $96.79. Futures reopen Sunday.",
+     "source": "Reuters via market reports",
+     "url": "https://navilinkglobal.com/news/us-and-israel-resume-strikes-on-iran-what-it-means-for-hormuz-shipping-air-cargo-and-freight-costs",
+     "time": "2027-01-02",
+     "status": "reported",
+     "bars": [
+      {
+       "label": "Brent 31 Dec close",
+       "value": 90.33,
+       "display": "$90.33",
+       "color": "#ffb020"
+      },
+      {
+       "label": "WTI 31 Dec close",
+       "value": 80.87,
+       "display": "$80.87",
+       "color": "#38b6ff"
+      },
+      {
+       "label": "Brent weekend quote",
+       "value": 96.79,
+       "display": "~$96.79",
+       "color": "#ff4d3d"
+      }
+     ]
+    },
+    {
+     "title": "Hormuz — the narrow door",
+     "simple": "About 20% of world oil passed Hormuz before the war. UKMTO: transits ~75% below pre-war, 217 in 7 days.",
+     "source": "UKMTO via Gulf News / Reuters",
+     "url": "https://navilinkglobal.com/news/us-and-israel-resume-strikes-on-iran-what-it-means-for-hormuz-shipping-air-cargo-and-freight-costs",
+     "time": "2027-01-01",
+     "status": "reported",
+     "bars": [
+      {
+       "label": "Pre-war flow",
+       "value": 20.9,
+       "display": "~20.9M barrels/day",
+       "color": "#38b6ff"
+      },
+      {
+       "label": "Pipeline bypass",
+       "value": 2.6,
+       "display": "~2.6M b/d",
+       "color": "#7ee787",
+       "note": "Pipelines cannot replace the strait. Gap ≈ 18M b/d."
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "tag": "HORMUZ",
+     "title": "IRGC tanker ban from 17:00 Tehran",
+     "simple": "IRGC banned tankers docking at Gulf + Gulf of Oman terminals; violating terminals 'legitimate target'.",
+     "detail": "Threat, not yet proven enforcement. War-risk insurance ~7% of ship value — about $7M per $100M tanker per transit, vs ~0.25% pre-war. Insurance price alone can stop ships.",
+     "source": "IRGC via Reuters / Al Jazeera",
+     "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
+     "time": "2027-01-02",
+     "status": "official claim"
+    },
+    {
+     "tag": "IRAN ECONOMY",
+     "title": "Oil sales already halted",
+     "simple": "President Pezeshkian said Iran no longer sells oil; ~43M barrels stranded on ~37 tankers (Kpler estimate).",
+     "detail": "Sanctions + blockade + inflation already crushed the rial before today. War spending hides off-budget (SIPRI). Ordinary families pay first: prices, jobs, medicine.",
+     "source": "Kpler / US Treasury via reports",
+     "url": "https://www.ainvest.com/news/the-iran-strike-wave-is-not-the-oil-story-the-insurers-quote-is-2701/",
+     "time": "2027-01-02",
+     "status": "reported estimate"
+    },
+    {
+     "tag": "WHO GAINS",
+     "title": "Defence + oil money",
+     "simple": "Interceptor/drone/AI contracts grow (Palantir ceiling $1B+). Oil exporters outside Gulf gain from price.",
+     "detail": "Who loses: Gulf states (tourism, flights, ports), airlines (airspace closed Iran/Iraq/Israel), Asian buyers, poor families buying fuel/food. War is a money river — it flows to weapons and oil, away from homes.",
+     "source": "Market reporting",
+     "url": "https://www.enersynctrading.com/insights/articles/iran-strikes-oil-near-long-term-scenarios",
+     "time": "2027-01-02",
+     "status": "assessment"
+    },
+    {
+     "tag": "COST EXCHANGE",
+     "title": "Cheap drone vs dear shield",
+     "simple": "A ~$35k drone can force a far more expensive interceptor. That maths is Iran's strategy and America's headache.",
+     "detail": "Exact interceptor prices vary and are often classified; direction is public and clear from CSIS/RUSI stock-burn estimates. Long war = stock and budget war.",
+     "source": "CSIS / RUSI estimates",
+     "url": "https://thefactum.ai/articles/52cf56ba-8b4c-4978-a1ee-38a98a96c66b",
+     "time": "2026-12",
+     "status": "estimate"
+    }
+   ]
+  },
+  "people": {
+   "title": "People · Leaders — the human side",
+   "simple": "Numbers are people. Leaders decide, families hide, phones go silent when internet dies.",
+   "charts": [],
+   "cards": [
+    {
+     "tag": "CASUALTIES",
+     "title": "Today's reported toll",
+     "simple": "Iran Health Ministry: at least 97 killed, 389 wounded. Iraq: 42 killed, 165 injured. Riyadh debris: 12 killed.",
+     "detail": "Firuzabad strike: 13 killed, 20 injured (Fars). Numbers rise and sources differ; every figure here carries its source and time on the LIVE tab. Leader-death reports unconfirmed.",
+     "source": "Al Jazeera live blog",
+     "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
+     "time": "2027-01-02 12:11 GMT",
+     "status": "reported"
+    },
+    {
+     "tag": "LEADERS",
+     "title": "Who is leading",
+     "simple": "Trump (US), Netanyahu (Israel), Mojtaba Khamenei (Iran Supreme Leader, fate unconfirmed), Pezeshkian (Iran President).",
+     "detail": "IRGC commander Ahmad Vahidi posted indicating alive. Saeed Jalili + Ali Bagheri Kani confirmed killed by Iranian officials. Araghchi foreign minister, Rezaei security council.",
+     "source": "Al Jazeera / Reuters",
+     "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
+     "time": "2027-01-02",
+     "status": "reported / unconfirmed labelled"
+    },
+    {
+     "tag": "PSYCHOLOGY",
+     "title": "Fear on every side",
+     "simple": "Tehran: explosions, internet 2%, silence. Israel: sirens, shelters, airspace closed. Gulf: debris, embassy drones.",
+     "detail": "Morale is a battlefield: each side shows strength, hides losses, floods phones with claims. Check source + time before believing any video — old clips return every war.",
+     "source": "Al Jazeera reporting",
+     "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
+     "time": "2027-01-02",
+     "status": "reported"
+    }
+   ]
+  },
+  "scenarios": {
+   "title": "Scenarios — prediction, not fact",
+   "simple": "Nobody knows. These are analyst judgements with reasons. Watch the signs, not the shouting.",
+   "charts": [
+    {
+     "title": "Oil scenarios, next 2 weeks (one desk)",
+     "simple": "EnerSync desk probabilities — their judgement, not truth. Weighted view ~$100 Brent.",
+     "source": "EnerSync Trading",
+     "url": "https://www.enersynctrading.com/insights/articles/iran-strikes-oil-near-long-term-scenarios",
+     "time": "2027-01-02",
+     "status": "prediction",
+     "bars": [
+      {
+       "label": "Limited retaliation",
+       "value": 50,
+       "display": "50% · Brent $88–98",
+       "color": "#7ee787"
+      },
+      {
+       "label": "Energy strikes, short outage",
+       "value": 35,
+       "display": "35% · $100–115",
+       "color": "#ffb020"
+      },
+      {
+       "label": "Long pipeline outage",
+       "value": 15,
+       "display": "15% · $120–140",
+       "color": "#ff4d3d"
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "tag": "PREDICTION",
+     "title": "Ceasefire road",
+     "simple": "UN Security Council emergency meeting called by Iran. Diplomacy chances called 'very slim' by analysts today.",
+     "detail": "Signs to watch: back-channel talks, strike tempo falling, Hormuz tanker ban lifted, internet returning in Iran.",
+     "source": "Al Jazeera analysts",
+     "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
+     "time": "2027-01-02",
+     "status": "prediction"
+    },
+    {
+     "tag": "PREDICTION",
+     "title": "Wider Gulf road",
+     "simple": "Embassy drones (Riyadh, Doha), debris deaths, tanker ban — Gulf states are already inside the war.",
+     "detail": "Signs: energy facilities hit, desalination/power targeted, more embassy/base strikes, airspace closures spreading.",
+     "source": "Al Jazeera / Reuters",
+     "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
+     "time": "2027-01-02",
+     "status": "prediction"
+    },
+    {
+     "tag": "WATCH 24H",
+     "title": "What to watch next",
+     "simple": "1) Hormuz loadings Monday 2) Oil futures Sunday reopen 3) Khamenei fate proof 4) Internet % in Iran 5) New cities named.",
+     "detail": "If internet returns, messages may flood in at once. Silence still does not mean the worst.",
+     "source": "War Intelligence desk",
+     "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
+     "time": "2027-01-02",
+     "status": "watch list"
+    }
+   ]
+  }
+ },
+ "localVoices": [
+  {
+   "who": "Sepehr Saremi, reporter in western Tehran (CGTN selfie video)",
+   "where": "Western Tehran",
+   "lat": 35.72,
+   "lng": 51.3,
+   "time": "2027-01-02 ~02:00 Tehran",
+   "claim": "Heard 4 explosions in his neighbourhood, then 4 more behind his house; Mashhad attacked minutes earlier. No explosion footage, voice account only.",
+   "verify": "corroborated",
+   "verifyLabel": "Corroborated — matches many Tehran reports same hour",
+   "risk": "Reporter for state-linked CGTN; account is first-person but employer has a side.",
+   "source": "CGTN Instagram",
+   "url": "https://www.instagram.com/reel/DhrN_BngX_K/",
+   "kind": "local"
+  },
+  {
+   "who": "Li Jiannan, correspondent northern Tehran (CCTV/CGTN)",
+   "where": "Northern Tehran",
+   "lat": 35.8,
+   "lng": 51.42,
+   "time": "2027-01-02 02:07–02:10 Tehran",
+   "claim": "Several explosions heard; loud blast toward eastern Tehran while filming.",
+   "verify": "corroborated",
+   "verifyLabel": "Corroborated — same time/place pattern as other Tehran witnesses",
+   "risk": "State media correspondent; still an eyewitness ear, not proof of target.",
+   "source": "CGTN Facebook",
+   "url": "https://www.facebook.com/reel/1725153019190291/",
+   "kind": "local"
+  },
+  {
+   "who": "Telegram @ClashReport + @supernova_plus, X @ConflictTR/@Osint613/@WarMonitor3",
+   "where": "Mashhad",
+   "lat": 36.3,
+   "lng": 59.61,
+   "time": "2027-01-01 22:13 UTC",
+   "claim": "Explosions heard in Mashhad. Headline claim went further: US aircraft struck Khamenei shelter — original post did not say that.",
+   "verify": "single",
+   "verifyLabel": "Single origin — 6 accounts repeating one post is NOT 6 confirmations; shelter claim unverified",
+   "risk": "Aggregator channels race for speed; headline inflation is propaganda risk.",
+   "source": "Intel Mapper cross-check",
+   "url": "https://intelmapper.com/e/tg_ClashReport_112520.html",
+   "kind": "local"
+  },
+  {
+   "who": "Telegram footage via Fars residents",
+   "where": "Mashhad",
+   "lat": 36.28,
+   "lng": 59.58,
+   "time": "2027-01-02 00:26",
+   "claim": "Thick smoke over city at night; Fars said residents heard 3 explosions.",
+   "verify": "corroborated",
+   "verifyLabel": "Corroborated explosions/smoke; exact place in video not geolocated",
+   "risk": "Fars is semi-official Iranian; video could be reused — date not proven from pixels alone.",
+   "source": "Telegram via israel.fm",
+   "url": "https://israel.fm/middle-east/breaking-initial-reports-multiple-explosions-iran-mashhad/",
+   "kind": "local"
+  },
+  {
+   "who": "Middle East Spectator monitoring channel (Telegram)",
+   "where": "Tehran + 11 cities claim",
+   "lat": 35.69,
+   "lng": 51.39,
+   "time": "2027-01-01 22:45 UTC",
+   "claim": "5–6 airstrikes in Tehran; attacks across 11 cities incl. Isfahan, Qom, Karaj, Tabriz.",
+   "verify": "corroborated",
+   "verifyLabel": "Partly corroborated later by many reports; first claim itself was single-channel",
+   "risk": "Pro-Iran monitoring channel; fast and sometimes ahead, sometimes inflated.",
+   "source": "Hamer Intel alert",
+   "url": "https://hamerintel.com/data/alerts/34704",
+   "kind": "local"
+  },
+  {
+   "who": "Viral X video @BRICSinfo / RT version",
+   "where": "Tehran fuel depot claim",
+   "lat": 35.65,
+   "lng": 51.45,
+   "time": "2027-01-02",
+   "claim": "Reporter in Persian says civilian fuel distribution site burning after strikes.",
+   "verify": "unverified",
+   "verifyLabel": "UNVERIFIED — fact-check found no geolocation/timestamp/satellite match; may be old video reused",
+   "risk": "High: RT/BRICS amplification, emotional civilian framing. Do not treat as fact.",
+   "source": "MEAWW fact check",
+   "url": "https://news.meaww.com/fact-check-does-the-video-show-a-tehran-fuel-depot-hit-in-us-israeli-strikes-in-january-2027",
+   "kind": "local"
+  },
+  {
+   "who": "NYT-verified social video",
+   "where": "Mashhad",
+   "lat": 36.32,
+   "lng": 59.6,
+   "time": "2027-01-02",
+   "claim": "Night explosions, orange fireballs and smoke over Mashhad.",
+   "verify": "geolocated",
+   "verifyLabel": "Verified by NYT desk (their check, shown here as their claim)",
+   "risk": "Big-media verification — useful, but asked not to rely on big media alone; compare with locals above.",
+   "source": "New York Times Instagram",
+   "url": "https://www.instagram.com/reel/Dhry5RHhTbj/",
+   "kind": "bigmedia"
+  },
+  {
+   "who": "CNN verified compilation",
+   "where": "Tehran + Mashhad",
+   "lat": 35.7,
+   "lng": 51.4,
+   "time": "2027-01-02 09:55 UTC",
+   "claim": "Social footage labelled verified by CNN: Tehran night damage, Mashhad projectile.",
+   "verify": "geolocated",
+   "verifyLabel": "CNN-labelled verified — their process, not ours",
+   "risk": "Compilation edits many clips; each clip still needs its own place/time.",
+   "source": "CNN Facebook",
+   "url": "https://www.facebook.com/reel/2468776660558134/",
+   "kind": "bigmedia"
+  }
+ ],
+ "zero100": [
+  {
+   "chapter": "Chapter 1 · Ballistic missile, zero to 100",
+   "simple": "From an idea in an office to fire in the sky — and the shield answering.",
+   "steps": [
+    [
+     "0 · The idea",
+     "Engineers choose range and weight. Iran built missiles because its jets are old; Israel/US built interceptors because missiles fly over borders."
+    ],
+    [
+     "10 · Materials",
+     "Steel/composite body, solid or liquid fuel, guidance computer, warhead. Solid fuel (Sejjil) waits ready; liquid fuel needs preparation."
+    ],
+    [
+     "25 · Factory",
+     "Iran: missile production spread in industrial sites, some underground 'missile cities' shown in Iranian media — public claims, exact places not shown here. Israel: Rafael/IAI build interceptors. US: Lockheed/RTX factories, refill measured in years (CSIS)."
+    ],
+    [
+     "40 · Launcher",
+     "Truck launchers move and hide; silos are fixed. Mobility is survival — that is public doctrine everywhere."
+    ],
+    [
+     "55 · Eyes",
+     "Satellites, radar, drones and listening systems watch launches. Hot flame is seen from space in seconds."
+    ],
+    [
+     "70 · Command network",
+     "Data joins into one map (Maven-style), officers decide, orders travel by radio/satellite links. Cyber attacks try to blind or confuse this brain."
+    ],
+    [
+     "85 · Flight",
+     "Boost → space coast → re-entry. See MODELS tab, tap the 5 phases."
+    ],
+    [
+     "100 · Defence answer",
+     "Arrow/THAAD high, David's Sling/Patriot middle, Iron Dome low. Every interception burns money and stock."
+    ]
+   ],
+   "source": "CSIS / RUSI / SIPRI public reporting",
+   "url": "https://thefactum.ai/articles/52cf56ba-8b4c-4978-a1ee-38a98a96c66b",
+   "time": "2026",
+   "status": "public reporting"
+  },
+  {
+   "chapter": "Chapter 2 · Drone, zero to 100",
+   "simple": "Cheap, slow, many. The weapon that changed the maths of war.",
+   "steps": [
+    [
+     "0 · Idea",
+     "A flying bomb with a small engine and GPS. Shahed-136: simple parts, mass production."
+    ],
+    [
+     "20 · Factory",
+     "Iran drone industry + components from global supply chains (sanctions investigations). US copied it as LUCAS ~$35k."
+    ],
+    [
+     "40 · Launch",
+     "Rail/truck launch, flies low and slow (~185 km/h reports), range estimates 1,000–2,500 km."
+    ],
+    [
+     "60 · Navigation",
+     "GPS + inertial backup. Jamming/spoofing pushes it off course — GPS war is real."
+    ],
+    [
+     "80 · Swarm pressure",
+     "Many at once stretch radar and interceptor stocks. AI pilots (Hivemind claim) are the next step."
+    ],
+    [
+     "100 · Answer",
+     "Guns, EW jamming, cheap interceptors — using a million-dollar missile on a cheap drone loses money even when it hits."
+    ]
+   ],
+   "source": "CSIS / FlightGlobal",
+   "url": "https://www.flightglobal.com/munitions/2026/05/shieldai-to-demonstrate-ai-equipped-one-way-attack-munitions-later-this-year/",
+   "time": "2026",
+   "status": "reported"
+  },
+  {
+   "chapter": "Chapter 3 · America — the global machine",
+   "simple": "Bases, carriers, satellites, factories on every ocean. Biggest budget on Earth: $954B (SIPRI 2025).",
+   "steps": [
+    [
+     "0 · Industrial base",
+     "Lockheed, RTX, Northrop, Palantir + shipyards. Deep but slow: missile refill in years (CSIS)."
+    ],
+    [
+     "25 · Global bases",
+     "Gulf bases (Qatar, Bahrain 5th Fleet, Saudi, Kuwait, UAE), Diego Garcia, Europe. Host countries become targets — that is today's Gulf story."
+    ],
+    [
+     "50 · Carriers",
+     "11 carriers; two groups in this round (CENTCOM). Floating airports with guard ships, submarines, Tomahawks."
+    ],
+    [
+     "75 · Space + AI",
+     "Spy satellites, GPS, Maven data brain, Unit-level AI targeting tools with human approval officially."
+    ],
+    [
+     "100 · Weakness",
+     "Stocks burn fast, politics at home, every base is a hostage to cheap missiles."
+    ]
+   ],
+   "source": "SIPRI / CENTCOM / CSIS",
+   "url": "https://www.reuters.com/business/aerospace-defense/global-military-spending-rises-29-despite-us-decline-over-ukraine-freeze-2026-04-26/",
+   "time": "2026",
+   "status": "estimate + official claim"
+  },
+  {
+   "chapter": "Chapter 4 · Israel — small country, sharp tech",
+   "simple": "$48.3B, 7.8% of GDP. Tech industry is the arsenal.",
+   "steps": [
+    [
+     "0 · Industry",
+     "IAI, Rafael, Elbit: Arrow, David's Sling, Iron Dome, drones, satellites (Ofek). Exports fund the next generation."
+    ],
+    [
+     "25 · Unit 8200",
+     "Signals + cyber brain. Camera hacking and command disruption reported, not officially detailed."
+    ],
+    [
+     "50 · Air force",
+     "F-35I Adir stealth, long-range strike, tankers. Small fleet, high training."
+    ],
+    [
+     "75 · Shield",
+     "Layered defence + US THAAD/Patriot help. RUSI: Arrow stocks burned fast in 2026."
+    ],
+    [
+     "100 · Weakness",
+     "Tiny geography, no depth; every missile wave closes schools/airspace; interceptor maths."
+    ]
+   ],
+   "source": "RUSI / SIPRI / public reporting",
+   "url": "https://www.straitstimes.com/world/middle-east/questions-over-israels-interceptor-stockpiles-as-mid-east-war-drags-on",
+   "time": "2026",
+   "status": "estimate"
+  },
+  {
+   "chapter": "Chapter 5 · Iran — missiles, drones, proxies, Gulf door",
+   "simple": "$7.4B official, hidden off-budget money. Built to survive a stronger enemy.",
+   "steps": [
+    [
+     "0 · Doctrine",
+     "Deterrence by punishment: if attacked, make the whole region pay. Missiles replace a weak air force."
+    ],
+    [
+     "25 · Missile cities",
+     "Underground bases shown in Iranian media (claim), dispersed factories, solid-fuel progress. Exact places never shown here."
+    ],
+    [
+     "50 · IRGC network",
+     "Missile force, navy fast boats/mines, cyber groups (APT/Handala attribution), Quds Force proxies (Iraq PMF, Hezbollah, Houthis — public reporting)."
+    ],
+    [
+     "75 · Gulf leverage",
+     "Hormuz mines/fear/insurance. Tanker ban today is this doctrine speaking."
+    ],
+    [
+     "100 · Weakness",
+     "Old jets, air defence gaps, sanctions economy, internet shutdown hurts its own people first."
+    ]
+   ],
+   "source": "CSIS / SIPRI / Al Jazeera",
+   "url": "https://gulfnews.com/world/mena/inside-irans-missile-playbook-arsenal-range-and-strategy-1.500461891",
+   "time": "2026",
+   "status": "assessment"
+  },
+  {
+   "chapter": "Chapter 6 · The network — how it all connects",
+   "simple": "Modern war is a network fight: eyes → brain → hand, and enemies attacking the wires.",
+   "steps": [
+    [
+     "Eyes",
+     "Satellites, radar, drones, ships, phones of local people. Local video is now a sensor too — verify it."
+    ],
+    [
+     "Brain",
+     "Data centres + AI join pictures into one map. Palantir Maven public example; Lavender/Gospel disputed."
+    ],
+    [
+     "Hand",
+     "Jets, missiles, drones, ships, cyber tools."
+    ],
+    [
+     "Attack the wires",
+     "GPS spoofing, jamming, hacking cameras, internet shutdown (Iran ~2% today), fake videos for fear."
+    ],
+    [
+     "Accuracy rule",
+     "Best evidence wins — local, official, big media or think tank. Source type is secondary; proof is first."
+    ]
+   ],
+   "source": "Public reporting synthesis",
+   "url": "https://commandeleven.com/the-gps-war-documenting-the-strait-of-hormuz-spoofing-campaign/",
+   "time": "2026",
+   "status": "assessment"
+  }
+ ]
+}
