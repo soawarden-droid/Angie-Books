@@ -1,9 +1,9 @@
-// v215 WAR INTELLIGENCE — public journalism + think-tank sources only.
+// v216 WAR INTELLIGENCE — public journalism + think-tank sources only.
 // City-level map, educational models, no tactical detail. Not radar.
 let warData=null,warIntel=null,warFilter='all',warTimer=null,warSel=null,warTab='live',warLayers={arcs:true,labels:true,local:true};
-let warModel={phase:2,layer:1,alt:120,chain:1};let warSrcFilter='all';
+let warModel={phase:2,layer:1,alt:120,chain:1,pipe:1};let warSrcFilter='all';
 const WAR_TYPES={'strike-iran':{label:'Hit in Iran',color:'#ff4d3d'},'retaliation':{label:'Iran answered',color:'#ffb020'},'interception':{label:'Intercepted in sky',color:'#38b6ff'},'warning':{label:'Alert / debris',color:'#b78cff'}};
-const WAR_TABS=[['live','LIVE MAP'],['models','MODELS'],['zero','ZERO → 100'],['arsenals','ARSENALS'],['aicyber','AI · CYBER · SPACE'],['economy','ECONOMY'],['people','PEOPLE · LEADERS'],['local','LOCAL VOICES'],['timeline','TIMELINE'],['scenarios','SCENARIOS']];
+const WAR_TABS=[['live','LIVE MAP'],['models','MODELS'],['zero','ZERO → 100'],['israel','ISRAEL 0→100'],['arsenals','ARSENALS'],['aicyber','AI · CYBER · SPACE'],['economy','ECONOMY'],['people','PEOPLE · LEADERS'],['local','LOCAL VOICES'],['timeline','TIMELINE'],['scenarios','SCENARIOS']];
 function warEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function warIcon(sz){sz=sz||22;return '<svg class="warIcon" width="'+sz+'" height="'+sz+'" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 10v14c0 11-8 18-18 21C14 42 6 35 6 24V10Z" fill="#141a24" stroke="#ff4d3d" stroke-width="2.6"/><path d="M11 33a15 15 0 0 1 22-13" fill="none" stroke="#38b6ff" stroke-width="2.4"/><path d="M14 36a11 11 0 0 1 16-9" fill="none" stroke="#ffb020" stroke-width="2.2"/><path d="M33 8l3 9-8-3 8-1z" fill="#e8edf5"/><circle cx="17" cy="36" r="3" fill="#ff4d3d"/></svg>';}
 function warXY(lat,lng){const x=(lng-32)/(66-32)*760+20,y=(42-lat)/(42-10)*520+20;return[x,y];}
@@ -125,6 +125,28 @@ function warModels(){
  '<p><b>'+chain[0]+'.</b> '+chain[1]+'</p>'+
  '<p>Cyber war runs beside it: Unit 8200 (Israel), APT33/34/35 + Handala (Iran-linked, public attribution), hack-and-leak, fake videos and bots to spread fear. 290 cyber incidents were counted in 5 days of Feb–Mar 2026 by one firm.</p></section>';
 }
+
+/* ---------- ISRAEL ZERO TO 100 ---------- */
+const WAR_PIPE=[
+ ['🎓 School + university','Technion, Weizmann, Hebrew U, Tel Aviv, Ben-Gurion. Maths/physics talent found early. Civilian R&D 6.3% of GDP (2023, CBS), OECD highest.'],
+ ['🪖 Army tech units','At 18: Unit 8200 (listening/cyber), Talpiot (physics+officer), Mamram (computing). Real secrets, real systems, 3+ years.'],
+ ['🚀 Startups + defence firms','Alumni found Check Point, Wiz, CyberArk — and IAI/Rafael/Elbit hire the same brains. Exports $19.2B in 2025.'],
+ ['🛡️ Back into the shield','Money, AI, cyber and interceptors return to army. Loop repeats: school → army → company → army. Shadow: Pegasus spyware abuse documented.']];
+function warIsrael(){const s=warIntel&&warIntel.sections&&warIntel.sections.israel;const z=(warIntel&&warIntel.israelZero)||[];
+ if(!s)return '<p class="warEmpty">Israel research loading… tap Refresh.</p>';
+ const pipe=WAR_PIPE[warModel.pipe];
+ return '<div class="warSecHead"><h2>ISRAEL — ZERO TO 100</h2><p>'+warEsc(s.simple)+'</p></div>'+
+ '<section class="warCard2 warModel"><h3>🔁 The power loop — touch it</h3><p class="warSimple">Why a small country is so strong in technology: one loop, turning for 70 years.</p>'+
+ '<svg viewBox="0 0 800 300" class="warSvg"><rect width="800" height="300" fill="#07101f"/>'+
+ WAR_PIPE.map((st,i)=>{const x=110+i*195;return '<g class="warmark" onclick="warModelSet(\'pipe\','+i+')"><circle cx="'+x+'" cy="130" r="'+(warModel.pipe===i?52:42)+'" fill="'+(warModel.pipe===i?'#ff4d3d':'#16263a')+'" stroke="#38b6ff" stroke-width="2.5"/><text x="'+x+'" y="122" text-anchor="middle" class="warSvgNum">'+(i+1)+'</text><text x="'+x+'" y="148" text-anchor="middle" class="warSvgTxt">'+['UNIVERSITY','8200 / TALPIOT','STARTUPS','SHIELD'][i]+'</text></g>'+(i<3?'<path d="M'+(x+58)+' 130 H'+(x+132)+'" stroke="#ffb020" stroke-width="3" stroke-dasharray="6 5"><animate attributeName="stroke-dashoffset" values="44;0" dur="1.4s" repeatCount="indefinite"/></path><path d="M'+(x+132)+' 130 l-12 -7 v14Z" fill="#ffb020"/>':'');}).join('')+
+ '<path d="M695 185 Q400 285 110 185" fill="none" stroke="#7ee787" stroke-width="2.5" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" values="0;48" dur="2s" repeatCount="indefinite"/></path><text x="400" y="278" text-anchor="middle" class="warSvgTxt">money + skills return</text></svg>'+
+ '<div class="warBtnRow">'+WAR_PIPE.map((st,i)=>'<button class="'+(warModel.pipe===i?'on':'')+'" onclick="warModelSet(\'pipe\','+i+')">'+st[0]+'</button>').join('')+'</div>'+
+ '<p><b>'+pipe[0]+'.</b> '+pipe[1]+'</p></section>'+
+ (s.charts||[]).map(warChart).join('')+
+ '<div class="warSecHead"><h2>Scroll 0 → 100</h2><p>Land, state, America, universities, hackers, weapons, beliefs, Gaza courts, money, today.</p></div>'+
+ z.map(ch=>'<section class="warCard2 warChapter"><h3>'+warEsc(ch.chapter)+'</h3><p class="warSimple">'+warEsc(ch.simple)+'</p><div class="warSteps">'+ch.steps.map(st=>'<div class="warStep"><b>'+warEsc(st[0])+'</b><p>'+warEsc(st[1])+'</p></div>').join('')+'</div>'+warSrc(ch)+'</section>').join('')+
+ '<div class="warSecHead"><h2>Deep cards</h2><p>Every card: source, time, status. Claim and denial shown together.</p></div>'+
+ (s.cards||[]).map(warCard).join('');}
 function warLocalMarks(){const lv=(warIntel&&warIntel.localVoices)||[];return lv.map(v=>{const[x,y]=warXY(v.lat,v.lng);const c=v.verify==='unverified'?'#888':v.verify==='single'?'#ffb020':'#7ee787';return '<g class="warmark" onclick="warSetTab(\'local\')"><rect x="'+(x-7)+'" y="'+(y-7)+'" width="14" height="14" transform="rotate(45 '+x+' '+y+')" fill="none" stroke="'+c+'" stroke-width="2.4"/><text x="'+(x+11)+'" y="'+(y-8)+'" class="warLabel">◆ '+warEsc(v.where)+'</text></g>';}).join('');}
 function warLocal(){const lv=((warIntel&&warIntel.localVoices)||[]).filter(v=>warSrcFilter==='all'||v.kind===warSrcFilter);
  const kinds=[['all','All sources'],['local','Local people'],['official','Official'],['bigmedia','Big media'],['thinktank','Think tank']];
@@ -144,6 +166,7 @@ function warRender(){const body=$('warBody');if(!body)return;
  else if(warTab==='timeline')html=warTimeline();
  else if(warTab==='models')html=warModels();
  else if(warTab==='zero')html=warZero();
+ else if(warTab==='israel')html=warIsrael();
  else html=warSection(warTab);
  html+='<p class="warFoot">Public journalism, official statements labelled as claims, think tanks (CSIS, RUSI, SIPRI, IISS). City level only. Numbers carry source + time. Predictions are labelled prediction. If someone you love is there: a quiet phone can mean no internet, not the worst.</p>';
  body.innerHTML=html;

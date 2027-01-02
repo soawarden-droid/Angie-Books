@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T13:42:56Z",
+ "updatedAt": "2027-01-02T14:20:00Z",
  "title": "War Intelligence",
  "sections": {
   "arsenals": {
@@ -521,6 +521,235 @@
      "status": "prediction"
     }
    ]
+  },
+  "israel": {
+   "title": "ISRAEL — ZERO TO 100",
+   "simple": "One small country, about 10.3 million people, with very big technology and military power. This section explains how — land, people, universities, hackers, weapons, beliefs, money and war — with evidence, not slogans. People, government and army are not the same thing.",
+   "charts": [
+    {
+     "title": "Why so powerful — money in one picture",
+     "simple": "Israel spends like a much bigger country, and America adds money, weapons and intelligence on top.",
+     "source": "SIPRI / CRS via research",
+     "time": "2025-2026",
+     "status": "reported",
+     "url": "https://www.knowisrael.org/explainers/israels-defence-spending",
+     "bars": [
+      {
+       "label": "Israel military spending 2025",
+       "value": 48.3,
+       "display": "$48.3B · 7.8% of GDP",
+       "color": "#ff4d3d"
+      },
+      {
+       "label": "US aid each year (2019-2028 deal)",
+       "value": 3.8,
+       "display": "$3.8B / year",
+       "color": "#38b6ff"
+      },
+      {
+       "label": "US aid in war year 2024",
+       "value": 12.5,
+       "display": "$12.5B",
+       "color": "#ffb020"
+      },
+      {
+       "label": "Defence exports 2025",
+       "value": 19.2,
+       "display": "$19.2B record",
+       "color": "#7ee787"
+      }
+     ]
+    },
+    {
+     "title": "Knowledge machine",
+     "simple": "Research spending share is the highest in the OECD. Army tech units feed startups, startups feed the army back.",
+     "source": "Israel CBS / OECD",
+     "time": "2023-2024",
+     "status": "reported",
+     "url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2024/320/12_24_320e.pdf",
+     "bars": [
+      {
+       "label": "Civilian R&D, % of GDP 2023",
+       "value": 6.3,
+       "display": "6.3%",
+       "color": "#38b6ff"
+      },
+      {
+       "label": "OECD average R&D",
+       "value": 2.7,
+       "display": "~2.7%",
+       "color": "#888"
+      },
+      {
+       "label": "High-tech share of exports 2025",
+       "value": 58,
+       "display": "58%",
+       "color": "#7ee787",
+       "note": "Different measure — do not compare bar length with R&D %."
+      }
+     ]
+    },
+    {
+     "title": "People counted — Gaza and Israel",
+     "simple": "Numbers are reported, not complete. Gaza count does not separate fighters and civilians; studies say true deaths may be higher.",
+     "source": "Gaza Health Ministry via UN OCHA",
+     "time": "30 Dec 2026",
+     "status": "reported",
+     "url": "https://infohell.com/news/gaza-death-toll-count-survey",
+     "bars": [
+      {
+       "label": "Palestinians killed in Gaza since 7 Oct 2023",
+       "value": 75004,
+       "display": "75,004 reported",
+       "color": "#ff4d3d"
+      },
+      {
+       "label": "Children among identified dead",
+       "value": 21976,
+       "display": "21,976",
+       "color": "#ffb020"
+      },
+      {
+       "label": "Israelis killed 7 Oct 2023 attack",
+       "value": 1200,
+       "display": "~1,200",
+       "color": "#38b6ff"
+      }
+     ]
+    }
+   ],
+   "cards": [
+    {
+     "tag": "TODAY · 2 JAN 2027",
+     "title": "Israel today: Eisenkot's first war",
+     "simple": "PM Gadi Eisenkot, in office since 10 Dec 2026, launched joint Operation True Alliance with the US against Iran overnight 1-2 Jan.",
+     "detail": "Airspace closed, gatherings banned, schools and non-essential work shut until Sunday 20:00, hospitals moved underground. Magen David Adom: 108 mild injuries by 08:00, mostly rushing to shelters, 67 to hospital; military reported no direct missile/debris impacts that morning. Protests by Netanyahu supporters and far right continue at home.",
+     "source": "Daily Sabah / AFP; Le Monde",
+     "time": "2 Jan 2027",
+     "status": "reported",
+     "url": "https://www.dailysabah.com/world/mid-east/iran-hits-back-as-us-israeli-offensive-triggers-regional-escalation/amp"
+    },
+    {
+     "tag": "LAND & PEOPLE",
+     "title": "1948 to today, short and honest",
+     "simple": "Israel declared independence 1948; Palestinians call the displacement of ~700,000 people the Nakba. Wars 1948, 1967, 1973, 1982, 2006, Gaza wars, 7 Oct 2023 Hamas attack (~1,200 killed, hostages taken), then Gaza war and Iran wars.",
+     "detail": "Since 1967 Israel occupies West Bank and East Jerusalem; Gaza blockade/occupation status is disputed in wording, UN still calls it occupied. About 503,700 settlers in West Bank + 233,600 in East Jerusalem (UN report Mar 2025, Peace Now data), beside ~3 million Palestinians. UN Security Council and ICJ (2004, 2024) hold settlements breach international law; Israel disputes this and says land is disputed, not occupied. In Dec 2026 Eisenkot government advanced 3,028 more settlement homes.",
+     "source": "UN / ICJ via KnowIsrael; Al Jazeera",
+     "time": "2025-2026",
+     "status": "reported",
+     "url": "https://www.knowisrael.org/explainers/israeli-settlements-history-law-population-and-politics"
+    },
+    {
+     "tag": "WHY POWERFUL",
+     "title": "The American shield",
+     "simple": "US is Israel's biggest backer: $3.8B/year military aid 2019-2028, $12.5B in 2024, about $175B total since 1946 (CRS, not inflation-adjusted; ~$298B in 2024 dollars).",
+     "detail": "Money mostly must buy American weapons — so US companies also profit. On top: intelligence sharing, missile-defence co-development (Arrow, David's Sling, Iron Dome funding), US bases/stockpiles, diplomatic vetoes at UN Security Council. Critics call this a double standard, especially on nuclear rules; supporters say it deters enemies and buys US influence. Both claims are attributed views.",
+     "source": "CRS via Israel in Facts",
+     "time": "May 2025 table",
+     "status": "reported",
+     "url": "https://israelinfacts.com/en/comprendre/us-aid-to-israel-figures-what-it-finances/"
+    },
+    {
+     "tag": "WHY POWERFUL",
+     "title": "Nuclear ambiguity",
+     "simple": "Israel neither confirms nor denies nuclear weapons. SIPRI/FAS estimate about 90 warheads (Jan 2025 / 2026 notebook), plutonium from Dimona reactor, Jericho missiles, Dolphin submarines, aircraft.",
+     "detail": "Israel is not in the Nuclear Non-Proliferation Treaty and Dimona is not under full safeguards. Iran and many critics say: why pressure Iran and not Israel? US/Israel answer: Israel never threatened first use and faces existential threats. Estimates are public calculations, not confirmed counts.",
+     "source": "SIPRI Yearbook 2025; Bulletin of Atomic Scientists 2026",
+     "time": "2025-2026",
+     "status": "estimate",
+     "url": "https://www.sipri.org/sites/default/files/SIPRIYB25c06.pdf"
+    },
+    {
+     "tag": "UNIVERSITIES",
+     "title": "Technion, Weizmann, Hebrew U — the brain factories",
+     "simple": "Technion (Haifa, 1912) claims graduates founded over half of Israeli startups; a study it commissioned counted 1,319 graduates founding/managing 1,602 companies, 95,500 jobs (1995-2015). Three Technion chemists won Nobel Prizes 2004-2011.",
+     "detail": "Weizmann Institute: Yeda company turned research into Copaxone drug, ~$2B total royalties reported. Hebrew University Yissum: 10,000+ patents by 2017, ~880 licensed technologies. Tel Aviv and Ben-Gurion (Beersheba cyber park) complete the chain. Civilian R&D 6.3% of GDP in 2023, highest in OECD; ~7,300 tech startups, 42 unicorns May 2026, 300+ multinational R&D centres (Intel, Google, Apple, Nvidia...).",
+     "source": "Israel CBS; startup research",
+     "time": "2023-2026",
+     "status": "reported",
+     "url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2024/320/12_24_320e.pdf"
+    },
+    {
+     "tag": "HACKERS",
+     "title": "Unit 8200 → startups → cyber power",
+     "simple": "Unit 8200 is signals intelligence + cyber, like a small NSA staffed by conscripts chosen at 18 for maths/code talent. Alumni founded Check Point, Palo Alto Networks, CyberArk, Waze, Wiz (Google bought Wiz $32B, closed 2026).",
+     "detail": "Talpiot program takes top students into physics/engineering + officer training. Mamram/Unit 81 do computing and special tech. The loop: army trains → startups sell worldwide → money and skills return. Dark side: NSO Group (8200 alumni) Pegasus spyware documented against journalists/activists in dozens of countries (Pegasus Project 2021); US put NSO on Entity List 2021; WhatsApp won damages. Israel says exports are licensed for crime/terror only.",
+     "source": "Public reporting compilation",
+     "time": "2021-2026",
+     "status": "reported",
+     "url": "https://www.israel-data.com/"
+    },
+    {
+     "tag": "CYBER WAR",
+     "title": "Stuxnet and the invisible front",
+     "simple": "Stuxnet worm damaged ~1,000 Iranian centrifuges at Natanz around 2010. US reporting credits joint NSA + Unit 8200; never officially confirmed by Israel.",
+     "detail": "Also publicly attributed/reported: Flame/Duqu espionage malware, pager explosions against Hezbollah Sept 2024 (supply-chain operation, widely attributed to Israel, not officially claimed in full). Iran-linked groups answer with hack-and-leak and attacks on Israeli infrastructure. Attribution in cyber is often claim, not proof — this page labels it.",
+     "source": "NYT reporting via summaries",
+     "time": "2010-2024",
+     "status": "reported",
+     "url": "https://korben.info/en/unit-8200-israel-elite-tech-unit-startups.html"
+    },
+    {
+     "tag": "SYSTEMS",
+     "title": "Shield, sword, eyes",
+     "simple": "Iron Dome (short rockets), David's Sling (medium), Arrow 2/3 (ballistic, Arrow 3 in space), Iron Beam laser delivered 28 Dec 2025. Trophy protects tanks, Spike anti-tank, Merkava tank, F-35I Adir with Israeli systems inside, Heron/Hermes drones, Ofek spy satellites on Shavit rockets, Jericho missiles.",
+     "detail": "Makers: IAI (Arrow, Heron, satellites, radar), Rafael (Iron Dome, Trophy, Spike, Iron Beam), Elbit (Hermes, electronics, artillery). Exports record $19.2B in 2025, ~90% by these three; Germany Arrow 3 deal ~$6.5B biggest ever. Battle-tested label is their selling point — critics say Gaza is the test field; companies say defence of civilians. Both attributed.",
+     "source": "Israel Defence Ministry via press",
+     "time": "2025-2026",
+     "status": "reported",
+     "url": "https://www.calcalistech.com/ctechnews/article/skwz8q2lzx"
+    },
+    {
+     "tag": "AI WAR",
+     "title": "Lavender and Gospel — disputed",
+     "simple": "+972 Magazine/Local Call (Apr 2024), citing intelligence officers: Lavender AI marked up to 37,000 Palestinians as possible militants, ~10% error, human check sometimes ~20 seconds. Gospel generated building targets fast.",
+     "detail": "IDF answer: not an AI system that recommends targets; a database cross-referencing intelligence, analysts must independently examine, officer approves. UN commission could not independently verify; HRW raised accuracy/geolocation concerns. No public code/logs, so accuracy cannot be proven either way from public data.",
+     "source": "+972/Local Call; IDF response; HRW",
+     "time": "2024-2026",
+     "status": "claim + denial",
+     "url": "https://www.civillawjournal.com/archives/2026.v6.i12.A.262"
+    },
+    {
+     "tag": "BELIEFS",
+     "title": "Judaism, Zionism, and who believes what",
+     "simple": "Judaism: one God, Torah, covenant, Jerusalem/Temple Mount holy. Zionism began mostly secular: Jewish national home for safety after persecution and Holocaust. Religious Zionism: settling biblical land is a religious duty. Haredi (ultra-Orthodox, ~14.3% of population 2025): Torah study protects Israel; many reject secular Zionism; small Neturei Karta reject state before Messiah.",
+     "detail": "Haredi men long exempt from army (400 students in 1948 → tens of thousands); Supreme Court June 2024 ruled blanket exemption illegal; enlistment still low, reservists angry. Some religious-nationalist and some evangelical Christian groups hold end-times beliefs about land/Temple; most Jews do not. Muslims: Al-Aqsa Mosque compound (Haram al-Sharif) is Islam's third holiest site; Palestinian view: occupation and settlement are injustice. Iranian official view: Israel is illegitimate occupier. Israeli official view: Jewish homeland, self-defence. Attribute every claim — do not mix a whole people with a government.",
+     "source": "IDI / Supreme Court reporting",
+     "time": "2024-2026",
+     "status": "reported",
+     "url": "https://blogs.timesofisrael.com/israels-haredi-veto-is-exposing-a-crisis-in-the-countrys-social-contract/"
+    },
+    {
+     "tag": "WAR CONDUCT",
+     "title": "Gaza: numbers, courts, what is decided",
+     "simple": "Gaza Health Ministry via UN OCHA: 75,004 killed, 176,828 injured to 30 Dec 2026; identified dead include 21,976 children, 11,301 women. Lancet survey estimated 75,200 violent deaths already by Jan 2025 vs ministry 49,090 then — true total may be higher; ministry excludes hunger/lack-of-care deaths and missing under rubble.",
+     "detail": "ICJ South Africa v Israel: Jan/Mar/May 2024 provisional measures, claims plausible, prevent genocide acts, aid access — NOT a final genocide judgment; merits pending. ICC Nov 2024 arrest warrants Netanyahu + Gallant (and Hamas Deif): alleged war crimes/crimes against humanity incl. starvation, murder, persecution — not genocide charge, not convictions. UN experts/human rights orgs allege genocide, torture in detention, forced displacement; Israel rejects, says it targets Hamas, follows law, numbers are Hamas-run and inflated, civilian ratio low. US continued weapons transfers with conditions debates. World: many states condemned, some recognised Palestine, arms embargoes partial; US shielded at Security Council. Evidence honestly: mass civilian death is documented; legal word genocide is alleged and before court, not finally judged.",
+     "source": "UN OCHA; ICJ; ICC summaries",
+     "time": "2024-2026",
+     "status": "reported",
+     "url": "https://gazacount.org/articles/genocide-legal-status-icj-icc-un-bodies-5"
+    },
+    {
+     "tag": "ECONOMY",
+     "title": "Gas, tech, war cost",
+     "simple": "Leviathan (~553 bcm reserves) + Tamar (~389 bcm) + Karish gas: Israel produced ~26.3 bcm in 2025, exported 12.4 bcm to Egypt/Jordan; $35B Leviathan-Egypt deal to 2040 reported Dec 2025. Gas made Israel energy exporter, not importer.",
+     "detail": "War cost huge: defence 7.8% GDP 2025, budget NIS 143B Mar 2026; tech FDI fell, ~14,000 tech workers left in 2025 (Innovation Authority estimate), reservists away months, protests over Haredi draft and democracy. Shekel swung 3.13→3.38→3.25 per dollar late 2026. Strength: tech + gas + exports. Weakness: small, surrounded, every war hits home front and brain drain.",
+     "source": "Energy data / Jerusalem Post",
+     "time": "2025-2026",
+     "status": "reported",
+     "url": "https://petroeyes.com/countries/isr/"
+    },
+    {
+     "tag": "STRENGTH / WEAKNESS",
+     "title": "Honest chart in words",
+     "simple": "Strengths: US alliance, air force, layered shield, intelligence/cyber, nuclear ambiguity, tech economy, conscription+reserves, defence industry exports, gas.",
+     "detail": "Weaknesses: tiny land, no strategic depth, interceptor stocks burn fast and cost far more than cheap drones, dependence on US munitions, internal division (Haredi draft, far right, Arab citizens ~21%), brain drain, legitimacy/legal pressure, enemies on several fronts, home front under missile fire as today. Power is real; safety is not complete — that gap drives Israeli politics.",
+     "source": "Synthesis of sources above",
+     "time": "2 Jan 2027",
+     "status": "analysis",
+     "url": "https://www.knowisrael.org/explainers/israels-defence-and-security"
+    }
+   ]
   }
  },
  "localVoices": [
@@ -861,6 +1090,294 @@
    "url": "https://commandeleven.com/the-gps-war-documenting-the-strait-of-hormuz-spoofing-campaign/",
    "time": "2026",
    "status": "assessment"
+  }
+ ],
+ "israelZero": [
+  {
+   "chapter": "0 · The land",
+   "simple": "Small land between sea and desert, holy to three religions, fought over for thousands of years.",
+   "source": "UN / ICJ",
+   "time": "2024-2025",
+   "status": "reported",
+   "url": "https://www.knowisrael.org/explainers/israeli-settlements-history-law-population-and-politics",
+   "steps": [
+    [
+     "Ancient",
+     "Jewish kingdoms, then Babylon, Persia, Greece, Rome; Temple destroyed 70 CE, diaspora spreads worldwide."
+    ],
+    [
+     "Islamic centuries",
+     "Muslim rule most of 7th-20th centuries; Al-Aqsa/Dome of the Rock built 7th century; Crusades in between."
+    ],
+    [
+     "British Mandate",
+     "After WWI Britain rules Palestine; Balfour Declaration 1917 promises Jewish national home; Arab revolt, Jewish immigration, violence grows."
+    ],
+    [
+     "1948",
+     "UN partition plan rejected by Arab side; Israel declares independence; war; ~700,000 Palestinians displaced (Nakba); Israel survives, borders expand."
+    ]
+   ]
+  },
+  {
+   "chapter": "10 · State built under fire",
+   "simple": "Army, kibbutz, immigrants, and 'never again' after Holocaust built the first system.",
+   "source": "Historical record",
+   "time": "1948-1973",
+   "status": "reported",
+   "url": "https://www.knowisrael.org/explainers/how-israel-became-startup-nation",
+   "steps": [
+    [
+     "1948-49",
+     "IDF formed, conscription for men and women, reserves for life — whole society is the army's backup."
+    ],
+    [
+     "1967",
+     "Six-Day War: Israel captures West Bank, East Jerusalem, Gaza, Sinai, Golan. Occupation and settlements begin."
+    ],
+    [
+     "1973",
+     "Yom Kippur War surprise → intelligence rebuilt, Unit 8200 grows, Talpiot created."
+    ],
+    [
+     "1979-1994",
+     "Peace Egypt 1979, Jordan 1994; Oslo accords 1993 promise Palestinian state path, then collapse, intifadas."
+    ]
+   ]
+  },
+  {
+   "chapter": "20 · Why America stands there",
+   "simple": "Shared enemies, shared tech, domestic US politics, and strategic value in Middle East.",
+   "source": "CRS",
+   "time": "1946-2025",
+   "status": "reported",
+   "url": "https://israelinfacts.com/en/comprendre/us-aid-to-israel-figures-what-it-finances/",
+   "steps": [
+    [
+     "Money",
+     "$3.8B/year deal 2019-2028; $12.5B in 2024; ~$175B since 1946 nominal."
+    ],
+    [
+     "Weapons loop",
+     "Aid must mostly buy US weapons → US factories/jobs profit → Congress support stays strong."
+    ],
+    [
+     "Intelligence",
+     "SIGINT sharing NSA-8200 reported; missile defence built together; F-35I unique Israeli modifications allowed."
+    ],
+    [
+     "Diplomacy",
+     "US vetoes many Security Council resolutions; critics call double standard, supporters call alliance duty."
+    ]
+   ]
+  },
+  {
+   "chapter": "30 · Universities — brain before weapons",
+   "simple": "Knowledge is Israel's oil: no big oil, so brains became the resource.",
+   "source": "Israel CBS / OECD",
+   "time": "2023-2026",
+   "status": "reported",
+   "url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2024/320/12_24_320e.pdf",
+   "steps": [
+    [
+     "Technion",
+     "Engineering heart in Haifa; graduates seed startups and defence industry."
+    ],
+    [
+     "Weizmann + Hebrew U",
+     "Basic science → patents → drugs/tech companies (Yeda, Yissum)."
+    ],
+    [
+     "R&D money",
+     "Civilian R&D 6.3% GDP 2023, OECD highest; business does 93% of it."
+    ],
+    [
+     "Global labs",
+     "300+ multinational R&D centres; Intel largest private employer; Google/Apple/Nvidia design chips there."
+    ]
+   ]
+  },
+  {
+   "chapter": "40 · 8200 — school for hackers",
+   "simple": "Army picks 18-year-old maths talent, trains 3+ years on real secrets, then they build companies.",
+   "source": "Public reporting",
+   "time": "1952-2026",
+   "status": "reported",
+   "url": "https://www.israel-data.com/",
+   "steps": [
+    [
+     "Selection",
+     "Tests at school age; 8200/Talpiot/Mamram get first pick of technical talent."
+    ],
+    [
+     "Service",
+     "Listening, codebreaking, cyber offence/defence, big data, AI models."
+    ],
+    [
+     "Exit",
+     "Alumni found Check Point, Palo Alto, CyberArk, Wiz, NSO — defence and offence from same school."
+    ],
+    [
+     "Shadow",
+     "Pegasus abuse documented; 43 veterans protested spying on Palestinians in 2014 letter."
+    ]
+   ]
+  },
+  {
+   "chapter": "50 · Weapons industry",
+   "simple": "Three companies make most of it, sell to the world, exports pay for research.",
+   "source": "Defence Ministry via press",
+   "time": "2025",
+   "status": "reported",
+   "url": "https://www.calcalistech.com/ctechnews/article/skwz8q2lzx",
+   "steps": [
+    [
+     "IAI",
+     "Arrow, Heron drones, satellites, radar — state-owned spine."
+    ],
+    [
+     "Rafael",
+     "Iron Dome, David's Sling with Raytheon, Trophy, Spike, Iron Beam laser."
+    ],
+    [
+     "Elbit",
+     "Hermes drones, electronics, artillery, night vision — private, listed."
+    ],
+    [
+     "Exports",
+     "$19.2B record 2025; Europe 36%, Asia-Pacific 32%, Abraham Accords states 15%."
+    ]
+   ]
+  },
+  {
+   "chapter": "60 · Shield over the sky",
+   "simple": "Layers like floors of a house: low rockets, medium missiles, space interception, now laser.",
+   "source": "Public system data",
+   "time": "2011-2025",
+   "status": "reported",
+   "url": "https://www.knowisrael.org/explainers/israels-defence-and-security",
+   "steps": [
+    [
+     "Iron Dome",
+     "2011 first intercept; only shoots rockets predicted to hit people."
+    ],
+    [
+     "David's Sling",
+     "2017; medium rockets, cruise, short ballistic."
+    ],
+    [
+     "Arrow 2/3",
+     "High atmosphere / space; Germany first foreign Arrow 3 buyer, ~$6.5B."
+    ],
+    [
+     "Iron Beam",
+     "100kW laser delivered Dec 2025; cheap shot vs expensive interceptor — weather/range limits remain."
+    ]
+   ]
+  },
+  {
+   "chapter": "70 · Beliefs that move politics",
+   "simple": "Not one belief: secular, religious Zionist, Haredi, Arab Muslim/Christian, Druze — many Israels inside one state.",
+   "source": "IDI / court reporting",
+   "time": "2024-2026",
+   "status": "reported",
+   "url": "https://blogs.timesofisrael.com/israels-haredi-veto-is-exposing-a-crisis-in-the-countrys-social-contract/",
+   "steps": [
+    [
+     "Secular Zionism",
+     "Safety and normal nationhood; tech/army core."
+    ],
+    [
+     "Religious Zionism",
+     "Land as biblical promise; settlement as duty; strong in West Bank and some army units."
+    ],
+    [
+     "Haredi",
+     "Torah study as shield; exemption fight; 14.3% population, growing fast."
+    ],
+    [
+     "Palestinian/Muslim view",
+     "Al-Aqsa, occupation, return, justice — resistance framed as defence of land and holy place."
+    ]
+   ]
+  },
+  {
+   "chapter": "80 · Gaza and the courts",
+   "simple": "Mass death documented; legal labels fought in court; world divided, US shield holds.",
+   "source": "UN OCHA / ICJ / ICC",
+   "time": "2023-2026",
+   "status": "reported",
+   "url": "https://gazacount.org/articles/genocide-legal-status-icj-icc-un-bodies-5",
+   "steps": [
+    [
+     "7 Oct 2023",
+     "Hamas attack ~1,200 killed, hostages; Israel declares war to destroy Hamas."
+    ],
+    [
+     "Gaza toll",
+     "75,004 killed reported to 30 Dec 2026, 21,976 identified children; studies suggest undercount."
+    ],
+    [
+     "ICJ",
+     "Provisional measures 2024, genocide merits pending — alleged, not finally judged."
+    ],
+    [
+     "ICC",
+     "Warrants Netanyahu/Gallant for alleged war crimes/crimes against humanity; Israel rejects jurisdiction."
+    ]
+   ]
+  },
+  {
+   "chapter": "90 · Money and energy",
+   "simple": "Tech + gas + arms exports fund the machine; war and brain drain eat it.",
+   "source": "Energy/economy data",
+   "time": "2025-2026",
+   "status": "reported",
+   "url": "https://petroeyes.com/countries/isr/",
+   "steps": [
+    [
+     "Gas",
+     "Leviathan/Tamar/Karish; 12.4 bcm exported 2025 to Egypt/Jordan."
+    ],
+    [
+     "Tech",
+     "~18% GDP, 58% exports high-tech 2025; Wiz $32B exit."
+    ],
+    [
+     "War bill",
+     "Defence 7.8% GDP; reserves, reconstruction, lost tourism/investment."
+    ],
+    [
+     "Brain drain",
+     "~14,000 tech workers left 2025 estimate; protests and draft fight push more."
+    ]
+   ]
+  },
+  {
+   "chapter": "100 · Today, 2 Jan 2027",
+   "simple": "Eisenkot + Trump strike Iran; missiles answer; shelters, closed sky, and the old questions remain.",
+   "source": "AFP / Le Monde",
+   "time": "2 Jan 2027",
+   "status": "reported",
+   "url": "https://www.lemonde.fr/en/international/article/2027/01/02/gadi-eisenkot-takes-on-iran-in-his-first-war-as-israeli-prime-minister_6816906_4.html",
+   "steps": [
+    [
+     "Night 1-2 Jan",
+     "Joint US-Israel Operation True Alliance; Eisenkot says diplomacy exhausted, aim lasting damage to Iran nuclear/military."
+    ],
+    [
+     "Home front",
+     "Sirens, shelters, airspace closed, emergency to Sunday 20:00; 108 mild shelter injuries by 08:00."
+    ],
+    [
+     "Watch next",
+     "Interceptor stocks, Iran missile waves, Hormuz/oil, US politics, Haredi/protest pressure, court cases, Gaza ceasefire holding or breaking."
+    ],
+    [
+     "Honest end",
+     "Israel is powerful because system connects: America + brains + army + industry + belief + fear. Its weakness is same system under long war."
+    ]
+   ]
   }
  ]
 }
