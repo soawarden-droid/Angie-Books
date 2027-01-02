@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T16:42:00Z",
+ "updatedAt": "2027-01-02T17:13:38Z",
  "title": "War Intelligence",
  "sections": {
   "arsenals": {
@@ -118,7 +118,7 @@
      "tag": "USA",
      "title": "Two carrier groups in this round",
      "simple": "CENTCOM said USS Theodore Roosevelt + USS George H.W. Bush groups launched jets and Tomahawk cruise missiles.",
-     "detail": "America has 11 carriers total. By Nov 2026 three were in the Middle East for this war, Adm. Paparo said. Bombers ~140 (B-52/B-1/B-2), 500+ F-35A.",
+     "detail": "America has 11 carriers total. By Nov 2026 three were in the Middle East for this war, Adm. Paparo said. Bombers ~140 (B-52/B-1/B-2), 500+ F-35A. America's top general CLAIMED over 1,000 targets were struck. That is an official claim, not checked here.",
      "source": "CENTCOM via Al Jazeera / Military.com",
      "url": "https://www.military.com/iran-war-pulls-19000-pacific-troops-as-missile-stocks-run-low-top-admiral-says",
      "time": "2027-01-02",
@@ -127,7 +127,7 @@
     {
      "tag": "USA",
      "title": "MOAB dropped — first since 2017",
-     "simple": "CENTCOM confirmed one GBU-43 'Mother of All Bombs' on an Iranian island used by IRGC near Hormuz.",
+     "simple": "America confirmed one GBU-43 'Mother of All Bombs' was dropped. It hit Farsi Island, an island used by Iran's Guards.",
      "detail": "21,600 lb, GPS-guided, dropped from C-130. It is a huge blast bomb, not a bunker-buster. B-2s used 30,000-lb GBU-57 on Fordow back in June 2025.",
      "source": "CENTCOM via Jerusalem Post",
      "url": "https://www.jpost.com/middle-east/article-920077",
@@ -427,11 +427,11 @@
     {
      "tag": "CASUALTIES",
      "title": "Today's reported toll",
-     "simple": "Iran's emergency service now says 161 people died. It says 765 people were hurt. Earlier, the Health Ministry said 97 died. The number is still growing.",
-     "detail": "That report came at 14:28 GMT on Saturday. It covers 28 provinces. Iraq says 42 killed and 165 injured. Riyadh debris killed 12 and wounded 13, Saudi officials say. Kuwait debris killed 3 people. Dubai debris killed 1 person and hurt 12. Numbers can overlap. Do not add them together.",
-     "source": "Iran emergency service via ISNA / Shafaq",
-     "url": "https://www.shafaq.com/en/World/Iran-airstrike-toll-rises-161-dead-765-wounded",
-     "time": "2027-01-02 14:28 GMT",
+     "simple": "Iran's emergency service now says 161 people died. It says 765 people were hurt. Iraq now says 47 people died. It says 252 people were injured.",
+     "detail": "Iran's report came at 14:28 GMT on Saturday. It covers 28 provinces. Iraq's evening report rose from 42 dead. It also rose from 165 injured. Riyadh debris killed 12 and wounded 13, Saudi officials say. Kuwait debris killed 3 people. UAE officials say one person was killed. Injury reports there differ: 12 to 14 people. Numbers can overlap. Do not add them together.",
+     "source": "Iran emergency service via ISNA; Iraqi Security Media Cell",
+     "url": "https://www.shafaq.com/en/Security/Attacks-across-Iraq-kill-47-wound-252",
+     "time": "2027-01-02 14:28 GMT to evening GMT",
      "status": "reported"
     },
     {
@@ -458,7 +458,7 @@
      "tag": "DAILY LIFE",
      "title": "Hospitals, shelters, schools",
      "simple": "Iran hospitals on full alert. Tehran families offered hotels, free metro/buses. Tel Aviv people in shelters/underground car parks. UAE distance learning from Monday.",
-     "detail": "No total forcing people from home number found. Airspace virtually empty over Iran/Iraq/Kuwait/Israel/Syria/Bahrain/Jordan (Flightradar24 via Reuters).",
+     "detail": "No total forcing people from home number found. Airspace virtually empty over Iran/Iraq/Kuwait/Israel/Syria/Bahrain/Jordan (Flightradar24 via Reuters). Qatar schools move to distance learning from Monday 4 January. Distance learning means lessons by phone or computer at home.",
      "source": "Al Jazeera / AFP / Reuters",
      "url": "https://www.reuters.com/world/middle-east/airlines-cancel-flights-after-us-israeli-strikes-iran-2027-01-02/",
      "time": "2027-01-02",
@@ -513,11 +513,11 @@
     {
      "tag": "PREDICTION",
      "title": "Wider Gulf road",
-     "simple": "Embassy drones (Riyadh, Doha), debris deaths, tanker ban — Gulf states are already inside the war.",
-     "detail": "Signs: energy facilities hit, desalination/power targeted, more embassy/base strikes, airspace closures spreading.",
+     "simple": "Embassy drones, debris deaths and a tanker ban came first. Iran now claims a Cyprus base hit. Cyprus officials reported no damage.",
+     "detail": "France and Italy are sending warships toward Cyprus. A frigate is a navy warship that guards other ships. Signs to watch: energy places hit again. Watch for more embassy or base claims. Watch if airspace closures spread. This is a prediction, not fact.",
      "source": "Al Jazeera / Reuters",
      "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
-     "time": "2027-01-02",
+     "time": "2027-01-02 evening GMT",
      "status": "prediction"
     },
     {
@@ -981,6 +981,34 @@
    "risk": "High propaganda risk. Propaganda means one-sided stories to make you fear. One side is claiming its own success.",
    "source": "IRGC Telegram via AFP reporting",
    "url": "https://www.ndtv.com/world-news/us-israel-iran-war-live-updates-trump-confirms-fresh-strikes-on-iran-explosions-reported-across-iran-mojtaba-khamenei-12540168",
+   "kind": "local"
+  },
+  {
+   "who": "Iran Guards statement via Fars",
+   "where": "Akrotiri, Cyprus",
+   "lat": 34.62,
+   "lng": 32.98,
+   "time": "2027-01-02 evening GMT",
+   "claim": "The Guards claim they targeted and pounded Akrotiri base. They called it an American base. Britain says it is a British base.",
+   "verify": "single",
+   "verifyLabel": "Single-source unverified — Cyprus and British officials reported no damage. Two threats were stopped and one fell in the sea.",
+   "risk": "High propaganda risk. Propaganda means one-sided stories to make you fear. One side claims its own success.",
+   "source": "IRGC via Fars / Gulf News",
+   "url": "https://gulfnews.com/uae/middle-east-war-us-drops-mother-of-all-bombs-on-iran-uae-issues-missile-warnings-1.500802959",
+   "kind": "local"
+  },
+  {
+   "who": "Telegram ClashReport and OSINTWarfare repeating Guards claim",
+   "where": "Sea south of Chabahar",
+   "lat": 24.8,
+   "lng": 60.6,
+   "time": "2027-01-02 reported by 16:50 GMT",
+   "claim": "Channels repeat a Guards claim of a heavy missile attack. They say a US destroyer was targeted. A destroyer is a big navy warship.",
+   "verify": "single",
+   "verifyLabel": "Single-source unverified — channels repeating one claim is not proof. America has not confirmed a hit.",
+   "risk": "High propaganda risk. Fast channels race for speed. One side claims its own success.",
+   "source": "Telegram channels via Daily Zone Report",
+   "url": "https://dailyzonereport.com/event/28780/iran-s-irgc-navy-claims-missile-attack-on-uss-paul-hamilton",
    "kind": "local"
   }
  ],
