@@ -25,7 +25,7 @@
        "value": 48.3,
        "display": "$48.3B",
        "color": "#7ee787",
-       "note": "Still 97% above 2022; 7.8% of GDP — a country living on war footing."
+       "note": "Still 97% above 2022. 7.8% of GDP — a country living on war footing."
       },
       {
        "label": "Iran",
@@ -86,7 +86,7 @@
     },
     {
      "title": "Interceptor stocks burning — CSIS estimate",
-     "simple": "The shield is strong but not endless. CSIS estimated huge use in the 2026 war; rebuilding takes years, not months.",
+     "simple": "The shield is strong but not endless. CSIS estimated huge use in the 2026 war. Rebuilding takes years, not months.",
      "source": "CSIS Nov 2026 estimate via secondary reporting",
      "url": "https://thefactum.ai/articles/52cf56ba-8b4c-4978-a1ee-38a98a96c66b",
      "time": "2026-12",
@@ -192,7 +192,7 @@
    "charts": [
     {
      "title": "Cyber incidents, 5 days Feb–Mar 2026",
-     "simple": "One firm counted 290 incidents; Israel was most targeted. Old videos, AI content and bots spread panic.",
+     "simple": "One firm counted 290 incidents. Israel was most targeted. Old videos, AI content and bots spread panic.",
      "source": "Falcon Feeds",
      "url": "https://falconfeeds.io/blogs/iran-israel-conflict-cyber-warfare-information-operations-2026/",
      "time": "2026-03",
@@ -211,7 +211,7 @@
     {
      "tag": "AI",
      "title": "Lavender & Gospel — disputed",
-     "simple": "Investigative reports said AI flagged ~37,000 people in Gaza. Israel denies AI picks targets; says humans must check.",
+     "simple": "Investigative reports said AI flagged ~37,000 people in Gaza. Israel denies AI picks targets. Says humans must check.",
      "detail": "UN commission could not independently verify the numbers. No public code, logs or strike records prove accuracy. Treat every AI-targeting claim with this caveat.",
      "source": "+972 / IDF denial / UN COI",
      "url": "https://artificialweapons.com/case-studies/israel-ai-targeting-gaza",
@@ -251,7 +251,7 @@
     {
      "tag": "GPS WAR",
      "title": "Ships shown at airports",
-     "simple": "1,100+ Gulf ships reported GPS/AIS trouble in 24h after 28 Feb 2026; fake positions inland = spoofing.",
+     "simple": "1,100+ Gulf ships reported GPS/AIS trouble in 24h after 28 Feb 2026. Fake positions inland = spoofing.",
      "detail": "GPS signals are weak. A loud fake signal lies to ships, planes and phones. Starlink is banned in Iran (jail 6 months–2 years) and jammed, experts told Al Jazeera. Internet fell to ~2% today (NetBlocks).",
      "source": "Lloyd's List / Windward via dossier",
      "url": "https://commandeleven.com/the-gps-war-documenting-the-strait-of-hormuz-spoofing-campaign/",
@@ -261,7 +261,7 @@
     {
      "tag": "CYBER",
      "title": "Unit 8200 vs APTs + Handala",
-     "simple": "Israel Unit 8200: signals + cyber. Iran-linked APT33/34/35, MuddyWater, Handala, CyberAv3ngers — public attribution.",
+     "simple": "Israel Unit 8200: signals + cyber. Iran-linked APT33/34/35, MuddyWater, Handala, CyberAv3ngers — public naming who did it.",
      "detail": "Reported: camera hacking, command-link disruption, hack-and-leak, doxxing. Attribution is claim by firms/governments, rarely proven in court. Fear is a weapon on both sides.",
      "source": "Falcon Feeds / Cyble",
      "url": "https://falconfeeds.io/blogs/iran-israel-conflict-cyber-warfare-information-operations-2026/",
@@ -272,7 +272,7 @@
   },
   "economy": {
    "title": "Economy — where the money bleeds and flows",
-   "simple": "Oil is the world's blood pressure. Hormuz fear raises prices for everyone, even far away. Defence companies and oil sellers gain; families everywhere pay.",
+   "simple": "Oil is the world's blood pressure. Hormuz fear raises prices for everyone, even far away. Defence companies and oil sellers gain. Families everywhere pay.",
    "charts": [
     {
      "title": "Oil price shock",
@@ -331,7 +331,7 @@
      "tag": "HORMUZ",
      "title": "IRGC tanker ban from 17:00 Tehran",
      "simple": "Iran's foreign minister claims Hormuz is now closed — a claim, not proven. The US military suspended shipping protection, Qatar suspended loadings, and Oman told vessels to leave, reports say.",
-     "detail": "IRGC tanker-docking ban began 17:00 Tehran (13:30 GMT); violating terminals called legitimate targets. Whether ships still move is the real test. War-risk insurance was already about 7% of ship value per transit.",
+     "detail": "IRGC tanker-docking ban began 17:00 Tehran (13:30 GMT). Violating terminals called legitimate targets. Whether ships still move is the real test. War-risk insurance was already about 7% of ship value per transit.",
      "source": "Reuters / Bloomberg via reports",
      "url": "https://asia.nikkei.com/spotlight/iran-tensions/iran-war/oil-prices-seen-nearing-100-after-us-and-israeli-strikes-on-iran",
      "time": "2027-01-02 early afternoon GMT",
@@ -340,7 +340,7 @@
     {
      "tag": "IRAN ECONOMY",
      "title": "Oil sales already halted",
-     "simple": "President Pezeshkian said Iran no longer sells oil; ~43M barrels stranded on ~37 tankers (Kpler estimate).",
+     "simple": "President Pezeshkian said Iran no longer sells oil. ~43M barrels stranded on ~37 tankers (Kpler estimate).",
      "detail": "Sanctions + blockade + inflation already crushed the rial before today. War spending hides off-budget (SIPRI). Ordinary families pay first: prices, jobs, medicine.",
      "source": "Kpler / US Treasury via reports",
      "url": "https://www.ainvest.com/news/the-iran-strike-wave-is-not-the-oil-story-the-insurers-quote-is-2701/",
@@ -361,7 +361,7 @@
      "tag": "COST EXCHANGE",
      "title": "Cheap drone vs dear shield",
      "simple": "A ~$35k drone can force a far more expensive interceptor. That maths is Iran's strategy and America's headache.",
-     "detail": "Exact interceptor prices vary and are often classified; direction is public and clear from CSIS/RUSI stock-burn estimates. Long war = stock and budget war.",
+     "detail": "Exact interceptor prices vary and are often classified. Direction is public and clear from CSIS/RUSI stock-burn estimates. Long war = stock and budget war.",
      "source": "CSIS / RUSI estimates",
      "url": "https://thefactum.ai/articles/52cf56ba-8b4c-4978-a1ee-38a98a96c66b",
      "time": "2026-12",
@@ -371,7 +371,7 @@
      "tag": "WAR COST",
      "title": "America $48.3B by Nov 2026",
      "simple": "Pentagon: $48.3 billion to 13 Nov 2026, excluding base damage and January strikes. First 6 days at least $11.3B.",
-     "detail": "THAAD interceptor ~$12.7M, Patriot PAC-3 ~$3.7M vs Shahed ~$35k — ratio about 363:1 (estimates). Israel: NIS 35B ($11.5B) budgetary cost initial estimate; wider 48-day cost NIS 65B ($22B).",
+     "detail": "THAAD interceptor ~$12.7M, Patriot PAC-3 ~$3.7M vs Shahed ~$35k — ratio about 363:1 (estimates). Israel: NIS 35B ($11.5B) budgetary cost initial estimate. Wider 48-day cost NIS 65B ($22B).",
      "source": "Pentagon via AP / Israel Finance Ministry",
      "url": "https://www.wvlt.tv/2026/11/20/pentagon-puts-iran-war-cost-483-billion-excluding-base-damage/",
      "time": "2026-11-20",
@@ -381,7 +381,7 @@
      "tag": "IRAN HOUSEHOLDS",
      "title": "Rial 3.01 million per dollar, inflation 91%",
      "simple": "Food +114% year-on-year. Minimum wage worth ~$70, was ~$117. Economy shrank ~11% in first 6 months of war (official figures via AFP).",
-     "detail": "Oil sales stopped (Pezeshkian, 31 Dec); no oil loaded since 25 Aug 2026 (US Treasury claim); final delayed oil payments end mid-Jan 2027 (Kpler).",
+     "detail": "Oil sales stopped (Pezeshkian, 31 Dec). No oil loaded since 25 Aug 2026 (US Treasury claim). Final delayed oil payments end mid-Jan 2027 (Kpler).",
      "source": "Official figures via Al Jazeera/AFP",
      "url": "https://thebostonreport.com/2026/12/31/iran-rial-3-million-inflation-war-budget/",
      "time": "2026-12-31",
@@ -391,7 +391,7 @@
      "tag": "WHO PROFITS",
      "title": "Tanker owners + insurers win big",
      "simple": "Top 20 tanker firms: $27B+ profit in 9 months 2026. Frontline bookings $562,600/day. Insurance 7% of ship value per crossing vs 0.25% pre-war.",
-     "detail": "Defence stocks: no move today (markets shut); March day-1 rose, by September below prewar. Backlogs record: Lockheed $292B, RTX $340B. Losers: Iran households, Qatar/Kuwait/Bahrain, airlines, fuel buyers, taxpayers.",
+     "detail": "Defence stocks: no move today (markets shut). March day-1 rose, by September below prewar. Backlogs record: Lockheed $292B, RTX $340B. Losers: Iran households, Qatar/Kuwait/Bahrain, airlines, fuel buyers, taxpayers.",
      "source": "FT analysis / FinFlash",
      "url": "https://gemseconomy.com/2027/01/02/hormuz-war-risk-lifted-tanker-earnings-but-freight-rates-fell-from-their-october-peak/",
      "time": "2027-01-02",
@@ -417,7 +417,7 @@
     {
      "tag": "CASUALTIES",
      "title": "Today's reported toll",
-     "simple": "Iran Health Ministry: at least 97 killed, 389 wounded. Later an Alborz official said 27 workers died at one car factory — that may not be inside the 97, so the true total may be higher.",
+     "simple": "Iran Health Ministry: at least 97 killed, 389 wounded. Later an Alborz official said 27 workers died at one car factory. That may not be inside the 97, so the true total may be higher.",
      "detail": "Iraq: 42 killed, 165 injured. Riyadh debris: 12 killed, 13 wounded. Firuzabad 13 killed/20 injured. Shazand plant: 8 killed or injured in total, reports differ on deaths. Kuwait debris 3 killed, Dubai debris 1 killed/12 wounded. Numbers rise and reports can overlap — do not add them together.",
      "source": "Al Jazeera live blog",
      "url": "https://www.newindianexpress.com/live/2027/Jan/02/west-asia-conflict-live-updates",
@@ -428,7 +428,7 @@
      "tag": "LEADERS",
      "title": "Who is leading",
      "simple": "Supreme Leader Mojtaba Khamenei: fate still UNCONFIRMED. Iran's foreign minister says he was not killed but admits he has not spoken to him. Israel says too early to know.",
-     "detail": "IRGC chief Ahmad Vahidi spoke by phone on state TV, rejecting reports he was killed and vowing a firm response — a voice, not seen on camera. Iran state TV said former acting defence minister Majid Ebnelreza was killed with his wife. Jalili and Bagheri Kani deaths confirmed by Iran. Trump said 50-50, maybe 70-30, on Khamenei. No independent confirmation either way.",
+     "detail": "IRGC chief Ahmad Vahidi spoke by phone on state TV, rejecting reports he was killed and vowing a firm response. A voice, not seen on camera. Iran state TV said former acting defence minister Majid Ebnelreza was killed with his wife. Jalili and Bagheri Kani deaths confirmed by Iran. Trump said 50-50, maybe 70-30, on Khamenei. No independent confirmation either way.",
      "source": "AFP / CNN via reports / Iran state TV",
      "url": "https://clashreport.com/world/articles/araghchi-tells-cnn-mojtaba-khamenei-survives-latest-u-s-israeli-strikes-eaqh1dz9az",
      "time": "2027-01-02 ~13:28 GMT",
@@ -447,8 +447,8 @@
     {
      "tag": "DAILY LIFE",
      "title": "Hospitals, shelters, schools",
-     "simple": "Iran hospitals on full alert; Tehran families offered hotels, free metro/buses. Tel Aviv people in shelters/underground car parks. UAE distance learning from Monday.",
-     "detail": "No total displacement number found. Airspace virtually empty over Iran/Iraq/Kuwait/Israel/Syria/Bahrain/Jordan (Flightradar24 via Reuters).",
+     "simple": "Iran hospitals on full alert. Tehran families offered hotels, free metro/buses. Tel Aviv people in shelters/underground car parks. UAE distance learning from Monday.",
+     "detail": "No total forcing people from home number found. Airspace virtually empty over Iran/Iraq/Kuwait/Israel/Syria/Bahrain/Jordan (Flightradar24 via Reuters).",
      "source": "Al Jazeera / AFP / Reuters",
      "url": "https://www.reuters.com/world/middle-east/airlines-cancel-flights-after-us-israeli-strikes-iran-2027-01-02/",
      "time": "2027-01-02",
@@ -601,7 +601,7 @@
     },
     {
      "title": "People counted — Gaza and Israel",
-     "simple": "Numbers are reported, not complete. Gaza count does not separate fighters and civilians; studies say true deaths may be higher.",
+     "simple": "Numbers are reported, not complete. Gaza count does not separate fighters and civilians. Studies say true deaths may be higher.",
      "source": "Gaza Health Ministry via UN OCHA",
      "time": "30 Dec 2026",
      "status": "reported",
@@ -633,7 +633,7 @@
      "tag": "TODAY · 2 JAN 2027",
      "title": "Israel today: Eisenkot's first war",
      "simple": "PM Gadi Eisenkot, in office since 10 Dec 2026, launched joint Operation True Alliance with the US against Iran overnight 1-2 Jan.",
-     "detail": "Airspace closed, gatherings banned, schools and non-essential work shut until Sunday 20:00, hospitals moved underground. Magen David Adom: 108 mild injuries by 08:00, mostly rushing to shelters, 67 to hospital; military reported no direct missile/debris impacts that morning. Protests by Netanyahu supporters and far right continue at home.",
+     "detail": "Airspace closed, gatherings banned, schools and non-essential work shut until Sunday 20:00, hospitals moved underground. Magen David Adom: 108 mild injuries by 08:00, mostly rushing to shelters, 67 to hospital. Military reported no direct missile/debris impacts that morning. Protests by Netanyahu supporters and far right continue at home.",
      "source": "Daily Sabah / AFP; Le Monde",
      "time": "2 Jan 2027",
      "status": "reported",
@@ -642,8 +642,8 @@
     {
      "tag": "LAND & PEOPLE",
      "title": "1948 to today, short and honest",
-     "simple": "Israel declared independence 1948; Palestinians call the displacement of ~700,000 people the Nakba. Wars 1948, 1967, 1973, 1982, 2006, Gaza wars, 7 Oct 2023 Hamas attack (~1,200 killed, hostages taken), then Gaza war and Iran wars.",
-     "detail": "Since 1967 Israel occupies West Bank and East Jerusalem; Gaza blockade/occupation status is disputed in wording, UN still calls it occupied. About 503,700 settlers in West Bank + 233,600 in East Jerusalem (UN report Mar 2025, Peace Now data), beside ~3 million Palestinians. UN Security Council and ICJ (2004, 2024) hold settlements breach international law; Israel disputes this and says land is disputed, not occupied. In Dec 2026 Eisenkot government advanced 3,028 more settlement homes.",
+     "simple": "Israel declared independence 1948. Palestinians call the forcing people from home of ~700,000 people the Nakba. Wars 1948, 1967, 1973, 1982, 2006, Gaza wars, 7 Oct 2023 Hamas attack (~1,200 killed, hostages taken), then Gaza war and Iran wars.",
+     "detail": "Since 1967 Israel occupies West Bank and East Jerusalem. Gaza blockade/occupation status is disputed in wording, UN still calls it occupied. About 503,700 settlers in West Bank + 233,600 in East Jerusalem (UN report Mar 2025, Peace Now data), beside ~3 million Palestinians. UN Security Council and ICJ (2004, 2024) hold settlements breach international law. Israel disputes this and says land is disputed, not occupied. In Dec 2026 Eisenkot government advanced 3,028 more settlement homes.",
      "source": "UN / ICJ via KnowIsrael; Al Jazeera",
      "time": "2025-2026",
      "status": "reported",
@@ -652,8 +652,8 @@
     {
      "tag": "WHY POWERFUL",
      "title": "The American shield",
-     "simple": "US is Israel's biggest backer: $3.8B/year military aid 2019-2028, $12.5B in 2024, about $175B total since 1946 (CRS, not inflation-adjusted; ~$298B in 2024 dollars).",
-     "detail": "Money mostly must buy American weapons — so US companies also profit. On top: intelligence sharing, missile-defence co-development (Arrow, David's Sling, Iron Dome funding), US bases/stockpiles, diplomatic vetoes at UN Security Council. Critics call this a double standard, especially on nuclear rules; supporters say it deters enemies and buys US influence. Both claims are attributed views.",
+     "simple": "US is Israel's biggest backer: $3.8B/year military aid 2019-2028, $12.5B in 2024, about $175B total since 1946 (CRS, not inflation-adjusted. ~$298B in 2024 dollars).",
+     "detail": "Money mostly must buy American weapons — so US companies also profit. On top: intelligence sharing, missile-defence co-development (Arrow, David's Sling, Iron Dome funding), US bases/stockpiles, diplomatic vetoes at UN Security Council. Critics call this a double standard, especially on nuclear rules. Supporters say it deters enemies and buys US influence. Both claims are attributed views.",
      "source": "CRS via Israel in Facts",
      "time": "May 2025 table",
      "status": "reported",
@@ -672,8 +672,8 @@
     {
      "tag": "UNIVERSITIES",
      "title": "Technion, Weizmann, Hebrew U — the brain factories",
-     "simple": "Technion (Haifa, 1912) claims graduates founded over half of Israeli startups; a study it commissioned counted 1,319 graduates founding/managing 1,602 companies, 95,500 jobs (1995-2015). Three Technion chemists won Nobel Prizes 2004-2011.",
-     "detail": "Weizmann Institute: Yeda company turned research into Copaxone drug, ~$2B total royalties reported. Hebrew University Yissum: 10,000+ patents by 2017, ~880 licensed technologies. Tel Aviv and Ben-Gurion (Beersheba cyber park) complete the chain. Civilian R&D 6.3% of GDP in 2023, highest in OECD; ~7,300 tech startups, 42 unicorns May 2026, 300+ multinational R&D centres (Intel, Google, Apple, Nvidia...).",
+     "simple": "Technion (Haifa, 1912) claims graduates founded over half of Israeli startups. A study it commissioned counted 1,319 graduates founding/managing 1,602 companies, 95,500 jobs (1995-2015). Three Technion chemists won Nobel Prizes 2004-2011.",
+     "detail": "Weizmann Institute: Yeda company turned research into Copaxone drug, ~$2B total royalties reported. Hebrew University Yissum: 10,000+ patents by 2017, ~880 licensed technologies. Tel Aviv and Ben-Gurion (Beersheba cyber park) complete the chain. Civilian R&D was 6.3% of GDP in 2023. That was the highest in the OECD. There are about 7,300 tech startups. There were 42 unicorns in May 2026. Over 300 foreign R&D centres are there: Intel, Google, Apple, Nvidia.",
      "source": "Israel CBS; startup research",
      "time": "2023-2026",
      "status": "reported",
@@ -683,7 +683,7 @@
      "tag": "HACKERS",
      "title": "Unit 8200 → startups → cyber power",
      "simple": "Unit 8200 is signals intelligence + cyber, like a small NSA staffed by conscripts chosen at 18 for maths/code talent. Alumni founded Check Point, Palo Alto Networks, CyberArk, Waze, Wiz (Google bought Wiz $32B, closed 2026).",
-     "detail": "Talpiot program takes top students into physics/engineering + officer training. Mamram/Unit 81 do computing and special tech. The loop: army trains → startups sell worldwide → money and skills return. Dark side: NSO Group (8200 alumni) Pegasus spyware documented against journalists/activists in dozens of countries (Pegasus Project 2021); US put NSO on Entity List 2021; WhatsApp won damages. Israel says exports are licensed for crime/terror only.",
+     "detail": "Talpiot program takes top students into physics/engineering + officer training. Mamram/Unit 81 do computing and special tech. The loop: army trains → startups sell worldwide → money and skills return. Dark side: NSO Group was built by 8200 alumni. Its Pegasus spyware was documented against journalists and activists in dozens of countries. Pegasus Project reported this in 2021. The US put NSO on its Entity List in 2021. WhatsApp won damages in court. Israel says exports are licensed for crime/terror only.",
      "source": "Public reporting compilation",
      "time": "2021-2026",
      "status": "reported",
@@ -692,8 +692,8 @@
     {
      "tag": "CYBER WAR",
      "title": "Stuxnet and the invisible front",
-     "simple": "Stuxnet worm damaged ~1,000 Iranian centrifuges at Natanz around 2010. US reporting credits joint NSA + Unit 8200; never officially confirmed by Israel.",
-     "detail": "Also publicly attributed/reported: Flame/Duqu espionage malware, pager explosions against Hezbollah Sept 2024 (supply-chain operation, widely attributed to Israel, not officially claimed in full). Iran-linked groups answer with hack-and-leak and attacks on Israeli infrastructure. Attribution in cyber is often claim, not proof — this page labels it.",
+     "simple": "Stuxnet worm damaged ~1,000 Iranian centrifuges at Natanz around 2010. US reporting credits joint NSA + Unit 8200. Never officially confirmed by Israel.",
+     "detail": "Also publicly attributed/reported: Flame/Duqu espionage malware, pager explosions against Hezbollah Sept 2024 (supply-chain operation, widely attributed to Israel, not officially claimed in full). Iran-linked groups answer with hack-and-leak and attacks on Israeli basic systems like roads, power, water. Attribution in cyber is often claim, not proof — this page labels it.",
      "source": "NYT reporting via summaries",
      "time": "2010-2024",
      "status": "reported",
@@ -703,7 +703,7 @@
      "tag": "SYSTEMS",
      "title": "Shield, sword, eyes",
      "simple": "Iron Dome (short rockets), David's Sling (medium), Arrow 2/3 (ballistic, Arrow 3 in space), Iron Beam laser delivered 28 Dec 2025. Trophy protects tanks, Spike anti-tank, Merkava tank, F-35I Adir with Israeli systems inside, Heron/Hermes drones, Ofek spy satellites on Shavit rockets, Jericho missiles.",
-     "detail": "Makers: IAI (Arrow, Heron, satellites, radar), Rafael (Iron Dome, Trophy, Spike, Iron Beam), Elbit (Hermes, electronics, artillery). Exports record $19.2B in 2025, ~90% by these three; Germany Arrow 3 deal ~$6.5B biggest ever. Battle-tested label is their selling point — critics say Gaza is the test field; companies say defence of civilians. Both attributed.",
+     "detail": "Makers: IAI (Arrow, Heron, satellites, radar), Rafael (Iron Dome, Trophy, Spike, Iron Beam), Elbit (Hermes, electronics, artillery). Exports record $19.2B in 2025, ~90% by these three. Germany Arrow 3 deal ~$6.5B biggest ever. Battle-tested label is their selling point — critics say Gaza is the test field. Companies say defence of civilians. Both attributed.",
      "source": "Israel Defence Ministry via press",
      "time": "2025-2026",
      "status": "reported",
@@ -712,8 +712,8 @@
     {
      "tag": "AI WAR",
      "title": "Lavender and Gospel — disputed",
-     "simple": "+972 Magazine/Local Call (Apr 2024), citing intelligence officers: Lavender AI marked up to 37,000 Palestinians as possible militants, ~10% error, human check sometimes ~20 seconds. Gospel generated building targets fast.",
-     "detail": "IDF answer: not an AI system that recommends targets; a database cross-referencing intelligence, analysts must independently examine, officer approves. UN commission could not independently verify; HRW raised accuracy/geolocation concerns. No public code/logs, so accuracy cannot be proven either way from public data.",
+     "simple": "+972 Magazine and Local Call reported this in Apr 2024. They cited intelligence officers. Lavender AI marked up to 37,000 Palestinians as possible militants. Error was about 10%. Human check was sometimes about 20 seconds. Gospel generated building targets fast.",
+     "detail": "IDF answer: not an AI system that recommends targets. A database cross-referencing intelligence, analysts must independently examine, officer approves. UN commission could not independently verify. HRW raised accuracy/geolocation concerns. No public code/logs, so accuracy cannot be proven either way from public data.",
      "source": "+972/Local Call; IDF response; HRW",
      "time": "2024-2026",
      "status": "claim + denial",
@@ -722,8 +722,8 @@
     {
      "tag": "BELIEFS",
      "title": "Judaism, Zionism, and who believes what",
-     "simple": "Judaism: one God, Torah, covenant, Jerusalem/Temple Mount holy. Zionism began mostly secular: Jewish national home for safety after persecution and Holocaust. Religious Zionism: settling biblical land is a religious duty. Haredi (ultra-Orthodox, ~14.3% of population 2025): Torah study protects Israel; many reject secular Zionism; small Neturei Karta reject state before Messiah.",
-     "detail": "Haredi men long exempt from army (400 students in 1948 → tens of thousands); Supreme Court June 2024 ruled blanket exemption illegal; enlistment still low, reservists angry. Some religious-nationalist and some evangelical Christian groups hold end-times beliefs about land/Temple; most Jews do not. Muslims: Al-Aqsa Mosque compound (Haram al-Sharif) is Islam's third holiest site; Palestinian view: occupation and settlement are injustice. Iranian official view: Israel is illegitimate occupier. Israeli official view: Jewish homeland, self-defence. Attribute every claim — do not mix a whole people with a government.",
+     "simple": "Judaism: one God, Torah, covenant, Jerusalem/Temple Mount holy. Zionism began mostly secular: Jewish national home for safety after persecution and Holocaust. Religious Zionism: settling biblical land is a religious duty. Haredi (ultra-Orthodox, ~14.3% of population 2025): Torah study protects Israel. Many reject secular Zionism. Small Neturei Karta reject state before Messiah.",
+     "detail": "Haredi men were long not required to serve from the army. It was 400 students in 1948. Now it is tens of thousands. In June 2024, the Supreme Court ruled the blanket not required to serveion illegal. Enlistment is still low. Reservists are angry. Some religious-nationalist and some evangelical Christian groups hold end-times beliefs about land/Temple. Most Jews do not. Muslims: Al-Aqsa Mosque compound (Haram al-Sharif) is Islam's third holiest site. Palestinian view: occupation and settlement are injustice. Iranian official view: Israel is illegitimate occupier. Israeli official view: Jewish homeland, self-defence. Attribute every claim — do not mix a whole people with a government.",
      "source": "IDI / Supreme Court reporting",
      "time": "2024-2026",
      "status": "reported",
@@ -732,8 +732,8 @@
     {
      "tag": "WAR CONDUCT",
      "title": "Gaza: numbers, courts, what is decided",
-     "simple": "Gaza Health Ministry via UN OCHA: 75,004 killed, 176,828 injured to 30 Dec 2026; identified dead include 21,976 children, 11,301 women. Lancet survey estimated 75,200 violent deaths already by Jan 2025 vs ministry 49,090 then — true total may be higher; ministry excludes hunger/lack-of-care deaths and missing under rubble.",
-     "detail": "ICJ South Africa v Israel: Jan/Mar/May 2024 provisional measures, claims plausible, prevent genocide acts, aid access — NOT a final genocide judgment; merits pending. ICC Nov 2024 arrest warrants Netanyahu + Gallant (and Hamas Deif): alleged war crimes/crimes against humanity incl. starvation, murder, persecution — not genocide charge, not convictions. UN experts/human rights orgs allege genocide, torture in detention, forced displacement; Israel rejects, says it targets Hamas, follows law, numbers are Hamas-run and inflated, civilian ratio low. US continued weapons transfers with conditions debates. World: many states condemned, some recognised Palestine, arms embargoes partial; US shielded at Security Council. Evidence honestly: mass civilian death is documented; legal word genocide is alleged and before court, not finally judged.",
+     "simple": "Gaza Health Ministry via UN OCHA: 75,004 killed, 176,828 injured to 30 Dec 2026. Identified dead include 21,976 children, 11,301 women. A Lancet survey estimated 75,200 violent deaths by Jan 2025. The ministry said 49,090 then. The true total may be higher. The ministry count does not include hunger deaths. It does not include lack-of-care deaths. It does not include missing people under rubble.",
+     "detail": "ICJ South Africa v Israel: Jan/Mar/May 2024 provisional measures, claims plausible, prevent genocide acts, aid access — NOT a final genocide judgment. Merits pending. ICC Nov 2024 arrest warrants Netanyahu + Gallant (and Hamas Deif): claimed war crimes/crimes against humanity incl. starvation, murder, persecution — not genocide charge, not convictions. UN experts and human rights groups claim genocide. They claim torture in being held in prison. They claim forced forcing people from home. Israel rejects this. Israel says it targets Hamas and follows law. Israel says numbers are Hamas-run and inflated. Israel says the civilian ratio is low. US continued weapons transfers with conditions debates. World: many states condemned, some recognised Palestine, arms embargoes partial. US shielded at Security Council. Evidence honestly: mass civilian death is documented. Legal word genocide is claimed and before court, not finally judged.",
      "source": "UN OCHA; ICJ; ICC summaries",
      "time": "2024-2026",
      "status": "reported",
@@ -742,8 +742,8 @@
     {
      "tag": "ECONOMY",
      "title": "Gas, tech, war cost",
-     "simple": "Leviathan (~553 bcm reserves) + Tamar (~389 bcm) + Karish gas: Israel produced ~26.3 bcm in 2025, exported 12.4 bcm to Egypt/Jordan; $35B Leviathan-Egypt deal to 2040 reported Dec 2025. Gas made Israel energy exporter, not importer.",
-     "detail": "War cost huge: defence 7.8% GDP 2025, budget NIS 143B Mar 2026; tech FDI fell, ~14,000 tech workers left in 2025 (Innovation Authority estimate), reservists away months, protests over Haredi draft and democracy. Shekel swung 3.13→3.38→3.25 per dollar late 2026. Strength: tech + gas + exports. Weakness: small, surrounded, every war hits home front and brain drain.",
+     "simple": "Gas fields: Leviathan about 553 bcm. Tamar about 389 bcm. Karish is smaller. Israel produced about 26.3 bcm in 2025. It sold 12.4 bcm to Egypt and Jordan. A $35 billion Leviathan-Egypt deal to 2040 was reported in Dec 2025. Gas made Israel energy exporter, not importer.",
+     "detail": "War cost is huge. Defence was 7.8% of GDP in 2025. Budget was NIS 143 billion in March 2026. Foreign tech money fell. About 14,000 tech workers left in 2025, Innovation Authority estimates. Reservists were away for months. People protested the Haredi draft and democracy. Shekel swung 3.13→3.38→3.25 per dollar late 2026. Strength: tech + gas + exports. Weakness: small, surrounded, every war hits home front and brain drain.",
      "source": "Energy data / Jerusalem Post",
      "time": "2025-2026",
      "status": "reported",
@@ -753,7 +753,7 @@
      "tag": "STRENGTH / WEAKNESS",
      "title": "Honest chart in words",
      "simple": "Strengths: US alliance, air force, layered shield, intelligence/cyber, nuclear ambiguity, tech economy, conscription+reserves, defence industry exports, gas.",
-     "detail": "Weaknesses: tiny land, no strategic depth, interceptor stocks burn fast and cost far more than cheap drones, dependence on US munitions, internal division (Haredi draft, far right, Arab citizens ~21%), brain drain, legitimacy/legal pressure, enemies on several fronts, home front under missile fire as today. Power is real; safety is not complete — that gap drives Israeli politics.",
+     "detail": "Weak points: tiny land. No deep safe space. Interceptor stocks finish fast. They cost far more than cheap drones. Israel needs US weapons. Inside, people fight over Haredi army service. Arab citizens are about 21%. Smart people leave. Legitimacy/legal pressure, enemies on several fronts, home front under missile fire as today. Power is real. Safety is not complete — that gap drives Israeli politics.",
      "source": "Synthesis of sources above",
      "time": "2 Jan 2027",
      "status": "analysis",
@@ -769,10 +769,10 @@
    "lat": 35.72,
    "lng": 51.3,
    "time": "2027-01-02 ~02:00 Tehran",
-   "claim": "Heard 4 explosions in his neighbourhood, then 4 more behind his house; Mashhad attacked minutes earlier. No explosion footage, voice account only.",
+   "claim": "Heard 4 explosions in his neighbourhood, then 4 more behind his house. Mashhad attacked minutes earlier. No explosion footage, voice account only.",
    "verify": "corroborated",
-   "verifyLabel": "Corroborated — matches many Tehran reports same hour",
-   "risk": "Reporter for state-linked CGTN; account is first-person but employer has a side.",
+   "verifyLabel": "Matches other reports — matches many Tehran reports same hour",
+   "risk": "Reporter for state-linked CGTN. Account is first-person but employer has a side.",
    "source": "CGTN Instagram",
    "url": "https://www.instagram.com/reel/DhrN_BngX_K/",
    "kind": "local"
@@ -783,10 +783,10 @@
    "lat": 35.8,
    "lng": 51.42,
    "time": "2027-01-02 02:07–02:10 Tehran",
-   "claim": "Several explosions heard; loud blast toward eastern Tehran while filming.",
+   "claim": "Several explosions heard. Loud blast toward eastern Tehran while filming.",
    "verify": "corroborated",
-   "verifyLabel": "Corroborated — same time/place pattern as other Tehran witnesses",
-   "risk": "State media correspondent; still an eyewitness ear, not proof of target.",
+   "verifyLabel": "Matches other reports — same time/place pattern as other Tehran witnesses",
+   "risk": "State media correspondent. Still an eyewitness ear, not proof of target.",
    "source": "CGTN Facebook",
    "url": "https://www.facebook.com/reel/1725153019190291/",
    "kind": "local"
@@ -799,8 +799,8 @@
    "time": "2027-01-01 22:13 UTC",
    "claim": "Explosions heard in Mashhad. Headline claim went further: US aircraft struck Khamenei shelter — original post did not say that.",
    "verify": "single",
-   "verifyLabel": "Single origin — 6 accounts repeating one post is NOT 6 confirmations; shelter claim unverified",
-   "risk": "Aggregator channels race for speed; headline inflation is propaganda risk.",
+   "verifyLabel": "Single origin — 6 accounts repeating one post is NOT 6 confirmations. Shelter claim unverified",
+   "risk": "Aggregator channels race for speed. Headline inflation is risk it is one-sided persuasion.",
    "source": "Intel Mapper cross-check",
    "url": "https://intelmapper.com/e/tg_ClashReport_112520.html",
    "kind": "local"
@@ -811,10 +811,10 @@
    "lat": 36.28,
    "lng": 59.58,
    "time": "2027-01-02 00:26",
-   "claim": "Thick smoke over city at night; Fars said residents heard 3 explosions.",
+   "claim": "Thick smoke over city at night. Fars said residents heard 3 explosions.",
    "verify": "corroborated",
-   "verifyLabel": "Corroborated explosions/smoke; exact place in video not geolocated",
-   "risk": "Fars is semi-official Iranian; video could be reused — date not proven from pixels alone.",
+   "verifyLabel": "Corroborated explosions/smoke. Exact place in video not geolocated",
+   "risk": "Fars is semi-official Iranian. Video could be reused — date not proven from pixels alone.",
    "source": "Telegram via israel.fm",
    "url": "https://israel.fm/middle-east/breaking-initial-reports-multiple-explosions-iran-mashhad/",
    "kind": "local"
@@ -825,10 +825,10 @@
    "lat": 35.69,
    "lng": 51.39,
    "time": "2027-01-01 22:45 UTC",
-   "claim": "5–6 airstrikes in Tehran; attacks across 11 cities incl. Isfahan, Qom, Karaj, Tabriz.",
+   "claim": "5–6 airstrikes in Tehran. Attacks across 11 cities incl. Isfahan, Qom, Karaj, Tabriz.",
    "verify": "corroborated",
-   "verifyLabel": "Partly corroborated later by many reports; first claim itself was single-channel",
-   "risk": "Pro-Iran monitoring channel; fast and sometimes ahead, sometimes inflated.",
+   "verifyLabel": "Partly matches other reports later by many reports. First claim itself was single-channel",
+   "risk": "Pro-Iran monitoring channel. Fast and sometimes ahead, sometimes inflated.",
    "source": "Hamer Intel alert",
    "url": "https://hamerintel.com/data/alerts/34704",
    "kind": "local"
@@ -841,7 +841,7 @@
    "time": "2027-01-02",
    "claim": "Reporter in Persian says civilian fuel distribution site burning after strikes.",
    "verify": "unverified",
-   "verifyLabel": "UNVERIFIED — fact-check found no geolocation/timestamp/satellite match; may be old video reused",
+   "verifyLabel": "UNVERIFIED — fact-check found no geolocation/timestamp/satellite match. May be old video reused",
    "risk": "High: RT/BRICS amplification, emotional civilian framing. Do not treat as fact.",
    "source": "MEAWW fact check",
    "url": "https://news.meaww.com/fact-check-does-the-video-show-a-tehran-fuel-depot-hit-in-us-israeli-strikes-in-january-2027",
@@ -856,7 +856,7 @@
    "claim": "Night explosions, orange fireballs and smoke over Mashhad.",
    "verify": "geolocated",
    "verifyLabel": "Verified by NYT desk (their check, shown here as their claim)",
-   "risk": "Big-media verification — useful, but asked not to rely on big media alone; compare with locals above.",
+   "risk": "Big-media verification — useful, but asked not to rely on big media alone. Compare with locals above.",
    "source": "New York Times Instagram",
    "url": "https://www.instagram.com/reel/Dhry5RHhTbj/",
    "kind": "bigmedia"
@@ -870,7 +870,7 @@
    "claim": "Social footage labelled verified by CNN: Tehran night damage, Mashhad projectile.",
    "verify": "geolocated",
    "verifyLabel": "CNN-labelled verified — their process, not ours",
-   "risk": "Compilation edits many clips; each clip still needs its own place/time.",
+   "risk": "Compilation edits many clips. Each clip still needs its own place/time.",
    "source": "CNN Facebook",
    "url": "https://www.facebook.com/reel/2468776660558134/",
    "kind": "bigmedia"
@@ -881,10 +881,10 @@
    "lat": 35.7,
    "lng": 51.42,
    "time": "2027-01-02 02:07 Tehran",
-   "claim": "Five consecutive explosions at 2:07 a.m.; a resident said: when I heard the explosions, I knew the war had started again. Streets later largely functioning, gatherings in squares.",
+   "claim": "Five consecutive explosions at 2:07 a.m.. A resident said: when I heard the explosions, I knew the war had started again. Streets later largely functioning, gatherings in squares.",
    "verify": "corroborated",
-   "verifyLabel": "Corroborated — matches many Tehran witness reports same hour",
-   "risk": "Xinhua is Chinese state media; first-person account, but employer has a side.",
+   "verifyLabel": "Matches other reports — matches many Tehran witness reports same hour",
+   "risk": "Xinhua is Chinese state media. First-person account, but employer has a side.",
    "source": "Xinhua",
    "url": "https://english.news.cn/20270102/03d8f31a17454d54bb8b5caec311fe27/c.html",
    "kind": "local"
@@ -909,9 +909,9 @@
    "lat": 34.68,
    "lng": 33.04,
    "time": "2027-01-02 morning",
-   "claim": "Residents reported hearing explosions as air defences were reported active near the British base area; phone alerts told people to stay indoors, then all-clear.",
+   "claim": "Residents reported hearing explosions as air defences were reported active near the British base area. Phone alerts told people to stay indoors, then all-clear.",
    "verify": "single",
-   "verifyLabel": "Single-source unverified for the sounds; alerts and missile detection corroborated by Cyprus officials, target unconfirmed",
+   "verifyLabel": "Single-source unverified for the sounds. Alerts and missile detection matches other reports by Cyprus officials, target unconfirmed",
    "risk": "Local sounds do not prove who aimed where. Big-media and official claims disagree on the target.",
    "source": "Cyprus Mail via Palestine Chronicle",
    "url": "https://www.palestinechronicle.com/war-reaches-europes-doorstep-explosions-reported-near-british-base-in-cyprus/",
@@ -925,11 +925,11 @@
    "steps": [
     [
      "0 · The idea",
-     "Engineers choose range and weight. Iran built missiles because its jets are old; Israel/US built interceptors because missiles fly over borders."
+     "Engineers choose range and weight. Iran built missiles because its jets are old. Israel/US built interceptors because missiles fly over borders."
     ],
     [
      "10 · Materials",
-     "Steel/composite body, solid or liquid fuel, guidance computer, warhead. Solid fuel (Sejjil) waits ready; liquid fuel needs preparation."
+     "Steel/composite body, solid or liquid fuel, guidance computer, warhead. Solid fuel (Sejjil) waits ready. Liquid fuel needs preparation."
     ],
     [
      "25 · Factory",
@@ -937,7 +937,7 @@
     ],
     [
      "40 · Launcher",
-     "Truck launchers move and hide; silos are fixed. Mobility is survival — that is public doctrine everywhere."
+     "Truck launchers move and hide. Silos are fixed. Mobility is survival — that is public doctrine everywhere."
     ],
     [
      "55 · Eyes",
@@ -1009,7 +1009,7 @@
     ],
     [
      "50 · Carriers",
-     "11 carriers; two groups in this round (CENTCOM). Floating airports with guard ships, submarines, Tomahawks."
+     "11 carriers. Two groups in this round (CENTCOM). Floating airports with guard ships, submarines, Tomahawks."
     ],
     [
      "75 · Space + AI",
@@ -1047,7 +1047,7 @@
     ],
     [
      "100 · Weakness",
-     "Tiny geography, no depth; every missile wave closes schools/airspace; interceptor maths."
+     "Tiny geography, no depth. Every missile wave closes schools/airspace. Interceptor maths."
     ]
    ],
    "source": "RUSI / SIPRI / public reporting",
@@ -1069,7 +1069,7 @@
     ],
     [
      "50 · IRGC network",
-     "Missile force, navy fast boats/mines, cyber groups (APT/Handala attribution), Quds Force proxies (Iraq PMF, Hezbollah, Houthis — public reporting)."
+     "Missile force, navy fast boats/mines, cyber groups (APT/Handala naming who did it), Quds Force proxies (Iraq PMF, Hezbollah, Houthis — public reporting)."
     ],
     [
      "75 · Gulf leverage",
@@ -1095,7 +1095,7 @@
     ],
     [
      "Brain",
-     "Data centres + AI join pictures into one map. Palantir Maven public example; Lavender/Gospel disputed."
+     "Data centres + AI join pictures into one map. Palantir Maven public example. Lavender/Gospel disputed."
     ],
     [
      "Hand",
@@ -1107,7 +1107,7 @@
     ],
     [
      "Accuracy rule",
-     "Best evidence wins — local, official, big media or think tank. Source type is secondary; proof is first."
+     "Best evidence wins — local, official, big media or think tank. Source type is secondary. Proof is first."
     ]
    ],
    "source": "Public reporting synthesis",
@@ -1127,19 +1127,19 @@
    "steps": [
     [
      "Ancient",
-     "Jewish kingdoms, then Babylon, Persia, Greece, Rome; Temple destroyed 70 CE, diaspora spreads worldwide."
+     "Jewish kingdoms, then Babylon, Persia, Greece, Rome. Temple destroyed 70 CE, diaspora spreads worldwide."
     ],
     [
      "Islamic centuries",
-     "Muslim rule most of 7th-20th centuries; Al-Aqsa/Dome of the Rock built 7th century; Crusades in between."
+     "Muslim rule most of 7th-20th centuries. Al-Aqsa/Dome of the Rock built 7th century. Crusades in between."
     ],
     [
      "British Mandate",
-     "After WWI Britain rules Palestine; Balfour Declaration 1917 promises Jewish national home; Arab revolt, Jewish immigration, violence grows."
+     "After WWI Britain rules Palestine. Balfour Declaration 1917 promises Jewish national home. Arab revolt, Jewish immigration, violence grows."
     ],
     [
      "1948",
-     "UN partition plan rejected by Arab side; Israel declares independence; war; ~700,000 Palestinians displaced (Nakba); Israel survives, borders expand."
+     "UN partition plan rejected by Arab side. Israel declares independence. War. ~700,000 Palestinians displaced (Nakba). Israel survives, borders expand."
     ]
    ]
   },
@@ -1165,7 +1165,7 @@
     ],
     [
      "1979-1994",
-     "Peace Egypt 1979, Jordan 1994; Oslo accords 1993 promise Palestinian state path, then collapse, intifadas."
+     "Peace Egypt 1979, Jordan 1994. Oslo accords 1993 promise Palestinian state path, then collapse, intifadas."
     ]
    ]
   },
@@ -1179,7 +1179,7 @@
    "steps": [
     [
      "Money",
-     "$3.8B/year deal 2019-2028; $12.5B in 2024; ~$175B since 1946 nominal."
+     "$3.8B/year deal 2019-2028. $12.5B in 2024. ~$175B since 1946 nominal."
     ],
     [
      "Weapons loop",
@@ -1187,11 +1187,11 @@
     ],
     [
      "Intelligence",
-     "SIGINT sharing NSA-8200 reported; missile defence built together; F-35I unique Israeli modifications allowed."
+     "SIGINT sharing NSA-8200 reported. Missile defence built together. F-35I unique Israeli modifications allowed."
     ],
     [
      "Diplomacy",
-     "US vetoes many Security Council resolutions; critics call double standard, supporters call alliance duty."
+     "US vetoes many Security Council resolutions. Critics call double standard, supporters call alliance duty."
     ]
    ]
   },
@@ -1205,7 +1205,7 @@
    "steps": [
     [
      "Technion",
-     "Engineering heart in Haifa; graduates seed startups and defence industry."
+     "Engineering heart in Haifa. Graduates seed startups and defence industry."
     ],
     [
      "Weizmann + Hebrew U",
@@ -1213,11 +1213,11 @@
     ],
     [
      "R&D money",
-     "Civilian R&D 6.3% GDP 2023, OECD highest; business does 93% of it."
+     "Civilian R&D 6.3% GDP 2023, OECD highest. Business does 93% of it."
     ],
     [
      "Global labs",
-     "300+ multinational R&D centres; Intel largest private employer; Google/Apple/Nvidia design chips there."
+     "300+ multinational R&D centres. Intel largest private employer. Google/Apple/Nvidia design chips there."
     ]
    ]
   },
@@ -1231,7 +1231,7 @@
    "steps": [
     [
      "Selection",
-     "Tests at school age; 8200/Talpiot/Mamram get first pick of technical talent."
+     "Tests at school age. 8200/Talpiot/Mamram get first pick of technical talent."
     ],
     [
      "Service",
@@ -1243,7 +1243,7 @@
     ],
     [
      "Shadow",
-     "Pegasus abuse documented; 43 veterans protested spying on Palestinians in 2014 letter."
+     "Pegasus abuse documented. 43 veterans protested spying on Palestinians in 2014 letter."
     ]
    ]
   },
@@ -1269,7 +1269,7 @@
     ],
     [
      "Exports",
-     "$19.2B record 2025; Europe 36%, Asia-Pacific 32%, Abraham Accords states 15%."
+     "$19.2B record 2025. Europe 36%, Asia-Pacific 32%, Abraham Accords states 15%."
     ]
    ]
   },
@@ -1283,19 +1283,19 @@
    "steps": [
     [
      "Iron Dome",
-     "2011 first intercept; only shoots rockets predicted to hit people."
+     "2011 first intercept. Only shoots rockets predicted to hit people."
     ],
     [
      "David's Sling",
-     "2017; medium rockets, cruise, short ballistic."
+     "2017. Medium rockets, cruise, short ballistic."
     ],
     [
      "Arrow 2/3",
-     "High atmosphere / space; Germany first foreign Arrow 3 buyer, ~$6.5B."
+     "High atmosphere / space. Germany first foreign Arrow 3 buyer, ~$6.5B."
     ],
     [
      "Iron Beam",
-     "100kW laser delivered Dec 2025; cheap shot vs expensive interceptor — weather/range limits remain."
+     "100kW laser delivered Dec 2025. Cheap shot vs expensive interceptor — weather/range limits remain."
     ]
    ]
   },
@@ -1309,15 +1309,15 @@
    "steps": [
     [
      "Secular Zionism",
-     "Safety and normal nationhood; tech/army core."
+     "Safety and normal nationhood. Tech/army core."
     ],
     [
      "Religious Zionism",
-     "Land as biblical promise; settlement as duty; strong in West Bank and some army units."
+     "Land as biblical promise. Settlement as duty. Strong in West Bank and some army units."
     ],
     [
      "Haredi",
-     "Torah study as shield; exemption fight; 14.3% population, growing fast."
+     "Torah study as shield. Not required to serveion fight. 14.3% population, growing fast."
     ],
     [
      "Palestinian/Muslim view",
@@ -1327,7 +1327,7 @@
   },
   {
    "chapter": "80 · Gaza and the courts",
-   "simple": "Mass death documented; legal labels fought in court; world divided, US shield holds.",
+   "simple": "Mass death documented. Legal labels fought in court. World divided, US shield holds.",
    "source": "UN OCHA / ICJ / ICC",
    "time": "2023-2026",
    "status": "reported",
@@ -1335,25 +1335,25 @@
    "steps": [
     [
      "7 Oct 2023",
-     "Hamas attack ~1,200 killed, hostages; Israel declares war to destroy Hamas."
+     "Hamas attack ~1,200 killed, hostages. Israel declares war to destroy Hamas."
     ],
     [
      "Gaza toll",
-     "75,004 killed reported to 30 Dec 2026, 21,976 identified children; studies suggest undercount."
+     "75,004 killed reported to 30 Dec 2026, 21,976 identified children. Studies suggest undercount."
     ],
     [
      "ICJ",
-     "Provisional measures 2024, genocide merits pending — alleged, not finally judged."
+     "Provisional measures 2024, genocide merits pending — claimed, not finally judged."
     ],
     [
      "ICC",
-     "Warrants Netanyahu/Gallant for alleged war crimes/crimes against humanity; Israel rejects jurisdiction."
+     "Warrants Netanyahu/Gallant for claimed war crimes/crimes against humanity. Israel rejects jurisdiction."
     ]
    ]
   },
   {
    "chapter": "90 · Money and energy",
-   "simple": "Tech + gas + arms exports fund the machine; war and brain drain eat it.",
+   "simple": "Tech + gas + arms exports fund the machine. War and brain drain eat it.",
    "source": "Energy/economy data",
    "time": "2025-2026",
    "status": "reported",
@@ -1361,25 +1361,25 @@
    "steps": [
     [
      "Gas",
-     "Leviathan/Tamar/Karish; 12.4 bcm exported 2025 to Egypt/Jordan."
+     "Leviathan/Tamar/Karish. 12.4 bcm exported 2025 to Egypt/Jordan."
     ],
     [
      "Tech",
-     "~18% GDP, 58% exports high-tech 2025; Wiz $32B exit."
+     "~18% GDP, 58% exports high-tech 2025. Wiz $32B exit."
     ],
     [
      "War bill",
-     "Defence 7.8% GDP; reserves, reconstruction, lost tourism/investment."
+     "Defence 7.8% GDP. Reserves, reconstruction, lost tourism/investment."
     ],
     [
      "Brain drain",
-     "~14,000 tech workers left 2025 estimate; protests and draft fight push more."
+     "~14,000 tech workers left 2025 estimate. Protests and draft fight push more."
     ]
    ]
   },
   {
    "chapter": "100 · Today, 2 Jan 2027",
-   "simple": "Eisenkot + Trump strike Iran; missiles answer; shelters, closed sky, and the old questions remain.",
+   "simple": "Eisenkot + Trump strike Iran. Missiles answer. Shelters, closed sky, and the old questions remain.",
    "source": "AFP / Le Monde",
    "time": "2 Jan 2027",
    "status": "reported",
@@ -1387,11 +1387,11 @@
    "steps": [
     [
      "Night 1-2 Jan",
-     "Joint US-Israel Operation True Alliance; Eisenkot says diplomacy exhausted, aim lasting damage to Iran nuclear/military."
+     "Joint US-Israel Operation True Alliance. Eisenkot says diplomacy exhausted, aim lasting damage to Iran nuclear/military."
     ],
     [
      "Home front",
-     "Sirens, shelters, airspace closed, emergency to Sunday 20:00; 108 mild shelter injuries by 08:00."
+     "Sirens, shelters, airspace closed, emergency to Sunday 20:00. 108 mild shelter injuries by 08:00."
     ],
     [
      "Watch next",
@@ -1406,12 +1406,12 @@
  ],
  "secret": {
   "updatedAt": "2027-01-02",
-  "simple": "For two people only, inside the PIN chat. Kid-simple first. Every card has a label: FACT = proven. DOCUMENTED SECRET = it was secret, papers later proved it. CLAIM = someone says it, not proven. NO EVIDENCE = story with no good proof; we show why people believe it and what evidence really shows. No one here can tap secret phones. We connect public dots, honestly.",
+  "simple": "For two people only, inside the PIN chat. Kid-simple first. Every card has a label: FACT = proven. DOCUMENTED SECRET = it was secret, papers later proved it. CLAIM = someone says it, not proven. NO EVIDENCE = story with no good proof. We show why people believe it and what evidence really shows. No one here can tap secret phones. We connect public dots, honestly.",
   "dailyFlag": {
    "date": "2027-01-02",
    "label": "CLAIM",
    "title": "🧠 BRAINWASH FLAG — leader-death news",
-   "claim": "One side says enemy leader is dead; other side says alive.",
+   "claim": "One side says enemy leader is dead. Other side says alive.",
    "whoBenefits": "Side claiming death gains fear + morale. Side denying gains calm + time. News channels gain clicks either way.",
    "evidence": "No body, no family statement, no independent doctor/journalist yet. Stories changed within hours.",
    "verdict": "WAIT. Label CLAIM, not fact. Careful: do not share as truth yet.",
@@ -1425,7 +1425,7 @@
    {
     "id": "game",
     "title": "🎲 THE GAME",
-    "simple": "War is not only bombs. It is power, money, fear and testing. Leaders play chess; normal people are the board.",
+    "simple": "War is not only bombs. It is power, money, fear and testing. Leaders play chess. Normal people are the board.",
     "cards": [
      {
       "label": "FACT",
@@ -1525,7 +1525,7 @@
      {
       "label": "DOCUMENTED SECRET",
       "title": "MKUltra — mind experiments",
-      "simple": "CIA gave LSD and other drugs to people who did not agree, 1953–1973, to study mind control. Files were burned; surviving papers + Senate hearings proved it.",
+      "simple": "CIA gave LSD and other drugs to people who did not agree, 1953–1973, to study mind control. Files were burned. Surviving papers + Senate hearings proved it.",
       "detail": "It did not create perfect robot humans. It hurt people and showed agencies can break law in secret. Full scope unknown because files destroyed.",
       "source": "Church Committee / Senate hearings",
       "time": "1953-1977",
@@ -1691,7 +1691,7 @@
       "label": "FACT",
       "title": "Mirrors on Moon still answer lasers",
       "simple": "Apollo 11, 14, 15 left mirror arrays. Observatories in France, Italy, Germany, US, China shoot laser, light returns. Still used after 50+ years.",
-      "detail": "Retroreflector = special mirror sending light back where it came from. Soviet robot rovers left two more; those also answer. Someone placed mirrors at exact Apollo sites.",
+      "detail": "Retroreflector = special mirror sending light back where it came from. Soviet robot rovers left two more. Those also answer. Someone placed mirrors at exact Apollo sites.",
       "source": "NASA ILRS",
       "time": "1969-now",
       "url": "https://ilrs.gsfc.nasa.gov/missions/satellite_missions/current_missions/ap11_general.html"
@@ -1717,7 +1717,7 @@
      {
       "label": "FACT",
       "title": "Flag, shadows, stars explained",
-      "simple": "Flag had horizontal rod on top, so it hangs open; it moved when astronaut twisted pole. No air, so movement lasts. Shadows bend because ground is uneven and wide camera lens bends lines. No stars because camera exposure was set for bright sunlit ground.",
+      "simple": "Flag had horizontal rod on top, so it hangs open. It moved when astronaut twisted pole. No air, so movement lasts. Shadows bend because ground is uneven and wide camera lens bends lines. No stars because camera exposure was set for bright sunlit ground.",
       "detail": "Try phone photo at night with bright lamp: stars disappear. Same camera truth on Moon.",
       "source": "Apollo photo analysis",
       "time": "1969-1972",
@@ -1735,7 +1735,7 @@
      {
       "label": "FACT",
       "title": "Saturn V engineering",
-      "simple": "Saturn V was tallest, strongest rocket flown then: 111 m, 3 stages, built by 400,000 people, tested in public, launches seen by crowds and tracked worldwide.",
+      "simple": "Saturn V was the tallest rocket flown then. It was also the strongest. It was 111 metres tall. It had 3 stages. 400,000 people built it. Tests were public. Crowds saw launches. The world tracked them.",
       "detail": "Faking landing still needed real rocket, real tracking, real samples, real mirrors, silence of 400,000 workers and rival USSR. Real landing is simpler explanation.",
       "source": "Apollo programme record",
       "time": "1961-1973",
@@ -1778,8 +1778,8 @@
      {
       "label": "FACT",
       "title": "AI winters",
-      "simple": "AI money came, promises failed, money stopped — twice. DARPA funded speech, robots, expert systems; many failed.",
-      "detail": "DARPA = US military research agency. It funded internet roots and AI. Secret military AI research is real; magic 1968 agent is not documented.",
+      "simple": "AI money came, promises failed, money stopped — twice. DARPA funded speech, robots, expert systems. Many failed.",
+      "detail": "DARPA = US military research agency. It funded internet roots and AI. Secret military AI research is real. Magic 1968 agent is not documented.",
       "source": "AI history",
       "time": "1969-1990s",
       "url": "https://curiouspulseai.com/timeline"
@@ -1797,7 +1797,7 @@
       "label": "CLAIM",
       "title": "'They had today's AI secretly for decades'",
       "simple": "Militaries hide research, sometimes 10–20 years ahead in narrow tools like spy satellites.",
-      "detail": "But today's AI needs giant data centres and chips industry cannot hide easily; scientists publish, workers move, papers leak. Narrow secret lead: plausible. Whole secret AI world: no evidence.",
+      "detail": "But today's AI needs giant data centres and chips industry cannot hide easily. Scientists publish, workers move, papers leak. Narrow secret lead: plausible. Whole secret AI world: no evidence.",
       "source": "Analysis",
       "time": "2027",
       "url": "https://www.museumofai.org.uk/timeline"
@@ -1809,7 +1809,7 @@
    {
     "title": "Legacy of Ashes — Tim Weiner",
     "simple": "History of CIA: coups, lies, failures, from documents and interviews.",
-    "caution": "Strong research; still one author's selection. Read with documents.",
+    "caution": "Strong research. Still one author's selection. Read with documents.",
     "label": "FACT",
     "source": "Book",
     "time": "2007",
@@ -1827,7 +1827,7 @@
    {
     "title": "The Shock Doctrine — Naomi Klein",
     "simple": "Claim: leaders use crisis shock to push economic changes people would refuse in calm times.",
-    "caution": "CLAIM with examples; economists dispute parts. Read as argument, check each case.",
+    "caution": "CLAIM with examples. Economists dispute parts. Read as argument, check each case.",
     "label": "CLAIM",
     "source": "Book",
     "time": "2007",

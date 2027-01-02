@@ -2287,3 +2287,9 @@ body.gift-hidden .giftshine,body.gift-hidden .giftfloat,body.gift-hidden .giftha
 .warStep:before{content:"";position:absolute;left:-29px;top:14px;width:12px;height:12px;border-radius:50%;background:#ffb020;box-shadow:0 0 10px rgba(255,176,32,.8)}
 .warStep b{color:#ffd27a;letter-spacing:.03em}
 .warStep p{margin:3px 0 0;opacity:.92}
+.warTerm{background:none;border:0;border-bottom:2px dotted #ffb020;color:inherit;font:inherit;padding:0 1px;cursor:pointer}
+.warWordBox{position:sticky;top:8px;z-index:5;background:#1d2a44;border:1px solid #ffb020;color:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.5}
+.warWordBox button{float:right;background:none;border:0;color:#fff;font-size:16px}
+.warWordSearch{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#fff;font-size:16px;margin-bottom:10px}
+.warWordRow{display:flex;gap:12px;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.09);line-height:1.45}
+.warWordRow b{min-width:128px;color:#ffd7a8}
