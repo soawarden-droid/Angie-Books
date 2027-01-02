@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T15:41:55Z",
+ "updatedAt": "2027-01-02T16:15:00Z",
  "title": "War Intelligence",
  "sections": {
   "arsenals": {
@@ -428,7 +428,7 @@
      "tag": "LEADERS",
      "title": "Who is leading",
      "simple": "Supreme Leader Mojtaba Khamenei: fate still UNCONFIRMED. Iran's foreign minister says he was not killed but admits he has not spoken to him. Israel says too early to know.",
-     "detail": "IRGC chief Ahmad Vahidi spoke by phone on state TV, rejecting reports he was killed and vowing a firm response. A voice, not seen on camera. Times of Israel reported he also said Khamenei was alive. Iran state TV said former acting defence minister Majid Ebnelreza was killed with his wife. Jalili and Bagheri Kani deaths confirmed by Iran. Trump said 50-50, maybe 70-30, on Khamenei. No independent confirmation either way.",
+     "detail": "IRGC chief Ahmad Vahidi spoke by phone on state TV, rejecting reports he was killed and vowing a firm response. A voice, not seen on camera. Times of Israel reported he also said Khamenei was alive. Iran state TV said former acting defence minister Majid Ebnelreza was killed with his wife. Jalili and Bagheri Kani deaths confirmed by Iran. Iranian media also said former science minister Kamran Daneshjoo was killed with his wife and child. Trump said 50-50, maybe 70-30, on Khamenei. No independent confirmation either way.",
      "source": "AFP / CNN via reports / Iran state TV",
      "url": "https://clashreport.com/world/articles/araghchi-tells-cnn-mojtaba-khamenei-survives-latest-u-s-israeli-strikes-eaqh1dz9az",
      "time": "2027-01-02 ~13:28 GMT",
@@ -493,11 +493,11 @@
     {
      "tag": "PREDICTION",
      "title": "Ceasefire road",
-     "simple": "UN Security Council emergency meeting called by Iran. Diplomacy chances called 'very slim' by analysts today.",
+     "simple": "Iran asked for an emergency UN Security Council meeting. America's president says he is not looking for talks now. Analysts call diplomacy chances very slim today.",
      "detail": "Signs to watch: back-channel talks, strike tempo falling, Hormuz tanker ban lifted, internet returning in Iran.",
      "source": "Al Jazeera analysts",
      "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300304",
-     "time": "2027-01-02",
+     "time": "2027-01-02 afternoon GMT",
      "status": "prediction"
     },
     {
@@ -929,6 +929,20 @@
    "risk": "High: old war video spreads fear fast. Check date and place before sharing.",
    "source": "NewsMeter fact check",
    "url": "https://newsmeter.in/fact-check/videos-show-recent-missile-attacks-amid-us-israel-iran-conflict-no-both-clips-are-from-october-2024-782514",
+   "kind": "local"
+  },
+  {
+   "who": "Viral X video shared 2 Jan, checked by The PressMark",
+   "where": "Claimed Iran today; fact check says Karachi, Pakistan, June 2026",
+   "lat": 24.86,
+   "lng": 67.0,
+   "time": "2027-01-02",
+   "claim": "Video shows flags on a road being walked over and burned. Posts share it as new Iran protest news.",
+   "verify": "unverified",
+   "verifyLabel": "Old-video warning — fact check traced it to Karachi, 25 June 2026. It is not Iran today.",
+   "risk": "High: old protest video spreads anger fast. The post gives no date, city or source.",
+   "source": "The PressMark fact check",
+   "url": "https://en.thepressmark.com/story/fact-check-viral-flag-burning-video-karachi-pakistan-muharram",
    "kind": "local"
   }
  ],

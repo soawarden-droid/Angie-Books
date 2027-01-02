@@ -23,7 +23,7 @@
   },
   {
    "country": "Iran",
-   "detail": "Three explosions were first reported in Mashhad. Later reports said the railway was damaged and passenger trains stopped. Reports about who was targeted there are not proven, so they are not shown as fact here.",
+   "detail": "Three explosions were first reported in Mashhad. Later, state broadcaster IRIB said eight people were killed. It said 68 people were hurt in the Javadieh neighbourhood. Later reports said the railway was damaged. Passenger trains stopped. Who was targeted there is not proven. So that is not shown as fact here.",
    "id": "mashhad",
    "lat": 36.3,
    "lng": 59.61,
@@ -398,7 +398,7 @@
   },
   {
    "country": "Qatar",
-   "detail": "Qatar said it was intercepting hostile air attacks. A drone attack caused material damage, with no injuries reported.",
+   "detail": "Qatar's Interior Ministry said a drone hit the US embassy building in Doha. It caused material damage. No injuries were reported. Qatar also said it was intercepting hostile air attacks.",
    "id": "doha",
    "lat": 25.29,
    "lng": 51.53,
@@ -407,7 +407,7 @@
    "source": "Qatar Interior Ministry via Al Jazeera",
    "status": "reported",
    "time": "Sat 2 Jan, morning GMT",
-   "title": "Drone damage in Doha, Qatar says",
+   "title": "Drone hit US embassy in Doha, Qatar says",
    "type": "retaliation",
    "url": "https://www.aljazeera.com/news/2027/1/2/alerts-issued-as-iran-attacks-gulf-nations-in-response-to-us-israel-strikes"
   },
@@ -725,6 +725,21 @@
    "source": "IRGC via Al Jazeera live blog; Tribune India",
    "time": "Sat 2 Jan, reported by 14:27 GMT",
    "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?update=5300745"
+  },
+  {
+   "id": "daneshjoo",
+   "country": "Iran",
+   "place": "Iran (place not named)",
+   "province": "",
+   "lat": 35.7,
+   "lng": 51.4,
+   "type": "strike-iran",
+   "status": "reported",
+   "title": "Former science minister killed, Iranian media says",
+   "detail": "Iranian media said Kamran Daneshjoo was killed. He was science minister before. His wife and child were also killed, reports say. The place was not named in this report.",
+   "source": "Iranian media via Times of Israel",
+   "time": "Sat 2 Jan, reported by afternoon GMT",
+   "url": "https://www.timesofisrael.com/israeli-sources-say-mojtaba-khamenei-irgc-chief-killed-in-overnight-strike-iran-denies-it/"
   }
  ],
  "honestNote": "Live here means latest public reports. No report about a place does not mean that place is safe. Iran's emergency service says 28 of 31 provinces were hit. The Red Crescent earlier said 27. Many hit places are not named yet.",
@@ -783,7 +798,7 @@
   "Iraq",
   "Cyprus (suspected)"
  ],
- "summary": "Early Saturday, the US and Israel attacked Iran again in many cities. NEW: Iran's emergency service now says 161 people died. It says 765 people were hurt. The earlier Health Ministry count was 97 dead. So the number is still growing. Iran's foreign minister says the Supreme Leader was not killed. Israel says it is too early to know. His fate is still UNCONFIRMED. Iran's Guards chief spoke by phone on state TV. He said he and the Supreme Leader are alive. People heard a voice. They did not see him on camera. Iran's Guards CLAIM they hit refineries in Saudi Arabia and the UAE. Damage is not checked by other people. British officials say a suspected missile toward Cyprus was stopped. Cyprus officials say there is no proof Cyprus was the target. Saudi Arabia says it stopped seven missiles toward Al Kharj. Iran's Guards gave oil tankers one hour to leave Gulf ports. This page shows only public reports. It is not radar.",
+ "summary": "Early Saturday, the US and Israel attacked Iran again in many cities. Iran's emergency service says 161 people died. It says 765 people were hurt. The earlier Health Ministry count was 97 dead. So the number is still growing. America's president says attacks will continue. He says he is not looking for talks now. Israel's prime minister called the operation limited so far. He said its scope could change. Iran's foreign minister says the Supreme Leader was not killed. Israel says it is too early to know. His fate is still UNCONFIRMED. Iran's Guards chief spoke by phone on state TV. He said he and the Supreme Leader are alive. People heard a voice. They did not see him on camera. Iran's Guards CLAIM they hit refineries in Saudi Arabia and the UAE. Damage is not checked by other people. British officials say a suspected missile toward Cyprus was stopped. Cyprus officials say there is no proof Cyprus was the target. Iran's Guards gave oil tankers one hour to leave Gulf ports. This page shows only public reports. It is not radar.",
  "title": "Iran live — what is happening",
- "updatedAt": "2027-01-02T15:41:55Z"
+ "updatedAt": "2027-01-02T16:15:00Z"
 }
